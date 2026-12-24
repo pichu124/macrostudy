@@ -4,6 +4,7 @@ import csv
 import io
 import math
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass, field, fields
 from datetime import date
 from pathlib import Path
@@ -69,15 +70,17 @@ def _la_chu(gia_tri: object) -> bool:
     return isinstance(gia_tri, str) and gia_tri.strip() != ""
 
 
-def _la_ky(ky: object, tan_suat: str) -> bool:
+def _ngay_dau(ky: object, tan_suat: str) -> date | None:
+    """Ngày đầu tiên của kỳ; None khi kỳ sai dạng hoặc không có thật."""
     if not isinstance(ky, str) or not re.fullmatch(_KHUON_KY[tan_suat], ky):
-        return False
-    ngay = {"ngay": ky, "thang": f"{ky}-01"}.get(tan_suat, f"{ky[:4]}-01-01")
+        return None
+    if tan_suat == "quy":
+        ky = f"{ky[:4]}-{int(ky[-1]) * 3 - 2:02}"
+    ngay = ky + {"ngay": "", "nam": "-01-01"}.get(tan_suat, "-01")
     try:
-        date.fromisoformat(ngay)
+        return date.fromisoformat(ngay)
     except ValueError:
-        return False
-    return True
+        return None
 
 
 # --- Mô tả ---
@@ -88,8 +91,12 @@ def doc_mo_ta(thu_muc: Path) -> dict[str, MoTa]:
         raise LoiKhuonMau(f"Không thấy thư mục mô tả chuỗi số: {thu_muc}")
     mo_ta: dict[str, MoTa] = {}
     tep_cua: dict[str, str] = {}
-    for tep in sorted(thu_muc.glob("*.yaml")):
-        noi_dung = _doc_yaml(tep)
+    for tep in sorted(thu_muc.iterdir()):
+        if not tep.name.lower().endswith((".yaml", ".yml")):
+            continue
+        if not tep.name.endswith(".yaml"):
+            raise LoiKhuonMau(f"{tep.name}: đuôi tệp phải là .yaml viết thường")
+        noi_dung = doc_yaml(tep)
         loi = _loi_mo_ta(noi_dung)
         if loi:
             raise LoiKhuonMau(f"{tep.name}: {'; '.join(loi)}")
@@ -101,9 +108,28 @@ def doc_mo_ta(thu_muc: Path) -> dict[str, MoTa]:
     return mo_ta
 
 
-def _doc_yaml(tep: Path) -> dict:
+class _MoiKhoaMotLan(yaml.SafeLoader):
+    """SafeLoader lặng lẽ lấy dòng sau khi một khóa viết hai lần; ở đây thì báo lỗi."""
+
+    def compose_mapping_node(self, anchor):
+        node = super().compose_mapping_node(anchor)
+        da_gap = set()
+        for khoa, _ in node.value:
+            if not isinstance(khoa, yaml.ScalarNode):
+                continue  # SafeLoader tự từ chối loại khóa này.
+            if (khoa.tag, khoa.value) in da_gap:
+                dong = khoa.start_mark.line + 1
+                raise LoiKhuonMau(f"khóa {khoa.value} viết hai lần, dòng {dong}")
+            da_gap.add((khoa.tag, khoa.value))
+        return node
+
+
+def doc_yaml(tep: Path) -> dict:
+    """Đọc tệp YAML gồm các cặp 'trường: giá trị'. Mọi lỗi đều nêu tên tệp."""
     try:
-        noi_dung = yaml.safe_load(tep.read_bytes())
+        noi_dung = yaml.load(tep.read_bytes(), Loader=_MoiKhoaMotLan)
+    except LoiKhuonMau as loi:
+        raise LoiKhuonMau(f"{tep.name}: {loi}") from None
     # Ngày không có thật (2026-02-30) làm PyYAML ném ValueError.
     except (yaml.YAMLError, ValueError) as loi:
         cho = getattr(loi, "problem_mark", None)
@@ -214,9 +240,10 @@ def _doc_hang(hang: list[str], cho: str) -> Diem:
     except ValueError as loi:
         raise LoiKhuonMau(f"{cho}: gia_tri không phải là số") from loi
     d = Diem(ky, so, ngay_lay, nguon, trang_thai)
-    if not any(_la_ky(ky, tan_suat) for tan_suat in _KHUON_KY):
+    dau_ky = next(filter(None, (_ngay_dau(ky, tan_suat) for tan_suat in _KHUON_KY)), None)
+    if dau_ky is None:
         raise LoiKhuonMau(f"{cho}: ky {ky!r} không đúng dạng")
-    _kiem_diem(d, cho)
+    _kiem_diem(d, dau_ky, cho)
     return d
 
 
@@ -229,19 +256,21 @@ def moi_nhat(ma: str, thu_muc: Path) -> Diem | None:
     return [d for d in da_nhan if d.ky == ky][-1]
 
 
-def ghi_them(mo_ta: MoTa, diem: list[Diem], thu_muc: Path) -> int:
+def ghi_them(mo_ta: MoTa, diem: Iterable[Diem], thu_muc: Path) -> int:
     """Thêm các điểm chưa có, trả số dòng đã thêm. Một điểm sai thì không ghi điểm nào."""
+    diem = list(diem)
     da_luu = doc(mo_ta.ma, thu_muc)
     for d in da_luu:
-        if not _la_ky(d.ky, mo_ta.tan_suat):
+        if _ngay_dau(d.ky, mo_ta.tan_suat) is None:
             raise LoiKhuonMau(
                 f"{mo_ta.ma}.csv đang có kỳ {d.ky}, không khớp tan_suat {mo_ta.tan_suat}"
             )
     for d in diem:
         cho = f"{mo_ta.ma}, nguồn {d.nguon}"
-        if not _la_ky(d.ky, mo_ta.tan_suat):
+        dau_ky = _ngay_dau(d.ky, mo_ta.tan_suat)
+        if dau_ky is None:
             raise LoiKhuonMau(f"{cho}: ky {d.ky!r} không khớp tan_suat {mo_ta.tan_suat}")
-        _kiem_diem(d, f"{cho}, kỳ {d.ky}")
+        _kiem_diem(d, dau_ky, f"{cho}, kỳ {d.ky}")
     _kiem_quyen(mo_ta, diem, da_luu)
 
     gan_nhat = {(d.ky, d.nguon): (d.gia_tri, d.trang_thai) for d in da_luu}
@@ -258,11 +287,14 @@ def ghi_them(mo_ta: MoTa, diem: list[Diem], thu_muc: Path) -> int:
     return len(hang_moi)
 
 
-def _kiem_diem(d: Diem, cho: str) -> None:
+def _kiem_diem(d: Diem, dau_ky: date, cho: str) -> None:
     if not _la_so(d.gia_tri):
         raise LoiKhuonMau(f"{cho}: gia_tri phải là một con số hữu hạn")
-    if not _la_ky(d.ngay_lay, "ngay"):
+    ngay_lay = _ngay_dau(d.ngay_lay, "ngay")
+    if ngay_lay is None:
         raise LoiKhuonMau(f"{cho}: ngay_lay phải là ngày có thật, dạng 2026-12-24")
+    if dau_ky > ngay_lay:
+        raise LoiKhuonMau(f"{cho}: ky {d.ky} bắt đầu sau ngay_lay {d.ngay_lay}")
     if d.trang_thai not in _TRANG_THAI:
         raise LoiKhuonMau(f"{cho}: trang_thai phải là một trong: {', '.join(_TRANG_THAI)}")
 
@@ -277,14 +309,22 @@ def _kiem_quyen(mo_ta: MoTa, diem: list[Diem], da_luu: list[Diem]) -> None:
             continue
         if muc not in _QUYEN_MOT_KY:
             raise LoiQuyen(f"{cho}: quyền {muc}, không được ghi giá trị")
-        cac_ky = {d.ky for d in diem if d.nguon == nguon}
-        if len(cac_ky) > 1:
-            raise LoiQuyen(f"{cho}: quyền {muc}, mỗi lần chỉ được ghi một kỳ")
-        # Cho ghi lùi thì gọi nhiều lần vẫn chép được cả lịch sử.
-        ky = cac_ky.pop()
-        ky_da_luu = max((d.ky for d in da_luu if d.nguon == nguon), default=ky)
+        moi = [d for d in diem if d.nguon == nguon]
+        if len({(d.ky, float(d.gia_tri)) for d in moi}) > 1:
+            raise LoiQuyen(f"{cho}: quyền {muc}, mỗi lần chỉ được ghi một giá trị của một kỳ")
+        # Không có hai điều kiện dưới thì gọi nhiều lần vẫn chép được cả lịch sử.
+        ky = moi[0].ky
+        cu = [d for d in da_luu if d.nguon == nguon]
+        ky_da_luu = max((d.ky for d in cu), default=ky)
         if ky < ky_da_luu:
             raise LoiQuyen(f"{cho}: quyền {muc}, đã có kỳ {ky_da_luu} nên không ghi lùi kỳ {ky}")
+        ngay_moi = {d.ngay_lay for d in moi}
+        for d in cu:
+            if d.ngay_lay in ngay_moi and d.ky != ky:
+                raise LoiQuyen(
+                    f"{cho}: quyền {muc}, ngày lấy {d.ngay_lay} đã có kỳ {d.ky}"
+                    f" nên không ghi thêm kỳ {ky}"
+                )
 
 
 def _them_hang(tep: Path, hang: list[list]) -> None:

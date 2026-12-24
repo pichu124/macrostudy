@@ -11,6 +11,7 @@ from macrostudy.chuoi import (
     MoTa,
     doc,
     doc_mo_ta,
+    doc_yaml,
     ghi_them,
     moi_nhat,
 )
@@ -229,6 +230,47 @@ def test_tep_khong_phai_mapping_yaml(tmp_path, noi_dung):
     assert loi_mo_ta(tmp_path).startswith("hong.yaml: ")
 
 
+@pytest.mark.parametrize(
+    "cu, moi, khoa, dong",
+    [
+        ("cao: 40000\n", "cao: 40000\ncao: 90000\n", "cao", 12),
+        ("  nso: luu\n", "  nso: chua_ro\n  nso: luu\n", "nso", 9),
+        ("  nso: luu\n", "  nso: luu\n  'nso': luu\n", "nso", 9),
+        ("        name: USD\n", "        name: USD\n        name: EUR\n", "name", 20),
+    ],
+    ids=["cap_ngoai_cung", "trong_quyen", "khac_cach_viet", "cap_sau_nhat"],
+)
+def test_khoa_viet_hai_lan(tmp_path, cu, moi, khoa, dong):
+    ghi_mo_ta(tmp_path, lay_qua={"ssi": {"cong_cu": "x", "tham_so": {"loc": {"name": "USD"}}}})
+    tep = tmp_path / "a.yaml"
+    dung = tep.read_text(encoding="utf-8")
+    assert dung.count(cu) == 1
+    doc_mo_ta(tmp_path)
+    tep.write_text(dung.replace(cu, moi), encoding="utf-8")
+    loi = loi_mo_ta(tmp_path)
+    assert loi.startswith("a.yaml: ")
+    assert f"{khoa} viết hai lần" in loi and f"dòng {dong}" in loi
+    with pytest.raises(LoiKhuonMau, match="viết hai lần"):
+        doc_yaml(tep)
+
+
+def test_doc_yaml_cho_cung_ten_khoa_o_hai_noi(tmp_path):
+    tep = tmp_path / "app.yaml"
+    tep.write_text("a: &chung {ten: 1, muc: 2}\nb: {<<: *chung, ten: 3}\nc: [{ten: 4}, {ten: 5}]\n")
+    assert doc_yaml(tep) == {
+        "a": {"ten": 1, "muc": 2},
+        "b": {"ten": 3, "muc": 2},
+        "c": [{"ten": 4}, {"ten": 5}],
+    }
+
+
+@pytest.mark.parametrize("ten_tep", ["b.yml", "b.YML", "b.YAML", "b.Yaml"])
+def test_duoi_tep_mo_ta_sai_thi_bao(tmp_path, ten_tep):
+    ghi_mo_ta(tmp_path)
+    ghi_mo_ta(tmp_path, ten_tep, ma="chuoi_khac")
+    assert loi_mo_ta(tmp_path).startswith(f"{ten_tep}: ")
+
+
 def test_khong_co_thu_muc_mo_ta_thi_bao(tmp_path):
     assert "khong_co" in loi_mo_ta(tmp_path / "khong_co")
 
@@ -249,9 +291,39 @@ DUNG = Diem("2026-11", 3.14, "2026-12-06", "nso", "nhan")
     ],
 )
 def test_ky_dung_dang_thi_ghi_duoc(tmp_path, tan_suat, ky):
-    d = replace(DUNG, ky=ky)
+    d = replace(DUNG, ky=ky, ngay_lay="2028-02-29")
     assert ghi_them(replace(CPI, tan_suat=tan_suat), [d], tmp_path) == 1
     assert doc(CPI.ma, tmp_path) == [d]
+
+
+@pytest.mark.parametrize(
+    "tan_suat, ky, ngay_dau, hom_truoc",
+    [
+        ("ngay", "2026-12-24", "2026-12-24", "2026-12-23"),
+        ("thang", "2026-12", "2026-12-01", "2026-11-30"),
+        ("quy", "2026-Q1", "2026-01-01", "2025-12-31"),
+        ("quy", "2026-Q2", "2026-04-01", "2026-03-31"),
+        ("quy", "2026-Q3", "2026-07-01", "2026-06-30"),
+        ("quy", "2026-Q4", "2026-10-01", "2026-09-30"),
+        ("nam", "2026", "2026-01-01", "2025-12-31"),
+    ],
+)
+def test_ky_bat_dau_sau_ngay_lay_bi_tu_choi(tmp_path, tan_suat, ky, ngay_dau, hom_truoc):
+    mo_ta = replace(CPI, tan_suat=tan_suat)
+    with pytest.raises(LoiKhuonMau, match="sau ngay_lay"):
+        ghi_them(mo_ta, [replace(DUNG, ky=ky, ngay_lay=hom_truoc)], tmp_path)
+    assert doc(CPI.ma, tmp_path) == []
+    # Kỳ đang diễn ra thì vẫn ghi được, kể cả ngay ngày đầu kỳ.
+    assert ghi_them(mo_ta, [replace(DUNG, ky=ky, ngay_lay=ngay_dau)], tmp_path) == 1
+
+
+def test_dao_ngay_voi_thang_khong_che_so_that(tmp_path):
+    lai_suat = replace(CPI, tan_suat="ngay")
+    that = replace(DUNG, ky="2027-01-05", ngay_lay="2027-01-06")
+    ghi_them(lai_suat, [that], tmp_path)
+    with pytest.raises(LoiKhuonMau, match="2027-05-01"):
+        ghi_them(lai_suat, [replace(that, ky="2027-05-01")], tmp_path)
+    assert moi_nhat(CPI.ma, tmp_path) == that
 
 
 @pytest.mark.parametrize(
@@ -326,8 +398,8 @@ def han_che(quyen):
     return replace(CPI, quyen={"nso": "luu", "finhay": quyen, "ssi": quyen})
 
 
-def tu(nguon, ky, gia_tri=3.0, trang_thai="nhan"):
-    return Diem(ky, gia_tri, "2026-12-24", nguon, trang_thai)
+def tu(nguon, ky, gia_tri=3.0, trang_thai="nhan", ngay_lay="2026-12-24"):
+    return Diem(ky, gia_tri, ngay_lay, nguon, trang_thai)
 
 
 @pytest.fixture(params=["chi_trich", "chua_ro"])
@@ -336,21 +408,48 @@ def mo_ta_han_che(request):
 
 
 def test_nguon_han_che_khong_ghi_hai_ky(tmp_path, mo_ta_han_che):
+    hai_ky = [tu("finhay", "2026-10", ngay_lay="2026-12-23"), tu("finhay", "2026-11")]
     with pytest.raises(LoiQuyen, match="finhay"):
-        ghi_them(mo_ta_han_che, [tu("finhay", "2026-10"), tu("finhay", "2026-11")], tmp_path)
+        ghi_them(mo_ta_han_che, hai_ky, tmp_path)
     assert doc(CPI.ma, tmp_path) == []
 
 
-def test_nguon_han_che_khong_ghi_lui_qua_nhieu_lan_goi(tmp_path, mo_ta_han_che):
+def test_nguon_han_che_khong_chep_lich_su_tu_cu_den_moi(tmp_path, mo_ta_han_che):
+    ghi_them(mo_ta_han_che, [tu("finhay", "2026-09")], tmp_path)
+    for ky in ("2026-10", "2026-11"):
+        with pytest.raises(LoiQuyen, match="2026-12-24"):
+            ghi_them(mo_ta_han_che, [tu("finhay", ky)], tmp_path)
+    assert [d.ky for d in doc(CPI.ma, tmp_path)] == ["2026-09"]
+
+
+def test_nguon_han_che_khong_ghi_ky_khac_voi_ngay_lay_cu(tmp_path, mo_ta_han_che):
+    ghi_them(mo_ta_han_che, [tu("finhay", "2026-10", ngay_lay="2026-11-24")], tmp_path)
     ghi_them(mo_ta_han_che, [tu("finhay", "2026-11")], tmp_path)
+    with pytest.raises(LoiQuyen, match="2026-11-24"):
+        ghi_them(mo_ta_han_che, [tu("finhay", "2026-11", 9.0, ngay_lay="2026-11-24")], tmp_path)
+
+
+def test_nguon_han_che_moi_lan_mot_gia_tri(tmp_path, mo_ta_han_che):
+    nhieu_so = [tu("finhay", "2026-11", float(so)) for so in range(12)]
+    with pytest.raises(LoiQuyen, match="finhay"):
+        ghi_them(mo_ta_han_che, nhieu_so, tmp_path)
+    assert doc(CPI.ma, tmp_path) == []
+    # Cùng một số viết hai lần thì không phải là hai giá trị.
+    lap_lai = [tu("finhay", "2026-11", 3.0), tu("finhay", "2026-11", 3)]
+    assert ghi_them(mo_ta_han_che, lap_lai, tmp_path) == 1
+
+
+def test_nguon_han_che_khong_ghi_lui_qua_nhieu_lan_goi(tmp_path, mo_ta_han_che):
+    ghi_them(mo_ta_han_che, [tu("finhay", "2026-11", ngay_lay="2026-12-23")], tmp_path)
     with pytest.raises(LoiQuyen, match="2026-10"):
         ghi_them(mo_ta_han_che, [tu("finhay", "2026-10")], tmp_path)
     assert [d.ky for d in doc(CPI.ma, tmp_path)] == ["2026-11"]
 
 
 def test_dong_cho_xac_nhan_cung_chan_ghi_lui(tmp_path, mo_ta_han_che):
-    ghi_them(mo_ta_han_che, [tu("finhay", "2026-11", trang_thai="cho_xac_nhan")], tmp_path)
-    with pytest.raises(LoiQuyen):
+    cho = tu("finhay", "2026-11", trang_thai="cho_xac_nhan", ngay_lay="2026-12-23")
+    ghi_them(mo_ta_han_che, [cho], tmp_path)
+    with pytest.raises(LoiQuyen, match="2026-10"):
         ghi_them(mo_ta_han_che, [tu("finhay", "2026-10")], tmp_path)
 
 
@@ -358,7 +457,8 @@ def test_nguon_han_che_duoc_ghi_ky_moi_va_sua_ky_dang_co(tmp_path, mo_ta_han_che
     for d in (
         tu("finhay", "2026-10", 1.0, "cho_xac_nhan"),
         tu("finhay", "2026-10", 1.0, "nhan"),
-        tu("finhay", "2026-11", 2.0),
+        tu("finhay", "2026-11", 2.0, ngay_lay="2026-12-25"),
+        tu("finhay", "2026-11", 2.5, ngay_lay="2026-12-25"),
     ):
         assert ghi_them(mo_ta_han_che, [d], tmp_path) == 1
 
@@ -366,7 +466,8 @@ def test_nguon_han_che_duoc_ghi_ky_moi_va_sua_ky_dang_co(tmp_path, mo_ta_han_che
 def test_gioi_han_tinh_rieng_tung_nguon(tmp_path, mo_ta_han_che):
     ghi_them(mo_ta_han_che, [tu("nso", "2026-12"), tu("finhay", "2026-11")], tmp_path)
     # nso và finhay đã có kỳ mới hơn, nhưng ssi thì chưa có gì.
-    assert ghi_them(mo_ta_han_che, [tu("ssi", "2026-10"), tu("finhay", "2026-12")], tmp_path) == 2
+    lan_hai = [tu("ssi", "2026-10"), tu("finhay", "2026-12", ngay_lay="2026-12-25")]
+    assert ghi_them(mo_ta_han_che, lan_hai, tmp_path) == 2
 
 
 def test_nguon_luu_duoc_ghi_ca_lich_su(tmp_path):
@@ -450,6 +551,18 @@ def test_noi_dung_tep_va_tao_thu_muc(tmp_path):
     )
 
 
+@pytest.mark.parametrize("so", [0.1 + 0.2, 26345.123456, 1e-7])
+def test_so_doc_ra_dung_y_so_ghi_vao(tmp_path, so):
+    ghi_them(CPI, [replace(DUNG, gia_tri=so)], tmp_path)
+    assert doc(CPI.ma, tmp_path)[0].gia_tri == so
+
+
+def test_ghi_tu_generator(tmp_path):
+    hai_ky = [replace(DUNG, ky="2026-10"), DUNG]
+    assert ghi_them(CPI, (d for d in hai_ky), tmp_path) == 2
+    assert doc(CPI.ma, tmp_path) == hai_ky
+
+
 def test_khong_co_gi_moi_thi_khong_dung_vao_tep(tmp_path):
     thu_muc = tmp_path / "dulieu"
     assert ghi_them(CPI, [], thu_muc) == 0
@@ -487,6 +600,7 @@ def test_tep_khong_ket_thuc_bang_xuong_dong(tmp_path, cu):
         TIEU_DE.encode() + b"2026-10,nan,2026-11-06,nso,nhan\n",
         TIEU_DE.encode() + b"2026-13,3.0,2026-11-06,nso,nhan\n",
         TIEU_DE.encode() + b"2026-10,3.0,06/11/2026,nso,nhan\n",
+        TIEU_DE.encode() + b"2027-05,3.0,2027-01-06,nso,nhan\n",
         TIEU_DE.encode() + b"2026-10,3.0,2026-11-06,nso,chan\n",
         TIEU_DE.encode() + b'2026-10,3.0,2026-11-06,"nso,nhan\n',
         TIEU_DE.encode() + b'2026-10,3.0,2026-11-06,"nso"x,nhan\n',
