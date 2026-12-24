@@ -910,6 +910,16 @@ def test_su_kien_dang_thieu_van_co_luu_y_cua_giai_doan_cu(kho):
     assert MA_THIEU in kq.lan_chay.thieu and kq.dong("Lưu ý, ") == [luu_y]
 
 
+def test_su_kien_khac_thay_doi_thi_luu_y_cua_su_kien_nay_van_con(kho):
+    kho.ghi_su_kien(giai_doan="tam_ngung")
+    [luu_y] = kho.da_chay("2026-12-20").dong("Lưu ý, ")
+    kho.ghi_su_kien(id="vn-khac")
+    kq = kho.da_chay(CHU_NHAT)
+    assert kq.ket_luan == "CÓ THAY ĐỔI" and kq.dong("Lưu ý, ") == [luu_y]
+    [doi] = kq.dong("Thay đổi, ")
+    assert "vn-khac" in doi
+
+
 def test_nhan_cua_giai_doan_khac_thi_khong_luu_y_lai(kho):
     hai_trang_luat(kho)
     kho.ghi_su_kien(**HAI_BC)
