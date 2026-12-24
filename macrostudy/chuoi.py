@@ -70,7 +70,7 @@ def _la_chu(gia_tri: object) -> bool:
     return isinstance(gia_tri, str) and gia_tri.strip() != ""
 
 
-def _ngay_dau(ky: object, tan_suat: str) -> date | None:
+def ngay_dau(ky: object, tan_suat: str) -> date | None:
     """Ngày đầu tiên của kỳ; None khi kỳ sai dạng hoặc không có thật."""
     if not isinstance(ky, str) or not re.fullmatch(_KHUON_KY[tan_suat], ky):
         return None
@@ -240,7 +240,7 @@ def _doc_hang(hang: list[str], cho: str) -> Diem:
     except ValueError as loi:
         raise LoiKhuonMau(f"{cho}: gia_tri không phải là số") from loi
     d = Diem(ky, so, ngay_lay, nguon, trang_thai)
-    dau_ky = next(filter(None, (_ngay_dau(ky, tan_suat) for tan_suat in _KHUON_KY)), None)
+    dau_ky = next(filter(None, (ngay_dau(ky, tan_suat) for tan_suat in _KHUON_KY)), None)
     if dau_ky is None:
         raise LoiKhuonMau(f"{cho}: ky {ky!r} không đúng dạng")
     _kiem_diem(d, dau_ky, cho)
@@ -261,13 +261,13 @@ def ghi_them(mo_ta: MoTa, diem: Iterable[Diem], thu_muc: Path) -> int:
     diem = list(diem)
     da_luu = doc(mo_ta.ma, thu_muc)
     for d in da_luu:
-        if _ngay_dau(d.ky, mo_ta.tan_suat) is None:
+        if ngay_dau(d.ky, mo_ta.tan_suat) is None:
             raise LoiKhuonMau(
                 f"{mo_ta.ma}.csv đang có kỳ {d.ky}, không khớp tan_suat {mo_ta.tan_suat}"
             )
     for d in diem:
         cho = f"{mo_ta.ma}, nguồn {d.nguon}"
-        dau_ky = _ngay_dau(d.ky, mo_ta.tan_suat)
+        dau_ky = ngay_dau(d.ky, mo_ta.tan_suat)
         if dau_ky is None:
             raise LoiKhuonMau(f"{cho}: ky {d.ky!r} không khớp tan_suat {mo_ta.tan_suat}")
         _kiem_diem(d, dau_ky, f"{cho}, kỳ {d.ky}")
@@ -290,7 +290,7 @@ def ghi_them(mo_ta: MoTa, diem: Iterable[Diem], thu_muc: Path) -> int:
 def _kiem_diem(d: Diem, dau_ky: date, cho: str) -> None:
     if not _la_so(d.gia_tri):
         raise LoiKhuonMau(f"{cho}: gia_tri phải là một con số hữu hạn")
-    ngay_lay = _ngay_dau(d.ngay_lay, "ngay")
+    ngay_lay = ngay_dau(d.ngay_lay, "ngay")
     if ngay_lay is None:
         raise LoiKhuonMau(f"{cho}: ngay_lay phải là ngày có thật, dạng 2026-12-24")
     if dau_ky > ngay_lay:
