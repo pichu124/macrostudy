@@ -852,10 +852,9 @@ def ghi_cac_ky(kho, ma, nguon, *cac_ky):
     kho.ghi_so(ma, *((ky, 4.0, max(ky, CHU_NHAT), nguon, "nhan") for ky in cac_ky))
 
 
-def du_bao_ngay(kho, chuoi, ky, so_ngay_cho="2027-02-07"):
-    return kho.du_bao(
-        DU_BAO | {"id": f"db-{ky}", "chuoi": chuoi, "ky": ky, "ngay_cong_bo": so_ngay_cho}
-    )
+def du_bao_ngay(kho, chuoi, ky):
+    muc = {"id": f"db-{ky}", "chuoi": chuoi, "ky": ky, "ngay_cong_bo": "2027-02-07"}
+    return kho.du_bao(DU_BAO | muc)
 
 
 @pytest.mark.parametrize(
@@ -869,7 +868,7 @@ def du_bao_ngay(kho, chuoi, ky, so_ngay_cho="2027-02-07"):
     ],
 )
 def test_chuoi_qua_ket_noi_chi_nhan_du_bao_thu_sau(kho, ky, thu):
-    """Nguồn chỉ được lưu một kỳ mỗi lần chạy, nên kho chỉ có ngày giao dịch cuối tuần."""
+    """Mỗi Chủ nhật nguồn chỉ cho lưu số mới nhất, nên kho chỉ có số của thứ Sáu."""
     ghi_cac_ky(kho, "brent", "finhay", "2026-12-24")
     dong = tu_choi(kho, {"chuoi": "brent", "ky": ky, "ngay_cong_bo": "2027-02-07"})
     assert f"kỳ {ky} là {thu}" in dong and "chỉ lưu số của ngày thứ Sáu" in dong
@@ -886,6 +885,13 @@ def test_bang_ghi_theo_ngay_goi_thi_chi_nhan_du_bao_chu_nhat(kho):
     assert "kỳ 2027-01-29 là thứ Sáu" in dong and "chỉ lưu số của ngày Chủ nhật" in dong
     assert "ngày hợp lệ kế tiếp là 2027-01-31" in dong
     assert du_bao_ngay(kho, "brent", "2027-01-31").ma_thoat == 0
+
+
+def test_chi_ky_moi_nhat_moi_cho_biet_bang_ghi_theo_ngay_goi(kho):
+    kho.ghi_so("brent", ("2026-12-20", 77.0, "2026-12-20", "finhay", "nhan"))
+    kho.ghi_so("brent", ("2026-12-24", 77.5, CHU_NHAT, "finhay", "nhan"))
+    assert du_bao_ngay(kho, "brent", "2027-01-31").ma_thoat == 1
+    assert du_bao_ngay(kho, "brent", "2027-01-29").ma_thoat == 0
 
 
 def test_so_cho_xac_nhan_cua_chu_nhat_thi_khong_doi_thanh_chu_nhat(kho):
