@@ -47,7 +47,9 @@ _DUOI_NHA_NUOC = ("gov", "go", "gouv", "gob")
 _DUOI_KHAC = ("com", "net", "org", "edu", "co", "or", "ac", "ne")
 _MAY_CO_QUAN = re.compile(
     r"(?:[a-z0-9-]+\.)*"
-    rf"(?:[a-z0-9-]+\.gov|(?:{'|'.join(_DUOI_NHA_NUOC)})\.[a-z]{{2}}"
+    r"(?:[a-z0-9-]+\.gov|(?:gov|gouv|gob)\.[a-z]{2}"
+    # Chỉ vài nước dùng go. cho cơ quan nhà nước; go.vn là một cổng thương mại.
+    r"|go\.(?:cr|id|jp|ke|kr|th|tz|ug)"
     r"|chinhphu\.vn|quochoi\.vn|europa\.eu|opec\.org|bankofengland\.co\.uk|boj\.or\.jp)"
 )
 
@@ -225,7 +227,8 @@ def _ten_nguon(chu: str | None) -> tuple[str, str]:
     nuoc = ""
     dia_chi = re.fullmatch(r"(?:https?://)?([^\s/?#:]+)\.([a-z]{2,})\.?(?:[/?#:].*)?", chu)
     if dia_chi:
-        phan = re.sub(r"^(?:(?:www|m)\.)+", "", dia_chi[1]).split(".")
+        # english.www.gov.cn là bản tiếng Anh của www.gov.cn.
+        phan = re.sub(r"^(?:.*\.)?www\.|^m\.", "", dia_chi[1]).split(".")
         if dia_chi[2] == "gov" or phan[-1] in _DUOI_NHA_NUOC:
             nuoc = dia_chi[2]
         # Trong www.gov.uk thì 'gov' là tên trang, không phải một nửa của đuôi.
