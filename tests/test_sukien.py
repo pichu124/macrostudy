@@ -11,6 +11,7 @@ from macrostudy.sukien import (
     GIAI_DOAN_CHINH_TRI,
     BangChung,
     SuKien,
+    con_da_doi_chieu,
     doc_bang_chung,
     doc_su_kien,
     giai_doan_cho_phep,
@@ -119,7 +120,9 @@ def test_trich_khop_thi_ghi_ma_van_ban_va_giu_nguyen_ban_cu():
     moi = xac_nhan_trich(cu, "Điều 1. Mức thuế suất là 10%.\n")
     # printf 'Điều 1. Mức thuế suất là 10%%.\n' | sha256sum
     ma = "0faea244b96f0471eefcfe05555c2ce53580f3a7678211dab8e4cdc23f7686b6"
-    assert moi == replace(cu, trang_thai="da_mo_nguon", ma_van_ban=ma)
+    # printf 'thuế suất là 10%%' | sha256sum
+    ma_trich = "38599f1aa29d80ac50904bf04ce24e6263d20249222ac8aa6142f83e986c8b97"
+    assert moi == replace(cu, trang_thai="da_mo_nguon", ma_van_ban=ma, ma_doan_trich=ma_trich)
     assert (cu.trang_thai, cu.ma_van_ban) == ("chi_thay_tom_tat", "")
 
 
@@ -139,9 +142,23 @@ def test_trich_khop_du_khac_cach_go(van_ban):
 
 @pytest.mark.parametrize("trich", ["", " \n", "thuế suất 8%", "Thuế suất là 10%"])
 def test_trich_khong_khop_thi_xoa_ca_ma_van_ban(trich):
-    cu = bc("toan_van_co_quan", doan_trich=trich, ma_van_ban="a" * 64)
+    cu = bc("toan_van_co_quan", doan_trich=trich, ma_van_ban="a" * 64, ma_doan_trich="b" * 64)
     moi = xac_nhan_trich(cu, "mức thuế suất là 10%")
-    assert (moi.trang_thai, moi.ma_van_ban) == ("chi_thay_tom_tat", "")
+    assert (moi.trang_thai, moi.ma_van_ban, moi.ma_doan_trich) == ("chi_thay_tom_tat", "", "")
+
+
+def test_chi_con_tinh_la_da_doi_chieu_khi_doan_trich_chua_bi_sua():
+    b = xac_nhan_trich(bc("bao", doan_trich="thuế suất là 10%"), "Mức thuế suất là 10%.")
+    assert con_da_doi_chieu(b)
+    go_kieu_khac = unicodedata.normalize("NFD", " thuế\nsuất là 10%")
+    assert con_da_doi_chieu(replace(b, doan_trich=go_kieu_khac))
+    for sua in (
+        {"doan_trich": "thuế suất là 1%"},
+        {"ma_doan_trich": ""},
+        {"ma_van_ban": ""},
+        {"trang_thai": "chi_thay_tom_tat"},
+    ):
+        assert not con_da_doi_chieu(replace(b, **sua))
 
 
 @pytest.mark.parametrize(
@@ -730,6 +747,8 @@ def test_bang_chung_dung_khuon(b):
         ("ma_van_ban", "A" * 64),
         ("ma_van_ban", "g" * 64),
         ("ma_van_ban", "a" * 64 + "\n"),
+        ("ma_doan_trich", 8),
+        ("ma_doan_trich", "a" * 63),
         ("url", ""),
         ("url", None),
         ("url", 8),
@@ -976,7 +995,13 @@ def test_ma_trong_nhu_ngay_van_doc_duoc(tmp_path):
     "doc, ten, dung, lop, khong_bat_buoc",
     [
         (doc_su_kien, "vn-thue-gia.yaml", SU_KIEN_YAML, SuKien, set()),
-        (doc_bang_chung, "ev-001.yaml", BANG_CHUNG_YAML, BangChung, {"ma_van_ban"}),
+        (
+            doc_bang_chung,
+            "ev-001.yaml",
+            BANG_CHUNG_YAML,
+            BangChung,
+            {"ma_van_ban", "ma_doan_trich"},
+        ),
     ],
     ids=["su_kien", "bang_chung"],
 )

@@ -2,10 +2,11 @@
 
 import json
 import re
-from collections import defaultdict
+import unicodedata
+from collections import Counter, defaultdict
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, replace
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from macrostudy import riengtu, tai
@@ -29,15 +30,32 @@ from macrostudy.tai import ThieuNguon
 
 _BAT_THUONG = "số bất thường, chờ nguồn thứ hai"
 _VO_LY = "số vô lý"
+# Kết quả của một mục trong lệnh nhap, viết đúng như phần đứng sau "Mục 1".
+_NHAN, _KHONG_GHI, _TU_CHOI = ", ", ": KHÔNG GHI. ", ": TỪ CHỐI. "
 _TRUONG_NHAP = ("chuoi", "ky", "gia_tri", "nguon", "tra_ve")
 # Kỳ của một object JSON trong chuỗi theo tháng, cách viết chắc nhất đứng trước: tháng ghi thẳng,
 # rồi ngày, rồi ngày kèm giờ (thường là lúc cập nhật, có khi đã sang tháng sau).
 _KHUON_THANG = (r"(\d{4}-\d\d)", r"(\d{4}-\d\d)-\d\d", r"(\d{4}-\d\d)(?:-\d\d)?[T\s].*")
 # Chuỗi trông như một ngày hay một kỳ ở bất kỳ kiểu viết nào, để không lấy nhầm số của ngày khác.
 _GIONG_NGAY = re.compile(
-    r"(?:(?:19|20)\d\d(?:[-/.]?Q[1-4]|(?:[-/.]\d\d?){1,2})?"
-    r"|(?:\d\d?[-/.]){1,2}(?:19|20)\d\d|Q[1-4][-/ ]?(?:19|20)\d\d)(?=[T\s]|$)"
+    r"\s*(?:(?:ngày|tháng|quý|năm|t)\s*)?(?:"
+    r"(?:19|20)\d\d(?:[-/.]?(?:Q[1-4]|M\d\d?)|(?:[-/.]\d\d?){1,2})?"  # 2026-12-23, 2026M10
+    r"|(?:\d\d?(?:[-/.]|\s+năm\s+)){1,2}(?:19|20)\d\d|Q[1-4][-/ ]?(?:19|20)\d\d"
+    r"|\d\d?/\d\d?(?:/\d\d)?"  # 23/12, 23/12/26
+    r"|(?:19|20)\d\d(?:0[1-9]|1[0-2])|\d{8}|\d{10}|\d{13}"  # 202610, 20261223, giờ Unix
+    r"|(?:\d\d?[-\s.]*)?(?:jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)"
+    r"(?:uary|ruary|ch|il|e|y|ust|ember|ober)?\b.*"  # 23 Dec 2026, Oct 2026
+    r")(?=[TZ+\s]|$)",
+    re.IGNORECASE | re.DOTALL,
 )
+_SO_GIONG_NGAY = re.compile(r"(?:19|20)\d{6}|\d{10}|\d{13}")
+# Tên trường, sau khi đổi về dạng trading_date, cho biết trường đó ghi ngày.
+_TEN_NGAY = re.compile(
+    r"(?:.*_)?(?:date|datetime|time|timestamp|period|at)"
+    r"|t|ts|day|week|month|quarter|year|ngay|thang|quy|nam|ky"
+)
+# Khối lượng, giá trị giao dịch cũng hay có 10 hay 13 chữ số như giờ Unix.
+_TEN_LUONG = re.compile(r"vol|value|amount|cap|quantity|turnover")
 
 
 @dataclass
@@ -189,7 +207,11 @@ def _tai_chuoi(
         if kq.trang_thai == "cho_xac_nhan":
             dang_cho.add(nguon)
         dong = doc(mo_ta.ma, mt.du_lieu)
-        con_cho = [d for d in _con_cho(mo_ta, dong, kq.diem.ky) if d.nguon in dang_cho]
+        ky_da_nhan = max((d.ky for d in dong if d.trang_thai == "nhan"), default="")
+        # Số lạ đã nằm trong kho từ trước cũng tính, nếu nó mới hơn mọi số được nhận.
+        con_cho = [
+            d for d in _con_cho(mo_ta, dong, kq.diem.ky) if d.nguon in dang_cho or d.ky > ky_da_nhan
+        ]
         if not con_cho:
             da_lay(dc, mo_ta.ma)
             ghi_chu.append(ly_do_qua_cu(mt, mo_ta))
@@ -288,7 +310,9 @@ def _xet_va_ghi(mt: MoiTruong, mo_ta: MoTa, cac_diem: list[Diem]) -> _KetQua:
     """
     hom_nay = mt.hom_nay.isoformat()
     dong = doc(mo_ta.ma, mt.du_lieu)
-    if giu := _so_da_lay_hom_nay(mo_ta, cac_diem[-1], dong, hom_nay):
+    moi_nhat = cac_diem[-1]
+    giu = _so_da_ghi_hom_nay(mo_ta, moi_nhat.nguon, dong, hom_nay)
+    if giu and giu.ky != moi_nhat.ky:
         ghi_chu = f"{giu.nguon}: hôm nay đã lấy kỳ {giu.ky}, giữ nguyên"
         return _KetQua(giu, "nhan", ghi_chu, 0, [ghi_chu])
 
@@ -324,16 +348,12 @@ def _xet_va_ghi(mt: MoiTruong, mo_ta: MoTa, cac_diem: list[Diem]) -> _KetQua:
     return _KetQua(d, trang_thai, ly_do, so_dong, ghi_chu, bi_chan)
 
 
-def _so_da_lay_hom_nay(mo_ta: MoTa, moi: Diem, dong: list[Diem], hom_nay: str) -> Diem | None:
-    """Số hôm nay đã nhận ở kỳ khác, từ một nguồn mà mỗi ngày chỉ được ghi một kỳ."""
-    if mo_ta.quyen[moi.nguon] == "luu":
+def _so_da_ghi_hom_nay(mo_ta: MoTa, nguon: str, dong: list[Diem], hom_nay: str) -> Diem | None:
+    """Số hôm nay đã nhận từ nguồn này, nếu mỗi ngày nó chỉ được ghi một kỳ."""
+    if mo_ta.quyen[nguon] == "luu":
         return None
-    da_lay_roi = (
-        d
-        for d in dong
-        if (d.nguon, d.ngay_lay, d.trang_thai) == (moi.nguon, hom_nay, "nhan") and d.ky != moi.ky
-    )
-    return next(da_lay_roi, None)
+    da_ghi = (d for d in dong if (d.nguon, d.ngay_lay, d.trang_thai) == (nguon, hom_nay, "nhan"))
+    return next(da_ghi, None)
 
 
 def _dong_cuoi(dong: list[Diem], ky: str) -> dict[str, Diem]:
@@ -383,24 +403,30 @@ def chay_can_nhap(mt: MoiTruong) -> int:
             if not ly_do:
                 continue
         try:
-            vua_dua_so_la = {
-                d.nguon
-                for d in _con_cho(mo_ta, doc(mo_ta.ma, mt.du_lieu), "")
-                if d.ngay_lay == dc.ngay
-            }
+            dong = doc(mo_ta.ma, mt.du_lieu)
         except LoiKhuonMau as loi:
             het_duong.append(f"{mo_ta.ma}: phải sửa tệp số liệu trước. {loi}.")
             continue
-        cac_nguon = [n for n in _nguon_ket_noi(mo_ta) if n not in vua_dua_so_la]
+        ky_can = ky_mong_doi(mo_ta, mt.hom_nay)
+        vua_dua_so_la = {d.nguon for d in _con_cho(mo_ta, dong, "") if d.ngay_lay == dc.ngay}
+        # Mỗi ngày các nguồn này chỉ được ghi một kỳ, mà hôm nay đã ghi một kỳ quá cũ.
+        het_luot = {
+            n: d.ky
+            for n in _nguon_ket_noi(mo_ta)
+            if (d := _so_da_ghi_hom_nay(mo_ta, n, dong, dc.ngay)) and d.ky < ky_can
+        }
+        cac_nguon = [n for n in _nguon_ket_noi(mo_ta) if n not in {*vua_dua_so_la, *het_luot}]
         if not cac_nguon:
+            da_ghi = "; ".join(f"{n} hôm nay đã ghi kỳ {ky}" for n, ky in het_luot.items())
             het_duong.append(
-                f"{mo_ta.ma}: không còn nguồn nào để thử hôm nay, cứ để thiếu. Lý do: {ly_do}."
+                f"{mo_ta.ma}: không còn nguồn nào để thử hôm nay{da_ghi and f' ({da_ghi})'},"
+                f" để thiếu, lấy lại vào ngày khác. Lý do: {ly_do}."
             )
         for nguon in cac_nguon:
             du_phong = f" (dự phòng khi {cac_nguon[0]} không được)" if nguon != cac_nguon[0] else ""
             can_lay.append(
                 f"{mo_ta.ma}: lấy từ {nguon}{du_phong}, {_cach_goi(mo_ta.lay_qua[nguon])}."
-                f" Kỳ mong đợi: {ky_mong_doi(mo_ta, mt.hom_nay)} hoặc mới hơn. Lý do: {ly_do}."
+                f" Kỳ mong đợi: {ky_can} hoặc mới hơn. Lý do: {ly_do}."
             )
     for dong in [*can_lay, *het_duong]:
         mt.in_ra(dong)
@@ -443,29 +469,26 @@ def chay_nhap(mt: MoiTruong, tep: Path) -> int:
     if "tai" not in dc.buoc:
         mt.in_ra("Lưu ý: hôm nay chưa chạy xong bước tai. Chạy tai xong thì phải nhập lại tệp này.")
     khong_ro = _cap_co_nhieu_so(cac_muc)
-    so_tu_choi = 0
+    dem = Counter()
     for thu_tu, muc in enumerate(cac_muc, 1):
         try:
             mo_ta, diem = _doc_muc(muc, cac_mo_ta, khong_ro, mt.hom_nay)
-            duoc_nhan, loi_bao = _nhan_muc(mt, mo_ta, diem, dc)
+            ket_qua, loi_bao = _nhan_muc(mt, mo_ta, diem, dc)
         except (LoiKhuonMau, LoiQuyen) as loi:
-            duoc_nhan, loi_bao = False, str(loi)
-        if duoc_nhan:
-            mt.in_ra(f"Mục {thu_tu}, {loi_bao}.")
-        else:
-            so_tu_choi += 1
-            mt.in_ra(f"Mục {thu_tu}: TỪ CHỐI. {loi_bao}.")
+            ket_qua, loi_bao = _TU_CHOI, str(loi)
+        dem[ket_qua] += 1
+        mt.in_ra(f"Mục {thu_tu}{ket_qua}{loi_bao}.")
     ghi_dang_chay(dc, mt.dang_chay)
     mt.in_ra(
-        f"Xong nhap: {len(cac_muc) - so_tu_choi} mục được nhận, {so_tu_choi} mục bị từ chối."
-        " Việc tiếp theo: "
+        f"Xong nhap: {dem[_NHAN]} mục được nhận, {dem[_KHONG_GHI]} mục không ghi,"
+        f" {dem[_TU_CHOI]} mục bị từ chối. Việc tiếp theo: "
         + (
             "lấy lại đúng số cho các mục bị từ chối."
-            if so_tu_choi
+            if dem[_TU_CHOI]
             else "chạy lại can-nhap để xem còn thiếu gì."
         )
     )
-    return 1 if so_tu_choi else 0
+    return 1 if dem[_TU_CHOI] else 0
 
 
 def _cap_co_nhieu_so(cac_muc: list) -> set[tuple[str, str]]:
@@ -527,29 +550,53 @@ def _kiem_truong(muc: object) -> None:
         raise LoiKhuonMau("; ".join(loi))
 
 
-def _nhan_muc(mt: MoiTruong, mo_ta: MoTa, moi: Diem, dc: DangChay) -> tuple[bool, str]:
-    """Xét, ghi và cập nhật trạng thái hôm nay. Trả (có được nhận không, lời báo)."""
+def _nhan_muc(mt: MoiTruong, mo_ta: MoTa, moi: Diem, dc: DangChay) -> tuple[str, str]:
+    """Xét, ghi và cập nhật trạng thái hôm nay. Trả (kết quả, lời báo)."""
+    ma, so = mo_ta.ma, f"{viet_so(moi.gia_tri)} của kỳ {moi.ky} từ {moi.nguon}"
+    ky_can = ky_mong_doi(mo_ta, mt.hom_nay)
+    # Nguồn chỉ được ghi một kỳ mỗi ngày: nhận nhầm kỳ cũ là hôm nay không ghi được kỳ đúng nữa.
+    if (
+        mo_ta.quyen[moi.nguon] != "luu"
+        and moi.ky < ky_can
+        and not _xac_nhan_so_dang_cho(mo_ta, moi, doc(ma, mt.du_lieu))
+    ):
+        raise LoiKhuonMau(
+            f"{ma}, {so}: số quá cũ, cần kỳ {ky_can} hoặc mới hơn;"
+            " nguồn chưa có kỳ đó thì cứ để thiếu"
+        )
     kq = _xet_va_ghi(mt, mo_ta, [moi])
-    ma, so = mo_ta.ma, f"{viet_so(kq.diem.gia_tri)} của kỳ {kq.diem.ky} từ {kq.diem.nguon}"
     da_co = ma in dc.lay_duoc
     if kq.trang_thai == "chan":
         if not da_co:
             bao_thieu(dc, ma, f"{_VO_LY}: {kq.ly_do}")
-        return False, f"{ma}, {so}: {_VO_LY}. {kq.ly_do}"
+        return _TU_CHOI, f"{ma}, {so}: {_VO_LY}. {kq.ly_do}"
 
     dong = doc(ma, mt.du_lieu)
     co_ky_moi_hon = any(d.trang_thai == "nhan" and d.ky > kq.diem.ky for d in dong)
-    viec = "đã ghi" if kq.so_dong else "kho đã có"
-    loi_bao = "; ".join([f"{ma}: {viec} {so}", *kq.ghi_chu])
+    if kq.diem.ky != moi.ky:
+        ket_qua = _KHONG_GHI
+        loi_bao = f"{ma}: không lưu số {so}. {kq.ly_do}; muốn lấy kỳ khác thì để ngày khác"
+    else:
+        ket_qua, viec = _NHAN, "đã ghi" if kq.so_dong else "kho đã có"
+        loi_bao = "; ".join([f"{ma}: {viec} {so}", *kq.ghi_chu])
     if da_co and (kq.trang_thai == "nhan" or co_ky_moi_hon):
-        return True, loi_bao
+        return ket_qua, loi_bao
     con_cho = _con_cho(mo_ta, dong, kq.diem.ky)
     if not con_cho:
         da_lay(dc, ma)
-        return True, loi_bao
+        return ket_qua, loi_bao
     ly_do = _ly_do_cho(mo_ta, con_cho[0], dong)
     bao_thieu(dc, ma, ly_do)
-    return True, f"{loi_bao}; chuỗi vẫn tính là THIẾU, {ly_do}"
+    return ket_qua, f"{loi_bao}; chuỗi vẫn tính là THIẾU, {ly_do}"
+
+
+def _xac_nhan_so_dang_cho(mo_ta: MoTa, moi: Diem, dong: list[Diem]) -> bool:
+    return any(
+        kia.trang_thai == "cho_xac_nhan"
+        and kia.nguon != moi.nguon
+        and _xet(mo_ta, kia, [*dong, moi])[0] == "nhan"
+        for kia in _dong_cuoi(dong, moi.ky).values()
+    )
 
 
 # --- Tìm số trong nguyên văn công cụ trả về ---
@@ -557,23 +604,40 @@ def _nhan_muc(mt: MoiTruong, mo_ta: MoTa, moi: Diem, dc: DangChay) -> tuple[bool
 
 def _co_trong_tra_ve(tra_ve: object, mo_ta: MoTa, ky: str, gia_tri: float, cach: dict) -> bool:
     """Có object nào mang đúng kỳ ở trường của chính nó, và chứa đúng con số không."""
-    tan_suat, dang_ngay = mo_ta.tan_suat, cach.get("dang_ngay")
+    tan_suat, dang_ngay, truong = mo_ta.tan_suat, cach.get("dang_ngay"), cach.get("truong")
 
-    def chua_so(o: dict) -> bool:
+    def dung_ky(o: dict) -> bool:
+        return ky in _cac_ky(o, tan_suat, dang_ngay)
+
+    def chua_so(o: dict, ten_ngay: set[str]) -> bool:
+        """`ten_ngay` là tên các trường đã mang đúng kỳ ở các object bao ngoài."""
+        ten_ngay = ten_ngay | {ten for ten, g in o.items() if dung_ky({ten: g})}
         dung_muc = all(ten in o and o[ten] == g for ten, g in cach.get("loc", {}).items())
-        if dung_muc and any(
-            la_so(g) and g == gia_tri and cach.get("truong", ten) == ten for ten, g in o.items()
-        ):
-            return True
-        return any(
-            chua_so(con) for g in o.values() for con in _object_gan(g) if not cua_ngay_khac(con)
+        for ten, g in o.items():
+            # Tên trường cũng có thể là ngày: {"2026-12-23": {"price": 75.1}}.
+            if ngay_khac(ten):
+                continue
+            if dung_muc and la_so(g) and g == gia_tri and truong in (None, ten):
+                return True
+            # Object tự mang đúng kỳ thì được xét riêng ở dòng cuối.
+            if any(
+                chua_so(con, ten_ngay)
+                for con in _object_gan(g)
+                if not dung_ky(con) and not cua_ngay_khac(con, ten_ngay)
+            ):
+                return True
+        return False
+
+    def cua_ngay_khac(o: dict, ten_ngay: set[str]) -> bool:
+        """Có trường ghi ngày mà không chắc là đúng kỳ. Không đọc được ngày cũng là không chắc."""
+        return any(ngay_khac(g, ten, ten in ten_ngay) for ten, g in o.items() if ten != truong)
+
+    def ngay_khac(gia_tri: object, ten: str = "", ghi_ngay: bool = False) -> bool:
+        return (ghi_ngay or _la_ngay(ten, gia_tri, dang_ngay)) and not (
+            dung_ky({"": gia_tri}) or _gio_unix_trong_ky(gia_tri, ky, tan_suat)
         )
 
-    def cua_ngay_khac(o: dict) -> bool:
-        cac_ky = _cac_ky(o, tan_suat, dang_ngay)
-        return ky not in cac_ky and _co_ngay(o, dang_ngay)
-
-    return any(ky in _cac_ky(o, tan_suat, dang_ngay) and chua_so(o) for o in _moi_object(tra_ve))
+    return any(dung_ky(o) and chua_so(o, set()) for o in _moi_object(tra_ve))
 
 
 def _object_gan(nut: object) -> Iterator[dict]:
@@ -607,12 +671,28 @@ def _cac_ky(o: dict, tan_suat: str, dang_ngay: str | None) -> set[str]:
     return set()
 
 
-def _co_ngay(o: dict, dang_ngay: str | None) -> bool:
-    return any(
-        _GIONG_NGAY.match(g) or (dang_ngay and _doc_ngay(g, dang_ngay))
-        for g in o.values()
-        if isinstance(g, str)
+def _la_ngay(ten: str, gia_tri: object, dang_ngay: str | None) -> bool:
+    """Trường này có vẻ ghi một ngày hay một kỳ, xét theo tên hoặc theo cách viết giá trị."""
+    ten = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", ten).lower()
+    if _TEN_NGAY.fullmatch(ten):
+        return True
+    if isinstance(gia_tri, str):
+        chu = unicodedata.normalize("NFC", gia_tri)
+        return bool(_GIONG_NGAY.match(chu) or (dang_ngay and _doc_ngay(chu, dang_ngay)))
+    return (
+        la_so(gia_tri)
+        and not _TEN_LUONG.search(ten)
+        and _SO_GIONG_NGAY.fullmatch(f"{gia_tri:.0f}") is not None
     )
+
+
+def _gio_unix_trong_ky(gia_tri: object, ky: str, tan_suat: str) -> bool:
+    """Giờ Unix, giây hoặc mili giây, nằm trong kỳ theo cả giờ UTC lẫn giờ Việt Nam."""
+    chu = f"{gia_tri:.0f}" if la_so(gia_tri) else str(gia_tri)
+    if not re.fullmatch(r"\d{10}|\d{13}", chu):
+        return False
+    cac_ngay = (datetime.fromtimestamp(int(chu[:10]) + lech, UTC).date() for lech in (0, 7 * 3600))
+    return all(_ky_chua(ngay, tan_suat) == ky for ngay in cac_ngay)
 
 
 def _doc_ngay(chu: str, dang_ngay: str) -> date | None:

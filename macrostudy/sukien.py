@@ -68,6 +68,7 @@ class BangChung:
     nguon_goc: str
     trang_thai: str
     ma_van_ban: str = ""  # SHA-256 của văn bản đã dùng để đối chiếu đoạn trích
+    ma_doan_trich: str = ""  # SHA-256 của đoạn trích lúc đối chiếu, để biết nó bị sửa sau đó
 
 
 @dataclass(frozen=True)
@@ -94,9 +95,23 @@ def xac_nhan_trich(bc: BangChung, van_ban: str) -> BangChung:
     trich = _gop(bc.doan_trich)
     khuon = _NGOAI_CON_SO + re.escape(trich) + _NGOAI_CON_SO
     if trich and re.search(khuon, _gop(van_ban)):
-        ma = hashlib.sha256(van_ban.encode("utf-8")).hexdigest()
-        return replace(bc, trang_thai="da_mo_nguon", ma_van_ban=ma)
-    return replace(bc, trang_thai="chi_thay_tom_tat", ma_van_ban="")
+        return replace(
+            bc, trang_thai="da_mo_nguon", ma_van_ban=_sha256(van_ban), ma_doan_trich=_sha256(trich)
+        )
+    return replace(bc, trang_thai="chi_thay_tom_tat", ma_van_ban="", ma_doan_trich="")
+
+
+def con_da_doi_chieu(bc: BangChung) -> bool:
+    """Đã qua `xac_nhan_trich`, và đoạn trích chưa bị sửa từ lúc đó."""
+    return (
+        bc.trang_thai == "da_mo_nguon"
+        and bc.ma_van_ban != ""
+        and bc.ma_doan_trich == _sha256(_gop(bc.doan_trich))
+    )
+
+
+def _sha256(chu: str) -> str:
+    return hashlib.sha256(chu.encode("utf-8")).hexdigest()
 
 
 # --- Luật giai đoạn ---
@@ -305,8 +320,10 @@ def kiem_bang_chung(bc: BangChung) -> None:
         loi.append("ngay_lay phải là ngày có thật, dạng 2026-12-24")
     if bc.trang_thai == "da_mo_nguon" and not la_chu(bc.doan_trich):
         loi.append("da_mo_nguon thì phải có doan_trich")
-    if bc.ma_van_ban and not re.fullmatch(r"[0-9a-f]{64}", bc.ma_van_ban):
-        loi.append("ma_van_ban phải là mã SHA-256: 64 chữ số hex thường")
+    for truong in ("ma_van_ban", "ma_doan_trich"):
+        ma = getattr(bc, truong)
+        if ma and not re.fullmatch(r"[0-9a-f]{64}", ma):
+            loi.append(f"{truong} phải là mã SHA-256: 64 chữ số hex thường")
     url = bc.url or ""
     if _la_cua_app(url):
         loi.append("url trỏ về báo cáo của app, không được dùng làm bằng chứng")

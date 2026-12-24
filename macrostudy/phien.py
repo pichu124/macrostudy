@@ -42,6 +42,7 @@ class DangChay:
     lay_duoc: list[str] = field(default_factory=list)
     thieu: dict[str, str] = field(default_factory=dict)
     giai_doan: dict[str, str] = field(default_factory=dict)
+    tep_su_kien: dict[str, str] = field(default_factory=dict)  # tệp su-kien đã đọc -> SHA-256
 
 
 def ket_luan(lc: LanChay) -> str:
