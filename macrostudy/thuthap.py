@@ -990,13 +990,11 @@ def _ly_do_ky_cu(mt: MoiTruong, muc: _MucNhap, so: str, dong_y: _DongY) -> str:
             f" số hôm nay; hãy nhập kỳ {hom_nay}"
         )
     ky_can = ky_mong_doi(mo_ta, mt.hom_nay)
-    da_chot = max((ky for ky in muc.cac_ky if ky_can <= ky < hom_nay), default="")
-    # Số hôm nay đang chờ đối chiếu, hoặc nguồn này đã ghi nó nên không quay về kỳ trước được nữa.
-    can_so_hom_nay = any(
-        d.nguon == moi.nguon or d.trang_thai == "cho_xac_nhan"
-        for d in _dong_cuoi(dong, hom_nay).values()
-    )
-    if moi.ky == hom_nay and da_chot and not can_so_hom_nay:
+    # Nguồn không được ghi lùi, nên không chỉ sang kỳ cũ hơn kỳ mới nhất nó đã ghi.
+    tu_ky = max([ky_can, *(d.ky for d in dong if d.nguon == moi.nguon)])
+    da_chot = max((ky for ky in muc.cac_ky if tu_ky <= ky < hom_nay), default="")
+    cho_hom_nay = any(d.trang_thai == "cho_xac_nhan" for d in _dong_cuoi(dong, hom_nay).values())
+    if moi.ky == hom_nay and da_chot and not cho_hom_nay:
         raise LoiKhuonMau(
             f"{cho}: số của hôm nay có thể chưa chốt, mà công cụ có cả kỳ trước đó;"
             f" hãy nhập kỳ {da_chot}"

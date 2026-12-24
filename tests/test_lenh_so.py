@@ -624,6 +624,44 @@ def test_so_hom_nay_dang_cho_duoc_dong_y_thi_nhap_lai_duoc(kho_brent):
     assert nhap.ma_thoat == 0 and kq.ket_luan == "KHÔNG ĐỔI"
 
 
+def test_nhap_lai_so_hom_nay_da_ghi_thi_khong_bi_chi_sang_ky_cu(kho):
+    kho.ngay("2026-12-28")
+    kho.lenh("tai")
+    assert kho.nhap([brent_nhieu_ngay(*SO_CHUA_CHOT, [SO_CHUA_CHOT])]).ma_thoat == 0
+    kq = kho.nhap([brent_nhieu_ngay(*SO_CHUA_CHOT, [("2026-12-25", 77.5), SO_CHUA_CHOT])])
+    assert kq.ma_thoat == 0 and "kho đã có" in kq.dong("Mục 1")[0]
+    assert bo_ba(kho.doc("brent")) == [(*SO_CHUA_CHOT, "finhay", "nhan")]
+
+
+@pytest.mark.parametrize("trang_thai", ["nhan", "cho_xac_nhan"])
+def test_khong_chi_sang_ky_cu_hon_ky_nguon_do_da_ghi(kho, trang_thai):
+    """Thứ Sáu 8/1 đã ghi hôm Chủ nhật, thứ Hai công cụ lại thiếu dòng của thứ Sáu."""
+    sua = {"tre_cong_bo_ngay": 3, "buoc_bat_thuong": 10, "lay_qua": {"finhay": LAY_BRENT}}
+    kho.ghi_mo_ta(mo_ta("brent", **sua))
+    kho.ghi_so("brent", ("2027-01-08", 77.5, "2027-01-10", "finhay", trang_thai))
+    kho.ngay("2027-01-11")
+    kho.lenh("tai")
+    cac_so = [("2027-01-07", 77.0), ("2027-01-11", 74.0)]
+    assert kho.nhap([brent_nhieu_ngay("2027-01-11", 74.0, cac_so)]).ma_thoat == 0
+    assert bo_ba(kho.doc("brent"))[-1] == ("2027-01-11", 74.0, "finhay", "nhan")
+
+
+def test_ky_nguon_kia_da_ghi_thi_van_chi_sang_ky_da_chot(kho):
+    """Chỉ kỳ do chính nguồn này ghi mới cản nó ghi lùi."""
+    [ty_gia] = [m for m in CAC_MO_TA if m["ma"] == "usd_vnd"]
+    kho.ghi_mo_ta(ty_gia | {"tre_cong_bo_ngay": 3})
+    kho.ghi_so("usd_vnd", ("2027-01-08", 26000, "2027-01-10", "ssi", "nhan"))
+    kho.ngay("2027-01-11")
+    kho.lenh("tai")
+    cac_ngay = [
+        {"symbol": "USDVND", "date": ngay, "price": so}
+        for ngay, so in (("2027-01-07", 26010), ("2027-01-11", 26020))
+    ]
+    kq = kho.nhap([muc_nhap("usd_vnd", "2027-01-11", 26020, cac_ngay)])
+    assert kq.dong("TỪ CHỐI")[0].endswith("hãy nhập kỳ 2027-01-07.")
+    assert kho.nhap([muc_nhap("usd_vnd", "2027-01-07", 26010, cac_ngay)]).ma_thoat == 0
+
+
 def test_ngoai_so_chua_chot_chi_co_ky_qua_cu_thi_bao_nguon_qua_cu(kho):
     kho.ngay("2026-12-28")
     kho.lenh("tai")
