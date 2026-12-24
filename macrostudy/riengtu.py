@@ -1,0 +1,71 @@
+"""Chặn ghi dữ liệu khi chưa chắc repo là riêng tư."""
+
+import json
+import re
+import subprocess
+from collections.abc import Callable
+from urllib.parse import urlsplit
+
+_CONG_KHAI = "Repo đang công khai. Dừng, không ghi gì."
+_CHUA_XAC_NHAN = "Chưa xác nhận được repo là riêng tư. Dừng, không ghi gì."
+_GIAY_CHO = 30
+
+
+class LoiCongKhai(Exception):
+    pass
+
+
+def bat_buoc_rieng_tu(lay: Callable[[], dict]) -> None:
+    try:
+        thong_tin = lay()
+    except Exception as loi:
+        # Lời lỗi của thư viện ngoài có thể chứa địa chỉ kèm token.
+        ly_do = re.sub(r"\S+(://|@)\S+", "(địa chỉ đã ẩn)", f"{type(loi).__name__}: {loi}")
+        raise LoiCongKhai(f"{_CHUA_XAC_NHAN} Lý do: {ly_do[:200]}") from loi
+
+    rieng_tu = thong_tin.get("private") if isinstance(thong_tin, dict) else None
+    if rieng_tu is True:
+        return
+    if rieng_tu is False:
+        raise LoiCongKhai(_CONG_KHAI)
+    raise LoiCongKhai(f"{_CHUA_XAC_NHAN} Lý do: GitHub trả lời không rõ trường private.")
+
+
+def doc_chu_va_ten(dia_chi: str) -> tuple[str, str]:
+    """Lấy (owner, repo) từ địa chỉ của một remote git."""
+    loi = ValueError("Không đọc được owner và repo từ địa chỉ của origin.")
+    dia_chi = dia_chi.strip()
+    if "://" in dia_chi:
+        try:
+            phan = urlsplit(dia_chi)
+        except ValueError:
+            # Lời lỗi của urlsplit có thể nhắc lại token trong địa chỉ.
+            raise loi from None
+        if phan.scheme not in ("http", "https", "ssh") or phan.query or phan.fragment:
+            raise loi
+        duong_dan = phan.path
+    else:
+        # Dạng git@may:owner/repo; đường dẫn trên đĩa thì không nhận.
+        may, dau, duong_dan = dia_chi.partition(":")
+        if not dau or "/" in may:
+            raise loi
+
+    doan = duong_dan.strip("/").split("/")
+    if len(doan) < 2:
+        raise loi
+    chu, ten = doan[-2], doan[-1].removesuffix(".git")
+    for phan_ten in (chu, ten):
+        if not re.fullmatch(r"[A-Za-z0-9._-]+", phan_ten) or phan_ten in (".", ".."):
+            raise loi
+    return chu, ten
+
+
+def _chay(*lenh: str) -> str:
+    return subprocess.run(
+        lenh, capture_output=True, text=True, check=True, timeout=_GIAY_CHO
+    ).stdout
+
+
+def lay_tu_github() -> dict:
+    chu, ten = doc_chu_va_ten(_chay("git", "remote", "get-url", "origin"))
+    return json.loads(_chay("gh", "api", f"repos/{chu}/{ten}"))
