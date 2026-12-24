@@ -226,6 +226,8 @@ def _su_kien(mt: MoiTruong, ch: CauHinh) -> int:
     dc.tep_su_kien = _ma_tep_su_kien(mt)
     cac_bc, bc_hong = _doc_thu_muc(mt.goc / "bangchung", doc_bang_chung)
     cac_sk, sk_hong = _doc_thu_muc(mt.goc / "sukien", doc_su_kien)
+    for ma in [ma for ma, bc in cac_bc.items() if bc.ngay_lay > mt.hom_nay.isoformat()]:
+        bc_hong[ma] = f"ngay_lay {cac_bc.pop(ma).ngay_lay} nằm sau hôm nay; hãy ghi đúng ngày đã lấy"
     for ma, ly_do in bc_hong.items():
         mt.in_ra(f"Cảnh báo, bằng chứng {ma} không dùng được: {ly_do}.")
     for ma, bc in cac_bc.items():

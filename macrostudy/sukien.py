@@ -43,9 +43,18 @@ _NGOAI_CON_SO = (
     rf"(?!(?<=[{_GACH}])\d)"
     r"(?!(?<=\d)(?<!\d{4}) \d{3}(?!\d))(?!(?<=\d )(?<!\d{4} )\d{3}(?!\d))"
 )
-_CHUA_BAN_HANH = re.compile(r"dự thảo|dự án|tờ trình|draft|proposed|\bttr\b")
+# PE-CONS là bản của EU đã thống nhất mà chưa ký; dấu ba chấm là chỗ còn để trống số.
+_CHUA_BAN_HANH = re.compile(r"dự thảo|dự án|tờ trình|draft|proposed|\bttr\b|pe-cons|\.{3}|…")
 # Câu dẫn của luật đã thông qua: quy định của EU và nghị định Việt Nam bản tiếng Anh.
 _CAU_DAN_DE_NGHI = re.compile(r"having regard to the (?:joint )?proposal|at the proposal of")
+_CHU_DE_XUAT = re.compile(r"\w*propos\w*")
+_XIN_Y_KIEN = re.compile(r"requests? for (?:[\w-]+ ){0,2}comments?|comment period")
+_QUY_DINH = re.compile(r"\b(?:final|interim|temporary) rule")
+_ACTION_DA_BAN_HANH = re.compile(
+    r"\bnotice of (?:[\w-]+ ){0,2}"
+    r"(?:modification|action|suspension|termination|extension|withdrawal|revocation)"
+    r"|\bfinal (?:determination|results)|(?<!\bin )\border\b"
+)
 _THOI_AP_DUNG = re.compile(
     r"thay thế|bãi bỏ|ngưng|hết hiệu lực|rút(?! gọn)"
     r"|suspend|terminat|rescind|revok|withdr|supersed"
@@ -62,6 +71,7 @@ _MAY_CO_QUAN = re.compile(
 )
 
 _TRANG_LUAT = ("luatvietnam.vn", "thuvienphapluat.vn")
+_DUOI_TEP = "pdf doc docx xls xlsx txt md html htm png jpg jpeg".split()
 
 _TEN_REPO = "macrostudy"
 _THU_MUC_CUA_APP = ("lanchay", "dubao", "dulieu", "docs")
@@ -121,23 +131,23 @@ def _chu_de_xuat(van_ban: str) -> str:
 
     Không dò chữ "dự thảo": trang của nghị định thật cũng có chữ này ở thực đơn.
     """
-    dong = re.search(r"^[^\w\n]*ACTION:", van_ban, re.MULTILINE)
-    if dong:
-        cac_doan = [_gop(van_ban[dong.start() :]).partition("SUMMARY:")[0][:500]]
-    else:
-        # Văn bản lưu thành một dòng thì mục ACTION nằm giữa dòng, ngay trước mục SUMMARY. Mục
-        # không nói văn bản là gì ("Notice.", hay tên mục ở mục lục) thì xét tiếp đoạn sau.
-        gop = _gop(van_ban)
-        cac_doan = re.findall(r"\bACTION:(.{0,500}?)\bSUMMARY:", gop)
-        cac_doan.append(_CAU_DAN_DE_NGHI.sub("", gop.lower())[:2000])
-    for doan in map(str.lower, cac_doan):
-        cum = re.search(r"\w*propos\w*", doan)
-        if cum is None and "final rule" in doan:
+    gop = _gop(van_ban)
+    # Mục không nói văn bản là gì ("Notice.", hay tên mục ở mục lục) thì xét tiếp đoạn sau.
+    for muc in re.findall(r"\bACTION:(.{0,500}?)\bSUMMARY:", gop):
+        muc = muc.lower()
+        if cum := _cum_de_xuat(muc):
+            return cum
+        if _QUY_DINH.search(muc) or _ACTION_DA_BAN_HANH.search(muc):
             return ""
-        cum = cum or re.search(r"request for comments?", doan)
-        if cum:
-            return cum[0]
-    return ""
+    return _cum_de_xuat(_CAU_DAN_DE_NGHI.sub("", gop.lower())[:2000])
+
+
+def _cum_de_xuat(doan: str) -> str:
+    cum = _CHU_DE_XUAT.search(doan)
+    # Quy định đã ban hành vẫn có thể vừa áp dụng vừa xin ý kiến.
+    if cum is None and not _QUY_DINH.search(doan):
+        cum = _XIN_Y_KIEN.search(doan)
+    return cum[0] if cum else ""
 
 
 def con_da_doi_chieu(bc: BangChung) -> bool:
@@ -171,11 +181,11 @@ def giai_doan_cho_phep(sk: SuKien, bc: list[BangChung], hom_nay: date) -> tuple[
     if sk.giai_doan in NGOAI_CHUOI:
         if not da_mo:
             return "phat_tin_hieu", "chưa đủ bằng chứng"
-        ban_goc_noi_ro = any(
-            b.loai in _BAN_GOC and not b.du_thao and _THOI_AP_DUNG.search(_chuan(b.doan_trich))
-            for b in da_mo
-        )
-        return sk.giai_doan, "" if ban_goc_noi_ro else _CHUA_DOI_CHIEU
+        ban_goc = [b for b in da_mo if b.loai in _BAN_GOC]
+        if any(not b.du_thao and _THOI_AP_DUNG.search(_chuan(b.doan_trich)) for b in ban_goc):
+            return sk.giai_doan, ""
+        de_xuat = [b.du_thao for b in ban_goc if b.du_thao]
+        return sk.giai_doan, _moi_la_de_xuat(de_xuat[0]) if de_xuat else _CHUA_DOI_CHIEU
 
     khai = GIAI_DOAN.index(sk.giai_doan)
     thieu_van_ban = ""
@@ -192,7 +202,7 @@ def giai_doan_cho_phep(sk: SuKien, bc: list[BangChung], hom_nay: date) -> tuple[
         if not so_hieu:
             thieu_van_ban = "chưa có số hiệu" + ("" if co_ban_goc else "; chưa có toàn văn")
         elif de_xuat:
-            thieu_van_ban = f'văn bản có chữ "{de_xuat[0]}", mới là đề xuất'
+            thieu_van_ban = _moi_la_de_xuat(de_xuat[0])
         elif co_ban_goc:
             thieu_van_ban = "toàn văn chưa nêu số hiệu"
         elif _co_hai_trang_luat(da_mo):
@@ -212,6 +222,10 @@ def giai_doan_cho_phep(sk: SuKien, bc: list[BangChung], hom_nay: date) -> tuple[
     if khai <= GIAI_DOAN.index(tran):
         return sk.giai_doan, ""
     return tran, nhan
+
+
+def _moi_la_de_xuat(cum: str) -> str:
+    return f'văn bản có chữ "{cum}", mới là đề xuất'
 
 
 def ha_vi_bang_chung(sk: SuKien, giai_doan: str) -> bool:
@@ -282,9 +296,9 @@ def _theo_ngay(sk: SuKien, hom_nay: date) -> tuple[str, str]:
 
 
 def _so_hieu(sk: SuKien) -> str:
-    """Rỗng khi chưa có. Số hiệu thật có cả chữ lẫn số, và không phải của dự thảo hay tờ trình.
+    """Rỗng khi chưa có. Số hiệu thật có cả chữ lẫn số, và không phải của bản chưa ban hành.
 
-    Chữ số phải có ở trước dấu / đầu tiên: '…/2026/NĐ-CP' là mẫu còn để trống số.
+    Chữ số phải có ở trước dấu / đầu tiên: '/2026/NĐ-CP' là mẫu còn để trống số.
     """
     chu = _chuan_so_hieu(sk.so_hieu)
     co_that = any(map(str.isdigit, chu.partition("/")[0])) and any(map(str.isalpha, chu))
@@ -393,8 +407,9 @@ def kiem_khuon(sk: SuKien) -> None:
     loi += _loi_trong(sk, ("ten", "thay_doi", "kenh"))
     if la_chu(sk.so_hieu) and not _so_hieu(sk):
         loi.append(
-            "so_hieu phải có cả chữ lẫn số, và có số ở trước dấu / đầu tiên, ví dụ 80/2026/NĐ-CP;"
-            " chưa có, hoặc mới là dự thảo hay tờ trình, thì hãy để trống"
+            "so_hieu phải có cả chữ lẫn số, có số ở trước dấu / đầu tiên và không còn dấu ba chấm,"
+            " ví dụ 80/2026/NĐ-CP; chưa có, hoặc mới là dự thảo, tờ trình hay bản chưa ký, thì hãy"
+            " để trống"
         )
     loi_giai_doan = _loi_giai_doan(sk)
     if loi_giai_doan:
@@ -437,6 +452,11 @@ def kiem_bang_chung(bc: BangChung) -> None:
                 "url phải là đường dẫn tương đối tới tệp chủ app gửi, ví dụ tep/nghi-dinh.pdf;"
                 " không nhận trang web, đường dẫn có .. hay tệp trong tam/"
             )
+        elif _duoi_tep(url) not in _DUOI_TEP:
+            loi.append(
+                "url phải là tên một tệp chủ app gửi, có đuôi thuộc một trong các loại:"
+                f" {', '.join(_DUOI_TEP)}"
+            )
     elif not re.match(r"https?://[^/\s]", url, re.IGNORECASE):
         loi.append("url phải bắt đầu bằng http:// hoặc https://")
     elif bc.loai == "toan_van_co_quan" and not _MAY_CO_QUAN.fullmatch(_may_chu(url)):
@@ -445,7 +465,10 @@ def kiem_bang_chung(bc: BangChung) -> None:
             f" hoặc trang_luat nếu là {' hay '.join(_TRANG_LUAT)}"
         )
     elif bc.loai == "trang_luat" and not any(_thuoc(_may_chu(url), t) for t in _TRANG_LUAT):
-        loi.append(f"url không thuộc {' hay '.join(_TRANG_LUAT)}: hãy ghi loại bao")
+        if _MAY_CO_QUAN.fullmatch(_may_chu(url)):
+            loi.append("url thuộc cơ quan nhà nước: hãy ghi loại toan_van_co_quan")
+        else:
+            loi.append(f"url không thuộc {' hay '.join(_TRANG_LUAT)}: hãy ghi loại bao")
     _bao(loi)
 
 
@@ -514,6 +537,10 @@ def _la_duong_dan_tuong_doi(url: str) -> bool:
     # Có dấu chấm ở đoạn đầu thì là tên miền, như bao.vn/bai-1, trừ khi đó đã là tên tệp.
     la_tuong_doi = dau not in ("", "~") and ":" not in dau and not (con_lai and "." in dau)
     return la_tuong_doi and "tam" not in (dau, *con_lai) and ".." not in chu and "://" not in chu
+
+
+def _duoi_tep(url: str) -> str:
+    return posixpath.splitext(url.strip().replace("\\", "/"))[1].removeprefix(".").lower()
 
 
 def _may_chu(url: str) -> str:

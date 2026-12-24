@@ -236,11 +236,12 @@ CAU_DAN_EU = "Having regard to the proposal from the\nEuropean Commission,"
         (f"{DAU_TRANG_MY}\n**ACTION:** Proposed rule.\n{TOM_TAT_MY}", "proposed"),
         (f"{DAU_TRANG_MY}\nACTION: Proposed amendment of final rule.\n{TOM_TAT_MY}", "proposed"),
         (f"Proposed Rules\n{DAU_TRANG_MY}\n**ACTION:** Final rule.\n{TOM_TAT_MY}", ""),
-        # Có dòng ACTION thì chỉ xét dòng đó, không xét phần tóm tắt hay đầu trang.
+        # Mục ACTION nói rõ thì chỉ xét mục đó, không xét phần tóm tắt hay đầu trang.
         (f"Proposed Rules\n{DAU_TRANG_MY}\nACTION: Final rule.\n{TOM_TAT_MY}", ""),
         (f"{DAU_TRANG_MY}\nACTION: Interim final rule; request for comments.\n", ""),
-        (f"{DAU_TRANG_MY}\nACTION: Notice.{' x' * 260} proposed\n", ""),
-        # Không có dòng ACTION thì xét phần đầu.
+        # Mục dài quá 500 ký tự thì không phải mục ACTION thật.
+        (f"{DAU_TRANG_MY}\nACTION: Final rule.{' x' * 260}{TOM_TAT_MY}", "proposes"),
+        # Không có mục ACTION thì xét phần đầu.
         (f"{DAU_TRANG_MY} USTR proposes to take action.", "proposes"),
         (f"A Proposal for 2027. {DAU_TRANG_MY} CALL TO ACTION: x.", "proposal"),
         (f"{DAU_TRANG_MY} Notice; Request for Comment.", "request for comment"),
@@ -248,10 +249,9 @@ CAU_DAN_EU = "Having regard to the proposal from the\nEuropean Commission,"
         (f"{DAU_TRANG_MY}{'x ' * 1000}proposed", ""),
         (f"{DAU_TRANG_MY}{' ' * 3000}proposed", "proposed"),
         (f"{DAU_TRANG_MY} Dự thảo Văn bản chỉ đạo", ""),
-        # Lưu thành một dòng thì mục ACTION nằm giữa dòng, ngay trước mục SUMMARY.
         (f"[FR Doc. 2026-24545] ACTION: Notice of proposed action. {TOM_TAT_MY}", "proposed"),
         (f"[FR Doc. 2026-24545] ACTION: Final rule. {TOM_TAT_MY}", ""),
-        # Mục ACTION giữa dòng không nói văn bản là gì thì xét tiếp, cuối cùng là phần đầu.
+        # Mục ACTION không nói văn bản là gì thì xét tiếp, cuối cùng là phần đầu.
         (
             "[FR Doc. 2026-24545] Request for Public Comments on the Proposed Implementation of"
             " Duties AGENCY: X. ACTION: Notice. SUMMARY: This notice requests public comments.",
@@ -288,6 +288,58 @@ def test_ghi_lai_chu_cho_thay_van_ban_moi_la_de_xuat(van_ban, du_thao):
     b = bc("toan_van_co_quan", doan_trich="[FR Doc. 2026-24545]")
     moi = xac_nhan_trich(b, van_ban)
     assert (moi.trang_thai, moi.du_thao) == ("da_mo_nguon", du_thao)
+
+
+TOM_TAT_DE_XUAT_CU = "In May we proposed duties and invited comments."
+MUC_LUC_NHIEU_DONG = "AGENCY:\n\nACTION:\n\nSUMMARY:\n\nDATES:"
+
+
+@pytest.mark.parametrize(
+    "ten, action, tom_tat, du_thao",
+    [
+        (
+            "Request for Public Comments on the Proposed Implementation of Duties on Additional"
+            " Aluminum, Steel, and Copper Derivatives",
+            "Notice.", "This notice opens a docket.", "proposed",
+        ),
+        ("Section 232 Investigation of Imports of Trucks",
+         "Notice of request for public comments.", "x.", "request for public comments"),
+        ("Trade Policy Staff Committee", "Notice; requests for written comments.", "x.",
+         "requests for written comments"),
+        ("Labor Council", "Notice and request for post-hearing comments.", "x.",
+         "request for post-hearing comments"),
+        ("Tobacco Tariff-Rate Quota", "Notice of extension of comment period.", "x.",
+         "comment period"),
+        ("Duties on Vietnam", "Proposed rule; withdrawal.", "x.", "proposed"),
+        ("Duties on Vietnam", "Final rule; request for comments on proposed fees.", "x.",
+         "proposed"),
+        ("Notice of Proposed Modification", "Notice of modification of actions.",
+         TOM_TAT_DE_XUAT_CU, ""),
+        ("Proposed Suspension", "Notice of further suspension of action.", TOM_TAT_DE_XUAT_CU, ""),
+        ("Proposed Duties", "Final determination.", TOM_TAT_DE_XUAT_CU, ""),
+        ("Proposed Duties", "Notice of final results.", TOM_TAT_DE_XUAT_CU, ""),
+        ("Proposed Duties", "Executive order.", TOM_TAT_DE_XUAT_CU, ""),
+        ("Duties on Vietnam", "Final rule; request for comments.", TOM_TAT_DE_XUAT_CU, ""),
+        ("Duties on Vietnam", "Interim final rule with request for comments.",
+         TOM_TAT_DE_XUAT_CU, ""),
+        ("Duties on Vietnam", "Interim rule with request for comments.", TOM_TAT_DE_XUAT_CU, ""),
+        ("Duties on Vietnam", "Temporary rule; extension of comment period.",
+         TOM_TAT_DE_XUAT_CU, ""),
+        # Chỉ mục ACTION mới được tin khi nói "modification", "order"; ở tên thì chưa đủ.
+        ("Notice of Modification and Proposed Modification of Section 301 Action",
+         "China's Targeting of the Maritime Sector", "x.", "proposed"),
+        ("Order Concerning Proposed Duties", "Notice.", "x.", "proposed"),
+    ],
+)  # fmt: skip
+@pytest.mark.parametrize("muc_luc", ["", MUC_LUC_NHIEU_DONG], ids=["", "co_muc_luc"])
+def test_van_ban_my_mot_dong_hay_nhieu_dong_deu_nhu_nhau(muc_luc, ten, action, tom_tat, du_thao):
+    b = bc("toan_van_co_quan", doan_trich="[FR Doc. 2026-24545]")
+    nhieu_dong = (
+        f"{DAU_TRANG_MY}{muc_luc}\n{ten}\n\nAGENCY:  X.\n\nACTION:  {action}\n\n-----\n\n"
+        f"SUMMARY:  {tom_tat}\n\nDATES: x\n"
+    )
+    for van_ban in (nhieu_dong, " ".join(nhieu_dong.split())):
+        assert xac_nhan_trich(b, van_ban).du_thao == du_thao
 
 
 def test_doi_chieu_lai_thi_chu_de_xuat_cung_duoc_xet_lai():
@@ -482,6 +534,11 @@ def test_so_hieu_dai_hon_viet_bang_ky_tu_la_van_la_van_ban_khac(trich):
         "xx/2026/NĐ-CP",
         "___/2026/NĐ-CP",
         "Số: /2026/NĐ-CP",
+        "(EU) 2026/...",
+        "(EU) 2026/…",
+        "Regulation (EU) 2026/… of 10 May 2026",
+        "PE-CONS 23/26",
+        "PE\u2011CONS 23/1/26 REV 1",
     ],
 )
 def test_so_hieu_cua_ban_chua_ban_hanh_khong_tinh(so_hieu):
@@ -493,7 +550,7 @@ def test_so_hieu_cua_ban_chua_ban_hanh_khong_tinh(so_hieu):
 
 
 @pytest.mark.parametrize(
-    "so_hieu", ["80/2026/NĐ-CP", "182/2026/TT-BTC", "43/2026/QH16", "FR Doc. 2025-06063"]
+    "so_hieu", ["80/2026/NĐ-CP", "182/2026/TT-BTC", "43/2026/QH16", "FR Doc. 2025-06063", "(EU) 2026/9999"]
 )
 def test_so_hieu_that_thi_duoc_tinh(so_hieu):
     sk = chinh_sach(giai_doan="co_hieu_luc", so_hieu=so_hieu)
@@ -692,9 +749,21 @@ def test_ban_goc_phai_noi_toi_viec_ngung_hay_thay_the(khai, trich, co_noi):
     nhan = "" if co_noi else CHUA_DOI_CHIEU
     sk = chinh_sach(giai_doan=khai)
     assert giai_doan_cho_phep(sk, [goc], HN) == (khai, nhan)
-    # Mới là đề xuất bãi bỏ thì chưa phải bản gốc của việc bãi bỏ.
-    de_xuat = replace(goc, du_thao="proposed")
-    assert giai_doan_cho_phep(sk, [de_xuat], HN) == (khai, CHUA_DOI_CHIEU)
+
+
+@pytest.mark.parametrize("khai", ["tam_ngung", "bi_thay_the"])
+def test_ban_goc_moi_la_de_xuat_bai_bo_thi_nhan_noi_dung_nhu_vay(khai):
+    sk = chinh_sach(giai_doan=khai)
+    de_xuat = replace(TOAN_VAN, doan_trich="terminate the duties", du_thao="proposed")
+    nhan = 'văn bản có chữ "proposed", mới là đề xuất'
+    assert giai_doan_cho_phep(sk, [de_xuat], HN) == (khai, nhan)
+    assert giai_doan_cho_phep(sk, [BAO, de_xuat], HN) == (khai, nhan)
+    # Bản gốc nói rõ việc bãi bỏ thì đủ, dù còn bản đề xuất trong hồ sơ.
+    that = replace(TOAN_VAN, doan_trich="The duties are hereby terminated")
+    assert giai_doan_cho_phep(sk, [de_xuat, that], HN) == (khai, "")
+    # Trang luật và bài báo không phải bản gốc.
+    trang_luat = replace(LUAT_1, du_thao="proposed")
+    assert giai_doan_cho_phep(sk, [trang_luat], HN) == (khai, CHUA_DOI_CHIEU)
 
 
 # --- Giai đoạn chính trị ---
@@ -1018,7 +1087,6 @@ def test_toan_van_khong_nhan_trang_khong_phai_co_quan(url):
     [
         "https://vnexpress.net/nghi-dinh-80",
         "https://tuoitre.vn/nghi-dinh-80",
-        "https://vanban.chinhphu.vn/nghi-dinh-80",
         "https://xluatvietnam.vn/nghi-dinh-80",
         "https://luatvietnam.vn.bao.com/nghi-dinh-80",
         "https://luatvietnam.vn@bao.vn/nghi-dinh-80",
@@ -1028,6 +1096,16 @@ def test_toan_van_khong_nhan_trang_khong_phai_co_quan(url):
 def test_trang_luat_chi_la_hai_trang_luat_that(url):
     with pytest.raises(LoiKhuonMau, match="url.*luatvietnam.vn.*thuvienphapluat.vn.*loại bao"):
         kiem_bang_chung(bc("trang_luat", url=url))
+
+
+@pytest.mark.parametrize(
+    "url", ["https://vanban.chinhphu.vn/nghi-dinh-80", "https://www.federalregister.gov/d/2026-1"]
+)
+def test_ghi_nham_trang_co_quan_la_trang_luat_thi_chi_dung_loai(url):
+    with pytest.raises(LoiKhuonMau, match="url.*hãy ghi loại toan_van_co_quan") as loi:
+        kiem_bang_chung(bc("trang_luat", url=url))
+    assert "bao" not in str(loi.value)
+    kiem_bang_chung(bc("toan_van_co_quan", url=url))
 
 
 @pytest.mark.parametrize(
@@ -1059,6 +1137,13 @@ def test_trang_luat_chi_la_hai_trang_luat_that(url):
         "~/nghi-dinh.pdf",
         "C:\\Users\\a\\nghi-dinh.pdf",
         "file:///C:/Users/a/nghi-dinh.pdf",
+        "bao.vn",
+        "bao.com",
+        "tep/bao.vn",
+        "tep/nghi-dinh",
+        "tep/pdf",
+        "tep/nghi-dinh.exe",
+        "tep.pdf/nghi-dinh",
     ],
 )
 def test_tep_chu_app_phai_la_duong_dan_tuong_doi(url):
@@ -1137,6 +1222,8 @@ def test_trang_ngoai_co_ten_giong_khong_bi_chan_oan(url):
     [
         "docs.pdf",
         "tep/nghi-dinh.80.pdf",
+        "tep/NGHI-DINH.PDF",
+        *(f"tep/a.{duoi}" for duoi in "doc docx xls xlsx txt md html htm png jpg jpeg".split()),
         "tep\\nghi-dinh.pdf",
         "tam-tru/nghi dinh 80.pdf",
     ],

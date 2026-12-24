@@ -292,6 +292,35 @@ def test_thong_bao_de_xuat_cua_my_co_so_rieng_van_la_de_xuat(kho):
     assert 'văn bản có chữ "request for comments", mới là đề xuất' in kq.dong("khai là")[0]
 
 
+THONG_BAO_NHOM = """\
+[Federal Register Volume 91, Number 150 (Thursday, August 6, 2026)]
+[Notices]
+Request for Public Comments on the Proposed Implementation of Duties on
+Additional Aluminum Derivatives
+
+AGENCY: Bureau of Industry and Security.
+
+ACTION: Notice.
+
+SUMMARY: This notice opens a docket on additional duties.
+[FR Doc. 2026-15961 Filed 8-5-26; 8:45 am]
+"""
+
+
+@pytest.mark.parametrize("van_ban", [THONG_BAO_NHOM, " ".join(THONG_BAO_NHOM.split())])
+def test_de_xuat_tang_thue_ghi_action_notice_thi_khong_thanh_luat(kho, van_ban):
+    kho.ghi_bang_chung(
+        url="https://www.federalregister.gov/d/2026-15961",
+        doan_trich="[FR Doc. 2026-15961 Filed 8-5-26; 8:45 am]",
+        trang_thai="chi_thay_tom_tat",
+    )
+    kho.ghi_su_kien(so_hieu="FR Doc. 2026-15961", ngay_hieu_luc="2026-08-06")
+    assert kho.lenh("doi-chieu", "ev-001", tep_van_ban(kho, van_ban)).ma_thoat == 0
+    kq = kho.lenh("su-kien")
+    assert kho.trang_thai().giai_doan == {MA: "thong_nhat_nguyen_tac"}
+    assert "mới là đề xuất" in kq.dong("khai là")[0]
+
+
 LUAT_EU = """\
 REGULATION (EU) 2026/9999 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL
 of 10 May 2026
@@ -355,6 +384,17 @@ def test_hai_to_bao_ghi_la_trang_luat_thi_khong_thanh_luat(kho):
     kq = kho.lenh("su-kien")
     assert kq.ma_thoat == 1 and "loại bao" in kq.dong("bằng chứng ev-002")[0]
     assert kho.trang_thai().giai_doan == {} and MA_THIEU in kho.trang_thai().thieu
+
+
+def test_ngay_lay_sau_hom_nay_thi_bang_chung_bi_coi_la_hong(kho):
+    kho.ghi_bang_chung(ngay_lay="2026-12-28")
+    kq = kho.lenh("su-kien")
+    [dong] = kq.dong("bằng chứng ev-001 không dùng được")
+    assert "ngay_lay 2026-12-28" in dong and "sau hôm nay" in dong
+    assert kq.ma_thoat == 1 and "ev-001" in kho.trang_thai().thieu[MA_THIEU]
+
+    kho.ghi_bang_chung(ngay_lay=CHU_NHAT)
+    assert kho.lenh("su-kien").ma_thoat == 0 and kho.trang_thai().thieu == {}
 
 
 # --- Đổi trạng thái phải có bằng chứng mới ---
