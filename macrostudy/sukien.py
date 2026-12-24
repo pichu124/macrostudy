@@ -74,7 +74,7 @@ _ACTION_DA_BAN_HANH = re.compile(
 )
 _THOI_AP_DUNG = re.compile(
     r"thay thế|bãi bỏ|ngưng|hết hiệu lực|rút(?! gọn)"
-    r"|suspend|terminat|rescind|revok|repeal(?!ing)|withdr|supersed"
+    r"|suspend|terminat|rescind|revok|repeal|withdr|supersed"
 )
 
 _DUOI_NHA_NUOC = ("gov", "go", "gouv", "gob")
@@ -126,6 +126,7 @@ class SuKien:
     giai_doan: str
     bang_chung: list[str]
     thay_the_boi: str | None
+    can_cu_thoi_ap_dung: str = ""  # mã của bằng chứng cho thấy luật này bị ngưng hay thay thế
 
 
 def xac_nhan_trich(bc: BangChung, van_ban: str) -> BangChung:
@@ -196,19 +197,20 @@ def giai_doan_cho_phep(sk: SuKien, bc: list[BangChung], hom_nay: date) -> tuple[
 
     co_ban_goc = any(b.loai in _BAN_GOC for b in da_mo)
     if sk.giai_doan in NGOAI_CHUOI:
-        if not da_mo:
-            return "phat_tin_hieu", "chưa đủ bằng chứng"
-        # Đề xuất cũ của chính luật đó thường vẫn còn trong hồ sơ, và không nói gì tới việc này.
-        noi_thoi_ap_dung = [
-            b for b in da_mo if b.loai in _BAN_GOC and _noi_thoi_ap_dung(b, _so_hieu(sk))
-        ]
-        if any(not b.du_thao for b in noi_thoi_ap_dung):
-            return sk.giai_doan, ""
-        if noi_thoi_ap_dung:
-            b = noi_thoi_ap_dung[0]
-            chua_du = f"chưa đủ để ghi là {TEN_GIAI_DOAN[sk.giai_doan]}"
-            return "phat_tin_hieu", f"{b.id} là {_moi_la_de_xuat(b.du_thao)}, {chua_du}"
-        return sk.giai_doan, _CHUA_DOI_CHIEU
+        ma, chua_du = sk.can_cu_thoi_ap_dung, f"chưa đủ để ghi là {TEN_GIAI_DOAN[sk.giai_doan]}"
+        can_cu = next((b for b in da_mo if b.id == ma), None)
+        if can_cu is None:
+            return "phat_tin_hieu", (
+                f"can_cu_thoi_ap_dung {f'đang ghi {ma}' if ma else 'còn trống'}, {chua_du};"
+                " hãy ghi ở đó mã của văn bản cho thấy luật này thôi áp dụng, có trong bang_chung và"
+                " đã qua doi-chieu"
+            )
+        # Chưa từng thành luật thì chính đề xuất bị rút, và văn bản rút nó vẫn mang tên đề xuất.
+        if can_cu.du_thao and _so_hieu(sk):
+            return "phat_tin_hieu", f"{ma} là {_moi_la_de_xuat(can_cu.du_thao)}, {chua_du}"
+        la_ban_goc = can_cu.loai in _BAN_GOC and not can_cu.du_thao
+        noi_ro = la_ban_goc and _THOI_AP_DUNG.search(_chuan(can_cu.doan_trich))
+        return sk.giai_doan, "" if noi_ro else _CHUA_DOI_CHIEU
 
     khai = GIAI_DOAN.index(sk.giai_doan)
     thieu_van_ban = ""
@@ -247,19 +249,6 @@ def giai_doan_cho_phep(sk: SuKien, bc: list[BangChung], hom_nay: date) -> tuple[
     return tran, nhan
 
 
-def _noi_thoi_ap_dung(bc: BangChung, so_hieu: str) -> bool:
-    if _THOI_AP_DUNG.search(_chuan(bc.doan_trich)):
-        return True
-    # Tên luật EU hay kèm "and repealing Regulation (EU) ..." của luật khác, nên phải nêu đúng số
-    # của luật này. Mỗi nơi gọi loại văn bản một khác: bỏ phần chữ đứng trước số.
-    trich = _chuan_so_hieu(bc.doan_trich)
-    sau = replace(bc, doan_trich=trich.partition("repealing")[2])
-    if _neu_so_hieu(sau, re.sub(r"^[^\d(]+", "", so_hieu)):
-        return True
-    # Đề xuất không nêu số nào, như "repealing the duties", thì vẫn nghi là nói về luật này.
-    return bc.du_thao != "" and re.search(r"repealing\D*$", trich) is not None
-
-
 def _moi_la_de_xuat(cum: str) -> str:
     return f'văn bản có chữ "{cum}", mới là đề xuất'
 
@@ -281,15 +270,14 @@ def thieu_bang_chung_moi(
 ) -> bool:
     """Đổi từ `truoc` sang giai đoạn này phải có bằng chứng lấy sau `tu_ngay`, mà chưa có.
 
-    Vào hay ra khỏi `NGOAI_CHUOI` thì bằng chứng cũ của chính luật đó cũng qua được các luật khác.
-    Riêng hết hạn là do ngày, không cần tin mới.
+    Vào `NGOAI_CHUOI` thì bằng chứng mới phải là chính `can_cu_thoi_ap_dung`. Ra khỏi đó thì bằng
+    chứng cũ của luật cũng qua được các luật khác; riêng hết hạn là do ngày, không cần tin mới.
     """
-    can_moi = (
-        sk.loai == "chinh_tri"
-        or giai_doan in NGOAI_CHUOI
-        or (truoc in NGOAI_CHUOI and giai_doan != "het_han")
-    )
-    return can_moi and not any(b.trang_thai == "da_mo_nguon" and b.ngay_lay > tu_ngay for b in bc)
+    if giai_doan in NGOAI_CHUOI:
+        bc = [b for b in bc if b.id == sk.can_cu_thoi_ap_dung]
+    elif sk.loai != "chinh_tri" and (truoc not in NGOAI_CHUOI or giai_doan == "het_han"):
+        return False
+    return not any(b.trang_thai == "da_mo_nguon" and b.ngay_lay > tu_ngay for b in bc)
 
 
 # --- Xét một sự kiện trong một lần chạy ---
@@ -301,7 +289,7 @@ class XetSuKien:
     nhan: str
     thieu: list[str]  # vì sao sự kiện này tính là thiếu
     nhac: list[str]
-    giai_doan_xet_moc: str  # dùng khi tìm mốc sắp đến hạn
+    giai_doan_xet_moc: str  # dùng khi tìm mốc sắp đến hạn; rỗng thì không còn mốc nào
 
 
 def xet_su_kien(
@@ -330,15 +318,18 @@ def xet_su_kien(
                 f"đổi từ {ten_truoc} sang {TEN_GIAI_DOAN[giai_doan]} mà chưa có bằng chứng nào"
                 f" lấy sau lần chạy {tu_ngay}"
             )
+            if giai_doan in NGOAI_CHUOI:
+                ly_do += f" để làm can_cu_thoi_ap_dung (đang ghi {sk.can_cu_thoi_ap_dung})"
             return XetSuKien("", "", [ly_do], nhac, _xet_moc_theo(truoc, giai_doan))
-    return XetSuKien(
-        giai_doan, nhan, thieu, nghi_ngay_hieu_luc(sk, giai_doan, bc) + nhac, giai_doan
-    )
+    nhac = nghi_ngay_hieu_luc(sk, giai_doan, bc) + nhac
+    # Còn nhãn là chưa đối chiếu bản gốc: ghi nhầm thì luật vẫn còn mốc, nên vẫn phải nhắc.
+    het_moc = giai_doan == "bi_thay_the" and not nhan
+    return XetSuKien(giai_doan, nhan, thieu, nhac, "" if het_moc else giai_doan)
 
 
 def _xet_moc_theo(truoc: str, nay: str) -> str:
-    """Khi thiếu thì xét mốc theo giai đoạn trước. Riêng sự kiện bị thay thế thì không còn mốc
-    nào, mà nay không còn chắc là bị thay thế, nên phải theo giai đoạn `nay`."""
+    """Khi thiếu thì xét mốc theo giai đoạn trước, trừ khi lần trước đã bị thay thế mà nay không
+    còn chắc."""
     return nay if truoc == "bi_thay_the" else truoc
 
 
@@ -513,16 +504,10 @@ def viet_moc(sk: SuKien) -> str:
 def sap_den_han(
     ds: list[SuKien], hom_nay: date, so_ngay: int = 60
 ) -> list[tuple[date, SuKien, str]]:
-    """Các mốc từ hôm nay đến hết `so_ngay` ngày nữa, trừ của sự kiện `bi_thay_the`.
-
-    Người gọi đưa vào sự kiện đã thay `giai_doan` bằng giai đoạn được phép: chỉ khai
-    `bi_thay_the` mà chưa có bằng chứng thì không được mất mốc.
-    """
+    """Các mốc từ hôm nay đến hết `so_ngay` ngày nữa."""
     cuoi = hom_nay + timedelta(days=so_ngay)
     moc = []
     for sk in ds:
-        if sk.giai_doan == "bi_thay_the":
-            continue
         for truong, viec in (("ngay_hieu_luc", "có hiệu lực"), ("ngay_het_han", "hết hạn")):
             ngay = _ngay(sk, truong)
             if ngay is not None and hom_nay <= ngay <= cuoi:

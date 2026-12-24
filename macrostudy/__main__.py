@@ -62,6 +62,7 @@ from macrostudy.phien import (
 )
 from macrostudy.riengtu import LoiCongKhai, bat_buoc_rieng_tu
 from macrostudy.sukien import (
+    NGOAI_CHUOI,
     TEN_GIAI_DOAN,
     TU_BAN_HANH,
     BangChung,
@@ -250,7 +251,8 @@ def _su_kien(mt: MoiTruong, ch: CauHinh) -> int:
                 mt.in_ra(_loi_giai_doan(sk, xet.giai_doan, xet.nhan))
         if xet.nhac:
             mt.in_ra(f"Nhắc, {ma}: {'; '.join(xet.nhac)}. Hãy kiểm lại ngày và giai đoạn.")
-        de_xet_moc.append(replace(sk, giai_doan=xet.giai_doan_xet_moc))
+        if xet.giai_doan_xet_moc:
+            de_xet_moc.append(replace(sk, giai_doan=xet.giai_doan_xet_moc))
     for ma, cac_ly_do in thieu.items():
         ly_do = "; ".join(cac_ly_do)
         bao_thieu(dc, f"su_kien:{ma}", ly_do)
@@ -679,6 +681,12 @@ def _in_ket_luan(mt: MoiTruong, lc: LanChay, ten: dict[str, str]) -> None:
         else:
             tu = TEN_GIAI_DOAN.get(doi["tu"], doi["tu"])
             mt.in_ra(f"Thay đổi, {ma}: giai đoạn từ {tu} sang {den}.")
+    da_noi = {doi["id"] for doi in lc.thay_doi}
+    for ma, nhan in lc.nhan.items():
+        giai_doan = lc.giai_doan.get(ma)
+        if giai_doan in NGOAI_CHUOI and ma not in da_noi:
+            cho = _kem_ten(ma, ten[f"su_kien:{ma}"])
+            mt.in_ra(f"Lưu ý, {cho}: đang ghi là {TEN_GIAI_DOAN[giai_doan]}, {nhan}.")
     for ma, ly_do in lc.thieu.items():
         mt.in_ra(f"Thiếu, {_kem_ten(ma, ten.get(ma, ''))}: {ly_do}.")
 

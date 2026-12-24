@@ -19,6 +19,7 @@ from macrostudy.sukien import (
     kiem_khuon,
     sap_den_han,
     xac_nhan_trich,
+    xet_su_kien,
 )
 
 HN = date(2026, 12, 24)
@@ -42,6 +43,7 @@ def chinh_sach(**sua):
         "giai_doan": "da_ban_hanh",
         "bang_chung": ["ev-001"],
         "thay_the_boi": None,
+        "can_cu_thoi_ap_dung": "ev-001",
     }
     return SuKien(**mac_dinh | sua)
 
@@ -706,26 +708,37 @@ def test_khong_nang_cao_hon_giai_doan_da_khai():
     assert giai_doan_cho_phep(sk, [TOAN_VAN], HN) == ("da_ban_hanh", "")
 
 
+BAI_BO = replace(TOAN_VAN, id="ev-002", doan_trich="Bãi bỏ Nghị định 80/2026/NĐ-CP")
+
+
 @pytest.mark.parametrize("khai", ["tam_ngung", "bi_thay_the"])
 @pytest.mark.parametrize(
     "bang_chung, mong_doi",
     [
-        ([], ("phat_tin_hieu", "chưa đủ bằng chứng")),
-        ([TOM_TAT], ("phat_tin_hieu", "chưa đủ bằng chứng")),
-        ([BAO, TOM_TAT], (None, CHUA_DOI_CHIEU)),
-        ([LUAT_1], (None, CHUA_DOI_CHIEU)),
-        ([BAO, TOAN_VAN], (None, CHUA_DOI_CHIEU)),
-        ([TEP], (None, CHUA_DOI_CHIEU)),
-        ([BAO, replace(TOAN_VAN, doan_trich="Bãi bỏ Nghị định 80/2026/NĐ-CP")], (None, "")),
-        ([replace(TEP, doan_trich="Nghị định này THAY THẾ Nghị định 80")], (None, "")),
-        ([replace(BAO, doan_trich="Bãi bỏ Nghị định 80")], (None, CHUA_DOI_CHIEU)),
-        ([replace(LUAT_1, doan_trich="Bãi bỏ Nghị định 80")], (None, CHUA_DOI_CHIEU)),
+        ([], None),
+        ([TOM_TAT], None),
+        # Bằng chứng khác có nói rõ cũng không đứng thay được cho ev-001.
+        ([BAI_BO], None),
+        ([TOM_TAT, BAI_BO], None),
+        ([BAO, BAI_BO], CHUA_DOI_CHIEU),
+        ([TOM_TAT, BAO], CHUA_DOI_CHIEU),
+        ([LUAT_1], CHUA_DOI_CHIEU),
+        ([TOAN_VAN], CHUA_DOI_CHIEU),
+        ([TEP], CHUA_DOI_CHIEU),
+        ([replace(BAI_BO, id="ev-001")], ""),
+        ([replace(BAO, id="ev-002"), replace(BAI_BO, id="ev-001")], ""),
+        ([replace(TEP, doan_trich="Nghị định này THAY THẾ Nghị định 80")], ""),
+        ([replace(BAO, doan_trich="Bãi bỏ Nghị định 80")], CHUA_DOI_CHIEU),
+        ([replace(LUAT_1, doan_trich="Bãi bỏ Nghị định 80")], CHUA_DOI_CHIEU),
     ],
 )
-def test_trang_thai_ngoai_chuoi(khai, bang_chung, mong_doi):
-    giai_doan, nhan = mong_doi
+def test_trang_thai_ngoai_chuoi_chi_xet_can_cu(khai, bang_chung, mong_doi):
     sk = chinh_sach(giai_doan=khai, ngay_het_han="2026-12-01")
-    assert giai_doan_cho_phep(sk, bang_chung, HN) == (giai_doan or khai, nhan)
+    ra, nhan = giai_doan_cho_phep(sk, bang_chung, HN)
+    if mong_doi is None:
+        assert ra == "phat_tin_hieu" and "can_cu_thoi_ap_dung đang ghi ev-001" in nhan
+    else:
+        assert (ra, nhan) == (khai, mong_doi)
 
 
 @pytest.mark.parametrize(
@@ -741,6 +754,8 @@ def test_trang_thai_ngoai_chuoi(khai, bang_chung, mong_doi):
         ("Revoking Executive Order 14257", True),
         ("Notice of withdrawal", True),
         ("This order supersedes the prior one", True),
+        ("The duties are hereby repealed", True),
+        ("Regulation repealing Regulation (EU) 2026/1234", True),
         ("Nghị định 80/2026/NĐ-CP quy định thuế suất 8%", False),
         ("ban hành theo trình tự, thủ tục rút gọn", False),
     ],
@@ -754,62 +769,24 @@ def test_ban_goc_phai_noi_toi_viec_ngung_hay_thay_the(khai, trich, co_noi):
 
 
 @pytest.mark.parametrize("khai", ["tam_ngung", "bi_thay_the"])
-def test_ban_goc_moi_la_de_xuat_bai_bo_thi_chua_du_bang_chung(khai):
-    sk = chinh_sach(giai_doan=khai)
-    de_xuat = replace(
-        TOAN_VAN, id="ev-002", doan_trich="terminate the duties", du_thao="proposed"
-    )
+@pytest.mark.parametrize("nguon", [TOAN_VAN, TEP, LUAT_1, BAO], ids=lambda b: b.loai)
+@pytest.mark.parametrize("trich", ["terminate the duties", "end the duties"])
+def test_can_cu_la_de_xuat_thi_chi_du_khi_chua_tung_thanh_luat(khai, nguon, trich):
+    can_cu = replace(nguon, doan_trich=trich, du_thao="proposed")
     ten = {"tam_ngung": "tạm ngưng", "bi_thay_the": "bị thay thế"}[khai]
-    nhan = f'ev-002 là văn bản có chữ "proposed", mới là đề xuất, chưa đủ để ghi là {ten}'
-    chua_du = ("phat_tin_hieu", nhan)
-    assert giai_doan_cho_phep(sk, [de_xuat], HN) == chua_du
-    assert giai_doan_cho_phep(sk, [BAO, de_xuat], HN) == chua_du
-    # Toàn văn của chính luật đang bị đề xuất bãi bỏ thì không nói gì tới việc bãi bỏ.
-    assert giai_doan_cho_phep(sk, [TOAN_VAN, de_xuat], HN) == chua_du
-    # Bản gốc nói rõ việc bãi bỏ thì đủ, dù còn bản đề xuất trong hồ sơ.
-    that = replace(TOAN_VAN, doan_trich="The duties are hereby terminated")
-    assert giai_doan_cho_phep(sk, [de_xuat, that], HN) == (khai, "")
-    # Trang luật và bài báo không phải bản gốc.
-    trang_luat = replace(LUAT_1, du_thao="proposed")
-    assert giai_doan_cho_phep(sk, [trang_luat], HN) == (khai, CHUA_DOI_CHIEU)
-
-
-@pytest.mark.parametrize("khai", ["tam_ngung", "bi_thay_the"])
-def test_de_xuat_khong_noi_toi_viec_ngung_thi_khong_phai_de_xuat_bai_bo(khai):
+    nhan = f'ev-001 là văn bản có chữ "proposed", mới là đề xuất, chưa đủ để ghi là {ten}'
     sk = chinh_sach(giai_doan=khai)
-    cua_chinh_luat = replace(TOAN_VAN, doan_trich="proposes new duties", du_thao="proposed")
-    ho_so = [cua_chinh_luat, TOAN_VAN, BAO]
-    assert giai_doan_cho_phep(sk, ho_so, HN) == (khai, CHUA_DOI_CHIEU)
-    # Có thêm một đề xuất bãi bỏ thì chính bản đó được nêu tên.
-    bai_bo = replace(cua_chinh_luat, id="ev-002", doan_trich="proposes to repeal the duties")
-    ra, nhan = giai_doan_cho_phep(sk, [*ho_so, bai_bo], HN)
-    assert ra == "phat_tin_hieu" and nhan.startswith("ev-002 là văn bản")
+    assert giai_doan_cho_phep(sk, [can_cu, BAI_BO], HN) == ("phat_tin_hieu", nhan)
+    # Chính đề xuất bị rút lại thì văn bản rút nó cũng chỉ là đề xuất.
+    chua_thanh_luat = replace(sk, so_hieu="")
+    assert giai_doan_cho_phep(chua_thanh_luat, [can_cu, BAI_BO], HN) == (khai, CHUA_DOI_CHIEU)
 
 
 @pytest.mark.parametrize("khai", ["tam_ngung", "bi_thay_the"])
-@pytest.mark.parametrize("so_hieu", ["(EU) 2026/1234", "Commission Regulation (EU) 2026/1234"])
-@pytest.mark.parametrize(
-    "trich, ban_goc_du, de_xuat_can",
-    [
-        # Nêu đúng luật này, dù là luật thứ hai trong câu hay gọi loại văn bản khác đi.
-        ("Regulation repealing Regulation (EU) 2026/1234", True, True),
-        ("Act repealing Decision (EU) 2019/9 and Regulation (EU) 2026/1234", True, True),
-        # Bãi bỏ luật khác, dù sau đó là số công báo của luật này, hay luật kia có số gần giống.
-        ("Regulation on steel and repealing Decision (EU) 2019/9, OJ L, 2026/1234", False, False),
-        ("Regulation repealing Regulation (EU) 2026/12345", False, False),
-        # Không nêu số nào thì còn nghi: không đủ làm bằng chứng, nhưng đủ để cản.
-        ("Rule repealing the duties on sample goods", False, True),
-    ],
-)
-def test_repealing_chi_tinh_khi_noi_ve_chinh_luat_nay(
-    khai, so_hieu, trich, ban_goc_du, de_xuat_can
-):
-    sk = chinh_sach(giai_doan=khai, so_hieu=so_hieu)
-    ban_goc = replace(TOAN_VAN, doan_trich=trich)
-    assert giai_doan_cho_phep(sk, [ban_goc], HN) == (khai, "" if ban_goc_du else CHUA_DOI_CHIEU)
-    de_xuat = replace(ban_goc, du_thao="proposal")
-    ra, _ = giai_doan_cho_phep(sk, [de_xuat], HN)
-    assert ra == ("phat_tin_hieu" if de_xuat_can else khai)
+def test_de_xuat_khac_trong_ho_so_khong_can_viec_ghi(khai):
+    de_xuat = replace(BAI_BO, doan_trich="proposes to repeal the duties", du_thao="proposed")
+    sk = chinh_sach(giai_doan=khai)
+    assert giai_doan_cho_phep(sk, [de_xuat, BAO], HN) == (khai, CHUA_DOI_CHIEU)
 
 
 # --- Giai đoạn chính trị ---
@@ -932,6 +909,9 @@ def test_su_kien_chua_kiem_khuon_thi_bao_loi_chu_khong_doan(sua):
         chinh_sach(so_hieu="Mục 301(b)"),
         chinh_sach(the=[], bang_chung=[]),
         chinh_sach(giai_doan="bi_thay_the", thay_the_boi="vn-thue-moi"),
+        # Chưa chỉ ra căn cứ thì thiếu bằng chứng, không phải tệp hỏng.
+        chinh_sach(giai_doan="bi_thay_the", can_cu_thoi_ap_dung=""),
+        chinh_sach(giai_doan="tam_ngung", can_cu_thoi_ap_dung="ev-009"),
     ],
     ids=lambda sk: f"{sk.loai}-{sk.giai_doan}",
 )
@@ -973,6 +953,7 @@ def test_su_kien_dung_khuon(sk):
         ("bang_chung", [{"id": "ev-001"}]),
         ("bang_chung", [""]),
         ("thay_the_boi", 5),
+        ("can_cu_thoi_ap_dung", ["ev-001"]),
     ],
 )
 def test_su_kien_sai_khuon(truong, gia_tri):
@@ -1318,7 +1299,7 @@ def ghi(thu_muc, ten, noi_dung):
 def test_doc_su_kien_dua_ngay_ve_chu(tmp_path):
     tep = ghi(tmp_path, "vn-thue-gia.yaml", SU_KIEN_YAML)
     assert isinstance(yaml.safe_load(SU_KIEN_YAML)["ngay_hieu_luc"], date)
-    assert doc_su_kien(tep) == chinh_sach()
+    assert doc_su_kien(tep) == chinh_sach(can_cu_thoi_ap_dung="")
 
 
 def test_doc_bang_chung(tmp_path):
@@ -1339,7 +1320,7 @@ def test_ma_trong_nhu_ngay_van_doc_duoc(tmp_path):
 @pytest.mark.parametrize(
     "doc, ten, dung, lop, khong_bat_buoc",
     [
-        (doc_su_kien, "vn-thue-gia.yaml", SU_KIEN_YAML, SuKien, set()),
+        (doc_su_kien, "vn-thue-gia.yaml", SU_KIEN_YAML, SuKien, {"can_cu_thoi_ap_dung"}),
         (
             doc_bang_chung,
             "ev-001.yaml",
@@ -1406,12 +1387,20 @@ def test_sap_den_han_cung_ngay_thi_giu_thu_tu_dua_vao():
     assert [sk.id for _, sk, _ in sap_den_han([cu, moi], HN)] == ["z", "a"]
 
 
-def test_sap_den_han_giu_du_thao_va_tam_ngung_bo_ban_bi_thay():
-    ds = [
-        chinh_sach(id=g.replace("_", "-"), giai_doan=g, ngay_hieu_luc="2027-01-01")
-        for g in ("de_xuat", "tam_ngung", "bi_thay_the")
-    ]
-    assert [sk.id for _, sk, _ in sap_den_han(ds, HN)] == ["de-xuat", "tam-ngung"]
+@pytest.mark.parametrize(
+    "giai_doan, trich, con_moc",
+    [
+        ("de_xuat", "", True),
+        ("tam_ngung", "Bãi bỏ Nghị định 80/2026/NĐ-CP", True),
+        ("bi_thay_the", "Nghị định 80/2026/NĐ-CP hết được áp dụng", True),
+        ("bi_thay_the", "Bãi bỏ Nghị định 80/2026/NĐ-CP", False),
+    ],
+)
+def test_chi_thoi_nhac_moc_khi_ban_goc_noi_da_bi_thay_the(giai_doan, trich, con_moc):
+    sk = chinh_sach(giai_doan=giai_doan)
+    xet = xet_su_kien(sk, {"ev-001": replace(TOAN_VAN, doan_trich=trich)}, [], HN)
+    assert xet.giai_doan == giai_doan
+    assert xet.giai_doan_xet_moc == (giai_doan if con_moc else "")
 
 
 def test_sap_den_han_khong_lang_le_bo_ngay_sai():

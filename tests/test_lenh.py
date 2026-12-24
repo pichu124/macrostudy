@@ -157,6 +157,8 @@ SU_KIEN = {
     "giai_doan": "co_hieu_luc",
     "bang_chung": ["ev-001"],
     "thay_the_boi": None,
+    # Chỉ có nghĩa khi khai tạm ngưng hay bị thay thế, ở giai đoạn khác thì bị bỏ qua.
+    "can_cu_thoi_ap_dung": "ev-001",
 }
 TRICH = "Nghị định 80/2026/NĐ-CP quy định thuế suất 8%"
 BANG_CHUNG = {
