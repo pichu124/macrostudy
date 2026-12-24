@@ -786,6 +786,32 @@ def test_de_xuat_khong_noi_toi_viec_ngung_thi_khong_phai_de_xuat_bai_bo(khai):
     assert ra == "phat_tin_hieu" and nhan.startswith("ev-002 là văn bản")
 
 
+@pytest.mark.parametrize("khai", ["tam_ngung", "bi_thay_the"])
+@pytest.mark.parametrize("so_hieu", ["(EU) 2026/1234", "Commission Regulation (EU) 2026/1234"])
+@pytest.mark.parametrize(
+    "trich, ban_goc_du, de_xuat_can",
+    [
+        # Nêu đúng luật này, dù là luật thứ hai trong câu hay gọi loại văn bản khác đi.
+        ("Regulation repealing Regulation (EU) 2026/1234", True, True),
+        ("Act repealing Decision (EU) 2019/9 and Regulation (EU) 2026/1234", True, True),
+        # Bãi bỏ luật khác, dù sau đó là số công báo của luật này, hay luật kia có số gần giống.
+        ("Regulation on steel and repealing Decision (EU) 2019/9, OJ L, 2026/1234", False, False),
+        ("Regulation repealing Regulation (EU) 2026/12345", False, False),
+        # Không nêu số nào thì còn nghi: không đủ làm bằng chứng, nhưng đủ để cản.
+        ("Rule repealing the duties on sample goods", False, True),
+    ],
+)
+def test_repealing_chi_tinh_khi_noi_ve_chinh_luat_nay(
+    khai, so_hieu, trich, ban_goc_du, de_xuat_can
+):
+    sk = chinh_sach(giai_doan=khai, so_hieu=so_hieu)
+    ban_goc = replace(TOAN_VAN, doan_trich=trich)
+    assert giai_doan_cho_phep(sk, [ban_goc], HN) == (khai, "" if ban_goc_du else CHUA_DOI_CHIEU)
+    de_xuat = replace(ban_goc, du_thao="proposal")
+    ra, _ = giai_doan_cho_phep(sk, [de_xuat], HN)
+    assert ra == ("phat_tin_hieu" if de_xuat_can else khai)
+
+
 # --- Giai đoạn chính trị ---
 
 REUTERS = bc("bao", nguon_goc="Reuters")

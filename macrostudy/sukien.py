@@ -74,7 +74,7 @@ _ACTION_DA_BAN_HANH = re.compile(
 )
 _THOI_AP_DUNG = re.compile(
     r"thay thế|bãi bỏ|ngưng|hết hiệu lực|rút(?! gọn)"
-    r"|suspend|terminat|rescind|revok|repeal|withdr|supersed"
+    r"|suspend|terminat|rescind|revok|repeal(?!ing)|withdr|supersed"
 )
 
 _DUOI_NHA_NUOC = ("gov", "go", "gouv", "gob")
@@ -200,7 +200,7 @@ def giai_doan_cho_phep(sk: SuKien, bc: list[BangChung], hom_nay: date) -> tuple[
             return "phat_tin_hieu", "chưa đủ bằng chứng"
         # Đề xuất cũ của chính luật đó thường vẫn còn trong hồ sơ, và không nói gì tới việc này.
         noi_thoi_ap_dung = [
-            b for b in da_mo if b.loai in _BAN_GOC and _THOI_AP_DUNG.search(_chuan(b.doan_trich))
+            b for b in da_mo if b.loai in _BAN_GOC and _noi_thoi_ap_dung(b, _so_hieu(sk))
         ]
         if any(not b.du_thao for b in noi_thoi_ap_dung):
             return sk.giai_doan, ""
@@ -245,6 +245,19 @@ def giai_doan_cho_phep(sk: SuKien, bc: list[BangChung], hom_nay: date) -> tuple[
     if khai <= GIAI_DOAN.index(tran):
         return sk.giai_doan, ""
     return tran, nhan
+
+
+def _noi_thoi_ap_dung(bc: BangChung, so_hieu: str) -> bool:
+    if _THOI_AP_DUNG.search(_chuan(bc.doan_trich)):
+        return True
+    # Tên luật EU hay kèm "and repealing Regulation (EU) ..." của luật khác, nên phải nêu đúng số
+    # của luật này. Mỗi nơi gọi loại văn bản một khác: bỏ phần chữ đứng trước số.
+    trich = _chuan_so_hieu(bc.doan_trich)
+    sau = replace(bc, doan_trich=trich.partition("repealing")[2])
+    if _neu_so_hieu(sau, re.sub(r"^[^\d(]+", "", so_hieu)):
+        return True
+    # Đề xuất không nêu số nào, như "repealing the duties", thì vẫn nghi là nói về luật này.
+    return bc.du_thao != "" and re.search(r"repealing\D*$", trich) is not None
 
 
 def _moi_la_de_xuat(cum: str) -> str:

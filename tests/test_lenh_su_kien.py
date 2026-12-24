@@ -718,6 +718,50 @@ def test_de_xuat_cu_cua_chinh_luat_do_khong_can_viec_ghi_tam_ngung(kho, tin_moi)
     assert kho.da_chay("2027-01-10").ket_luan == "KHÔNG ĐỔI"
 
 
+TEN_LUAT_EU = (
+    "Regulation (EU) 2026/9999 of the European Parliament and of the Council on the sample"
+    " market and repealing Implementing Regulation (EU) 2019/9999"
+)
+
+
+@pytest.fixture
+def kho_luat_eu(kho):
+    """Luật EU đang có hiệu lực, tên có câu bãi bỏ một luật khác."""
+    kho.ghi_bang_chung(url="https://eur-lex.europa.eu/a", doan_trich=TEN_LUAT_EU, **HA)
+    van_ban = f"{TEN_LUAT_EU}\nHaving regard to the proposal from the European Commission,"
+    assert kho.lenh("doi-chieu", "ev-001", tep_van_ban(kho, van_ban)).ma_thoat == 0
+    kho.ghi_su_kien(so_hieu="(EU) 2026/9999")
+    assert kho.da_chay("2026-12-27").lan_chay.giai_doan == {MA: "co_hieu_luc"}
+    kho.ngay("2027-01-03")
+    return kho
+
+
+def test_luat_eu_bai_bo_luat_khac_ma_moi_co_de_xuat_bai_bo_no_thi_thieu_va_giu_moc(kho_luat_eu):
+    kho = kho_luat_eu
+    ten = "Proposal for a Regulation of the Council repealing Regulation (EU) 2026/9999"
+    kho.ghi_bang_chung(
+        id="ev-002", url="https://eur-lex.europa.eu/b", ngay_lay="2027-01-03", doan_trich=ten, **HA
+    )
+    assert kho.lenh("doi-chieu", "ev-002", tep_van_ban(kho, ten)).ma_thoat == 0
+    sua = {"so_hieu": "(EU) 2026/9999", "bang_chung": ["ev-001", "ev-002"]}
+    kho.ghi_su_kien(giai_doan="bi_thay_the", **sua)
+    kq = kho.da_chay("2027-01-03")
+    assert "ev-002 là văn bản có chữ" in kq.lan_chay.thieu[MA_THIEU]
+    assert kq.lan_chay.giai_doan == {MA: "co_hieu_luc"} and kq.ket_luan == "CHƯA ĐỦ DỮ LIỆU"
+    assert "có hiệu lực) hết hạn" in kq.dong("Mốc sắp tới, 2027-02-01")[0]
+
+
+def test_luat_eu_bai_bo_luat_khac_thi_khong_phai_ban_goc_cua_viec_tam_ngung(kho_luat_eu):
+    kho = kho_luat_eu
+    bang_chung_trich(kho, "EU halts the quota", id="ev-002", ngay_lay="2027-01-03", **BAO)
+    sua = {"so_hieu": "(EU) 2026/9999", "bang_chung": ["ev-001", "ev-002"]}
+    kho.ghi_su_kien(giai_doan="tam_ngung", **sua)
+    kq = kho.da_chay("2027-01-03")
+    assert kq.lan_chay.thieu == {} and kq.ket_luan == "CÓ THAY ĐỔI"
+    [dong] = kq.dong("giai đoạn từ có hiệu lực sang tạm ngưng")
+    assert "chưa đối chiếu bản gốc" in dong
+
+
 def test_ghi_nham_la_bi_thay_the_thi_khong_mat_moc_het_han(kho):
     su_kien, _ = tuan_sau(kho, lambda: kho.ghi_su_kien(giai_doan="bi_thay_the"))
     [moc] = su_kien.dong("Mốc sắp tới, 2027-02-01")
