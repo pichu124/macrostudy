@@ -1,0 +1,500 @@
+import json
+import unicodedata
+from datetime import date
+from functools import partial
+from pathlib import Path
+
+import pytest
+
+from macrostudy import tai
+from macrostudy.chuoi import Diem
+from macrostudy.nguon import NGUON, bls, fed, nso, treasury, worldbank
+from macrostudy.tai import ThieuNguon
+
+
+def mau(ten):
+    return (Path(__file__).parent / "mau" / ten).read_text(encoding="utf-8")
+
+
+MAU_TREASURY = mau("treasury.csv")
+MAU_H15 = mau("fed_h15.csv")
+MAU_LAI_SUAT = mau("fed_lai_suat.csv")
+MAU_H10 = mau("fed_h10.csv")
+MAU_NSO = mau("nso_cpi.html")
+MAU_NSO_TRANG_CHU = mau("nso_trang_chu.html")
+MAU_NSO_KHONG_THAY = mau("nso_khong_tim_thay.html")
+MAU_BLS = mau("bls.json")  # số giả
+MAU_WB = mau("worldbank.json")  # số giả
+
+NGAY = "2026-12-24"
+HOM_NAY = date(2026, 12, 24)
+TIEU_DE_TREASURY = MAU_TREASURY.splitlines()[0]
+
+
+@pytest.fixture
+def lay(gia_lap):
+    """`tai.lay` thật, chỉ đường mạng là giả."""
+    return partial(tai.lay, phien=gia_lap, cho=0)
+
+
+def cap(diem):
+    return [(d.ky, d.gia_tri) for d in diem]
+
+
+def test_treasury():   # dòng thật: 12/23/2026 ... 2 Yr 4.86, 10 Yr 5.03
+    d = treasury.phan_tich(MAU_TREASURY, "us_10y", "2026-12-24")
+    assert (d[0].ky, d[0].gia_tri) == ("2026-12-23", 5.03)
+
+def test_nso_cpi():    # câu thật của tháng 11/2026
+    d = nso.phan_tich(MAU_NSO, "vn_cpi_yoy", "2026-12-24")
+    assert (d[0].ky, d[0].gia_tri) == ("2026-11", 3.14)
+    assert nso.phan_tich(MAU_NSO, "vn_cpi_mom", "2026-12-24")[0].gia_tri == -1.41
+
+def test_nso_doi_cach_viet_thi_bao_thieu():
+    with pytest.raises(ThieuNguon, match="không đọc được"):
+        nso.phan_tich("Chỉ số giá tiêu dùng tháng này ổn định.", "vn_cpi_yoy", "2026-12-24")
+
+def test_bls_het_luot():
+    with pytest.raises(ThieuNguon, match="hết lượt"):
+        bls.phan_tich('{"status":"REQUEST_NOT_PROCESSED","message":["daily threshold"],"Results":{}}', "us_cpi_yoy", "2026-12-24")
+
+
+# --- Chung cho mọi nguồn ---
+
+DUNG = [
+    (treasury, MAU_TREASURY, "us_2y", [("2026-12-23", 4.86), ("2026-12-22", 4.85), ("2026-12-21", 4.86)]),
+    (treasury, MAU_TREASURY, "us_10y", [("2026-12-23", 5.03), ("2026-12-22", 5.02), ("2026-12-21", 5.02)]),
+    (fed, MAU_H15, "us_2y", [("2026-12-22", 4.85), ("2026-12-21", 4.86), ("2026-12-18", 4.81)]),
+    (fed, MAU_H15, "us_10y", [("2026-12-22", 5.02), ("2026-12-21", 5.02), ("2026-12-18", 4.98)]),
+    (fed, MAU_LAI_SUAT, "us_ls_fed", [("2026-12-16", 4.14), ("2026-12-09", 3.89), ("2026-12-02", 3.88)]),
+    (fed, MAU_H10, "usd_index", [("2026-12-18", 125.8799), ("2026-12-17", 125.7824), ("2026-12-16", 126.1337)]),
+    (nso, MAU_NSO, "vn_cpi_yoy", [("2026-11", 3.14)]),
+    (nso, MAU_NSO, "vn_cpi_mom", [("2026-11", -1.41)]),
+    (bls, MAU_BLS, "us_cpi_yoy", [("2026-11", 10.0), ("2026-09", 9.1)]),
+    (worldbank, MAU_WB, "vn_gdp_nam", [("2025", 1.25), ("2024", -2.5)]),
+]
+
+
+@pytest.mark.parametrize("nguon, noi_dung, ma, mong_doi", DUNG)
+def test_moi_nhat_truoc_va_du_truong(nguon, noi_dung, ma, mong_doi):
+    diem = nguon.phan_tich(noi_dung, ma, NGAY)
+    ten = nguon.__name__.rpartition(".")[2]
+    assert diem == [Diem(ky, so, NGAY, ten, "nhan") for ky, so in mong_doi]
+
+
+@pytest.mark.parametrize("nguon", NGUON.values(), ids=NGUON)
+@pytest.mark.parametrize(
+    "noi_dung",
+    ["", "<html>Error</html>", "{}", "[]", "null", "\0", MAU_NSO_KHONG_THAY, "x" * 200_000],
+    ids=["rong", "html", "object", "danh_sach", "null", "nul", "khong_tim_thay", "mot_dong_dai"],
+)
+def test_noi_dung_la_thi_bao_thieu(nguon, noi_dung):
+    for ma, url in nguon.URL.items():
+        with pytest.raises(ThieuNguon, match="không đọc được") as loi:
+            nguon.phan_tich(noi_dung, ma, NGAY)
+        assert loi.value.nguon == tai.ten_may_chu(url)
+
+
+@pytest.mark.parametrize("nguon, noi_dung, ma, _", DUNG)
+def test_co_ky_sau_ngay_lay_thi_bao_thieu(nguon, noi_dung, ma, _):
+    with pytest.raises(ThieuNguon, match="không đọc được.*sau ngày lấy"):
+        nguon.phan_tich(noi_dung, ma, "2020-01-01")
+
+
+def test_danh_sach_nguon():
+    assert NGUON == {
+        "treasury": treasury, "fed": fed, "nso": nso, "bls": bls, "worldbank": worldbank,
+    }
+    assert {ten: set(nguon.URL) for ten, nguon in NGUON.items()} == {
+        "treasury": {"us_2y", "us_10y"},
+        "fed": {"us_2y", "us_10y", "us_ls_fed", "usd_index"},
+        "nso": {"vn_cpi_yoy", "vn_cpi_mom"},
+        "bls": {"us_cpi_yoy", "us_cpi_loi_yoy", "us_that_nghiep", "us_viec_lam"},
+        "worldbank": {"vn_gdp_nam", "us_gdp_nam", "tg_gdp_nam"},
+    }
+
+
+# --- treasury ---
+
+
+def test_treasury_tim_cot_theo_ten():
+    bang = 'Date,"10 Yr","1.5 Month","2 Yr"\n12/23/2026,1.10,1.50,1.20\n'
+    assert cap(treasury.phan_tich(bang, "us_10y", NGAY)) == [("2026-12-23", 1.1)]
+    assert cap(treasury.phan_tich(bang, "us_2y", NGAY)) == [("2026-12-23", 1.2)]
+
+
+def test_treasury_o_trong_thi_bo_dong():
+    bang = 'Date,"2 Yr","10 Yr"\n12/23/2026,1.20,\n12/22/2026,,1.10\n'
+    assert cap(treasury.phan_tich(bang, "us_10y", NGAY)) == [("2026-12-22", 1.1)]
+
+
+@pytest.mark.parametrize(
+    "bang",
+    [
+        TIEU_DE_TREASURY,
+        'Date,"2 Yr","10 Yr"\n12/23/2026,1.20,\n',
+        'Date,"2 Yr","9 Yr"\n12/23/2026,1.20,1.10\n',
+        'Date,"2 Yr","10 Yr"\n12/23/2026,1.20\n',
+        'Date,"2 Yr","10 Yr"\n12/23/2026,1.20,n/a\n',
+        'Date,"2 Yr","10 Yr"\n12/23/2026,1.20,nan\n',
+        'Date,"2 Yr","10 Yr"\n23/12/2026,1.20,1.10\n',
+    ],
+    ids=["chi_tieu_de", "toan_o_trong", "mat_cot", "dong_cut", "khong_phai_so", "nan", "ngay_la"],
+)
+def test_treasury_khuon_la_thi_bao_thieu(bang):
+    with pytest.raises(ThieuNguon, match="không đọc được"):
+        treasury.phan_tich(bang, "us_10y", NGAY)
+
+
+def dia_chi_treasury(nam):
+    return (
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+        f"daily-treasury-rates.csv/{nam}/all?type=daily_treasury_yield_curve"
+        f"&field_tdr_date_value={nam}&page&_format=csv"
+    )
+
+
+def test_treasury_lay_diem(gia_lap, lay):
+    gia_lap.tra(200, MAU_TREASURY, loai="text/csv")
+    assert treasury.lay_diem("us_10y", HOM_NAY, lay)[0] == Diem("2026-12-23", 5.03, NGAY, "treasury", "nhan")
+    assert [y.url for y in gia_lap.yeu_cau] == [dia_chi_treasury(2026)]
+
+
+@pytest.mark.parametrize("ma, than", [(200, TIEU_DE_TREASURY), (404, ""), (200, "<html></html>")])
+def test_treasury_dau_nam_lay_tep_nam_truoc(gia_lap, lay, ma, than):
+    gia_lap.tra(ma, than); gia_lap.tra(200, MAU_TREASURY)
+    d = treasury.lay_diem("us_10y", date(2027, 1, 3), lay)
+    assert d[0] == Diem("2026-12-23", 5.03, "2027-01-03", "treasury", "nhan")
+    assert [y.url for y in gia_lap.yeu_cau] == [dia_chi_treasury(2027), dia_chi_treasury(2026)]
+
+
+def test_treasury_dau_nam_da_co_so_thi_dung_tep_nam_nay(gia_lap, lay):
+    gia_lap.tra(200, 'Date,"10 Yr"\n01/04/2027,1.10\n')
+    assert cap(treasury.lay_diem("us_10y", date(2027, 1, 5), lay)) == [("2027-01-04", 1.1)]
+
+
+@pytest.mark.parametrize("hom_nay", [date(2027, 1, 6), date(2027, 7, 3)])
+def test_treasury_qua_dau_nam_thi_khong_lay_so_nam_truoc(gia_lap, lay, hom_nay):
+    gia_lap.tra(403, "")
+    with pytest.raises(ThieuNguon, match="403"):
+        treasury.lay_diem("us_10y", hom_nay, lay)
+    assert gia_lap.so_lan == 1
+
+
+# --- fed ---
+
+
+@pytest.mark.parametrize("trong", ["ND", ""])
+def test_fed_ngay_khong_co_so_thi_bo_dong(trong):
+    bang = MAU_H10.replace("125.8799", trong)
+    assert fed.phan_tich(bang, "usd_index", NGAY)[0].ky == "2026-12-17"
+
+
+def test_fed_tim_cot_theo_ma():
+    bang = '"Time Period","B","JRXWTFB_N.B"\n2026-12-18,1.5,2.5\n'
+    assert cap(fed.phan_tich(bang, "usd_index", NGAY)) == [("2026-12-18", 2.5)]
+
+
+@pytest.mark.parametrize(
+    "cu, moi",
+    [("JRXWTFB_N.B", "KHAC"), ("Time Period", "Period"), ("125.8799", "NC"), ("2026-12-18", "18/12/2026")],
+)
+def test_fed_khuon_la_thi_bao_thieu(cu, moi):
+    with pytest.raises(ThieuNguon, match="không đọc được"):
+        fed.phan_tich(MAU_H10.replace(cu, moi), "usd_index", NGAY)
+
+
+@pytest.mark.parametrize(
+    "ma, rel, goi, bang, ky",
+    [
+        ("us_2y", "H15", "bf17364827e38702b42a58cf8eaa3f78", MAU_H15, "2026-12-22"),
+        ("us_10y", "H15", "bf17364827e38702b42a58cf8eaa3f78", MAU_H15, "2026-12-22"),
+        ("us_ls_fed", "H15", "8e83f7f17c5cea4d190d85ae6737639f", MAU_LAI_SUAT, "2026-12-16"),
+        ("usd_index", "H10", "122e3bcb627e8e53f1bf72a1a09cfb81", MAU_H10, "2026-12-18"),
+    ],
+)
+def test_fed_lay_diem(gia_lap, lay, ma, rel, goi, bang, ky):
+    gia_lap.tra(200, bang, loai="application/octet-stream")
+    assert fed.lay_diem(ma, HOM_NAY, lay)[0].ky == ky
+    assert [y.url for y in gia_lap.yeu_cau] == [
+        f"https://www.federalreserve.gov/datadownload/Output.aspx?rel={rel}&series={goi}"
+        "&lastobs=10&from=&to=&filetype=csv&label=include&layout=seriescolumn&type=package"
+    ]
+
+
+# --- nso ---
+
+CAU_VANG = "<p>Chỉ số giá vàng tháng Mười Một giảm 9,99% so với tháng trước; giảm 8,88% so với cùng kỳ năm trước.</p>"
+CAU_BINH_QUAN = "Bình quân mười một tháng năm 2026, CPI tăng 7,77% so với cùng kỳ năm trước."
+
+
+def bai_cpi(*doan, thang="tháng Mười Một và mười một tháng năm 2026"):
+    return (
+        f"<title>Chỉ số giá tiêu dùng, chỉ số giá vàng và chỉ số giá đô la Mỹ {thang} &#8211; NSO</title>"
+        + "".join(doan)
+    )
+
+
+def test_nso_khong_lay_nham_gia_vang_du_dung_truoc():
+    bai = bai_cpi(CAU_VANG, "<p>CPI tháng Mười Một tăng 0,10% so với tháng trước; tăng 3,20% so với cùng kỳ năm trước.</p>")
+    assert nso.phan_tich(bai, "vn_cpi_mom", NGAY)[0].gia_tri == 0.1
+    assert nso.phan_tich(bai, "vn_cpi_yoy", NGAY)[0].gia_tri == 3.2
+
+
+@pytest.mark.parametrize(
+    "cau",
+    [
+        "",
+        CAU_BINH_QUAN,
+        "CPI tháng Mười Một tăng 0,10% so với tháng trước. " + CAU_BINH_QUAN,
+        "CPI tháng Mười Một tăng 0,10% so với tháng trước; lạm phát cơ bản tăng 5,55% so với cùng kỳ năm trước.",
+        "CPI tháng Mười Một tăng 0,10% so với tháng trước, trong đó nhóm điện tăng 5,55% so với cùng kỳ năm trước.",
+        "CPI tháng Mười Một tăng 0,10% so với tháng trước; tăng 2,00% so với tháng 12/2025.",
+        "Lạm phát cơ bản tháng Mười Một tăng 5,55% so với cùng kỳ năm trước.",
+        "Loại trừ giá lương thực, CPI tháng Mười Một tăng 5,55% so với cùng kỳ năm trước.",
+        "CPI tháng Mười tăng 5,55% so với cùng kỳ năm trước.",
+        "CPI tháng Mười Một năm 2025 tăng 5,55% so với cùng kỳ năm trước.",
+        "CPI tháng Mười Một ổn định so với cùng kỳ năm trước.",
+    ],
+)
+def test_nso_thieu_cau_cpi_thi_bao_thieu_khong_lay_so_khac(cau):
+    with pytest.raises(ThieuNguon, match="không đọc được"):
+        nso.phan_tich(bai_cpi(f"<p>{cau}</p>", CAU_VANG), "vn_cpi_yoy", NGAY)
+
+
+def test_nso_hai_so_khac_nhau_thi_bao_thieu():
+    cau = "<p>CPI tháng Mười Một tăng {}% so với cùng kỳ năm trước.</p>"
+    with pytest.raises(ThieuNguon, match="không đọc được"):
+        nso.phan_tich(bai_cpi(cau.format("3,14"), cau.format("3,41")), "vn_cpi_yoy", NGAY)
+    assert nso.phan_tich(bai_cpi(cau.format("3,14"), cau.format("3,14")), "vn_cpi_yoy", NGAY)
+
+
+@pytest.mark.parametrize(
+    "thang, ky",
+    [
+        ("tháng Một năm 2026", "2026-01"),
+        ("tháng Ba, quý I năm 2026", "2026-03"),
+        ("tháng Tư và bốn tháng năm 2026", "2026-04"),
+        ("tháng Năm và năm tháng đầu năm 2026", "2026-05"),
+        ("tháng Năm năm 2026", "2026-05"),
+        ("tháng Bảy và bảy tháng năm 2026", "2026-07"),
+        ("tháng Mười và mười tháng năm 2026", "2026-10"),
+        ("tháng Mười Một và mười một tháng năm 2026", "2026-11"),
+        ("tháng mười một và 11 tháng năm 2026", "2026-11"),
+        ("tháng Mười Hai và năm 2025", "2025-12"),
+        ("tháng 02 năm 2026", "2026-02"),
+        ("tháng 2/2026", "2026-02"),
+        ("tháng 10 và 10 tháng năm 2026", "2026-10"),
+        ("tháng 12, quý IV và năm 2025", "2025-12"),
+    ],
+)
+def test_nso_ky_lay_tu_tieu_de(thang, ky):
+    chu = thang.split(" và ")[0].split(",")[0].split(" năm ")[0]
+    bai = bai_cpi(f"<p>CPI {chu} tăng 1,25% so với cùng kỳ năm trước.</p>", thang=thang)
+    assert cap(nso.phan_tich(bai, "vn_cpi_yoy", NGAY)) == [(ky, 1.25)]
+
+
+@pytest.mark.parametrize(
+    "thang",
+    [
+        "mười một tháng năm 2026",
+        "11 tháng năm 2026 so với năm 2025",
+        "tháng 13 năm 2026",
+        "tháng Mười Một",
+    ],
+)
+def test_nso_tieu_de_khong_ro_thang_thi_bao_thieu(thang):
+    bai = bai_cpi("<p>CPI tháng Năm tăng 1,25% so với cùng kỳ năm trước.</p>", thang=thang)
+    with pytest.raises(ThieuNguon, match="không đọc được"):
+        nso.phan_tich(bai, "vn_cpi_yoy", NGAY)
+
+
+def test_nso_doc_duoc_dau_go_roi_khoang_trang_la_va_the_html():
+    bai = MAU_NSO.replace("tháng Mười Một giảm 1,41%", "tháng&nbsp;<b>Mười\n Một</b> giảm <span>1,41</span>%")
+    assert nso.phan_tich(unicodedata.normalize("NFD", bai), "vn_cpi_mom", NGAY)[0].gia_tri == -1.41
+
+
+def test_nso_cung_ky_ghi_bang_so_nam():
+    cau = "<p>CPI tháng Mười Một tăng 3,20% so với cùng kỳ năm {}.</p>"
+    assert nso.phan_tich(bai_cpi(cau.format(2025)), "vn_cpi_yoy", NGAY)[0].gia_tri == 3.2
+    with pytest.raises(ThieuNguon, match="không đọc được"):
+        nso.phan_tich(bai_cpi(cau.format(2024)), "vn_cpi_yoy", NGAY)
+
+
+BAI_THANG_11 = (
+    "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/12/chi-so-gia-tieu-dung-chi-so-gia-vang-"
+    "va-chi-so-gia-do-la-my-thang-muoi-mot-va-muoi-mot-thang-nam-2026/"
+)
+
+
+def the_a(href, thang):
+    return f'<li><a data-href="/khac" href="{href}">Chỉ số giá tiêu dùng, chỉ số giá vàng {thang}</a></li>'
+
+
+def test_nso_tim_bai_tren_trang_chu_that():
+    assert nso.tim_bai(MAU_NSO_TRANG_CHU) == BAI_THANG_11
+
+
+def test_nso_tim_bai_moi_nhat_khong_phai_bai_dau_tien():
+    trang = (
+        the_a("/thang-9", "tháng Chín và chín tháng năm 2026")
+        + the_a("/thang-12-nam-ngoai", "tháng Mười Hai và năm 2025")
+        + the_a("/thang-11?a=1&amp;b=2", "tháng Mười Một và mười một tháng năm 2026")
+        + the_a("/thang-10", "tháng Mười và mười tháng năm 2026")
+    )
+    assert nso.tim_bai(trang) == "https://www.nso.gov.vn/thang-11?a=1&b=2"
+
+
+@pytest.mark.parametrize(
+    "trang",
+    [
+        "",
+        MAU_NSO_KHONG_THAY,
+        '<a href="/cpi-vi/">CPI, chỉ số giá vàng và đô la Mỹ</a>',
+        '<a href="/iip">Chỉ số sản xuất công nghiệp tháng Mười Một năm 2026</a>',
+    ],
+)
+def test_nso_trang_chu_khong_co_bai_thi_bao_thieu(trang):
+    with pytest.raises(ThieuNguon, match="bài CPI") as loi:
+        nso.tim_bai(trang)
+    assert loi.value.nguon == "www.nso.gov.vn"
+
+
+def test_nso_lay_diem(gia_lap, lay):
+    gia_lap.tra(200, MAU_NSO_TRANG_CHU); gia_lap.tra(200, MAU_NSO)
+    assert nso.lay_diem("vn_cpi_yoy", HOM_NAY, lay) == [Diem("2026-11", 3.14, NGAY, "nso", "nhan")]
+    assert [y.url for y in gia_lap.yeu_cau] == ["https://www.nso.gov.vn/", BAI_THANG_11]
+
+
+def test_nso_bai_thanh_trang_khong_tim_thay_la_trang_loi(gia_lap, lay):
+    gia_lap.tra(200, MAU_NSO_TRANG_CHU); gia_lap.tra(200, MAU_NSO_KHONG_THAY)
+    with pytest.raises(ThieuNguon, match="trang lỗi"):
+        nso.lay_diem("vn_cpi_yoy", HOM_NAY, lay)
+
+
+# --- bls ---
+
+
+def tra_bls(ma_chuoi, so, **khac):
+    data = [
+        {"year": ky[:4], "period": ky[5:], "value": gia_tri, "footnotes": [{}]}
+        for ky, gia_tri in so.items()
+    ]
+    chuoi = [{"seriesID": ma_chuoi, "data": data}]
+    return json.dumps(
+        {"status": "REQUEST_SUCCEEDED", "message": [], "Results": {"series": chuoi}} | khac
+    )
+
+
+def test_bls_cpi_loi_doc_dung_chuoi():
+    so = {"2026-M11": "103.0", "2025-M11": "100.0"}
+    assert cap(bls.phan_tich(tra_bls("CUUR0000SA0L1E", so), "us_cpi_loi_yoy", NGAY)) == [("2026-11", 3.0)]
+    with pytest.raises(ThieuNguon, match="không đọc được"):
+        bls.phan_tich(tra_bls("CUUR0000SA0", so), "us_cpi_loi_yoy", NGAY)
+
+
+@pytest.mark.parametrize("moi, tang", [("100.25", 0.3), ("100.24", 0.2), ("99.75", -0.3), ("102.94", 2.9)])
+def test_bls_muc_tang_lam_tron_mot_chu_so(moi, tang):
+    tra = tra_bls("CUUR0000SA0", {"2026-M11": moi, "2025-M11": "100"})
+    assert cap(bls.phan_tich(tra, "us_cpi_yoy", NGAY)) == [("2026-11", tang)]
+
+
+def test_bls_that_nghiep_giu_nguyen():
+    tra = tra_bls("LNS14000000", {"2026-M11": "4.6", "2026-M10": "-", "2026-M09": "4.4"})
+    assert cap(bls.phan_tich(tra, "us_that_nghiep", NGAY)) == [("2026-11", 4.6), ("2026-09", 4.4)]
+
+
+def test_bls_viec_lam_la_chenh_lech_hai_thang_lien_nhau():
+    so = {"2026-M02": "1100", "2026-M01": "1150", "2025-M13": "999", "2025-M12": "1120", "2025-M11": "1000"}
+    diem = bls.phan_tich(tra_bls("CES0000000001", so), "us_viec_lam", NGAY)
+    assert cap(diem) == [("2026-02", -50.0), ("2026-01", 30.0), ("2025-12", 120.0)]
+
+
+def test_bls_viec_lam_thieu_thang_giua_thi_khong_noi_qua():
+    so = {"2026-M11": "1300", "2026-M10": "1200", "2026-M09": "-", "2026-M08": "1100", "2026-M07": "1000"}
+    diem = bls.phan_tich(tra_bls("CES0000000001", so), "us_viec_lam", NGAY)
+    assert cap(diem) == [("2026-11", 100.0), ("2026-08", 100.0)]
+
+
+@pytest.mark.parametrize(
+    "tra",
+    [
+        tra_bls("CUUR0000SA0", {}),
+        tra_bls("CUUR0000SA0", {"2026-M11": "101"}),
+        tra_bls("CUUR0000SA0", {"2026-M11": "101", "2025-M11": "0"}),
+        tra_bls("CUUR0000SA0", {"2026-M11": "abc", "2025-M11": "100"}),
+        tra_bls("CUUR0000SA0", {"2026-M11": "NaN", "2025-M11": "100"}),
+        tra_bls("CUUR0000SA0", {"2026-Q01": "101", "2025-Q01": "100"}),
+        tra_bls("CUUR0000SA0", {"2026-M11": "101", "2025-M11": "100"}, status="REQUEST_FAILED"),
+        tra_bls("CUUR0000SA0", {}, Results={}),
+        tra_bls("CUUR0000SA0", {}, Results=None),
+    ],
+)
+def test_bls_khuon_la_thi_bao_thieu(tra):
+    with pytest.raises(ThieuNguon, match="không đọc được"):
+        bls.phan_tich(tra, "us_cpi_yoy", NGAY)
+
+
+@pytest.mark.parametrize(
+    "ma, ma_chuoi",
+    [
+        ("us_cpi_yoy", "CUUR0000SA0"),
+        ("us_cpi_loi_yoy", "CUUR0000SA0L1E"),
+        ("us_that_nghiep", "LNS14000000"),
+        ("us_viec_lam", "CES0000000001"),
+    ],
+)
+def test_bls_lay_diem(gia_lap, lay, ma, ma_chuoi):
+    so = {"2026-M12": "102", "2026-M11": "101", "2025-M12": "100"}
+    gia_lap.tra(200, tra_bls(ma_chuoi, so), loai="application/json")
+    assert bls.lay_diem(ma, date(2027, 1, 17), lay)[0].ky == "2026-12"
+    [yeu_cau] = gia_lap.yeu_cau
+    assert (yeu_cau.method, yeu_cau.url) == ("POST", "https://api.bls.gov/publicAPI/v2/timeseries/data/")
+    gui = json.loads(yeu_cau.body)
+    assert gui["seriesid"] == [ma_chuoi]
+    assert int(gui["startyear"]) <= 2025 and int(gui["endyear"]) == 2027
+
+
+def test_bls_het_luot_qua_lay_diem(gia_lap, lay):
+    gia_lap.tra(200, json.dumps({
+        "status": "REQUEST_NOT_PROCESSED",
+        "responseTime": 0,
+        "message": ["Request could not be serviced, as the daily threshold for total number of requests allocated to the user with registration key  has been reached."],
+        "Results": {},
+    }))
+    with pytest.raises(ThieuNguon, match="hết lượt") as loi:
+        bls.lay_diem("us_cpi_yoy", HOM_NAY, lay)
+    assert loi.value.nguon == "api.bls.gov"
+
+
+# --- worldbank ---
+
+
+def test_worldbank_sai_nuoc_thi_bao_thieu():
+    with pytest.raises(ThieuNguon, match="không đọc được"):
+        worldbank.phan_tich(MAU_WB, "us_gdp_nam", NGAY)
+
+
+@pytest.mark.parametrize(
+    "tra",
+    [
+        '[{"message":[{"id":"120","key":"Invalid value","value":"x"}]}]',
+        '[{"page":0,"pages":0,"total":0},null]',
+        MAU_WB.replace("1.25", '"cao"'),
+        MAU_WB.replace("1.25", "NaN"),
+        MAU_WB.replace("1.25", "null").replace("-2.5", "null"),
+        MAU_WB.replace('"2025"', '"2025Q1"'),
+    ],
+)
+def test_worldbank_khuon_la_thi_bao_thieu(tra):
+    with pytest.raises(ThieuNguon, match="không đọc được"):
+        worldbank.phan_tich(tra, "vn_gdp_nam", NGAY)
+
+
+@pytest.mark.parametrize("ma, nuoc", [("vn_gdp_nam", "VNM"), ("us_gdp_nam", "USA"), ("tg_gdp_nam", "WLD")])
+def test_worldbank_lay_diem(gia_lap, lay, ma, nuoc):
+    gia_lap.tra(200, MAU_WB.replace("VNM", nuoc), loai="application/json;charset=utf-8")
+    assert worldbank.lay_diem(ma, HOM_NAY, lay)[0].ky == "2025"
+    assert [y.url for y in gia_lap.yeu_cau] == [
+        f"https://api.worldbank.org/v2/country/{nuoc}/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=10"
+    ]

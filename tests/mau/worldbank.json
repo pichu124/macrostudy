@@ -1,0 +1,5 @@
+[{"page":1,"pages":7,"per_page":10,"total":66,"sourceid":"2","lastupdated":"2026-12-16"},[
+{"indicator":{"id":"NY.GDP.MKTP.KD.ZG","value":"GDP growth (annual %)"},"country":{"id":"VN","value":"Viet Nam"},"countryiso3code":"VNM","date":"2026","value":null,"unit":"","obs_status":"","decimal":1},
+{"indicator":{"id":"NY.GDP.MKTP.KD.ZG","value":"GDP growth (annual %)"},"country":{"id":"VN","value":"Viet Nam"},"countryiso3code":"VNM","date":"2025","value":1.25,"unit":"","obs_status":"","decimal":1},
+{"indicator":{"id":"NY.GDP.MKTP.KD.ZG","value":"GDP growth (annual %)"},"country":{"id":"VN","value":"Viet Nam"},"countryiso3code":"VNM","date":"2024","value":-2.5,"unit":"","obs_status":"","decimal":1}
+]]
