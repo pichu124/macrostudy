@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import subprocess
 
 import pytest
@@ -137,15 +138,17 @@ def kho_gia(tmp_path, monkeypatch):
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
     monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
 
-    def dung(dia_chi=None, tra_ve="{}", ma_thoat=0):
+    def dung(dia_chi=None, tra_ve="{}", ma_thoat=0, stderr=""):
         if dia_chi:
             subprocess.run(["git", "remote", "add", "origin", dia_chi], check=True)
         gh = thu_muc_lenh / "gh"
         (tmp_path / "tra_ve.txt").write_text(tra_ve, encoding="utf-8")
+        (tmp_path / "stderr.txt").write_text(stderr, encoding="utf-8")
         gh.write_text(
             "#!/bin/sh\n"
             f'echo "$@" >> "{so_goi}"\n'
             f'cat "{tmp_path / "tra_ve.txt"}"\n'
+            f'cat "{tmp_path / "stderr.txt"}" >&2\n'
             f"exit {ma_thoat}\n",
             encoding="utf-8",
         )
@@ -181,3 +184,54 @@ def test_khong_co_origin_thi_dung_va_khong_goi_gh(kho_gia):
     with pytest.raises(LoiCongKhai):
         bat_buoc_rieng_tu(lay_tu_github)
     assert not so_goi.exists()
+
+
+def ly_do_khi_hoi_github():
+    with pytest.raises(LoiCongKhai) as loi:
+        bat_buoc_rieng_tu(lay_tu_github)
+    dau, _, ly_do = str(loi.value).partition(" Lý do: ")
+    assert dau == CHUA_XAC_NHAN
+    return ly_do
+
+
+@pytest.mark.parametrize(
+    "stderr, ma_thoat, ly_do",
+    [
+        ("gh: Not Found (HTTP 404)\n", 1, "gh báo lỗi: gh: Not Found (HTTP 404)"),
+        ("\nplease run: gh auth login\nchi tiết\n", 4, "gh báo lỗi: please run: gh auth login"),
+        ("", 2, "gh báo lỗi: mã thoát 2"),
+    ],
+)
+def test_gh_bao_loi_thi_noi_ly_do(kho_gia, stderr, ma_thoat, ly_do):
+    kho_gia("https://github.com/o/r", ma_thoat=ma_thoat, stderr=stderr)
+    assert ly_do_khi_hoi_github() == ly_do
+
+
+def test_stderr_duoc_che_dia_chi_va_cat_ngan(kho_gia):
+    stderr = "gh: https://bi-mat@github.com/o/r " + "x" * 500
+    kho_gia("https://github.com/o/r", ma_thoat=1, stderr=stderr)
+    ly_do = ly_do_khi_hoi_github()
+    assert "bi-mat" not in ly_do
+    assert ly_do.startswith("gh báo lỗi: gh: (địa chỉ đã ẩn) xxx")
+    assert len(ly_do) == 200
+
+
+def test_may_khong_co_gh_thi_noi_ly_do(kho_gia, tmp_path, monkeypatch):
+    kho_gia("https://github.com/o/r")
+    chi_co_git = tmp_path / "chi_co_git"
+    chi_co_git.mkdir()
+    (chi_co_git / "git").symlink_to(shutil.which("git"))
+    monkeypatch.setenv("PATH", str(chi_co_git))
+    assert ly_do_khi_hoi_github() == "Máy chưa có lệnh gh."
+
+
+def test_gh_khong_tra_loi_thi_noi_ly_do(kho_gia, tmp_path, monkeypatch):
+    kho_gia("https://github.com/o/r")
+    (tmp_path / "bin" / "gh").write_text("#!/bin/sh\nexec sleep 10\n", encoding="utf-8")
+    monkeypatch.setattr("macrostudy.riengtu._GIAY_CHO", 1)
+    assert ly_do_khi_hoi_github() == "gh không trả lời sau 1 giây."
+
+
+def test_gh_tra_ve_khong_phai_json_thi_noi_ly_do(kho_gia):
+    kho_gia("https://github.com/o/r", "<html>lỗi</html>")
+    assert ly_do_khi_hoi_github() == "gh trả lời không phải JSON."

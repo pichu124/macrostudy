@@ -15,12 +15,17 @@ class LoiCongKhai(Exception):
     pass
 
 
+class _LoiLenh(Exception):
+    """Lỗi của git hoặc gh, lời đã viết sẵn cho người đọc."""
+
+
 def bat_buoc_rieng_tu(lay: Callable[[], dict]) -> None:
     try:
         thong_tin = lay()
     except Exception as loi:
         # Lời lỗi của thư viện ngoài có thể chứa địa chỉ kèm token.
-        ly_do = re.sub(r"\S+(://|@)\S+", "(địa chỉ đã ẩn)", f"{type(loi).__name__}: {loi}")
+        ly_do = str(loi) if isinstance(loi, _LoiLenh) else f"{type(loi).__name__}: {loi}"
+        ly_do = re.sub(r"\S+(://|@)\S+", "(địa chỉ đã ẩn)", ly_do)
         raise LoiCongKhai(f"{_CHUA_XAC_NHAN} Lý do: {ly_do[:200]}") from loi
 
     rieng_tu = thong_tin.get("private") if isinstance(thong_tin, dict) else None
@@ -61,11 +66,24 @@ def doc_chu_va_ten(dia_chi: str) -> tuple[str, str]:
 
 
 def _chay(*lenh: str) -> str:
-    return subprocess.run(
-        lenh, capture_output=True, text=True, check=True, timeout=_GIAY_CHO
-    ).stdout
+    try:
+        return subprocess.run(
+            lenh, capture_output=True, text=True, check=True, timeout=_GIAY_CHO
+        ).stdout
+    except FileNotFoundError as loi:
+        raise _LoiLenh(f"Máy chưa có lệnh {lenh[0]}.") from loi
+    except subprocess.TimeoutExpired as loi:
+        raise _LoiLenh(f"{lenh[0]} không trả lời sau {_GIAY_CHO} giây.") from loi
+    except subprocess.CalledProcessError as loi:
+        dong = loi.stderr.strip().splitlines()
+        chi_tiet = dong[0] if dong else f"mã thoát {loi.returncode}"
+        raise _LoiLenh(f"{lenh[0]} báo lỗi: {chi_tiet}") from loi
 
 
 def lay_tu_github() -> dict:
     chu, ten = doc_chu_va_ten(_chay("git", "remote", "get-url", "origin"))
-    return json.loads(_chay("gh", "api", f"repos/{chu}/{ten}"))
+    tra_loi = _chay("gh", "api", f"repos/{chu}/{ten}")
+    try:
+        return json.loads(tra_loi)
+    except json.JSONDecodeError as loi:
+        raise _LoiLenh("gh trả lời không phải JSON.") from loi
