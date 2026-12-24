@@ -677,7 +677,8 @@ def test_luat_dang_co_hieu_luc_ma_moi_co_de_xuat_bai_bo_thi_thieu_va_giu_moc(kho
     them_van_ban("ev-002", "Proposed rule.", "2027-00001")
     kho.ghi_su_kien(giai_doan="bi_thay_the", bang_chung=["ev-001", "ev-002"], **het_han)
     kq = kho.da_chay("2027-01-03")
-    assert 'văn bản có chữ "proposed", mới là đề xuất' in kq.lan_chay.thieu[MA_THIEU]
+    ly_do = 'ev-002 là văn bản có chữ "proposed", mới là đề xuất, chưa đủ để ghi là bị thay thế'
+    assert ly_do in kq.lan_chay.thieu[MA_THIEU]
     assert kq.lan_chay.giai_doan == {MA: "co_hieu_luc"} and kq.ket_luan == "CHƯA ĐỦ DỮ LIỆU"
     assert "có hiệu lực) hết hạn" in kq.dong("Mốc sắp tới, 2027-01-31")[0]
 
@@ -687,6 +688,34 @@ def test_luat_dang_co_hieu_luc_ma_moi_co_de_xuat_bai_bo_thi_thieu_va_giu_moc(kho
     kq = kho.da_chay("2027-01-10")
     assert kq.lan_chay.thieu == {} and kq.ket_luan == "CÓ THAY ĐỔI"
     assert kq.dong("giai đoạn từ có hiệu lực sang bị thay thế")
+
+
+HAI_BAO = [("The court halted the duties", tin) for tin in (BAO, BAO_KHAC)]
+LENH_TOA = {"url": "https://www.cit.uscourts.gov/a", "nguon_goc": "Tòa án"}
+
+
+@pytest.mark.parametrize(
+    "tin_moi",
+    [HAI_BAO, [("The court vacates and enjoins the duties", LENH_TOA)]],
+    ids=["hai_bai_bao", "lenh_toa_an"],
+)
+def test_de_xuat_cu_cua_chinh_luat_do_khong_can_viec_ghi_tam_ngung(kho, tin_moi):
+    de_xuat_cu = {"id": "ev-002", "du_thao": "proposed"}
+    bang_chung_trich(kho, "The agency proposes duties of 8 percent", **de_xuat_cu)
+    kho.ghi_su_kien(giai_doan="de_xuat", bang_chung=["ev-002"])
+    kho.da_chay("2026-12-20")
+    kho.ghi_su_kien(bang_chung=["ev-002", "ev-001"])
+    assert kho.da_chay("2026-12-27").lan_chay.giai_doan == {MA: "co_hieu_luc"}
+
+    cac_ma = ["ev-003", "ev-004"][: len(tin_moi)]
+    for ma, (trich, nguon) in zip(cac_ma, tin_moi, strict=True):
+        bang_chung_trich(kho, trich, id=ma, ngay_lay="2027-01-03", **nguon)
+    kho.ghi_su_kien(giai_doan="tam_ngung", bang_chung=["ev-002", "ev-001", *cac_ma])
+    kq = kho.da_chay("2027-01-03")
+    assert kq.lan_chay.thieu == {} and kq.ket_luan == "CÓ THAY ĐỔI"
+    [dong] = kq.dong("giai đoạn từ có hiệu lực sang tạm ngưng")
+    assert "chưa đối chiếu bản gốc" in dong
+    assert kho.da_chay("2027-01-10").ket_luan == "KHÔNG ĐỔI"
 
 
 def test_ghi_nham_la_bi_thay_the_thi_khong_mat_moc_het_han(kho):

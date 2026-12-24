@@ -74,7 +74,7 @@ _ACTION_DA_BAN_HANH = re.compile(
 )
 _THOI_AP_DUNG = re.compile(
     r"thay thế|bãi bỏ|ngưng|hết hiệu lực|rút(?! gọn)"
-    r"|suspend|terminat|rescind|revok|withdr|supersed"
+    r"|suspend|terminat|rescind|revok|repeal|withdr|supersed"
 )
 
 _DUOI_NHA_NUOC = ("gov", "go", "gouv", "gob")
@@ -198,12 +198,16 @@ def giai_doan_cho_phep(sk: SuKien, bc: list[BangChung], hom_nay: date) -> tuple[
     if sk.giai_doan in NGOAI_CHUOI:
         if not da_mo:
             return "phat_tin_hieu", "chưa đủ bằng chứng"
-        ban_goc = [b for b in da_mo if b.loai in _BAN_GOC]
-        if any(not b.du_thao and _THOI_AP_DUNG.search(_chuan(b.doan_trich)) for b in ban_goc):
+        # Đề xuất cũ của chính luật đó thường vẫn còn trong hồ sơ, và không nói gì tới việc này.
+        noi_thoi_ap_dung = [
+            b for b in da_mo if b.loai in _BAN_GOC and _THOI_AP_DUNG.search(_chuan(b.doan_trich))
+        ]
+        if any(not b.du_thao for b in noi_thoi_ap_dung):
             return sk.giai_doan, ""
-        de_xuat = [b.du_thao for b in ban_goc if b.du_thao]
-        if de_xuat:
-            return "phat_tin_hieu", _moi_la_de_xuat(de_xuat[0])
+        if noi_thoi_ap_dung:
+            b = noi_thoi_ap_dung[0]
+            chua_du = f"chưa đủ để ghi là {TEN_GIAI_DOAN[sk.giai_doan]}"
+            return "phat_tin_hieu", f"{b.id} là {_moi_la_de_xuat(b.du_thao)}, {chua_du}"
         return sk.giai_doan, _CHUA_DOI_CHIEU
 
     khai = GIAI_DOAN.index(sk.giai_doan)

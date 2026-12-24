@@ -756,8 +756,12 @@ def test_ban_goc_phai_noi_toi_viec_ngung_hay_thay_the(khai, trich, co_noi):
 @pytest.mark.parametrize("khai", ["tam_ngung", "bi_thay_the"])
 def test_ban_goc_moi_la_de_xuat_bai_bo_thi_chua_du_bang_chung(khai):
     sk = chinh_sach(giai_doan=khai)
-    de_xuat = replace(TOAN_VAN, doan_trich="terminate the duties", du_thao="proposed")
-    chua_du = ("phat_tin_hieu", 'văn bản có chữ "proposed", mới là đề xuất')
+    de_xuat = replace(
+        TOAN_VAN, id="ev-002", doan_trich="terminate the duties", du_thao="proposed"
+    )
+    ten = {"tam_ngung": "tạm ngưng", "bi_thay_the": "bị thay thế"}[khai]
+    nhan = f'ev-002 là văn bản có chữ "proposed", mới là đề xuất, chưa đủ để ghi là {ten}'
+    chua_du = ("phat_tin_hieu", nhan)
     assert giai_doan_cho_phep(sk, [de_xuat], HN) == chua_du
     assert giai_doan_cho_phep(sk, [BAO, de_xuat], HN) == chua_du
     # Toàn văn của chính luật đang bị đề xuất bãi bỏ thì không nói gì tới việc bãi bỏ.
@@ -768,6 +772,18 @@ def test_ban_goc_moi_la_de_xuat_bai_bo_thi_chua_du_bang_chung(khai):
     # Trang luật và bài báo không phải bản gốc.
     trang_luat = replace(LUAT_1, du_thao="proposed")
     assert giai_doan_cho_phep(sk, [trang_luat], HN) == (khai, CHUA_DOI_CHIEU)
+
+
+@pytest.mark.parametrize("khai", ["tam_ngung", "bi_thay_the"])
+def test_de_xuat_khong_noi_toi_viec_ngung_thi_khong_phai_de_xuat_bai_bo(khai):
+    sk = chinh_sach(giai_doan=khai)
+    cua_chinh_luat = replace(TOAN_VAN, doan_trich="proposes new duties", du_thao="proposed")
+    ho_so = [cua_chinh_luat, TOAN_VAN, BAO]
+    assert giai_doan_cho_phep(sk, ho_so, HN) == (khai, CHUA_DOI_CHIEU)
+    # Có thêm một đề xuất bãi bỏ thì chính bản đó được nêu tên.
+    bai_bo = replace(cua_chinh_luat, id="ev-002", doan_trich="proposes to repeal the duties")
+    ra, nhan = giai_doan_cho_phep(sk, [*ho_so, bai_bo], HN)
+    assert ra == "phat_tin_hieu" and nhan.startswith("ev-002 là văn bản")
 
 
 # --- Giai đoạn chính trị ---
