@@ -1,0 +1,175 @@
+"""Dự báo ghi trước khi có kết quả, và chấm điểm. Không có hàm nào sửa dòng đã ghi."""
+
+import io
+import json
+import operator
+from dataclasses import asdict, dataclass, fields
+from datetime import date
+from pathlib import Path
+
+from macrostudy.chuoi import LoiKhuonMau, doc, la_chu, la_so, ngay_dau
+
+_SO_SANH = {">": operator.gt, "<": operator.lt}
+_TAN_SUAT = ("ngay", "thang", "quy", "nam")
+
+
+@dataclass(frozen=True)
+class DuBao:
+    id: str
+    ngay_ghi: str
+    chuoi: str
+    ky: str
+    dieu_kien: str  # ">" | "<"
+    nguong: float
+    xac_suat: float
+    xac_suat_nen: float
+    cach_tinh_nen: str
+    lan_cong_bo: str
+    the: str | None
+
+
+_TRUONG = {*(f.name for f in fields(DuBao)), "ngay_cong_bo"}
+
+
+# --- Ghi và đọc ---
+
+
+def ghi(db: DuBao, tep: Path, ngay_cong_bo: date) -> None:
+    """Thêm một dòng vào cuối tệp. Sai khuôn, muộn hay trùng id thì không ghi gì."""
+    loi = _loi_du_bao(db, ngay_cong_bo)
+    if loi:
+        raise LoiKhuonMau(f"Dự báo {db.id}: {'; '.join(loi)}")
+    if any(cu.id == db.id for cu, _ in doc_du_bao(tep)):
+        raise LoiKhuonMau(f"Dự báo {db.id} đã có trong {tep.name}, không được sửa")
+    noi_dung = asdict(db) | {"ngay_cong_bo": ngay_cong_bo.isoformat()}
+    dong = json.dumps(noi_dung, ensure_ascii=False).encode("utf-8") + b"\n"
+
+    tep.parent.mkdir(parents=True, exist_ok=True)
+    with tep.open("a+b") as f:
+        if f.tell() > 0:
+            f.seek(-1, io.SEEK_END)
+            if f.read(1) != b"\n":
+                dong = b"\n" + dong
+        f.write(dong)
+
+
+def doc_du_bao(tep: Path) -> list[tuple[DuBao, date]]:
+    """Mọi dự báo và ngày công bố, theo thứ tự ghi. Dòng hỏng thì báo lỗi, không bỏ qua."""
+    ket_qua = []
+    dong_cua: dict[str, int] = {}
+    try:
+        with tep.open("rb") as f:
+            for so_dong, dong in enumerate(f, 1):
+                try:
+                    db, ngay_cong_bo = _doc_dong(dong)
+                    if db.id in dong_cua:
+                        raise LoiKhuonMau(f"id {db.id} đã có ở dòng {dong_cua[db.id]}")
+                except LoiKhuonMau as loi:
+                    raise LoiKhuonMau(f"{tep.name} dòng {so_dong}: {loi}") from loi
+                dong_cua[db.id] = so_dong
+                ket_qua.append((db, ngay_cong_bo))
+    except FileNotFoundError:
+        return []
+    return ket_qua
+
+
+def _doc_dong(dong: bytes) -> tuple[DuBao, date]:
+    try:
+        noi_dung = json.loads(dong.decode("utf-8"), object_pairs_hook=_moi_truong_mot_lan)
+    except ValueError as loi:
+        raise LoiKhuonMau("không phải JSON hợp lệ") from loi
+    if not isinstance(noi_dung, dict):
+        raise LoiKhuonMau("phải gồm các trường của một dự báo")
+    lech = noi_dung.keys() ^ _TRUONG
+    if lech:
+        raise LoiKhuonMau(f"thiếu hoặc thừa trường: {', '.join(sorted(lech))}")
+    ngay_cong_bo = ngay_dau(noi_dung.pop("ngay_cong_bo"), "ngay")
+    if ngay_cong_bo is None:
+        raise LoiKhuonMau("ngay_cong_bo phải là ngày có thật, dạng 2026-12-24")
+    db = DuBao(**noi_dung)
+    loi = _loi_du_bao(db, ngay_cong_bo)
+    if loi:
+        raise LoiKhuonMau("; ".join(loi))
+    return db, ngay_cong_bo
+
+
+def _moi_truong_mot_lan(cap: list[tuple[str, object]]) -> dict:
+    """json lặng lẽ lấy giá trị sau khi một trường viết hai lần; ở đây thì báo lỗi."""
+    noi_dung = {}
+    for truong, gia_tri in cap:
+        if truong in noi_dung:
+            raise LoiKhuonMau(f"trường {truong} viết hai lần")
+        noi_dung[truong] = gia_tri
+    return noi_dung
+
+
+def _loi_du_bao(db: DuBao, ngay_cong_bo: date) -> list[str]:
+    loi = [
+        f"{truong} phải là chữ và không để trống"
+        for truong in ("id", "chuoi", "cach_tinh_nen", "lan_cong_bo")
+        if not la_chu(getattr(db, truong))
+    ]
+    # Kho số không nhận kỳ sai dạng, nên dự báo như vậy sẽ không bao giờ được chấm.
+    if not any(ngay_dau(db.ky, tan_suat) for tan_suat in _TAN_SUAT):
+        loi.append("ky phải có dạng 2026-12-24, 2026-12, 2026-Q4 hoặc 2026")
+    if db.the is not None and not la_chu(db.the):
+        loi.append("the phải là chữ, hoặc null khi không gắn với thẻ nào")
+    if db.dieu_kien not in tuple(_SO_SANH):
+        loi.append(f"dieu_kien phải là một trong: {', '.join(_SO_SANH)}")
+    if not la_so(db.nguong):
+        loi.append("nguong phải là một con số hữu hạn")
+    if not la_so(db.xac_suat) or not 0.05 <= db.xac_suat <= 0.95:
+        loi.append("xac_suat phải là số từ 0.05 đến 0.95")
+    if not la_so(db.xac_suat_nen) or not 0 <= db.xac_suat_nen <= 1:
+        loi.append("xac_suat_nen phải là số từ 0 đến 1")
+    ngay_ghi = ngay_dau(db.ngay_ghi, "ngay")
+    if ngay_ghi is None:
+        loi.append("ngay_ghi phải là ngày có thật, dạng 2026-12-24")
+    elif ngay_ghi >= ngay_cong_bo:
+        loi.append(
+            f"phải ghi trước khi có kết quả: ngay_ghi {ngay_ghi} không trước"
+            f" ngày công bố {ngay_cong_bo}"
+        )
+    return loi
+
+
+# --- Chấm ---
+
+
+def cham(ds: list[DuBao], du_lieu: Path, ngay: str) -> list[dict]:
+    """Chấm theo số được nhận đầu tiên của kỳ, không theo số sửa sau. Chưa có số thì bỏ qua."""
+    ket_qua = []
+    for db in ds:
+        da_nhan = (
+            d.gia_tri
+            for d in doc(db.chuoi, du_lieu)
+            if d.ky == db.ky and d.trang_thai == "nhan"
+        )
+        so = next(da_nhan, None)
+        if so is None:
+            continue
+        dung = _SO_SANH[db.dieu_kien](so, db.nguong)
+        ket_qua.append(
+            {
+                "id": db.id,
+                "dung": dung,
+                "brier": (db.xac_suat - dung) ** 2,
+                "brier_nen": (db.xac_suat_nen - dung) ** 2,
+                "so_dung_de_cham": so,
+                "ngay_cham": ngay,
+            }
+        )
+    return ket_qua
+
+
+def dem_doc_lap(ds: list[DuBao]) -> int:
+    """Số nhóm rời nhau, khi cùng lần công bố hoặc cùng thẻ và cùng kỳ thì vào một nhóm."""
+    nhom: list[set[tuple]] = []
+    for db in ds:
+        moc = {("lan_cong_bo", db.lan_cong_bo)}
+        if db.the is not None:
+            moc.add(("the", db.the, db.ky))
+        dinh = [n for n in nhom if n & moc]
+        nhom = [n for n in nhom if not n & moc]
+        nhom.append(moc.union(*dinh))
+    return len(nhom)
