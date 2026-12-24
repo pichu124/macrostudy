@@ -1,5 +1,6 @@
 """Kiểm thử phần đọc trang chính sách. Trang giả, cùng khuôn với trang thật."""
 
+import time
 from datetime import date
 from pathlib import Path
 
@@ -113,6 +114,18 @@ def test_mau_ngay_trong_app_yaml_doc_dung_khuon_trang(ten, trang_gia, cac_ngay):
     can_toi, hom_nay = date(2026, 12, 13), date(2026, 12, 27)
     assert ly_do_chua_du(du, trang, can_toi, hom_nay) == ""
     assert "chỉ lùi tới ngày 2026-12-14" in ly_do_chua_du(chua_du, trang, can_toi, hom_nay)
+
+
+@pytest.mark.parametrize(
+    "than, chu",
+    [("<rss><item>một</item></rss>", None), ("<html><p>một</p></html>", "một\n")],
+    ids=["rss", "html"],
+)
+def test_nhieu_chu_thich_o_dau_trang_khong_lam_treo_buoc_tai(than, chu):
+    noi_dung = "<?xml version='1.0'?>\n" + "<!-- máy chủ -->\n" * 200 + than
+    bat_dau = time.monotonic()
+    assert de_doc(noi_dung, URL) == (chu or noi_dung)
+    assert time.monotonic() - bat_dau < 1
 
 
 def test_lui_toi_lan_da_mo_khong_phu_thuoc_cau_chu_trong_nhat_ky():

@@ -16,6 +16,7 @@ from mau_tra_ve import (
 from test_lenh import (
     BAI_CPI,
     CHU_NHAT,
+    DOC_TIN_ROI_SU_KIEN,
     GIA_BZ,
     LAY_BRENT,
     NSO,
@@ -428,13 +429,13 @@ def test_can_nhap_noi_phai_lam_gi_khi_cong_cu_hong(kho):
     kho.lenh("tai")
     cuoi = kho.lenh("can-nhap").chu.splitlines()[-1]
     assert "không gọi được" in cuoi and "không trả số" in cuoi and "để thiếu" in cuoi
-    assert "không thử lại quá một lần" in cuoi and "chạy tiếp su-kien" in cuoi
+    assert "không thử lại quá một lần" in cuoi and cuoi.endswith(f"thì {DOC_TIN_ROI_SU_KIEN}.")
 
 
 def test_tep_nhap_rong_thi_chi_sang_su_kien(kho):
     kho.lenh("tai")
     kq = kho.nhap([])
-    assert kq.ma_thoat == 1 and "nhap.json" in kq.chu and "chạy tiếp su-kien" in kq.chu
+    assert kq.ma_thoat == 1 and "nhap.json" in kq.chu and DOC_TIN_ROI_SU_KIEN in kq.chu
     assert "su-kien" not in kho.du_bao().chu
 
 
@@ -837,6 +838,13 @@ def test_ly_do_tu_choi_khong_luu_chu_co_the_chep_tu_cong_cu(kho):
     assert not [t for t in kho.cac_tep() if t.is_file() and dau in t.read_text("utf-8")]
 
 
+def test_thieu_lan_chay_thi_danh_sach_buoc_co_ca_viec_doc_trang_chinh_sach(kho):
+    kq = kho.lenh("kiem-lan-chay")
+    assert kq.ma_thoat == 1 and kq.chu.count("su-kien") == 1
+    vi_tri = [kq.chu.index(b) for b in ("tai", "nhap", DOC_TIN_ROI_SU_KIEN, "cham", "ket-luan")]
+    assert vi_tri == sorted(vi_tri)
+
+
 # --- Đầu ra đã đóng từ đầu ---
 
 
@@ -924,8 +932,19 @@ def test_trang_khong_mo_duoc_thi_lan_sau_lui_toi_lan_da_mo(kho):
     assert tuan_quet(kho, "2026-12-27", "30 Nov 2026") == chi_lui_toi("2026-11-30", "2026-11-29")
 
 
-def test_trang_chua_bao_gio_mo_duoc_thi_lui_toi_lan_dau_bao_thieu(kho):
+def test_trang_chua_bao_gio_mo_duoc_thi_lui_hai_tuan_truoc_lan_dau_phai_mo(kho):
     for ngay in ("2026-12-06", "2026-12-13", "2026-12-20"):
+        assert "503" in tuan_quet(kho, ngay)
+    assert tuan_quet(kho, "2026-12-27", "23 Nov 2026") == chi_lui_toi("2026-11-23", "2026-11-22")
+    assert tuan_quet(kho, "2026-12-27", "22 Nov 2026") == ""
+
+
+def test_trang_them_giua_chung_ma_chua_mo_duoc_thi_tinh_tu_lan_dau_phai_mo(kho):
+    trang = kho.app["trang_quet"]["fed_fomc"]
+    kho.ghi_app(trang_quet={"trang_cu": trang})
+    kho.da_chay("2026-12-06")
+    kho.ghi_app(trang_quet={"trang_cu": trang, "fed_fomc": trang})
+    for ngay in ("2026-12-13", "2026-12-20"):
         assert "503" in tuan_quet(kho, ngay)
     assert tuan_quet(kho, "2026-12-27", "30 Nov 2026") == chi_lui_toi("2026-11-30", "2026-11-29")
 
@@ -935,6 +954,7 @@ def test_trang_moi_them_thi_lui_toi_lan_chay_truoc(kho):
     kho.da_chay("2026-12-06")
     kho.ghi_app(trang_quet={"fed_fomc": kho.app["trang_quet"]["trang_cu"]})
     assert tuan_quet(kho, "2026-12-27", "30 Nov 2026") == chi_lui_toi("2026-11-30", "2026-11-29")
+    assert tuan_quet(kho, "2026-12-27", "29 Nov 2026") == ""
 
 
 @pytest.mark.parametrize(

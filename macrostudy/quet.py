@@ -8,9 +8,11 @@ from urllib.parse import urljoin
 from macrostudy.phien import LanChay
 
 _BAY_NGAY = timedelta(days=7)
+_HAI_TUAN = timedelta(days=14)
 _BO = ("script", "style")
+# `(?>…)*+` không thử lại các chú thích đã qua; thử lại thì số cách tăng gấp đôi sau mỗi chú thích.
 _LA_HTML = re.compile(
-    r"\ufeff?\s*(?:(?:<\?xml[^>]*>|<!--.*?-->)\s*)*<(?:!doctype )?html[\s>]", re.I | re.S
+    r"\ufeff?\s*(?>(?:<\?xml[^>]*>|<!--.*?-->)\s*)*+<(?:!doctype )?html[\s>]", re.I | re.S
 )
 _TRONG_DONG = set("a abbr b em font i img label mark small span strong sub sup time u wbr".split())
 
@@ -28,9 +30,13 @@ def can_lui_toi(ma: str, cac_lan: list[LanChay], hom_nay: date) -> date:
     da_mo = [lc.ngay for lc in cac_lan if ma in lc.trang_da_mo]
     if da_mo:
         return date.fromisoformat(da_mo[-1]) - _BAY_NGAY
-    # Chưa lần nào mở được: tính từ lần đầu tiên trang này bị báo thiếu.
-    tu_lan = [lc.ngay for lc in cac_lan if ma in lc.thieu or lc is cac_lan[-1]]
-    return min([hom_nay - _BAY_NGAY, *map(date.fromisoformat, tu_lan)]) - _BAY_NGAY
+    # Chưa lần nào mở được: chưa ai xem gì từ hai tuần trước lần đầu tiên phải mở trang này.
+    phai_mo = [lc.ngay for lc in cac_lan if ma in lc.bat_buoc]
+    if phai_mo:
+        return date.fromisoformat(phai_mo[0]) - _HAI_TUAN
+    if cac_lan:  # trang mới thêm vào app.yaml
+        return date.fromisoformat(cac_lan[-1].ngay) - _BAY_NGAY
+    return hom_nay - _HAI_TUAN
 
 
 def ngay_cu_nhat(noi_dung: str, trang: dict[str, str], hom_nay: date) -> date | None:

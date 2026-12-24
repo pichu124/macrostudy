@@ -76,6 +76,7 @@ from macrostudy.sukien import (
     xet_su_kien,
 )
 from macrostudy.thuthap import (
+    DOC_TIN_ROI_SU_KIEN,
     MoiTruong,
     chay_can_nhap,
     chay_nhap,
@@ -675,7 +676,8 @@ def _kiem_lan_chay(mt: MoiTruong) -> int:
         return 0
     mt.in_ra(
         f"THIẾU: Chủ nhật {chu_nhat} không có lần chạy hoàn tất."
-        " Hãy chạy lại đủ các bước: tai, can-nhap, nhap, su-kien, cham, ket-luan."
+        f" Hãy làm lại đủ các bước: chạy tai, can-nhap, nhap; {DOC_TIN_ROI_SU_KIEN};"
+        " cuối cùng chạy cham, ket-luan."
     )
     return 1
 

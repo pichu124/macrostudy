@@ -47,6 +47,11 @@ _DA_DONG_Y = "chủ app đã đồng ý số này"
 # Kết quả của một mục trong lệnh nhap, viết đúng như phần đứng sau "Mục 1".
 _NHAN, _KHONG_GHI, _TU_CHOI = ", ", ": KHÔNG GHI. ", ": TỪ CHỐI. "
 _TRUONG_NHAP = ("chuoi", "ky", "gia_tri", "nguon", "tra_ve")
+# Việc của phiên sau khi lấy xong số; bỏ qua thì tuần nào cũng thành không có gì mới.
+DOC_TIN_ROI_SU_KIEN = (
+    "đọc các tệp trong tam/quet/ và tìm tin chính trị, ghi sự kiện và bằng chứng mới,"
+    " rồi chạy su-kien"
+)
 
 type _DongY = frozenset[tuple[str, str, float]]  # như `CauHinh.so_da_dong_y`
 
@@ -612,10 +617,12 @@ def chay_can_nhap(mt: MoiTruong, ch: CauHinh) -> int:
             f" tam/nhap.json là một danh sách các mục có {', '.join(_TRUONG_NHAP)}; tra_ve là"
             " nguyên văn công cụ trả về, để dạng chữ. Rồi chạy nhap tam/nhap.json. Công cụ không"
             " gọi được hoặc không trả số thì bỏ mục đó, để thiếu, không thử lại quá một lần. Không"
-            " có mục nào để nhập thì chạy tiếp su-kien."
+            f" có mục nào để nhập thì {DOC_TIN_ROI_SU_KIEN}."
         )
     else:
-        mt.in_ra("Không còn chuỗi nào lấy thêm được qua kết nối. Việc tiếp theo: chạy su-kien.")
+        mt.in_ra(
+            f"Không còn chuỗi nào lấy thêm được qua kết nối. Việc tiếp theo: {DOC_TIN_ROI_SU_KIEN}."
+        )
     return 0
 
 
@@ -666,7 +673,8 @@ def chay_nhap(mt: MoiTruong, ch: CauHinh, tep: Path) -> int:
     kiem_cho_luu(mt, tep)
     cac_muc = doc_danh_sach(
         tep,
-        khi_rong="không có mục nào để nhập. Chuỗi chưa lấy được thì để thiếu, chạy tiếp su-kien",
+        khi_rong="không có mục nào để nhập. Chuỗi chưa lấy được thì để thiếu."
+        f" Việc tiếp theo: {DOC_TIN_ROI_SU_KIEN}",
     )
     cac_mo_ta = mt.doc_mo_ta()
     dc = doc_dang_chay(mt.dang_chay, mt.hom_nay)

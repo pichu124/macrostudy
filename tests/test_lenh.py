@@ -46,6 +46,10 @@ CHU_NHAT = "2026-12-27"
 NSO = "https://www.nso.gov.vn/"
 BAI_CPI = f"{NSO}cpi-thang-11/"
 TIN_FED = "https://vidu.gov/tin.xml"
+DOC_TIN_ROI_SU_KIEN = (
+    "đọc các tệp trong tam/quet/ và tìm tin chính trị, ghi sự kiện và bằng chứng mới,"
+    " rồi chạy su-kien"
+)
 # Tin cũ nhất đủ xa để lần chạy nào trong kiểm thử cũng coi là lùi đủ.
 TIN_CU = "<item><pubDate>Wed, 01 Jan 2020 14:00:00 GMT</pubDate></item>"
 FED_TRAI_PHIEU, FED_USD = fed.URL["us_10y"], fed.URL["usd_index"]
@@ -1413,7 +1417,7 @@ def test_can_nhap_khong_goi_lai_nguon_vua_tra_ky_cu(kho):
     [ty_gia] = kq.dong("usd_vnd")
     for nguon, ky in (("finhay", "2026-12-10"), ("ssi", "2026-12-11")):
         assert f"hôm nay đã hỏi {nguon}, mới có kỳ {ky}" in ty_gia
-    assert kq.chu.splitlines()[-1].endswith("Việc tiếp theo: chạy su-kien.")
+    assert kq.chu.splitlines()[-1].endswith(f"Việc tiếp theo: {DOC_TIN_ROI_SU_KIEN}.")
     kho.lenh("tai")
     kq = kho.lenh("can-nhap")
     assert len(kq.dong("usd_vnd")) == 2 and "đã hỏi" not in kq.chu
@@ -1439,7 +1443,7 @@ def test_so_bi_tu_choi_thi_lay_lai_mot_lan_roi_thoi(kho):
     kq = kho.lenh("can-nhap")
     [dong] = kq.dong("brent")
     assert "hôm nay đã hỏi finhay, số bị từ chối hai lần, để thiếu" in dong
-    assert kq.chu.splitlines()[-1].endswith("Việc tiếp theo: chạy su-kien.")
+    assert kq.chu.splitlines()[-1].endswith(f"Việc tiếp theo: {DOC_TIN_ROI_SU_KIEN}.")
     # Mục khác bị từ chối lần đầu thì vẫn được nhắc lấy lại.
     kq = kho.nhap([sai, dung | {"gia_tri": 1.0}])
     assert "lấy lại đúng số" in kq.chu.splitlines()[-1]
@@ -1481,7 +1485,7 @@ def lam_theo_loi_in(kho, cong_cu):
     assert "chạy can-nhap" in kho.lenh("tai").chu.splitlines()[-1]
     while True:
         kq = kho.lenh("can-nhap")
-        if kq.chu.splitlines()[-1].endswith("Việc tiếp theo: chạy su-kien."):
+        if kq.chu.splitlines()[-1].endswith(f"Việc tiếp theo: {DOC_TIN_ROI_SU_KIEN}."):
             return so_lan, kho.chay("su-kien", "ket-luan")
         goi_va_nhap(re.findall(r"^(\w+): lấy từ (\w+)", kq.chu, re.MULTILINE))
 
