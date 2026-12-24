@@ -54,6 +54,8 @@ from macrostudy.phien import (
 )
 from macrostudy.riengtu import LoiCongKhai, bat_buoc_rieng_tu
 from macrostudy.sukien import (
+    TRUOC_BAN_HANH,
+    TU_BAN_HANH,
     BangChung,
     SuKien,
     con_da_doi_chieu,
@@ -62,7 +64,10 @@ from macrostudy.sukien import (
     giai_doan_cho_phep,
     ha_vi_bang_chung,
     la_buoc_tien,
+    moc_da_toi,
+    nghi_ngay_hieu_luc,
     sap_den_han,
+    thieu_bang_chung_moi,
     xac_nhan_trich,
 )
 from macrostudy.thuthap import (
@@ -235,33 +240,56 @@ def _su_kien(mt: MoiTruong, ch: CauHinh) -> int:
         khong_dung = [m for m in sk.bang_chung if m not in cac_bc]
         if khong_dung:
             thieu[ma].append(f"bằng chứng thiếu hoặc hỏng: {', '.join(khong_dung)}")
+            duoc_phep.append(replace(sk, giai_doan=truoc_giai_doan.get(ma, "tin_don")))
             continue
         cua_sk = [cac_bc[m] for m in dict.fromkeys(sk.bang_chung)]
         giai_doan, nhan = giai_doan_cho_phep(sk, cua_sk, mt.hom_nay)
-        duoc_phep.append(replace(sk, giai_doan=giai_doan))
         lan_truoc = truoc_giai_doan.get(ma, giai_doan)
+        ten_truoc = _TEN_GIAI_DOAN.get(lan_truoc, lan_truoc)
+        # Hai trường hợp dưới không ghi giai đoạn hôm nay: nhật ký giữ giai đoạn cũ, và đây
+        # không phải thay đổi.
         if (
             lan_truoc != giai_doan
             and ha_vi_bang_chung(sk, giai_doan)
             and not la_buoc_tien(lan_truoc, giai_doan)
         ):
-            # Không ghi giai đoạn hôm nay: nhật ký giữ giai đoạn cũ, và đây không phải thay đổi.
             thieu[ma].append(
-                "bằng chứng nay không còn đủ cho giai đoạn"
-                f" {_TEN_GIAI_DOAN.get(lan_truoc, lan_truoc)} của lần trước: {nhan}"
+                f"bằng chứng nay không còn đủ cho giai đoạn {ten_truoc} của lần trước: {nhan}"
             )
+            duoc_phep.append(replace(sk, giai_doan=giai_doan))
             continue
+        if lan_truoc != giai_doan and thieu_bang_chung_moi(sk, giai_doan, cua_sk, truoc.ngay):
+            thieu[ma].append(
+                f"đổi từ {ten_truoc} sang {_TEN_GIAI_DOAN[giai_doan]} mà chưa có bằng chứng nào"
+                f" lấy sau lần chạy {truoc.ngay}"
+            )
+            duoc_phep.append(replace(sk, giai_doan=lan_truoc))
+            continue
+        duoc_phep.append(replace(sk, giai_doan=giai_doan))
         dc.giai_doan[ma] = giai_doan
         if giai_doan != sk.giai_doan or nhan:
             mt.in_ra(_loi_giai_doan(sk, giai_doan, nhan))
+        nhac = nghi_ngay_hieu_luc(sk, giai_doan, cua_sk)
+        moc = moc_da_toi(sk, mt.hom_nay)
+        if moc and sk.giai_doan == giai_doan == "da_ban_hanh":
+            thieu[ma].append(
+                f"{moc} mà giai_doan vẫn khai là đã ban hành;"
+                " hãy sửa giai_doan, hoặc sửa ngày nếu ngày đã đổi"
+            )
+        elif moc and sk.giai_doan in TRUOC_BAN_HANH:
+            nhac.append(f"{moc} mà giai_doan vẫn khai là {_TEN_GIAI_DOAN[sk.giai_doan]}")
+        if nhac:
+            mt.in_ra(f"Nhắc, {ma}: {'; '.join(nhac)}. Hãy kiểm lại ngày và giai đoạn.")
     for ma, cac_ly_do in thieu.items():
         ly_do = "; ".join(cac_ly_do)
         bao_thieu(dc, f"su_kien:{ma}", ly_do)
         mt.in_ra(f"Cảnh báo, sự kiện {ma} tính là THIẾU: {ly_do}. Hãy sửa rồi chạy lại su-kien.")
 
     for ngay, sk, viec in sap_den_han(duoc_phep, mt.hom_nay, ch.so_ngay_sap_den_han):
+        ten = _TEN_GIAI_DOAN.get(sk.giai_doan, sk.giai_doan)
+        du_kien = "" if sk.giai_doan in TU_BAN_HANH else "dự kiến "
         sau_do = f" Sau đó: {sk.sau_khi_het_han}." if viec == "hết hạn" else ""
-        mt.in_ra(f"Mốc sắp tới, {ngay}: {sk.id} ({sk.ten}) {viec}.{sau_do}")
+        mt.in_ra(f"Mốc sắp tới, {ngay}: {sk.id} ({sk.ten}, {ten}) {du_kien}{viec}.{sau_do}")
     dc.buoc.append("su-kien")
     ghi_dang_chay(dc, mt.dang_chay)
     mt.in_ra(f"Xong bước su-kien: {len(duoc_phep)} sự kiện đọc được, {len(thieu)} tính là thiếu.")

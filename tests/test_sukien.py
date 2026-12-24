@@ -77,6 +77,9 @@ def bc(loai, **sua):
     return BangChung(loai=loai, **mac_dinh | sua)
 
 
+TRANG_KHAC = "https://bao-khac.vn/bai-1"
+
+
 def test_bao_noi_da_ky_van_chi_la_de_xuat():
     sk = chinh_sach(giai_doan="co_hieu_luc")
     assert giai_doan_cho_phep(sk, [bc("bao")], HN)[0] == "de_xuat"
@@ -215,6 +218,53 @@ def test_trich_co_tron_con_so_o_dau_hoac_cuoi_thi_khop(trich, van_ban):
     assert xac_nhan_trich(bc("bao", doan_trich=trich), van_ban).trang_thai == "da_mo_nguon"
 
 
+DAU_TRANG_MY = "[Federal Register Volume 91, Number 230]\n[Notices]\n[FR Doc. 2026-24545]\n"
+TOM_TAT_MY = "\nSUMMARY: The Trade Representative proposes additional duties.\n"
+
+
+@pytest.mark.parametrize(
+    "van_ban, du_thao",
+    [
+        (
+            f"{DAU_TRANG_MY}\nACTION: Notice of determination, request for\n comments, and"
+            f" notice of public hearing.\n{TOM_TAT_MY}",
+            "request for comments",
+        ),
+        (f"{DAU_TRANG_MY}\nACTION: Notice of proposed action.\n{TOM_TAT_MY}", "proposed"),
+        (f"{DAU_TRANG_MY}\n**ACTION:** Proposed rule.\n{TOM_TAT_MY}", "proposed"),
+        (f"Proposed Rules\n{DAU_TRANG_MY}\n**ACTION:** Final rule.\n{TOM_TAT_MY}", ""),
+        # Có dòng ACTION thì chỉ xét dòng đó, không xét phần tóm tắt hay đầu trang.
+        (f"Proposed Rules\n{DAU_TRANG_MY}\nACTION: Final rule.\n{TOM_TAT_MY}", ""),
+        (f"{DAU_TRANG_MY}\nACTION: Interim final rule; request for comments.\n", ""),
+        (f"{DAU_TRANG_MY}\nACTION: Notice.{' x' * 260} proposed\n", ""),
+        # Không có dòng ACTION thì xét phần đầu.
+        (f"{DAU_TRANG_MY} USTR proposes to take action.", "proposes"),
+        (f"A Proposal for 2027. {DAU_TRANG_MY} CALL TO ACTION: x.", "proposal"),
+        (f"{DAU_TRANG_MY} Notice; Request for Comment.", "request for comment"),
+        (f"{DAU_TRANG_MY} Final Rule; Request for Comments.", ""),
+        (f"{DAU_TRANG_MY}{'x ' * 1000}proposed", ""),
+        (f"{DAU_TRANG_MY}{' ' * 3000}proposed", "proposed"),
+        (f"{DAU_TRANG_MY} Dự thảo Văn bản chỉ đạo", ""),
+    ],
+    ids=[
+        "xin_y_kien", "de_xuat", "chu_dam", "chinh_thuc_chu_dam", "quy_dinh_chinh_thuc",
+        "quy_dinh_tam", "qua_500_ky_tu", "dau_trang", "dong_khac_co_chu_action",
+        "xin_y_kien_dau_trang", "chinh_thuc_dau_trang", "qua_2000_ky_tu", "nhieu_khoang_trang",
+        "tieng_viet",
+    ],
+)  # fmt: skip
+def test_ghi_lai_chu_cho_thay_van_ban_moi_la_de_xuat(van_ban, du_thao):
+    b = bc("toan_van_co_quan", doan_trich="[FR Doc. 2026-24545]")
+    moi = xac_nhan_trich(b, van_ban)
+    assert (moi.trang_thai, moi.du_thao) == ("da_mo_nguon", du_thao)
+
+
+def test_doi_chieu_lai_thi_chu_de_xuat_cung_duoc_xet_lai():
+    cu = bc("bao", doan_trich="duties of 20%", du_thao="proposed")
+    assert xac_nhan_trich(cu, "Final duties of 20% apply.").du_thao == ""
+    assert xac_nhan_trich(cu, "Proposed duties of 10%.").du_thao == ""  # không khớp đoạn trích
+
+
 # --- Giai đoạn chính sách ---
 
 TOM_TAT = bc("toan_van_co_quan", trang_thai="chi_thay_tom_tat")
@@ -293,6 +343,32 @@ def test_ban_goc_khong_neu_so_hieu_thi_chua_ban_hanh(loai, khai, goc):
     assert giai_doan_cho_phep(sk, [goc, chua_mo], HN) == CHUA_NEU_SO_HIEU
 
 
+DE_XUAT = 'văn bản có chữ "request for comments", mới là đề xuất'
+
+
+@pytest.mark.parametrize("khai", ["da_ban_hanh", "co_hieu_luc", "het_han"])
+@pytest.mark.parametrize("goc", [TOAN_VAN, TEP], ids=["toan_van", "tep"])
+def test_van_ban_moi_la_de_xuat_thi_chua_ban_hanh_du_co_so_rieng(khai, goc):
+    sk = chinh_sach(giai_doan=khai)
+    de_xuat = replace(goc, du_thao="request for comments")
+    assert giai_doan_cho_phep(sk, [de_xuat], HN) == ("thong_nhat_nguyen_tac", DE_XUAT)
+    assert giai_doan_cho_phep(sk, [de_xuat, LUAT_1], HN) == ("thong_nhat_nguyen_tac", DE_XUAT)
+    # Có thêm bản đã ban hành thì bản đề xuất không cản.
+    assert giai_doan_cho_phep(sk, [de_xuat, goc], HN)[0] != "thong_nhat_nguyen_tac"
+
+
+def test_trang_luat_dang_ban_de_xuat_thi_khong_du_hai_trang():
+    sk = chinh_sach(giai_doan="co_hieu_luc")
+    hai = [LUAT_1, replace(LUAT_2, du_thao="request for comments")]
+    assert giai_doan_cho_phep(sk, hai, HN) == ("de_xuat", DE_XUAT)
+
+
+def test_bai_bao_co_chu_de_xuat_thi_cai_thieu_van_la_toan_van():
+    sk = chinh_sach(giai_doan="co_hieu_luc")
+    bao = replace(BAO, du_thao="proposed")
+    assert giai_doan_cho_phep(sk, [bao], HN) == ("de_xuat", "chưa có toàn văn")
+
+
 @pytest.mark.parametrize("that", [TOAN_VAN, TEP], ids=["toan_van", "tep"])
 def test_co_them_du_thao_khong_lam_mat_ban_that(that):
     sk = chinh_sach(giai_doan="co_hieu_luc")
@@ -314,7 +390,8 @@ def test_hai_trang_luat_thieu_so_hieu_trong_doan_trich_thi_noi_ro():
     ca_hai = [replace(LUAT_1, doan_trich="thuế suất 8%"), khong_so]
     assert giai_doan_cho_phep(sk, ca_hai, HN) == ("de_xuat", nhan)
     # Chưa đủ hai trang đã mở thì cái thiếu là toàn văn, không phải đoạn trích.
-    for them in ([], [replace(khong_so, trang_thai="chi_thay_tom_tat")], [LUAT_1]):
+    bao = replace(BAO, nguon_goc="Báo khác", url=TRANG_KHAC)
+    for them in ([], [replace(khong_so, trang_thai="chi_thay_tom_tat")], [LUAT_1], [bao]):
         ket_qua = giai_doan_cho_phep(sk, [LUAT_1, *them], HN)
         assert ket_qua == ("de_xuat", "chưa có toàn văn")
 
@@ -367,6 +444,13 @@ def test_so_hieu_dai_hon_viet_bang_ky_tu_la_van_la_van_ban_khac(trich):
         "123/TTr\u2013BTC",
         "05-TTr/BCS",
         "Tờ trình 123",
+        "Dự án Luật 2026",
+        "/2026/NĐ-CP",
+        "…/2026/NĐ-CP",
+        ".../2026/NĐ-CP",
+        "xx/2026/NĐ-CP",
+        "___/2026/NĐ-CP",
+        "Số: /2026/NĐ-CP",
     ],
 )
 def test_so_hieu_cua_ban_chua_ban_hanh_khong_tinh(so_hieu):
@@ -375,6 +459,16 @@ def test_so_hieu_cua_ban_chua_ban_hanh_khong_tinh(so_hieu):
     assert giai_doan_cho_phep(sk, [goc], HN) == ("thong_nhat_nguyen_tac", "chưa có số hiệu")
     with pytest.raises(LoiKhuonMau, match="so_hieu.*để trống"):
         kiem_khuon(sk)
+
+
+@pytest.mark.parametrize(
+    "so_hieu", ["80/2026/NĐ-CP", "182/2026/TT-BTC", "43/2026/QH16", "FR Doc. 2025-06063"]
+)
+def test_so_hieu_that_thi_duoc_tinh(so_hieu):
+    sk = chinh_sach(giai_doan="co_hieu_luc", so_hieu=so_hieu)
+    kiem_khuon(sk)
+    goc = replace(TOAN_VAN, doan_trich=f"Văn bản {so_hieu} quy định thuế suất 8%")
+    assert giai_doan_cho_phep(sk, [goc], HN) == ("co_hieu_luc", "")
 
 
 @pytest.mark.parametrize("so_hieu", ["", "  "])
@@ -418,12 +512,12 @@ def test_chu_giu_cho_va_con_so_tran_khong_phai_so_hieu(so_hieu):
 def test_mot_nguon_viet_ten_nhieu_kieu_van_la_mot(ten):
     hai = [LUAT_1, replace(LUAT_2, nguon_goc=ten)]
     assert giai_doan_cho_phep(chinh_sach(), hai, HN)[0] == "de_xuat"
-    hai = [bc("bao", nguon_goc="luatvietnam"), bc("bao", nguon_goc=ten)]
+    hai = [bc("bao", nguon_goc="luatvietnam"), bc("bao", nguon_goc=ten, url=TRANG_KHAC)]
     assert giai_doan_cho_phep(chinh_tri("xay_ra"), hai, HN)[0] == "am_i"
 
 
 def test_ten_bao_co_chu_d_gach_ngang_khop_voi_ten_mien():
-    hai = [bc("bao", nguon_goc="Báo Đầu tư"), bc("bao", nguon_goc="baodautu.vn")]
+    hai = [bc("bao", nguon_goc="Báo Đầu tư"), bc("bao", nguon_goc="baodautu.vn", url=TRANG_KHAC)]
     assert giai_doan_cho_phep(chinh_tri("xay_ra"), hai, HN)[0] == "am_i"
 
 
@@ -530,8 +624,12 @@ def test_khong_nang_cao_hon_giai_doan_da_khai():
         ([TOM_TAT], ("phat_tin_hieu", "chưa đủ bằng chứng")),
         ([BAO, TOM_TAT], (None, CHUA_DOI_CHIEU)),
         ([LUAT_1], (None, CHUA_DOI_CHIEU)),
-        ([BAO, TOAN_VAN], (None, "")),
-        ([TEP], (None, "")),
+        ([BAO, TOAN_VAN], (None, CHUA_DOI_CHIEU)),
+        ([TEP], (None, CHUA_DOI_CHIEU)),
+        ([BAO, replace(TOAN_VAN, doan_trich="Bãi bỏ Nghị định 80/2026/NĐ-CP")], (None, "")),
+        ([replace(TEP, doan_trich="Nghị định này THAY THẾ Nghị định 80")], (None, "")),
+        ([replace(BAO, doan_trich="Bãi bỏ Nghị định 80")], (None, CHUA_DOI_CHIEU)),
+        ([replace(LUAT_1, doan_trich="Bãi bỏ Nghị định 80")], (None, CHUA_DOI_CHIEU)),
     ],
 )
 def test_trang_thai_ngoai_chuoi(khai, bang_chung, mong_doi):
@@ -540,10 +638,38 @@ def test_trang_thai_ngoai_chuoi(khai, bang_chung, mong_doi):
     assert giai_doan_cho_phep(sk, bang_chung, HN) == (giai_doan or khai, nhan)
 
 
+@pytest.mark.parametrize(
+    "trich, co_noi",
+    [
+        ("Tạm ngưng áp dụng thuế suất 8%", True),
+        ("Nghị định 80 hết hiệu lực từ hôm nay", True),
+        ("Chính phủ rút tờ trình", True),
+        (unicodedata.normalize("NFD", "được thay thế bằng Nghị định 90"), True),
+        ("This action suspends the duties", True),
+        ("Termination of the order", True),
+        ("The notice is hereby rescinded", True),
+        ("Revoking Executive Order 14257", True),
+        ("Notice of withdrawal", True),
+        ("This order supersedes the prior one", True),
+        ("Nghị định 80/2026/NĐ-CP quy định thuế suất 8%", False),
+        ("ban hành theo trình tự, thủ tục rút gọn", False),
+    ],
+)
+@pytest.mark.parametrize("khai", ["tam_ngung", "bi_thay_the"])
+def test_ban_goc_phai_noi_toi_viec_ngung_hay_thay_the(khai, trich, co_noi):
+    goc = replace(TOAN_VAN, doan_trich=trich)
+    nhan = "" if co_noi else CHUA_DOI_CHIEU
+    sk = chinh_sach(giai_doan=khai)
+    assert giai_doan_cho_phep(sk, [goc], HN) == (khai, nhan)
+    # Mới là đề xuất bãi bỏ thì chưa phải bản gốc của việc bãi bỏ.
+    de_xuat = replace(goc, du_thao="proposed")
+    assert giai_doan_cho_phep(sk, [de_xuat], HN) == (khai, CHUA_DOI_CHIEU)
+
+
 # --- Giai đoạn chính trị ---
 
 REUTERS = bc("bao", nguon_goc="Reuters")
-AP = bc("bao", nguon_goc="AP")
+AP = bc("bao", nguon_goc="AP", url=TRANG_KHAC)
 
 
 @pytest.mark.parametrize("khai", GIAI_DOAN_CHINH_TRI)
@@ -552,9 +678,10 @@ AP = bc("bao", nguon_goc="AP")
     [
         ([], False),
         ([REUTERS], False),
-        ([REUTERS, replace(REUTERS, nguon_goc=" REUTERS ")], False),
+        ([REUTERS, replace(AP, nguon_goc=" REUTERS ")], False),
         ([REUTERS, replace(AP, trang_thai="chi_thay_tom_tat")], False),
-        ([REUTERS, replace(REUTERS, nguon_goc=" ")], False),
+        ([REUTERS, replace(AP, nguon_goc=" ")], False),
+        ([REUTERS, replace(AP, url="https://www.vidu.vn/bai-2")], False),
         ([REUTERS, AP], True),
         ([REUTERS, REUTERS, AP], True),
     ],
@@ -565,6 +692,21 @@ def test_chinh_tri(khai, bang_chung, du):
     else:
         mong_doi = ("am_i", "cần hai nguồn độc lập")
     assert giai_doan_cho_phep(chinh_tri(khai), bang_chung, HN) == mong_doi
+
+
+@pytest.mark.parametrize(
+    "mot, hai",
+    [
+        (("BBC", "https://www.bbc.com/a"), ("BBC News", "https://www.bbc.com/b")),
+        (("BBC", "https://www.bbc.com/a"), ("BBC World", "https://m.bbc.co.uk/b")),
+        (("Báo Tuổi Trẻ", "https://tuoitre.vn/a"), ("Tuổi Trẻ", "https://tuoitre.vn/b")),
+        (("Reuters", "https://www.reuters.com/a"), ("AP", "https://www.reuters.com/a")),
+    ],
+)
+def test_hai_ten_cung_mot_trang_la_mot_nguon_chinh_tri(mot, hai):
+    bang_chung = [bc("bao", nguon_goc=ten, url=url) for ten, url in (mot, hai)]
+    ket_qua = giai_doan_cho_phep(chinh_tri("xay_ra"), bang_chung, HN)
+    assert ket_qua == ("am_i", "cần hai nguồn độc lập")
 
 
 @pytest.mark.parametrize(
@@ -587,7 +729,7 @@ def test_chinh_tri(khai, bang_chung, du):
     ],
 )
 def test_hai_nguon_khac_nhau_khong_bi_gop_lam_mot(mot, hai):
-    bang_chung = [bc("bao", nguon_goc=mot), bc("bao", nguon_goc=hai)]
+    bang_chung = [bc("bao", nguon_goc=mot), bc("bao", nguon_goc=hai, url=TRANG_KHAC)]
     assert giai_doan_cho_phep(chinh_tri("xay_ra"), bang_chung, HN) == ("xay_ra", "")
     if "." in mot:
         dia_chi = [f"https://{n.removeprefix('https://')}" for n in (mot, hai)]
@@ -611,7 +753,7 @@ def test_hai_nguon_khac_nhau_khong_bi_gop_lam_mot(mot, hai):
     ],
 )
 def test_mot_trang_co_duoi_hai_phan_van_la_mot(mot, hai):
-    bang_chung = [bc("bao", nguon_goc=mot), bc("bao", nguon_goc=hai)]
+    bang_chung = [bc("bao", nguon_goc=mot), bc("bao", nguon_goc=hai, url=TRANG_KHAC)]
     assert giai_doan_cho_phep(chinh_tri("xay_ra"), bang_chung, HN)[0] == "am_i"
 
 
@@ -711,7 +853,10 @@ def test_neu_moi_loi_cung_luc():
 @pytest.mark.parametrize(
     "b",
     [
-        *(bc(loai) for loai in ("toan_van_co_quan", "trang_luat", "bao")),
+        *(bc(loai) for loai in ("toan_van_co_quan", "bao")),
+        bc("trang_luat", url="https://luatvietnam.vn/bai-1"),
+        bc("trang_luat", url="https://english.luatvietnam.vn/bai-1"),
+        bc("trang_luat", url="HTTPS://ThuVienPhapLuat.vn:443/van-ban/a.aspx"),
         TEP,
         bc("bao", url="http://vidu.vn/bai-1"),
         bc("bao", trang_thai="chi_thay_tom_tat", doan_trich=""),
@@ -749,6 +894,7 @@ def test_bang_chung_dung_khuon(b):
         ("ma_van_ban", "a" * 64 + "\n"),
         ("ma_doan_trich", 8),
         ("ma_doan_trich", "a" * 63),
+        ("du_thao", True),
         ("url", ""),
         ("url", None),
         ("url", 8),
@@ -832,8 +978,25 @@ def test_toan_van_nhan_dia_chi_co_quan_nha_nuoc(may):
     ],
 )
 def test_toan_van_khong_nhan_trang_khong_phai_co_quan(url):
-    with pytest.raises(LoiKhuonMau, match="url.*trang_luat hoặc bao"):
+    with pytest.raises(LoiKhuonMau, match="url.*hãy ghi loại bao, hoặc trang_luat nếu là"):
         kiem_bang_chung(bc("toan_van_co_quan", url=url))
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://vnexpress.net/nghi-dinh-80",
+        "https://tuoitre.vn/nghi-dinh-80",
+        "https://vanban.chinhphu.vn/nghi-dinh-80",
+        "https://xluatvietnam.vn/nghi-dinh-80",
+        "https://luatvietnam.vn.bao.com/nghi-dinh-80",
+        "https://luatvietnam.vn@bao.vn/nghi-dinh-80",
+        "https://bao.vn/luatvietnam.vn",
+    ],
+)
+def test_trang_luat_chi_la_hai_trang_luat_that(url):
+    with pytest.raises(LoiKhuonMau, match="url.*luatvietnam.vn.*thuvienphapluat.vn.*loại bao"):
+        kiem_bang_chung(bc("trang_luat", url=url))
 
 
 @pytest.mark.parametrize(
@@ -847,9 +1010,27 @@ def test_toan_van_khong_nhan_trang_khong_phai_co_quan(url):
         "https:\\\\bao.vn\\bai-1",
         "https:bao.vn/bai-1",
         "https://vanban.chinhphu.vn/80.pdf",
+        "bao.vn/bai-1",
+        "bao.vn\\bai-1",
+        "ftp://bao/bai-1",
+        "tep/https://bao.vn/bai-1",
+        "",
+        " ",
+        None,
+        "tam/v1.txt",
+        "tam\\v1.txt",
+        "macrostudy/tam/v1.txt",
+        "./tam/v1.txt",
+        "tep/../tam/v1.txt",
+        "../nghi-dinh.pdf",
+        "tep/../nghi-dinh.pdf",
+        "/home/user/nghi-dinh.pdf",
+        "~/nghi-dinh.pdf",
+        "C:\\Users\\a\\nghi-dinh.pdf",
+        "file:///C:/Users/a/nghi-dinh.pdf",
     ],
 )
-def test_tep_chu_app_khong_phai_la_trang_web(url):
+def test_tep_chu_app_phai_la_duong_dan_tuong_doi(url):
     with pytest.raises(LoiKhuonMau, match="url.*tệp chủ app"):
         kiem_bang_chung(bc("tep_chu_app", url=url))
 
@@ -923,10 +1104,10 @@ def test_trang_ngoai_co_ten_giong_khong_bi_chan_oan(url):
 @pytest.mark.parametrize(
     "url",
     [
-        "C:\\Users\\a\\docs\\nghi-dinh.pdf",
-        "file:///C:/Users/a/nghi-dinh.pdf",
         "docs.pdf",
-        "",
+        "tep/nghi-dinh.80.pdf",
+        "tep\\nghi-dinh.pdf",
+        "tam-tru/nghi dinh 80.pdf",
     ],
 )
 def test_tep_chu_app_khong_can_la_trang_web(url):
@@ -1000,7 +1181,7 @@ def test_ma_trong_nhu_ngay_van_doc_duoc(tmp_path):
             "ev-001.yaml",
             BANG_CHUNG_YAML,
             BangChung,
-            {"ma_van_ban", "ma_doan_trich"},
+            {"ma_van_ban", "ma_doan_trich", "du_thao"},
         ),
     ],
     ids=["su_kien", "bang_chung"],

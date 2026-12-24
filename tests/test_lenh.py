@@ -2250,7 +2250,7 @@ def test_su_kien_luu_giai_doan_va_in_moc(kho):
     dc = kho.trang_thai()
     assert dc.buoc == ["su-kien"]
     assert dc.giai_doan == {"vn-thue-gia": "co_hieu_luc", "vn-khac": "da_ban_hanh"}
-    [ha] = kq.dong("vn-khac")
+    [ha] = kq.dong("vn-khac: khai là")
     assert "chưa tới ngày hiệu lực" in ha and "có hiệu lực" in ha and "đã ban hành" in ha
     [moc] = kq.dong("2027-02-01")
     assert "vn-thue-gia" in moc and "hết hạn" in moc and "thuế suất về lại 10%" in moc
@@ -2463,9 +2463,9 @@ def test_su_kien_doc_duoc_ma_con_loi_dong_y_bo_thi_thieu(kho):
 # --- Bằng chứng nay không còn đủ cho giai đoạn của lần trước ---
 
 
-def bang_chung_trich(kho, chu):
+def bang_chung_trich(kho, chu, **sua):
     ma = hashlib.sha256(chu.encode("utf-8")).hexdigest()
-    kho.ghi_bang_chung(doan_trich=chu, ma_doan_trich=ma)
+    kho.ghi_bang_chung(doan_trich=chu, ma_doan_trich=ma, **sua)
 
 
 def tuan_sau(kho, sua):
@@ -2556,7 +2556,7 @@ def test_giai_doan_doi_that_thi_van_la_thay_doi(kho, truoc, nay, trich, tu, den)
 
     def sua():
         kho.ghi_su_kien(**truoc | nay)
-        bang_chung_trich(kho, trich)
+        bang_chung_trich(kho, trich, ngay_lay=CHU_NHAT)
 
     su_kien, kq = tuan_sau(kho, sua)
     [doi] = kq.lan_chay.thay_doi
@@ -2857,7 +2857,7 @@ def test_doi_chieu_khong_khop_sau_su_kien_thi_khong_bao_co_hieu_luc(kho):
     "sua, thay_doi",
     [
         (lambda kho: kho.ghi_su_kien(id="vn-moi"), ["vn-moi"]),
-        (lambda kho: kho.ghi_su_kien(giai_doan="tam_ngung"), ["vn-thue-gia"]),
+        (lambda kho: kho.ghi_su_kien(giai_doan="de_xuat"), ["vn-thue-gia"]),
         (lambda kho: kho.ghi_bang_chung(trang_thai="chi_thay_tom_tat"), []),
         (lambda kho: (kho.goc / "sukien/vn-moi.yaml.txt").touch(), []),
         (lambda kho: (kho.goc / "bangchung/thu-muc").mkdir(), []),
