@@ -714,7 +714,12 @@ def _doc_muc(
             f"{cho}: có {len(so_dung_cho)} số khác nhau cho kỳ {ky} ở {_cho_co_so(cach)}; khai"
             " chưa đủ để chọn một số, cần thêm loc trong tệp của chuỗi này ở cauhinh/chuoi"
         )
-    ky_moi_nhat = max(k for k in so_cua if not _loi_ky(mo_ta, k, hom_nay))
+    # Số của hôm nay có thể chưa chốt: được nhập, nhưng không được chặn kỳ đã kết thúc.
+    ky_moi_nhat = max(
+        k
+        for k in so_cua
+        if k == ky or (k != hom_nay.isoformat() and not _loi_ky(mo_ta, k, hom_nay))
+    )
     return mo_ta, Diem(ky, so, hom_nay.isoformat(), nguon, "nhan"), so_tho, ky_moi_nhat
 
 
