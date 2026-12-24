@@ -4,13 +4,24 @@ import os
 import shutil
 import subprocess
 import sys
-import unicodedata
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import pytest
 import yaml
+from mau_tra_ve import (
+    CACH_CHI_BAO,
+    CACH_HANG_HOA,
+    CACH_LAI_SUAT,
+    CACH_NGOAI_TE,
+    CACH_NGOAI_TE_SSI,
+    CHI_BAO,
+    HANG_HOA,
+    LAI_SUAT_SSI,
+    NGOAI_TE,
+    NGOAI_TE_SSI,
+)
 
 from macrostudy import chuoi, phien
 from macrostudy.__main__ import chay, ngay_viet_nam
@@ -53,10 +64,16 @@ def qua(cong_cu, **them):
     return {"cong_cu": cong_cu, "tham_so": {}} | them
 
 
-LAY_BRENT = qua("get_commodity_quote", tham_so={"symbol": "BZ"}, truong="price")
-LAY_CPI = qua("get_macro_indicator", tham_so={"code": "vn-cpi-yoy"}, truong="value")
+LAY_BRENT = qua("get_commodity_quote", tham_so={"symbol": "BZ"}, truong_ky="date", truong="price")
+LAY_CPI = qua(
+    "get_macro_indicator", tham_so={"code": "vn-cpi-yoy"}, truong_ky="period", truong="value"
+)
 TY_GIA_SSI = qua(
-    "list_foreign_currency", truong="sell", loc={"currency_name": "USD"}, dang_ngay="%d/%m/%Y"
+    "list_foreign_currency",
+    truong_ky="trading_date",
+    truong="sell",
+    loc={"currency_name": "USD"},
+    dang_ngay="%d/%m/%Y",
 )
 CAC_MO_TA = [
     mo_ta(
@@ -80,7 +97,10 @@ CAC_MO_TA = [
         thap=15000,
         cao=40000,
         buoc_bat_thuong=500,
-        lay_qua={"finhay": qua("get_forex_quote", truong="price"), "ssi": TY_GIA_SSI},
+        lay_qua={
+            "finhay": qua("get_forex_quote", truong_ky="date", truong="price"),
+            "ssi": TY_GIA_SSI,
+        },
     ),
 ]
 APP = {
@@ -352,7 +372,7 @@ def cpi_finhay(ky, gia_tri, trong_bai=None):
 
 
 def brent(ky, gia_tri):
-    noi_dung = {"symbol": "BZ", "price": gia_tri, "updated_at": f"{ky}T08:35:33+07:00"}
+    noi_dung = {"symbol": "BZ", "price": gia_tri, "date": f"{ky}T08:35:33+07:00"}
     return muc_nhap("brent", ky, gia_tri, noi_dung)
 
 
@@ -946,10 +966,12 @@ def test_can_nhap_in_du_cach_goi(kho):
     kq = kho.lenh("can-nhap")
     assert kq.ma_thoat == 0 and kho.tep_moi() == truoc
     [dong] = kq.dong("brent")
-    for chu in ("finhay", "get_commodity_quote", '{"symbol": "BZ"}', "2026-12-24", "price"):
+    for chu in ("finhay", "get_commodity_quote", '{"symbol": "BZ"}', "2026-12-24"):
         assert chu in dong
+    assert "số ở trường price, kỳ ở trường date" in dong
     finhay, ssi = kq.dong("usd_vnd")
     assert "get_forex_quote" in finhay and "list_foreign_currency" in ssi and "dự phòng" in ssi
+    assert "số ở trường sell, kỳ ở trường trading_date viết kiểu %d/%m/%Y" in ssi
     assert '{"currency_name": "USD"}' in ssi
     assert not kq.dong("vn_cpi_yoy") and not kq.dong("us_10y")
 
@@ -1067,43 +1089,8 @@ def nhap_theo_cach(kho, cach, tra_ve, ky, gia_tri, nguon="finhay", **mo_ta_them)
     kq = kho.nhap([muc_nhap("thu", ky, gia_tri, tra_ve, nguon)])
     da_nhan = bo_ba(kho.doc("thu")) == [(ky, gia_tri, nguon, "nhan")]
     assert kq.ma_thoat == (0 if da_nhan else 1)
-    assert da_nhan or kho.doc("thu") == []
+    assert da_nhan or (kho.doc("thu") == [] and "không thấy số" in kq.chu)
     return da_nhan
-
-
-LAI_SUAT = {
-    "data": {
-        "rates": [
-            {
-                "update_date": "12/24/2026 00:00:00",
-                "interests": [
-                    {"interest_term": "6", "value": 8.8},
-                    {"interest_term": "12", "value": 9.9, "old_value": 9.7},
-                ],
-            },
-            {
-                "update_date": "12/17/2026 00:00:00",
-                "interests": [{"interest_term": "12", "value": 9.5}],
-            },
-        ]
-    }
-}
-CACH_LAI_SUAT = {"truong": "value", "loc": {"interest_term": "12"}, "dang_ngay": "%m/%d/%Y"}
-CAC_TY_GIA = [
-    ("X_VND-USD", 11111.0, 11000.0, "24/12/2026"),
-    ("X_VND-EUR", 22222.0, 22000.0, "24/12/2026"),
-    ("X_VND-USD", 10999.0, 10900.0, "23/12/2026"),
-]
-TY_GIA = {
-    "data": {
-        "rates": [
-            dict(zip(("currency_name", "sell", "buy", "trading_date"), dong, strict=True))
-            for dong in CAC_TY_GIA
-        ]
-    }
-}
-CACH_TY_GIA = {"truong": "sell", "loc": {"currency_name": "X_VND-USD"}, "dang_ngay": "%d/%m/%Y"}
-VI_MO = {"series": [{"period": "2026-10", "value": 1.11}, {"period": "2026-11", "value": 1.23}]}
 
 
 @pytest.mark.parametrize(
@@ -1113,10 +1100,57 @@ VI_MO = {"series": [{"period": "2026-10", "value": 1.11}, {"period": "2026-11", 
         ("2026-10", 1.11, True),
         ("2026-11", 1.11, False),
         ("2026-09", 1.11, False),
+        ("2026-11", 1.2300001, False),
     ],
 )
-def test_nhap_dang_vi_mo_dung_so_cua_dung_thang(kho, ky, gia_tri, nhan):
-    assert nhap_theo_cach(kho, {"truong": "value"}, VI_MO, ky, gia_tri, **THANG) is nhan
+def test_nhap_chi_bao_dung_so_cua_dung_thang(kho, ky, gia_tri, nhan):
+    assert nhap_theo_cach(kho, CACH_CHI_BAO, CHI_BAO, ky, gia_tri, **THANG) is nhan
+
+
+def test_nhap_chi_bao_cua_ma_khac(kho):
+    khac = CHI_BAO | {"indicator": "vn-cpi-mom"}
+    assert not nhap_theo_cach(kho, CACH_CHI_BAO, khac, "2026-11", 1.23, **THANG)
+
+
+def test_nhap_chi_bao_theo_quy(kho):
+    cac_quy = [{"period": "2026-Q2", "value": 6.6}, {"period": "2026-Q3", "value": 7.7}]
+    quy = CHI_BAO | {"series": cac_quy}
+    assert not nhap_theo_cach(kho, CACH_CHI_BAO, quy, "2026-Q3", 6.6, tan_suat="quy")
+    assert nhap_theo_cach(kho, CACH_CHI_BAO, quy, "2026-Q3", 7.7, tan_suat="quy")
+
+
+@pytest.mark.parametrize(
+    "sua, ky, gia_tri, nhan",
+    [
+        ({}, "2026-12-24", 77.5, True),
+        ({}, "2026-12-23", 77.5, False),
+        ({}, "2026-12-24", 76.1, False),  # giá mở cửa
+        ({}, "2026-12-24", 75.9, False),  # giá phiên trước
+        ({}, "2026-12-24", 80.0, False),
+        ({"price": 177.5}, "2026-12-24", 77.5, False),
+        ({"symbol": "CL"}, "2026-12-24", 77.5, False),
+        ({"updated_at": "2026-12-23T23:59:00+07:00"}, "2026-12-24", 77.5, False),
+        ({"updated_at": "24/12/2026"}, "2026-12-24", 77.5, False),
+        ({"updated_at": 1798070400}, "2026-12-24", 77.5, False),
+        ({"price": "77.5"}, "2026-12-24", 77.5, False),
+    ],
+)
+def test_nhap_gia_hang_hoa(kho, sua, ky, gia_tri, nhan):
+    assert nhap_theo_cach(kho, CACH_HANG_HOA, HANG_HOA | sua, ky, gia_tri) is nhan
+
+
+@pytest.mark.parametrize(
+    "sua, ky, gia_tri, nhan",
+    [
+        ({}, "2026-12-24", 11222, True),
+        ({}, "2026-12-23", 11222, False),
+        ({}, "2026-12-24", 11111, False),  # giá mua
+        ({}, "2026-12-24", 11200, False),  # giá bán phiên trước
+        ({"symbol": "EURVND"}, "2026-12-24", 11222, False),
+    ],
+)
+def test_nhap_gia_ngoai_te(kho, sua, ky, gia_tri, nhan):
+    assert nhap_theo_cach(kho, CACH_NGOAI_TE, NGOAI_TE | sua, ky, gia_tri) is nhan
 
 
 @pytest.mark.parametrize(
@@ -1125,13 +1159,14 @@ def test_nhap_dang_vi_mo_dung_so_cua_dung_thang(kho, ky, gia_tri, nhan):
         ("2026-12-24", 9.9, True),
         ("2026-12-17", 9.5, True),
         ("2026-12-24", 8.8, False),  # kỳ hạn 6 tháng
-        ("2026-12-24", 9.7, False),  # trường khác
+        ("2026-12-24", 0.1, False),  # không kỳ hạn
+        ("2026-12-24", 7.7, False),  # ngân hàng khác
         ("2026-12-24", 9.5, False),  # số của tuần trước
         ("2026-12-23", 9.9, False),
     ],
 )
-def test_nhap_ssi_kieu_thang_truoc_ngay_sau(kho, ky, gia_tri, nhan):
-    assert nhap_theo_cach(kho, CACH_LAI_SUAT, LAI_SUAT, ky, gia_tri, "ssi") is nhan
+def test_nhap_lai_suat_ssi_ngay_viet_thang_truoc(kho, ky, gia_tri, nhan):
+    assert nhap_theo_cach(kho, CACH_LAI_SUAT, LAI_SUAT_SSI, ky, gia_tri, "ssi") is nhan
 
 
 @pytest.mark.parametrize(
@@ -1140,144 +1175,62 @@ def test_nhap_ssi_kieu_thang_truoc_ngay_sau(kho, ky, gia_tri, nhan):
         ("2026-12-24", 11111.0, True),
         ("2026-12-24", 11111, True),
         ("2026-12-23", 10999.0, True),
-        ("2026-12-24", 11000.0, False),
-        ("2026-12-24", 22222.0, False),
-        ("2026-12-24", 10999.0, False),
+        ("2026-12-24", 11000.0, False),  # giá mua
+        ("2026-12-24", 22222.0, False),  # tiền khác
+        ("2026-12-24", 10999.0, False),  # số của hôm trước
     ],
 )
-def test_nhap_ssi_kieu_ngay_truoc_thang_sau(kho, ky, gia_tri, nhan):
-    assert nhap_theo_cach(kho, CACH_TY_GIA, TY_GIA, ky, gia_tri, "ssi") is nhan
+def test_nhap_ngoai_te_ssi_ngay_viet_ngay_truoc(kho, ky, gia_tri, nhan):
+    assert nhap_theo_cach(kho, CACH_NGOAI_TE_SSI, NGOAI_TE_SSI, ky, gia_tri, "ssi") is nhan
 
 
 @pytest.mark.parametrize(
-    "dang_ngay, ky", [("%d/%m/%Y", "2026-12-05"), ("%m/%d/%Y", "2026-05-12")]
-)
-def test_ngay_doc_duoc_hai_cach_thi_theo_khuon_da_khai(kho, dang_ngay, ky):
-    cach, tra_ve = {"dang_ngay": dang_ngay}, {"d": "05/12/2026", "v": 1.5}
-    ngay_thang_dao = {"2026-12-05": "2026-05-12", "2026-05-12": "2026-12-05"}[ky]
-    assert not nhap_theo_cach(kho, cach, tra_ve, ngay_thang_dao, 1.5)
-    assert nhap_theo_cach(kho, cach, tra_ve, ky, 1.5)
-
-
-@pytest.mark.parametrize("tra_ve", [{"d": "05/12/2026", "v": 1.5}, {"d": "24/12/2026", "v": 1.5}])
-def test_khong_khai_dang_ngay_thi_khong_doan(kho, tra_ve):
-    ky = "2026-12-05" if "05" in tra_ve["d"] else "2026-12-24"
-    assert not nhap_theo_cach(kho, {}, tra_ve, ky, 1.5)
-
-
-@pytest.mark.parametrize(
-    "tan_suat, dang_ngay, chu_ngay, ky",
+    "tra_ve",
     [
-        ("thang", "%d/%m/%Y", "30/11/2026", "2026-11"),
-        ("thang", "%m/%Y", "11/2026", "2026-11"),
-        ("quy", "%d/%m/%Y", "30/09/2026 00:00", "2026-Q3"),
-        ("nam", "%d/%m/%Y", "31/12/2025", "2025"),
-        ("ngay", "%d %b %Y", "24 Dec 2026 08:00", "2026-12-24"),
-        ("ngay", "%Y%m%d", "20261224T080000", "2026-12-24"),
+        # Hai ngày trong một object: chỉ ngày đã khai được tính.
+        {"date": "2026-11-02", "updated_at": "2026-12-24T09:00:00+07:00", "price": 61.2},
+        # Số nằm trong phần mang ngày riêng, hay ngày nằm ở tên trường.
+        {"date": "2026-12-24", "price": 77.5, "history": [{"date": "2026-12-23", "price": 61.2}]},
+        {"date": "2026-12-24", "price": 77.5, "history": [{"x": "23 Dec 2026", "price": 61.2}]},
+        {"date": "2026-12-24", "price": 77.5, "history": {"2026-12-23": {"price": 61.2}}},
+        {"date": "2026-12-24", "price": 77.5, "2026-12-23": 61.2},
+        # Ngày và số ở hai nhánh khác nhau.
+        {"meta": {"date": "2026-12-24"}, "data": {"price": 61.2}},
+        '{"date": "2026-12-24", "price": NaN, "low": 61.2}',
+        '{"date": "2026-12-24", "price": 1e999, "low": 61.2}',
+        [],
+        61.2,
     ],
 )
-def test_doi_ngay_ve_ky_theo_tan_suat(kho, tan_suat, dang_ngay, chu_ngay, ky):
-    tra_ve = {"d": chu_ngay, "v": 1.5}
-    assert nhap_theo_cach(kho, {"dang_ngay": dang_ngay}, tra_ve, ky, 1.5, tan_suat=tan_suat)
+def test_so_nam_sai_cho_bi_tu_choi(kho, tra_ve):
+    kq = kho.nhap([muc_nhap("brent", "2026-12-24", 61.2, tra_ve)])
+    assert kq.ma_thoat == 1 and kho.doc("brent") == []
+    [dong] = kq.dong("TỪ CHỐI")
+    assert "không thấy số 61,2 của kỳ 2026-12-24 ở trường price, kỳ ở trường date" in dong
 
 
-@pytest.mark.parametrize(
-    "tan_suat, ky, tra_ve, nhan",
-    [
-        ("ngay", "2026-12-24", {"t": "2026-12-24", "v": 1.5}, True),
-        ("ngay", "2026-12-24", {"t": "2026-12-24T23:59:00Z", "v": 1.5}, True),
-        ("ngay", "2026-12-24", {"t": "2026-12-24 08:00", "v": 1.5}, True),
-        ("ngay", "2026-12-24", {"t": "2026-12-241", "v": 1.5}, False),
-        ("ngay", "2026-12-24", {"t": "trước 2026-12-24", "v": 1.5}, False),
-        ("thang", "2026-11", {"t": "2026-11-30", "v": 1.5}, True),
-        ("thang", "2026-11", {"t": "2026-11-30T00:00:00", "v": 1.5}, True),
-        # Ngày công bố nằm ở tháng sau không làm số của tháng 10 thành số tháng 11.
-        ("thang", "2026-11", {"period": "2026-10", "updated_at": "2026-11-06", "v": 1.5}, False),
-        ("thang", "2026-11", {"d": "2026-10-31", "luc": "2026-11-06T09:00", "v": 1.5}, False),
-        ("quy", "2026-Q3", {"t": "2026-Q3", "v": 1.5}, True),
-        ("quy", "2026-Q3", {"t": "2026-09-30", "v": 1.5}, False),
-        ("nam", "2025", {"t": "2025", "v": 1.5}, True),
-        ("nam", "2025", {"t": "2025-06-01", "v": 1.5}, False),
-    ],
-)
-def test_khop_ky_khi_khong_khai_dang_ngay(kho, tan_suat, ky, tra_ve, nhan):
-    assert nhap_theo_cach(kho, {}, tra_ve, ky, 1.5, tan_suat=tan_suat) is nhan
+def test_khai_chua_du_de_chon_mot_so_thi_tu_choi(kho):
+    """Hai ngân hàng cùng kỳ hạn: không biết số nào là của ngân hàng cần theo dõi."""
+    kho.ghi_mo_ta(
+        mo_ta("ls", quyen={"ssi": "chua_ro"},
+              lay_qua={"ssi": qua("x", **CACH_LAI_SUAT | {"loc": {"interest_term": "12"}})})
+    )  # fmt: skip
+    for so in (9.9, 7.7):
+        kq = kho.nhap([muc_nhap("ls", "2026-12-24", so, LAI_SUAT_SSI, "ssi")])
+        assert kq.ma_thoat == 1 and kho.doc("ls") == []
+        [dong] = kq.dong("TỪ CHỐI")
+        assert "có 2 số khác nhau" in dong and "loc" in dong and "cauhinh/chuoi" in dong
+        # Chỉ nêu số lượng, không chép dữ liệu của công cụ ra.
+        assert not [chu for chu in ("7,7", "9,9", "7.7", "9.9", "Ngân hàng") if chu in dong]
 
 
-# Ngày 23/12/2026 (hoặc một kỳ khác) ở những kiểu viết hay gặp, dưới một tên không gợi gì.
-NGAY_KHAC = [
-    1797984000, 1797984000000, "1797984000", 20261223, "20261223", "202610", "2026M10",
-    "23 Dec 2026", "Dec 23, 2026", "23-Dec-26", "December 2026", "Oct 2026", "T10/2026",
-    "Tháng 10/2026", "tháng 10 năm 2026", "Quý 3/2026", "Ngày 23/12/2026", "23/12", "23/12/26",
-    " 2026-12-23", "2026-12-23Z", "2026-12-23+07:00", unicodedata.normalize("NFD", "Quý 3/2026"),
-]  # fmt: skip
-TEN_NGAY = [
-    "d", "t", "date", "time", "period", "month", "ky", "ngay", "tradingDate", "update_date",
-    "updated_at", "openTime", "Timestamp",
-]  # fmt: skip
-
-
-@pytest.mark.parametrize(
-    "tra_ve, nhan",
-    [
-        ({"d": "2026-12-24", "gia": {"mua": {"v": 1.5}}}, True),
-        ({"d": "2026-12-24", "gia": [[{"v": 1.5}]]}, True),
-        ([{"d": "2026-12-24", "v": 1.5}], True),
-        # Object con mang ngày riêng thì số trong đó là của ngày đó.
-        ({"d": "2026-12-24", "cu": {"d": "2026-12-23", "v": 1.5}}, False),
-        ({"d": "2026-12-24", "cu": {"d": "23/12/2026", "v": 1.5}}, False),
-        ({"d": "2026-12-24", "cu": {"d": "2026-11", "gia": {"v": 1.5}}}, False),
-        ({"d": "2026-12-24", "nay": {"d": "2026-12-24T01:00", "v": 1.5}}, True),
-        *(({"d": "2026-12-24", "cu": [{"x": ngay, "v": 1.5}]}, False) for ngay in NGAY_KHAC),
-        *(({"d": "2026-12-24", "cu": {str(ngay): {"v": 1.5}}}, False) for ngay in NGAY_KHAC),
-        *(({"d": "2026-12-24", "cu": {str(ngay): 1.5}}, False) for ngay in NGAY_KHAC),
-        *(({"d": "2026-12-24", "cu": {ten: "hôm qua", "v": 1.5}}, False) for ten in TEN_NGAY),
-        ({"d": "2026-12-24", "cu": {"date": None, "v": 1.5}}, False),
-        ({"d": "2026-12-24", "cu": {"month": 11, "v": 1.5}}, False),
-        ({"d": "2026-12-24", "cu": {"gia": {"2026-12-23": {"v": 1.5}}}}, False),
-        # Giờ Unix chỉ được tính là cùng ngày khi giờ UTC và giờ Việt Nam ra cùng một ngày.
-        ({"d": "2026-12-24", "nay": {"time": 1798070400, "v": 1.5}}, True),
-        ({"d": "2026-12-24", "nay": {"time": "1798070400000", "v": 1.5}}, True),
-        ({"d": "2026-12-24", "cu": {"time": 1798054200, "v": 1.5}}, False),
-        ({"d": "2026-12-24", "cu": {"time": 1798131600, "v": 1.5}}, False),
-        ({"d": "2026-12-24", "nay": {"2026-12-24": {"v": 1.5}}}, True),
-        # Những thứ không phải ngày thì không được chặn số đúng.
-        ({"d": "2026-12-24", "nay": {"volume": 1234567890, "v": 1.5}}, True),
-        ({"d": "2026-12-24", "nay": {"totalValue": 9876543210000, "v": 1.5}}, True),
-        ({"d": "2026-12-24", "nay": {"ten": "Marketing 1", "day_change": 2, "v": 1.5}}, True),
-        ({"d": "2026-12-24", "nay": {"ky_han": "12", "gia_cu": 2026, "v": 1.5}}, True),
-        # Kỳ và số ở hai nhánh khác nhau.
-        ({"dau": {"d": "2026-12-24"}, "than": {"v": 1.5}}, False),
-        ({"v": 1.5, "dau": {"d": "2026-12-24"}}, False),
-        ({"d": "2026-12-24", "v": [1.5]}, False),
-        ({"d": "2026-12-24", "v": "1.5"}, False),
-        ({"d": "2026-12-24", "v": 1.50001}, False),
-        ({"d": "2026-12-24"}, False),
-        ([], False),
-        (1.5, False),
-    ],
-)
-def test_so_phai_nam_cung_cho_voi_ky(kho, tra_ve, nhan):
-    assert nhap_theo_cach(kho, {}, tra_ve, "2026-12-24", 1.5) is nhan
-
-
-@pytest.mark.parametrize("ngay", ["T10/2026", "Tháng 10/2026", "Oct 2026", "2026M10", 1793404800])
-def test_so_cua_thang_khac_trong_object_con(kho, ngay):
-    tra_ve = {"updated_at": "2026-11-06T09:00:00", "series": [{"period": ngay, "value": 5.09}]}
-    assert not nhap_theo_cach(kho, {"truong": "value"}, tra_ve, "2026-11", 5.09, **THANG)
-
-
-def test_truong_chua_so_khong_bi_hieu_la_ngay(kho):
-    """Có khai `truong` thì trường đó là con số, dù tên hay giá trị trông như một mốc giờ."""
-    for ten, so in (("month", 0.2), ("tong", 1234567890)):
+def test_ten_truong_nao_cung_khai_duoc(kho):
+    """Trường tên giống tháng tư tiếng Anh hay giống ngày vẫn chỉ là chỗ chứa con số."""
+    for ten, so in (("apr", 5.5), ("month", 0.2), ("tong", 1234567890)):
+        cach = qua("x", truong_ky="period", truong=f"muc.{ten}")
+        kho.ghi_mo_ta(mo_ta(ten, cao=10**10, lay_qua={"finhay": cach}, **THANG))
         tra_ve = {"period": "2026-11", "muc": {ten: so}}
-        cach = {"truong": ten}
-        kho.ghi_mo_ta(mo_ta(ten, cao=10**10, lay_qua={"finhay": qua("x", **cach)}, **THANG))
         assert kho.nhap([muc_nhap(ten, "2026-11", so, tra_ve)]).ma_thoat == 0
-
-
-def test_true_khong_phai_la_so_mot(kho):
-    assert not nhap_theo_cach(kho, {}, {"d": "2026-12-24", "v": True}, "2026-12-24", 1.0)
 
 
 @pytest.mark.parametrize(
@@ -1290,6 +1243,9 @@ def test_true_khong_phai_la_so_mot(kho):
         ({"tra_ve": {"date": "2026-12-24", "price": 77.5}}, "tra_ve"),
         ({"tra_ve": "[" * 100_000}, "JSON"),
         ({"tra_ve": '{"a":' * 5_000 + "1" + "}" * 5_000}, "JSON"),
+        ({"tra_ve": '{"date": "2026-12-24", "price": 77.5, "a": %s}' % ("[" * 3_000 + "]" * 3_000)},
+         "JSON"),
+        ({"tra_ve": '{"date": "2026-12-24", "price": ' + "9" * 5_000 + "}"}, "JSON"),
         ({"gia_tri": "77.5"}, "gia_tri"),
         ({"gia_tri": True}, "gia_tri"),
         ({"gia_tri": None}, "gia_tri"),
@@ -1359,11 +1315,14 @@ def test_khong_luu_va_khong_in_nguyen_van(kho):
 )
 def test_nhap_khong_nhan_so_tam(kho, tan_suat, ky):
     kho.ngay("2026-12-31")
-    assert not nhap_theo_cach(kho, {}, {"d": ky, "v": 1.5}, ky, 1.5, tan_suat=tan_suat)
-    kq = kho.nhap([muc_nhap("thu", ky, 1.5, {"d": ky, "v": 1.5})])
+    cach = qua("x", truong_ky="d", truong="v")
+    kho.ghi_mo_ta(mo_ta("thu", tre_cong_bo_ngay=0, lay_qua={"finhay": cach}, tan_suat=tan_suat))
+    muc = muc_nhap("thu", ky, 1.5, {"d": ky, "v": 1.5})
+    kq = kho.nhap([muc])
+    assert kq.ma_thoat == 1 and kho.doc("thu") == []
     assert f"kỳ {ky} chưa kết thúc, đây là số tạm" in kq.chu
     kho.ngay("2027-01-01")
-    assert nhap_theo_cach(kho, {}, {"d": ky, "v": 1.5}, ky, 1.5, tan_suat=tan_suat)
+    assert kho.nhap([muc]).ma_thoat == 0 and len(kho.doc("thu")) == 1
 
 
 def test_nhap_khong_nhan_ngay_mai(kho):

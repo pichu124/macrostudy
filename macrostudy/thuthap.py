@@ -25,7 +25,7 @@ from macrostudy.kiemtra import ky_mong_doi, qua_cu, xet
 from macrostudy.nguon import NGUON
 from macrostudy.phien import DangChay, bao_thieu, da_lay, doc_dang_chay, ghi_dang_chay
 from macrostudy.tai import ThieuNguon
-from macrostudy.trave import co_trong_tra_ve
+from macrostudy.trave import cac_so
 
 _BAT_THUONG = "số bất thường, chờ nguồn thứ hai"
 _VO_LY = "số vô lý"
@@ -399,9 +399,11 @@ def chay_can_nhap(mt: MoiTruong) -> int:
                 f" để thiếu, lấy lại vào ngày khác. Lý do: {ly_do}."
             )
         for nguon in cac_nguon:
+            cach = mo_ta.lay_qua[nguon]
             du_phong = f" (dự phòng khi {cac_nguon[0]} không được)" if nguon != cac_nguon[0] else ""
             can_lay.append(
-                f"{mo_ta.ma}: lấy từ {nguon}{du_phong}, {_cach_goi(mo_ta.lay_qua[nguon])}."
+                f"{mo_ta.ma}: lấy từ {nguon}{du_phong}, công cụ {cach['cong_cu']},"
+                f" tham số {_ve_json(cach['tham_so'])}, số ở {_cho_co_so(cach)}."
                 f" Kỳ mong đợi: {ky_can} hoặc mới hơn. Lý do: {ly_do}."
             )
     for dong in [*can_lay, *het_duong]:
@@ -417,11 +419,11 @@ def chay_can_nhap(mt: MoiTruong) -> int:
     return 0
 
 
-def _cach_goi(cach: dict) -> str:
-    chu = f"công cụ {cach['cong_cu']}, tham số {_ve_json(cach['tham_so'])}"
-    if "truong" in cach:
-        chu += f", số nằm ở trường {cach['truong']}"
-    if "loc" in cach:
+def _cho_co_so(cach: dict) -> str:
+    chu = f"trường {cach['truong']}, kỳ ở trường {cach['truong_ky']}"
+    if "dang_ngay" in cach:
+        chu += f" viết kiểu {cach['dang_ngay']}"
+    if cach.get("loc"):
         chu += f", chỉ lấy ở mục có {_ve_json(cach['loc'])}"
     return chu
 
@@ -496,15 +498,21 @@ def _doc_muc(
     loi = _loi_ky(mo_ta, ky, hom_nay)
     if loi:
         raise LoiKhuonMau(f"{cho}: {loi}")
+    cach = mo_ta.lay_qua[nguon]
     try:
-        co_so = co_trong_tra_ve(json.loads(tra_ve), mo_ta, ky, gia_tri, mo_ta.lay_qua[nguon])
+        so_dung_cho = cac_so(json.loads(tra_ve), cach, mo_ta.tan_suat).get(ky, set())
     except (ValueError, RecursionError):
         # `from None`: lỗi gốc của json giữ nguyên văn `tra_ve`.
         raise LoiKhuonMau(f"{cho}: tra_ve không phải JSON đọc được") from None
-    if not co_so:
+    if gia_tri not in so_dung_cho:
         raise LoiKhuonMau(
-            f"{cho}: không thấy số {viet_so(gia_tri)} của kỳ {ky} trong tra_ve;"
+            f"{cho}: không thấy số {viet_so(gia_tri)} của kỳ {ky} ở {_cho_co_so(cach)};"
             " phải chép đúng số và đúng kỳ công cụ trả về"
+        )
+    if len(so_dung_cho) > 1:
+        raise LoiKhuonMau(
+            f"{cho}: có {len(so_dung_cho)} số khác nhau cho kỳ {ky} ở {_cho_co_so(cach)}; khai"
+            " chưa đủ để chọn một số, cần thêm loc trong tệp của chuỗi này ở cauhinh/chuoi"
         )
     return mo_ta, Diem(ky, float(gia_tri), hom_nay.isoformat(), nguon, "nhan")
 

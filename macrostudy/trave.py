@@ -1,128 +1,76 @@
-"""Tìm số trong nguyên văn công cụ trả về."""
+"""Tìm số trong nguyên văn công cụ trả về, đúng ở chỗ `lay_qua` đã khai, không đoán."""
 
 import re
-import unicodedata
+from collections import defaultdict
 from collections.abc import Iterator
-from datetime import UTC, date, datetime
+from datetime import date, datetime
 
-from macrostudy.chuoi import MoTa, la_so
-
-# Kỳ của một object JSON trong chuỗi theo tháng, cách viết chắc nhất đứng trước: tháng ghi thẳng,
-# rồi ngày, rồi ngày kèm giờ (thường là lúc cập nhật, có khi đã sang tháng sau).
-_KHUON_THANG = (r"(\d{4}-\d\d)", r"(\d{4}-\d\d)-\d\d", r"(\d{4}-\d\d)(?:-\d\d)?[T\s].*")
-# Chuỗi trông như một ngày hay một kỳ ở bất kỳ kiểu viết nào, để không lấy nhầm số của ngày khác.
-_GIONG_NGAY = re.compile(
-    r"\s*(?:(?:ngày|tháng|quý|năm|t)\s*)?(?:"
-    r"(?:19|20)\d\d(?:[-/.]?(?:Q[1-4]|M\d\d?)|(?:[-/.]\d\d?){1,2})?"  # 2026-12-23, 2026M10
-    r"|(?:\d\d?(?:[-/.]|\s+năm\s+)){1,2}(?:19|20)\d\d|Q[1-4][-/ ]?(?:19|20)\d\d"
-    r"|\d\d?/\d\d?(?:/\d\d)?"  # 23/12, 23/12/26
-    r"|(?:19|20)\d\d(?:0[1-9]|1[0-2])|\d{8}|\d{10}|\d{13}"  # 202610, 20261223, giờ Unix
-    r"|(?:\d\d?[-\s.]*)?(?:jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)"
-    r"(?:uary|ruary|ch|il|e|y|ust|ember|ober)?\b.*"  # 23 Dec 2026, Oct 2026
-    r")(?=[TZ+\s]|$)",
-    re.IGNORECASE | re.DOTALL,
-)
-_SO_GIONG_NGAY = re.compile(r"(?:19|20)\d{6}|\d{10}|\d{13}")
-# Tên trường, sau khi đổi về dạng trading_date, cho biết trường đó ghi ngày.
-_TEN_NGAY = re.compile(
-    r"(?:.*_)?(?:date|datetime|time|timestamp|period|at)"
-    r"|t|ts|day|week|month|quarter|year|ngay|thang|quy|nam|ky"
-)
-# Khối lượng, giá trị giao dịch cũng hay có 10 hay 13 chữ số như giờ Unix.
-_TEN_LUONG = re.compile(r"vol|value|amount|cap|quantity|turnover")
+from macrostudy.chuoi import la_so, ngay_dau
 
 
-def co_trong_tra_ve(tra_ve: object, mo_ta: MoTa, ky: str, gia_tri: float, cach: dict) -> bool:
-    """Có object nào mang đúng kỳ ở trường của chính nó, và chứa đúng con số không."""
-    tan_suat, dang_ngay, truong = mo_ta.tan_suat, cach.get("dang_ngay"), cach.get("truong")
-
-    def dung_ky(o: dict) -> bool:
-        return ky in _cac_ky(o, tan_suat, dang_ngay)
-
-    def chua_so(o: dict, ten_ngay: set[str]) -> bool:
-        """`ten_ngay` là tên các trường đã mang đúng kỳ ở các object bao ngoài."""
-        ten_ngay = ten_ngay | {ten for ten, g in o.items() if dung_ky({ten: g})}
-        dung_muc = all(ten in o and o[ten] == g for ten, g in cach.get("loc", {}).items())
-        for ten, g in o.items():
-            # Tên trường cũng có thể là ngày: {"2026-12-23": {"price": 75.1}}.
-            if ngay_khac(ten):
-                continue
-            if dung_muc and la_so(g) and g == gia_tri and truong in (None, ten):
-                return True
-            # Object tự mang đúng kỳ thì được xét riêng ở dòng cuối.
-            if any(
-                chua_so(con, ten_ngay)
-                for con in _object_gan(g)
-                if not dung_ky(con) and not cua_ngay_khac(con, ten_ngay)
-            ):
-                return True
-        return False
-
-    def cua_ngay_khac(o: dict, ten_ngay: set[str]) -> bool:
-        """Có trường ghi ngày mà không chắc là đúng kỳ. Không đọc được ngày cũng là không chắc."""
-        return any(ngay_khac(g, ten, ten in ten_ngay) for ten, g in o.items() if ten != truong)
-
-    def ngay_khac(gia_tri: object, ten: str = "", ghi_ngay: bool = False) -> bool:
-        return (ghi_ngay or _la_ngay(ten, gia_tri, dang_ngay)) and not (
-            dung_ky({"": gia_tri}) or _gio_unix_trong_ky(gia_tri, ky, tan_suat)
-        )
-
-    return any(dung_ky(o) and chua_so(o, set()) for o in _moi_object(tra_ve))
+def cac_so(tra_ve: object, cach: dict, tan_suat: str) -> dict[str, set[float]]:
+    """Kỳ -> các số khác nhau nằm đúng chỗ đã khai ở `truong_ky`, `truong` và `loc`."""
+    truong_ky, duong, loc = cach["truong_ky"], cach["truong"].split("."), cach.get("loc", {})
+    so_cua = defaultdict(set)
+    for bao_ngoai in _moi_object(tra_ve):
+        if truong_ky not in bao_ngoai[-1]:
+            continue
+        for so, bao_ngoai_so in _theo_duong(bao_ngoai[-1], duong, bao_ngoai[:-1]):
+            # Trên đường đi mà gặp object mang ngày riêng thì số thuộc về ngày đó.
+            ky = _doc_ky(_gan_nhat(bao_ngoai_so, truong_ky), tan_suat, cach.get("dang_ngay"))
+            dung_muc = all(_bang(_gan_nhat(bao_ngoai_so, ten), g) for ten, g in loc.items())
+            if ky and dung_muc and la_so(so):
+                so_cua[ky].add(so)
+    return dict(so_cua)
 
 
-def _object_gan(nut: object) -> Iterator[dict]:
-    """Chính `nut` nếu là object; nếu là danh sách thì các object trong đó."""
+def _moi_object(nut: object, bao_ngoai: tuple[dict, ...] = ()) -> Iterator[tuple[dict, ...]]:
+    """Mỗi object kèm mọi object bao ngoài nó: gốc đứng đầu, chính nó đứng cuối."""
     if isinstance(nut, dict):
-        yield nut
+        bao_ngoai = (*bao_ngoai, nut)
+        yield bao_ngoai
+        nut = list(nut.values())
+    if isinstance(nut, list):
+        for con in nut:
+            yield from _moi_object(con, bao_ngoai)
+
+
+def _theo_duong(
+    nut: object, duong: list[str], bao_ngoai: tuple[dict, ...]
+) -> Iterator[tuple[object, tuple[dict, ...]]]:
+    """Các giá trị ở cuối đường đi, kèm các object bao ngoài. Danh sách thì đi qua mọi phần tử."""
+    if not duong:
+        yield nut, bao_ngoai
     elif isinstance(nut, list):
         for con in nut:
-            yield from _object_gan(con)
+            yield from _theo_duong(con, duong, bao_ngoai)
+    elif isinstance(nut, dict) and duong[0] in nut:
+        yield from _theo_duong(nut[duong[0]], duong[1:], (*bao_ngoai, nut))
 
 
-def _moi_object(nut: object) -> Iterator[dict]:
-    for o in _object_gan(nut):
-        yield o
-        for con in o.values():
-            yield from _moi_object(con)
+def _gan_nhat(bao_ngoai: tuple[dict, ...], ten: str) -> object:
+    """Giá trị của trường này ở object gần con số nhất có nó."""
+    return next((o[ten] for o in reversed(bao_ngoai) if ten in o), None)
 
 
-def _cac_ky(o: dict, tan_suat: str, dang_ngay: str | None) -> set[str]:
-    """Các kỳ ghi ở trường trực tiếp của object. Không đoán kiểu ngày khi không khai `dang_ngay`."""
-    cac_chu = [g for g in o.values() if isinstance(g, str)]
+def _bang(a: object, b: object) -> bool:
+    # Python coi True == 1.
+    return type(a) is type(b) and a == b
+
+
+def _doc_ky(gia_tri: object, tan_suat: str, dang_ngay: str | None) -> str | None:
+    """Kỳ ghi ở trường này; None khi nó không viết đúng kiểu đã khai."""
+    if tan_suat == "nam" and isinstance(gia_tri, int):
+        gia_tri = str(gia_tri)
+    if not isinstance(gia_tri, str):
+        return None
     if dang_ngay:
-        cac_ngay = (_doc_ngay(chu, dang_ngay) for chu in cac_chu)
-        return {_ky_chua(ngay, tan_suat) for ngay in cac_ngay if ngay}
-    if tan_suat != "thang":
-        return {re.split(r"[T\s]", chu, maxsplit=1)[0] for chu in cac_chu}
-    for khuon in _KHUON_THANG:
-        cac_ky = {k[1] for chu in cac_chu if (k := re.fullmatch(khuon, chu, re.S))}
-        if cac_ky:
-            return cac_ky
-    return set()
-
-
-def _la_ngay(ten: str, gia_tri: object, dang_ngay: str | None) -> bool:
-    """Trường này có vẻ ghi một ngày hay một kỳ, xét theo tên hoặc theo cách viết giá trị."""
-    ten = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", ten).lower()
-    if _TEN_NGAY.fullmatch(ten):
-        return True
-    if isinstance(gia_tri, str):
-        chu = unicodedata.normalize("NFC", gia_tri)
-        return bool(_GIONG_NGAY.match(chu) or (dang_ngay and _doc_ngay(chu, dang_ngay)))
-    return (
-        la_so(gia_tri)
-        and not _TEN_LUONG.search(ten)
-        and _SO_GIONG_NGAY.fullmatch(f"{gia_tri:.0f}") is not None
-    )
-
-
-def _gio_unix_trong_ky(gia_tri: object, ky: str, tan_suat: str) -> bool:
-    """Giờ Unix, giây hoặc mili giây, nằm trong kỳ theo cả giờ UTC lẫn giờ Việt Nam."""
-    chu = f"{gia_tri:.0f}" if la_so(gia_tri) else str(gia_tri)
-    if not re.fullmatch(r"\d{10}|\d{13}", chu):
-        return False
-    cac_ngay = (datetime.fromtimestamp(int(chu[:10]) + lech, UTC).date() for lech in (0, 7 * 3600))
-    return all(_ky_chua(ngay, tan_suat) == ky for ngay in cac_ngay)
+        ngay = _doc_ngay(gia_tri, dang_ngay)
+    elif ngay_dau(gia_tri, tan_suat):
+        return gia_tri
+    else:
+        ngay = ngay_dau(re.split(r"[T\s]", gia_tri, maxsplit=1)[0], "ngay")
+    return _ky_chua(ngay, tan_suat) if ngay else None
 
 
 def _doc_ngay(chu: str, dang_ngay: str) -> date | None:

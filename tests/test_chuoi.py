@@ -1,5 +1,6 @@
 import math
 from dataclasses import replace
+from datetime import date
 
 import pytest
 import yaml
@@ -82,6 +83,7 @@ MO_TA_DUNG = {
 KET_NOI_DUNG = {
     "cong_cu": "lay_ty_gia",
     "tham_so": {},
+    "truong_ky": "trading_date",
     "truong": "sell",
     "loc": {"currency_name": "USD"},
     "dang_ngay": "%d/%m/%Y",
@@ -116,8 +118,8 @@ def test_giu_thu_tu_uu_tien_cua_quyen(tmp_path):
     assert list(doc_mo_ta(tmp_path)["usd_vnd"].quyen) == ["ssi", "nso", "finhay"]
 
 
-def test_ket_noi_chi_can_cong_cu_va_tham_so(tmp_path):
-    toi_thieu = {"ssi": {"cong_cu": "x", "tham_so": {}}}
+def test_ket_noi_khong_bat_buoc_loc_va_dang_ngay(tmp_path):
+    toi_thieu = {"ssi": {"cong_cu": "x", "tham_so": {}, "truong_ky": "d", "truong": "a.v"}}
     ghi_mo_ta(tmp_path, lay_qua=toi_thieu)
     assert doc_mo_ta(tmp_path)["usd_vnd"].lay_qua == toi_thieu
 
@@ -197,12 +199,22 @@ def test_gia_tri_sai_bi_tu_choi(tmp_path, truong, gia_tri):
         (["ssi"], "lay_qua"),
         ({"dnse": KET_NOI_DUNG}, "dnse"),
         ({"ssi": "lay_ty_gia"}, "ssi"),
-        ({"ssi": {"tham_so": {}}}, "cong_cu"),
-        ({"ssi": {"cong_cu": "x"}}, "tham_so"),
+        *(
+            ({"ssi": {k: v for k, v in KET_NOI_DUNG.items() if k != thieu}}, f"thiếu {thieu}")
+            for thieu in ("cong_cu", "tham_so", "truong_ky", "truong")
+        ),
         ({"ssi": KET_NOI_DUNG | {"cong_cu": ""}}, "cong_cu"),
         ({"ssi": KET_NOI_DUNG | {"tham_so": None}}, "tham_so"),
         ({"ssi": KET_NOI_DUNG | {"truong": 1}}, "truong"),
+        ({"ssi": KET_NOI_DUNG | {"truong": ["interests", "value"]}}, "truong"),
+        ({"ssi": KET_NOI_DUNG | {"truong": "interests."}}, "truong"),
+        ({"ssi": KET_NOI_DUNG | {"truong": "interests..value"}}, "truong"),
+        ({"ssi": KET_NOI_DUNG | {"truong_ky": None}}, "truong_ky"),
         ({"ssi": KET_NOI_DUNG | {"loc": "USD"}}, "loc"),
+        ({"ssi": KET_NOI_DUNG | {"loc": {"ky_han": date(2026, 12, 1)}}}, "loc"),
+        ({"ssi": KET_NOI_DUNG | {"loc": {"ky_han": None}}}, "loc"),
+        ({"ssi": KET_NOI_DUNG | {"loc": {"ky_han": ["12"]}}}, "loc"),
+        ({"ssi": KET_NOI_DUNG | {"loc": {12: "12"}}}, "loc"),
         ({"ssi": KET_NOI_DUNG | {"dang_ngay": None}}, "dang_ngay"),
         ({"ssi": KET_NOI_DUNG | {"dangngay": "%d"}}, "dangngay"),
     ],
@@ -242,7 +254,8 @@ def test_tep_khong_phai_mapping_yaml(tmp_path, noi_dung):
     ids=["cap_ngoai_cung", "trong_quyen", "khac_cach_viet", "cap_sau_nhat"],
 )
 def test_khoa_viet_hai_lan(tmp_path, cu, moi, khoa, dong):
-    ghi_mo_ta(tmp_path, lay_qua={"ssi": {"cong_cu": "x", "tham_so": {"loc": {"name": "USD"}}}})
+    ket_noi = {"cong_cu": "x", "tham_so": {"loc": {"name": "USD"}}, "truong_ky": "d", "truong": "v"}
+    ghi_mo_ta(tmp_path, lay_qua={"ssi": ket_noi})
     tep = tmp_path / "a.yaml"
     dung = tep.read_text(encoding="utf-8")
     assert dung.count(cu) == 1

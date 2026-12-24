@@ -22,7 +22,8 @@ _KIEU = ("muc", "cong_don", "thay_doi")
 _TRANG_THAI = ("nhan", "cho_xac_nhan")
 _QUYEN_MOT_KY = ("chi_trich", "chua_ro")
 _MUC_QUYEN = ("luu", *_QUYEN_MOT_KY, "chi_xem")
-_TRUONG_LAY_QUA = {"cong_cu": str, "tham_so": dict, "truong": str, "loc": dict, "dang_ngay": str}
+_LAY_QUA_BAT_BUOC = {"cong_cu": str, "tham_so": dict, "truong_ky": str, "truong": str}
+_TRUONG_LAY_QUA = _LAY_QUA_BAT_BUOC | {"loc": dict, "dang_ngay": str}
 
 
 class LoiKhuonMau(Exception):
@@ -216,9 +217,9 @@ def _loi_lay_qua(lay_qua: object, quyen: object) -> list[str]:
         if not isinstance(quyen, dict) or nguon not in quyen:
             loi.append(f"{cho}: nguồn này không có trong quyen")
         if not isinstance(cach, dict):
-            loi.append(f"{cho}: phải có cong_cu và tham_so")
+            loi.append(f"{cho}: phải có {', '.join(_LAY_QUA_BAT_BUOC)}")
             continue
-        loi += [f"{cho}: thiếu {t}" for t in ("cong_cu", "tham_so") if t not in cach]
+        loi += [f"{cho}: thiếu {t}" for t in _LAY_QUA_BAT_BUOC if t not in cach]
         for ten, gia_tri in cach.items():
             kieu = _TRUONG_LAY_QUA.get(ten)
             if kieu is None:
@@ -227,6 +228,17 @@ def _loi_lay_qua(lay_qua: object, quyen: object) -> list[str]:
                 loi.append(f"{cho}: {ten} phải là chữ và không để trống")
             elif kieu is dict and not isinstance(gia_tri, dict):
                 loi.append(f"{cho}: {ten} phải gồm các cặp 'tên: giá trị'")
+        truong, loc = cach.get("truong"), cach.get("loc")
+        if la_chu(truong) and not all(map(la_chu, truong.split("."))):
+            loi.append(f"{cho}: truong là các tên trường nối bằng dấu chấm, như interests.value")
+        # Ngày không để trong ngoặc kép thì YAML tự đổi kiểu, và không bao giờ khớp với JSON.
+        if isinstance(loc, dict) and not all(
+            la_chu(ten) and isinstance(g, str | int | float) for ten, g in loc.items()
+        ):
+            loi.append(
+                f"{cho}: mỗi mục của loc phải là tên trường và một chữ, số hoặc true, false;"
+                " ngày thì để trong ngoặc kép"
+            )
     return loi
 
 
