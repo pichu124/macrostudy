@@ -182,8 +182,9 @@ def _thu_duoc_luu(mo_ta: MoTa, da_nhan: set[str]) -> tuple[set[int], str]:
         return {1, 2, 3, 4, 5}, "cuối tuần không có số"
     vi_sao = "mỗi Chủ nhật nguồn chỉ cho lưu số mới nhất"
     # Bảng ghi theo ngày gọi, như lãi suất tiền gửi, thì số mới nhất là của chính Chủ nhật.
-    if thu_da_co and thu_da_co[-1] == 7:
-        return {7}, f"{vi_sao}, và kỳ mới nhất trong kho là Chủ nhật"
+    # Một tuần chạy bù ngày khác không đổi được điều đó, nên xét vài kỳ gần nhất.
+    if 7 in thu_da_co[-_DU_KY_DE_BIET_THU:]:
+        return {7}, f"{vi_sao}, và trong các kỳ gần đây của kho có Chủ nhật"
     return {5}, f"{vi_sao}, là của thứ Sáu"
 
 

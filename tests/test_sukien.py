@@ -329,6 +329,8 @@ MUC_LUC_NHIEU_DONG = "AGENCY:\n\nACTION:\n\nSUMMARY:\n\nDATES:"
         ("Notice of Modification and Proposed Modification of Section 301 Action",
          "China's Targeting of the Maritime Sector", "x.", "proposed"),
         ("Order Concerning Proposed Duties", "Notice.", "x.", "proposed"),
+        # "in order to" không phải là một mệnh lệnh.
+        ("Proposed Duties", "Notice of hearing in order to gather views.", "x.", "proposed"),
     ],
 )  # fmt: skip
 @pytest.mark.parametrize("muc_luc", ["", MUC_LUC_NHIEU_DONG], ids=["", "co_muc_luc"])
@@ -752,12 +754,14 @@ def test_ban_goc_phai_noi_toi_viec_ngung_hay_thay_the(khai, trich, co_noi):
 
 
 @pytest.mark.parametrize("khai", ["tam_ngung", "bi_thay_the"])
-def test_ban_goc_moi_la_de_xuat_bai_bo_thi_nhan_noi_dung_nhu_vay(khai):
+def test_ban_goc_moi_la_de_xuat_bai_bo_thi_chua_du_bang_chung(khai):
     sk = chinh_sach(giai_doan=khai)
     de_xuat = replace(TOAN_VAN, doan_trich="terminate the duties", du_thao="proposed")
-    nhan = 'văn bản có chữ "proposed", mới là đề xuất'
-    assert giai_doan_cho_phep(sk, [de_xuat], HN) == (khai, nhan)
-    assert giai_doan_cho_phep(sk, [BAO, de_xuat], HN) == (khai, nhan)
+    chua_du = ("phat_tin_hieu", 'văn bản có chữ "proposed", mới là đề xuất')
+    assert giai_doan_cho_phep(sk, [de_xuat], HN) == chua_du
+    assert giai_doan_cho_phep(sk, [BAO, de_xuat], HN) == chua_du
+    # Toàn văn của chính luật đang bị đề xuất bãi bỏ thì không nói gì tới việc bãi bỏ.
+    assert giai_doan_cho_phep(sk, [TOAN_VAN, de_xuat], HN) == chua_du
     # Bản gốc nói rõ việc bãi bỏ thì đủ, dù còn bản đề xuất trong hồ sơ.
     that = replace(TOAN_VAN, doan_trich="The duties are hereby terminated")
     assert giai_doan_cho_phep(sk, [de_xuat, that], HN) == (khai, "")

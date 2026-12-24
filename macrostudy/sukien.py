@@ -202,7 +202,9 @@ def giai_doan_cho_phep(sk: SuKien, bc: list[BangChung], hom_nay: date) -> tuple[
         if any(not b.du_thao and _THOI_AP_DUNG.search(_chuan(b.doan_trich)) for b in ban_goc):
             return sk.giai_doan, ""
         de_xuat = [b.du_thao for b in ban_goc if b.du_thao]
-        return sk.giai_doan, _moi_la_de_xuat(de_xuat[0]) if de_xuat else _CHUA_DOI_CHIEU
+        if de_xuat:
+            return "phat_tin_hieu", _moi_la_de_xuat(de_xuat[0])
+        return sk.giai_doan, _CHUA_DOI_CHIEU
 
     khai = GIAI_DOAN.index(sk.giai_doan)
     thieu_van_ban = ""
@@ -257,12 +259,19 @@ def la_buoc_tien(tu: str, den: str) -> bool:
     return tu in GIAI_DOAN and den in GIAI_DOAN and GIAI_DOAN.index(tu) < GIAI_DOAN.index(den)
 
 
-def thieu_bang_chung_moi(sk: SuKien, giai_doan: str, bc: list[BangChung], tu_ngay: str) -> bool:
-    """Đổi sang giai đoạn này phải có bằng chứng lấy sau `tu_ngay`, mà chưa có.
+def thieu_bang_chung_moi(
+    sk: SuKien, truoc: str, giai_doan: str, bc: list[BangChung], tu_ngay: str
+) -> bool:
+    """Đổi từ `truoc` sang giai đoạn này phải có bằng chứng lấy sau `tu_ngay`, mà chưa có.
 
-    Luật về số hiệu không áp dụng cho các giai đoạn đó, nên bằng chứng cũ nào cũng qua được.
+    Vào hay ra khỏi `NGOAI_CHUOI` thì bằng chứng cũ của chính luật đó cũng qua được các luật khác.
+    Riêng hết hạn là do ngày, không cần tin mới.
     """
-    can_moi = giai_doan in NGOAI_CHUOI or sk.loai == "chinh_tri"
+    can_moi = (
+        sk.loai == "chinh_tri"
+        or giai_doan in NGOAI_CHUOI
+        or (truoc in NGOAI_CHUOI and giai_doan != "het_han")
+    )
     return can_moi and not any(b.trang_thai == "da_mo_nguon" and b.ngay_lay > tu_ngay for b in bc)
 
 
@@ -287,7 +296,7 @@ def xet_su_kien(
     khong_dung = [ma for ma in sk.bang_chung if ma not in cac_bc]
     if khong_dung:
         ly_do = f"bằng chứng thiếu hoặc hỏng: {', '.join(khong_dung)}"
-        return XetSuKien("", "", [ly_do], nhac, truoc or "tin_don")
+        return XetSuKien("", "", [ly_do], nhac, _xet_moc_theo(truoc, sk.giai_doan) or "tin_don")
 
     bc = [cac_bc[ma] for ma in dict.fromkeys(sk.bang_chung)]
     giai_doan, nhan = giai_doan_cho_phep(sk, bc, hom_nay)
@@ -297,19 +306,23 @@ def xet_su_kien(
         ten_truoc = TEN_GIAI_DOAN.get(truoc, truoc)
         if ha_vi_bang_chung(sk, giai_doan) and not la_buoc_tien(truoc, giai_doan):
             ly_do = f"bằng chứng nay không còn đủ cho giai đoạn {ten_truoc} của lần trước: {nhan}"
-            # Sự kiện bị thay thế thì không còn mốc nào, mà nay không còn chắc là bị thay thế.
-            xet_moc = giai_doan if truoc == "bi_thay_the" else truoc
-            return XetSuKien("", "", [ly_do], nhac, xet_moc)
+            return XetSuKien("", "", [ly_do], nhac, _xet_moc_theo(truoc, giai_doan))
         tu_ngay = _ngay_du_gan_nhat(sk.id, cac_lan)
-        if tu_ngay and thieu_bang_chung_moi(sk, giai_doan, bc, tu_ngay):
+        if tu_ngay and thieu_bang_chung_moi(sk, truoc, giai_doan, bc, tu_ngay):
             ly_do = (
                 f"đổi từ {ten_truoc} sang {TEN_GIAI_DOAN[giai_doan]} mà chưa có bằng chứng nào"
                 f" lấy sau lần chạy {tu_ngay}"
             )
-            return XetSuKien("", "", [ly_do], nhac, truoc)
+            return XetSuKien("", "", [ly_do], nhac, _xet_moc_theo(truoc, giai_doan))
     return XetSuKien(
         giai_doan, nhan, thieu, nghi_ngay_hieu_luc(sk, giai_doan, bc) + nhac, giai_doan
     )
+
+
+def _xet_moc_theo(truoc: str, nay: str) -> str:
+    """Khi thiếu thì xét mốc theo giai đoạn trước. Riêng sự kiện bị thay thế thì không còn mốc
+    nào, mà nay không còn chắc là bị thay thế, nên phải theo giai đoạn `nay`."""
+    return nay if truoc == "bi_thay_the" else truoc
 
 
 def _ngay_du_gan_nhat(ma: str, cac_lan: list[LanChay]) -> str:

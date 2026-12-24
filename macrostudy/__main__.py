@@ -92,6 +92,8 @@ from macrostudy.thuthap import (
 _GIO_VIET_NAM = timezone(timedelta(hours=7))
 _CAC_BUOC = ("tai", "su-kien")
 _KHONG_NGAY = "chưa ghi ngày nào"
+# Sau ngày công bố chừng này mà kho vẫn không có số thì gần như chắc là ngày nghỉ.
+_THOI_BAO_RIENG = timedelta(days=31)
 
 
 def main() -> int:
@@ -428,6 +430,7 @@ def _cham(mt: MoiTruong, ch: CauHinh) -> int:
     da_cham = _ma_da_cham(so_cham)
     cac_mo_ta = mt.doc_mo_ta()
     ket_qua, co_loi = [], False
+    qua_lau: list[str] = []
     for db, ngay_cong_bo in doc_du_bao(mt.goc / "dubao" / "dubao.jsonl"):
         if db.id in da_cham:
             continue
@@ -447,6 +450,9 @@ def _cham(mt: MoiTruong, ch: CauHinh) -> int:
                 continue
             diem = cham([db], mt.du_lieu, mt.hom_nay.isoformat())
             ly_do = "" if diem else _ly_do_chua_co_so(db, mt.du_lieu)
+            if _ngay_khong_co_so(db, mt.du_lieu) and mt.hom_nay - ngay_cong_bo > _THOI_BAO_RIENG:
+                qua_lau.append(f"{db.id} kỳ {db.ky}")
+                continue
         except LoiKhuonMau as loi:
             co_loi = True
             mt.in_ra(f"{ten}: CHƯA CHẤM ĐƯỢC. {loi}.")
@@ -464,14 +470,19 @@ def _cham(mt: MoiTruong, ch: CauHinh) -> int:
     if ket_qua:
         dong = "".join(json.dumps(diem, ensure_ascii=False) + "\n" for diem in ket_qua)
         them_cuoi(so_cham, dong.encode("utf-8"))
+    if qua_lau:
+        mt.in_ra(
+            f"{len(qua_lau)} dự báo cũ không chấm được vì kho không có số của ngày đó:"
+            f" {', '.join(qua_lau)}."
+        )
     mt.in_ra(f"Xong cham: chấm thêm {len(ket_qua)} dự báo. Việc tiếp theo: chạy ket-luan.")
     return 1 if co_loi else 0
 
 
 def _ly_do_chua_co_so(db: DuBao, du_lieu: Path) -> str:
     """Vì sao dự báo đã tới ngày công bố mà chưa chấm được."""
-    cac_diem = doc(db.chuoi, du_lieu)
-    if ngay_dau(db.ky, "ngay") and all(d.ky != db.ky for d in cac_diem):
+    if _ngay_khong_co_so(db, du_lieu):
+        cac_diem = doc(db.chuoi, du_lieu)
         ky_sau = max((d.ky for d in cac_diem if d.trang_thai == "nhan"), default="")
         if ky_sau > db.ky:
             return (
@@ -479,6 +490,11 @@ def _ly_do_chua_co_so(db: DuBao, du_lieu: Path) -> str:
                 " có thể là ngày nghỉ"
             )
     return "đã tới ngày công bố nhưng kho chưa có số được nhận cho kỳ này"
+
+
+def _ngay_khong_co_so(db: DuBao, du_lieu: Path) -> bool:
+    """Dự báo cho một ngày mà kho không có dòng nào, kể cả số đang chờ."""
+    return bool(ngay_dau(db.ky, "ngay")) and all(d.ky != db.ky for d in doc(db.chuoi, du_lieu))
 
 
 def _ma_da_cham(tep: Path) -> set[str]:
@@ -612,7 +628,10 @@ def _canh_bao_chua_cham(mt: MoiTruong) -> bool:
 
 
 def _viec_sau_ket_luan(chua_xong: list[str], con_cho_cham: bool) -> str:
-    day_len = "commit rồi đẩy dữ liệu và nhật ký lên GitHub"
+    day_len = (
+        "commit mọi tệp đã đổi (dulieu, sukien, bangchung, dubao, lanchay, cauhinh)"
+        " rồi đẩy lên GitHub"
+    )
     can_chay = [*chua_xong, *(["cham"] if con_cho_cham else [])]
     if not can_chay:
         return f"Việc tiếp theo: {day_len}."
