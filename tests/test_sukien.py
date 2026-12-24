@@ -1,0 +1,660 @@
+import unicodedata
+from dataclasses import fields, replace
+from datetime import date
+
+import pytest
+import yaml
+
+from macrostudy.chuoi import LoiKhuonMau
+from macrostudy.sukien import (
+    GIAI_DOAN,
+    GIAI_DOAN_CHINH_TRI,
+    BangChung,
+    SuKien,
+    doc_bang_chung,
+    doc_su_kien,
+    giai_doan_cho_phep,
+    kiem_bang_chung,
+    kiem_khuon,
+    sap_den_han,
+    xac_nhan_trich,
+)
+
+HN = date(2026, 12, 24)
+CHUA_DOI_CHIEU = "chưa đối chiếu bản gốc"
+
+
+def chinh_sach(**sua):
+    mac_dinh = {
+        "id": "vn-thue-gia",
+        "loai": "chinh_sach",
+        "ten": "Thuế giả để thử",
+        "ban_hanh": "Chính phủ",
+        "so_hieu": "80/2026/NĐ-CP",
+        "thay_doi": "Thuế suất từ 10% xuống 8%",
+        "ngay_cong_bo": "2026-06-01",
+        "ngay_hieu_luc": "2026-07-01",
+        "ngay_het_han": "",
+        "sau_khi_het_han": "",
+        "kenh": "giá tiêu dùng",
+        "the": ["vn-cpi"],
+        "giai_doan": "da_ban_hanh",
+        "bang_chung": ["ev-001"],
+        "thay_the_boi": None,
+    }
+    return SuKien(**mac_dinh | sua)
+
+
+def chinh_tri(giai_doan, **sua):
+    mac_dinh = {
+        "id": "xung-dot-gia",
+        "loai": "chinh_tri",
+        "ten": "Xung đột giả để thử",
+        "ban_hanh": "",
+        "so_hieu": "",
+        "ngay_hieu_luc": "",
+        "kenh": "năng lượng",
+        "giai_doan": giai_doan,
+    }
+    return chinh_sach(**mac_dinh | sua)
+
+
+def bc(loai, **sua):
+    mac_dinh = {
+        "id": "ev-001",
+        "url": "https://vidu.vn/bai-1",
+        "ngay_lay": "2026-12-20",
+        "khang_dinh": "Thuế suất giảm còn 8%",
+        "doan_trich": "Nghị định 80/2026/NĐ-CP quy định thuế suất 8%",
+        "nguon_goc": "Báo Ví Dụ",
+        "trang_thai": "da_mo_nguon",
+    }
+    return BangChung(loai=loai, **mac_dinh | sua)
+
+
+def test_bao_noi_da_ky_van_chi_la_de_xuat():
+    sk = chinh_sach(giai_doan="co_hieu_luc")
+    assert giai_doan_cho_phep(sk, [bc("bao")], HN)[0] == "de_xuat"
+
+def test_toan_van_co_quan_cho_phep_co_hieu_luc():
+    sk = chinh_sach(giai_doan="co_hieu_luc", ngay_hieu_luc="2026-01-01")
+    assert giai_doan_cho_phep(sk, [bc("toan_van_co_quan")], HN) == ("co_hieu_luc", "")
+
+def test_chua_toi_ngay_thi_moi_la_da_ban_hanh():
+    sk = chinh_sach(giai_doan="co_hieu_luc", ngay_hieu_luc="2027-01-01")
+    assert giai_doan_cho_phep(sk, [bc("toan_van_co_quan")], date(2026, 12, 27))[0] == "da_ban_hanh"
+
+def test_hai_trang_luat_doc_lap_thi_co_nhan():
+    sk = chinh_sach(giai_doan="da_ban_hanh")
+    hai = [bc("trang_luat", nguon_goc="luatvietnam"), bc("trang_luat", nguon_goc="thuvienphapluat")]
+    assert giai_doan_cho_phep(sk, hai, HN) == ("da_ban_hanh", "chưa đối chiếu bản gốc")
+    assert giai_doan_cho_phep(sk, hai[:1], HN)[0] == "de_xuat"
+
+def test_het_han_phai_noi_dieu_gi_ap_dung_sau_do():
+    with pytest.raises(LoiKhuonMau, match="sau_khi_het_han"):
+        kiem_khuon(chinh_sach(ngay_het_han="2026-12-31", sau_khi_het_han=""))
+
+def test_trich_khong_khop_thi_ha_bac():
+    b = xac_nhan_trich(bc("toan_van_co_quan", doan_trich="thuế suất 8%"), "thuế suất là 10%")
+    assert b.trang_thai == "chi_thay_tom_tat"
+
+def test_khong_trich_bao_cao_cua_chinh_app():
+    with pytest.raises(LoiKhuonMau, match="báo cáo của app"):
+        kiem_bang_chung(bc("bao", url="lanchay/2026-12-27.json"))
+
+def test_chinh_tri_can_hai_nguon_doc_lap():
+    cung_goc = [bc("bao", nguon_goc="Reuters"), bc("bao", nguon_goc="Reuters")]
+    assert giai_doan_cho_phep(chinh_tri("leo_thang"), cung_goc, HN)[0] == "am_i"
+
+
+# --- Đối chiếu đoạn trích ---
+
+
+def test_trich_khop_thi_ghi_ma_van_ban_va_giu_nguyen_ban_cu():
+    cu = bc("bao", doan_trich="thuế suất là 10%", trang_thai="chi_thay_tom_tat")
+    moi = xac_nhan_trich(cu, "Điều 1. Mức thuế suất là 10%.\n")
+    # printf 'Điều 1. Mức thuế suất là 10%%.\n' | sha256sum
+    ma = "0faea244b96f0471eefcfe05555c2ce53580f3a7678211dab8e4cdc23f7686b6"
+    assert moi == replace(cu, trang_thai="da_mo_nguon", ma_van_ban=ma)
+    assert (cu.trang_thai, cu.ma_van_ban) == ("chi_thay_tom_tat", "")
+
+
+@pytest.mark.parametrize(
+    "van_ban",
+    [
+        unicodedata.normalize("NFD", "Mức thuế suất là 10% từ năm sau"),
+        "Mức thuế\n   suất\tlà\u00a010% từ năm sau",
+    ],
+    ids=["dau_tach_roi", "xuong_dong_giua_cau"],
+)
+def test_trich_khop_du_khac_cach_go(van_ban):
+    trich = "thuế  suất là 10%"
+    for doan in (trich, unicodedata.normalize("NFD", trich)):
+        assert xac_nhan_trich(bc("bao", doan_trich=doan), van_ban).trang_thai == "da_mo_nguon"
+
+
+@pytest.mark.parametrize("trich", ["", " \n", "thuế suất 8%", "Thuế suất là 10%"])
+def test_trich_khong_khop_thi_xoa_ca_ma_van_ban(trich):
+    cu = bc("toan_van_co_quan", doan_trich=trich, ma_van_ban="a" * 64)
+    moi = xac_nhan_trich(cu, "mức thuế suất là 10%")
+    assert (moi.trang_thai, moi.ma_van_ban) == ("chi_thay_tom_tat", "")
+
+
+# --- Giai đoạn chính sách ---
+
+TOM_TAT = bc("toan_van_co_quan", trang_thai="chi_thay_tom_tat")
+BAO = bc("bao")
+TIN_CO_QUAN = bc("bao", nguon_goc=unicodedata.normalize("NFD", " CHÍNH  phủ "))
+TOAN_VAN = bc("toan_van_co_quan")
+TEP = bc("tep_chu_app", url="nghi-dinh.pdf")
+LUAT_1 = bc("trang_luat", nguon_goc="luatvietnam")
+LUAT_2 = bc("trang_luat", nguon_goc="thuvienphapluat")
+
+
+@pytest.mark.parametrize("khai", GIAI_DOAN)
+@pytest.mark.parametrize(
+    "bang_chung, tran",
+    [
+        ([], "tin_don"),
+        ([TOM_TAT], "phat_tin_hieu"),
+        ([TOM_TAT, replace(LUAT_1, trang_thai="chi_thay_tom_tat")], "phat_tin_hieu"),
+        ([BAO], "de_xuat"),
+        ([BAO, TOM_TAT], "de_xuat"),
+        ([BAO, replace(BAO, nguon_goc="Báo Khác")], "de_xuat"),
+        ([LUAT_1], "de_xuat"),
+        ([LUAT_1, replace(LUAT_2, trang_thai="chi_thay_tom_tat")], "de_xuat"),
+        ([LUAT_1, replace(LUAT_1, nguon_goc=" LuatVietNam ")], "de_xuat"),
+        ([LUAT_1, replace(LUAT_2, nguon_goc=" ")], "de_xuat"),
+        ([LUAT_1, replace(LUAT_2, doan_trich="thuế suất 8%")], "de_xuat"),
+        ([LUAT_1, replace(LUAT_2, doan_trich="Nghị định 180/2026/NĐ-CP")], "de_xuat"),
+        ([LUAT_1, replace(LUAT_2, doan_trich="Công văn 80/2026/NĐ-CP-TCT")], "de_xuat"),
+        ([LUAT_1, replace(BAO, nguon_goc="thuvienphapluat")], "de_xuat"),
+        ([TIN_CO_QUAN], "thong_nhat_nguyen_tac"),
+        ([replace(TIN_CO_QUAN, trang_thai="chi_thay_tom_tat"), BAO], "de_xuat"),
+        ([TOAN_VAN], "co_hieu_luc"),
+        ([TEP], "co_hieu_luc"),
+    ],
+)
+def test_khong_vuot_giai_doan_bang_chung_cho_phep(khai, bang_chung, tran):
+    sk = chinh_sach(giai_doan=khai)  # đã qua ngày hiệu lực, không ghi ngày hết hạn
+    ra, nhan = giai_doan_cho_phep(sk, bang_chung, HN)
+    khai_nhu = "co_hieu_luc" if khai == "het_han" else khai
+    assert ra == min(khai_nhu, tran, key=GIAI_DOAN.index)
+    if ra != khai:
+        assert nhan
+
+
+@pytest.mark.parametrize(
+    "khai, bang_chung, con_thieu",
+    [
+        ("de_xuat", [], "bằng chứng"),
+        ("co_hieu_luc", [TOM_TAT], "mở nguồn"),
+        ("thong_nhat_nguyen_tac", [BAO], "cơ quan ban hành"),
+        ("co_hieu_luc", [BAO], "toàn văn"),
+        ("da_ban_hanh", [TIN_CO_QUAN], "toàn văn"),
+    ],
+)
+def test_ha_vi_thieu_bang_chung_thi_noi_con_thieu_gi(khai, bang_chung, con_thieu):
+    nhan = giai_doan_cho_phep(chinh_sach(giai_doan=khai), bang_chung, HN)[1]
+    assert con_thieu in nhan
+    assert "số hiệu" not in nhan
+
+
+@pytest.mark.parametrize("so_hieu", ["", "  "])
+@pytest.mark.parametrize("khai", ["da_ban_hanh", "co_hieu_luc", "het_han"])
+def test_du_thao_chua_co_so_hieu_thi_chua_ban_hanh(so_hieu, khai):
+    sk = chinh_sach(giai_doan=khai, so_hieu=so_hieu)
+    assert giai_doan_cho_phep(sk, [TOAN_VAN], HN) == ("thong_nhat_nguyen_tac", "chưa có số hiệu")
+    ra, nhan = giai_doan_cho_phep(sk, [LUAT_1, LUAT_2], HN)
+    assert ra == "de_xuat"
+    assert "số hiệu" in nhan and "toàn văn" in nhan
+
+
+def test_khong_ghi_ai_ban_hanh_thi_khong_nguon_nao_la_co_quan():
+    sk = chinh_sach(giai_doan="thong_nhat_nguyen_tac", ban_hanh=" ")
+    assert giai_doan_cho_phep(sk, [replace(BAO, nguon_goc="")], HN)[0] == "de_xuat"
+
+
+@pytest.mark.parametrize(
+    "trich",
+    ["(80/2026/NĐ-CP)", "nghị định 80/2026/nđ-cp.", unicodedata.normalize("NFD", "80/2026/NĐ-CP")],
+)
+def test_so_hieu_tren_trang_luat_khop_du_khac_cach_go(trich):
+    hai = [LUAT_1, replace(LUAT_2, doan_trich=trich)]
+    assert giai_doan_cho_phep(chinh_sach(), hai, HN) == ("da_ban_hanh", CHUA_DOI_CHIEU)
+
+
+def test_so_hieu_co_dau_ngoac():
+    trich = "Điều tra theo Mục 301(b) của Mỹ"
+    hai = [replace(b, doan_trich=trich) for b in (LUAT_1, LUAT_2)]
+    ket_qua = giai_doan_cho_phep(chinh_sach(so_hieu="Mục 301(b)"), hai, HN)
+    assert ket_qua == ("da_ban_hanh", CHUA_DOI_CHIEU)
+
+
+def test_thong_nhat_nguyen_tac_phai_do_co_quan_noi():
+    sk = chinh_sach(giai_doan="thong_nhat_nguyen_tac")
+    ra, nhan = giai_doan_cho_phep(sk, [LUAT_1, LUAT_2], HN)
+    assert ra == "de_xuat" and "cơ quan ban hành" in nhan
+
+
+@pytest.mark.parametrize("goc", [TOAN_VAN, TEP])
+def test_co_ban_goc_thi_khong_can_nhan(goc):
+    assert giai_doan_cho_phep(chinh_sach(), [LUAT_1, LUAT_2, goc], HN) == ("da_ban_hanh", "")
+
+
+def test_nhan_chua_doi_chieu_di_theo_moi_giai_doan_dua_vao_trang_luat():
+    hai = [LUAT_1, LUAT_2]
+    dang = chinh_sach(giai_doan="co_hieu_luc")
+    assert giai_doan_cho_phep(dang, hai, HN) == ("co_hieu_luc", CHUA_DOI_CHIEU)
+    qua_han = replace(dang, ngay_het_han="2026-12-23")
+    assert giai_doan_cho_phep(qua_han, hai, HN) == ("het_han", CHUA_DOI_CHIEU)
+    chua_toi = replace(dang, ngay_hieu_luc="2027-01-01")
+    assert giai_doan_cho_phep(chua_toi, hai, HN) == (
+        "da_ban_hanh",
+        f"{CHUA_DOI_CHIEU}; chưa tới ngày hiệu lực",
+    )
+    assert giai_doan_cho_phep(chinh_sach(giai_doan="de_xuat"), hai, HN) == ("de_xuat", "")
+
+
+@pytest.mark.parametrize("khai", ["co_hieu_luc", "het_han"])
+@pytest.mark.parametrize(
+    "hieu_luc, het_han, hom_nay, mong_doi",
+    [
+        ("2027-01-01", "", date(2026, 12, 31), "da_ban_hanh"),
+        ("2027-01-01", "", date(2027, 1, 1), "co_hieu_luc"),
+        ("", "", date(2027, 1, 1), "da_ban_hanh"),
+        ("", "2026-12-31", date(2027, 1, 1), "da_ban_hanh"),
+        ("2026-07-01", "2026-12-31", date(2026, 12, 31), "co_hieu_luc"),
+        ("2026-07-01", "2026-12-31", date(2027, 1, 1), "het_han"),
+        ("2027-01-01", "2027-06-30", date(2026, 12, 31), "da_ban_hanh"),
+    ],
+)
+def test_moc_ngay(khai, hieu_luc, het_han, hom_nay, mong_doi):
+    sk = chinh_sach(giai_doan=khai, ngay_hieu_luc=hieu_luc, ngay_het_han=het_han)
+    ra, nhan = giai_doan_cho_phep(sk, [TOAN_VAN], hom_nay)
+    assert ra == mong_doi
+    assert bool(nhan) == (GIAI_DOAN.index(ra) < GIAI_DOAN.index(khai))
+
+
+def test_qua_han_ma_chi_co_bao_thi_van_la_de_xuat():
+    sk = chinh_sach(giai_doan="co_hieu_luc", ngay_het_han="2026-12-01")
+    assert giai_doan_cho_phep(sk, [BAO], HN)[0] == "de_xuat"
+
+
+def test_khong_nang_cao_hon_giai_doan_da_khai():
+    sk = chinh_sach(giai_doan="da_ban_hanh", ngay_het_han="2026-12-01")
+    assert giai_doan_cho_phep(sk, [TOAN_VAN], HN) == ("da_ban_hanh", "")
+
+
+@pytest.mark.parametrize("khai", ["tam_ngung", "bi_thay_the"])
+@pytest.mark.parametrize(
+    "bang_chung, mong_doi",
+    [
+        ([], ("phat_tin_hieu", "chưa đủ bằng chứng")),
+        ([TOM_TAT], ("phat_tin_hieu", "chưa đủ bằng chứng")),
+        ([BAO, TOM_TAT], (None, CHUA_DOI_CHIEU)),
+        ([LUAT_1], (None, CHUA_DOI_CHIEU)),
+        ([BAO, TOAN_VAN], (None, "")),
+        ([TEP], (None, "")),
+    ],
+)
+def test_trang_thai_ngoai_chuoi(khai, bang_chung, mong_doi):
+    giai_doan, nhan = mong_doi
+    sk = chinh_sach(giai_doan=khai, ngay_het_han="2026-12-01")
+    assert giai_doan_cho_phep(sk, bang_chung, HN) == (giai_doan or khai, nhan)
+
+
+# --- Giai đoạn chính trị ---
+
+REUTERS = bc("bao", nguon_goc="Reuters")
+AP = bc("bao", nguon_goc="AP")
+
+
+@pytest.mark.parametrize("khai", GIAI_DOAN_CHINH_TRI)
+@pytest.mark.parametrize(
+    "bang_chung, du",
+    [
+        ([], False),
+        ([REUTERS], False),
+        ([REUTERS, replace(REUTERS, nguon_goc=" REUTERS ")], False),
+        ([REUTERS, replace(AP, trang_thai="chi_thay_tom_tat")], False),
+        ([REUTERS, replace(REUTERS, nguon_goc=" ")], False),
+        ([REUTERS, AP], True),
+        ([REUTERS, REUTERS, AP], True),
+    ],
+)
+def test_chinh_tri(khai, bang_chung, du):
+    if khai == "am_i" or du:
+        mong_doi = (khai, "")
+    else:
+        mong_doi = ("am_i", "cần hai nguồn độc lập")
+    assert giai_doan_cho_phep(chinh_tri(khai), bang_chung, HN) == mong_doi
+
+
+@pytest.mark.parametrize(
+    "sua",
+    [
+        {"giai_doan": "leo_thang"},
+        {"giai_doan": "co_hieu_luc", "ngay_hieu_luc": "2026-02-30"},
+        {"giai_doan": "co_hieu_luc", "ngay_het_han": "31/12/2026"},
+        {"loai": "thoi_tiet"},
+    ],
+)
+def test_su_kien_chua_kiem_khuon_thi_bao_loi_chu_khong_doan(sua):
+    with pytest.raises(LoiKhuonMau):
+        giai_doan_cho_phep(chinh_sach(**sua), [TOAN_VAN], HN)
+
+
+# --- Khuôn sự kiện ---
+
+
+@pytest.mark.parametrize(
+    "sk",
+    [
+        *(chinh_sach(giai_doan=g) for g in (*GIAI_DOAN, "tam_ngung", "bi_thay_the")),
+        *(chinh_tri(g) for g in GIAI_DOAN_CHINH_TRI),
+        chinh_sach(so_hieu="", ban_hanh="", ngay_cong_bo="", ngay_hieu_luc=""),
+        chinh_sach(ngay_cong_bo=None, ngay_hieu_luc=None, ngay_het_han=None),
+        chinh_sach(ngay_het_han="2026-07-01", sau_khi_het_han="Về lại 10%"),
+        chinh_sach(the=[], bang_chung=[]),
+        chinh_sach(giai_doan="bi_thay_the", thay_the_boi="vn-thue-moi"),
+    ],
+    ids=lambda sk: f"{sk.loai}-{sk.giai_doan}",
+)
+def test_su_kien_dung_khuon(sk):
+    kiem_khuon(sk)
+
+
+@pytest.mark.parametrize(
+    "truong, gia_tri",
+    [
+        ("id", ""),
+        ("id", "VN-thue"),
+        ("id", "vn_thue"),
+        ("id", "../vn"),
+        ("id", "vn-thue\n"),
+        ("id", 301),
+        ("loai", "kinh_te"),
+        ("loai", ["chinh_sach"]),
+        ("giai_doan", "leo_thang"),
+        ("giai_doan", ""),
+        ("giai_doan", None),
+        ("ten", " "),
+        ("ten", None),
+        ("thay_doi", ""),
+        ("kenh", ""),
+        ("kenh", ["giá"]),
+        ("ban_hanh", 1),
+        ("so_hieu", 80),
+        ("ngay_cong_bo", "2026-13-01"),
+        ("ngay_cong_bo", "01/06/2026"),
+        ("ngay_hieu_luc", "2026-02-30"),
+        ("ngay_hieu_luc", 2026),
+        ("ngay_het_han", "2026-12"),
+        ("ngay_het_han", "2026-06-30"),
+        ("the", "vn-cpi"),
+        ("the", None),
+        ("the", [1]),
+        ("bang_chung", "ev-001"),
+        ("bang_chung", [{"id": "ev-001"}]),
+        ("bang_chung", [""]),
+        ("thay_the_boi", 5),
+    ],
+)
+def test_su_kien_sai_khuon(truong, gia_tri):
+    sk = replace(chinh_sach(sau_khi_het_han="Về lại 10%"), **{truong: gia_tri})
+    with pytest.raises(LoiKhuonMau, match=truong):
+        kiem_khuon(sk)
+
+
+def test_chinh_tri_khong_dung_giai_doan_cua_chinh_sach():
+    for giai_doan in ("co_hieu_luc", "tam_ngung"):
+        with pytest.raises(LoiKhuonMau, match="giai_doan"):
+            kiem_khuon(chinh_tri(giai_doan))
+
+
+def test_neu_moi_loi_cung_luc():
+    with pytest.raises(LoiKhuonMau) as loi:
+        kiem_khuon(chinh_sach(ten="", kenh="", ngay_hieu_luc="x"))
+    assert all(t in str(loi.value) for t in ("ten", "kenh", "ngay_hieu_luc"))
+
+
+# --- Khuôn bằng chứng ---
+
+
+@pytest.mark.parametrize(
+    "b",
+    [
+        *(bc(loai) for loai in ("toan_van_co_quan", "trang_luat", "bao")),
+        TEP,
+        bc("bao", url="http://vidu.vn/bai-1"),
+        bc("bao", trang_thai="chi_thay_tom_tat", doan_trich=""),
+        bc("bao", ma_van_ban="a" * 64),
+    ],
+)
+def test_bang_chung_dung_khuon(b):
+    kiem_bang_chung(b)
+
+
+@pytest.mark.parametrize(
+    "truong, gia_tri",
+    [
+        ("id", ""),
+        ("id", 1),
+        ("loai", "blog"),
+        ("loai", ["bao"]),
+        ("trang_thai", "da_doc"),
+        ("trang_thai", None),
+        ("ngay_lay", ""),
+        ("ngay_lay", None),
+        ("ngay_lay", "2026-02-30"),
+        ("khang_dinh", " "),
+        ("nguon_goc", ""),
+        ("doan_trich", ""),
+        ("doan_trich", "\n"),
+        ("doan_trich", 8),
+        ("ma_van_ban", 8),
+        ("url", ""),
+        ("url", None),
+        ("url", 8),
+        ("url", "vidu.vn/bai-1"),
+        ("url", "ftp://vidu.vn/bai-1"),
+        ("url", "https://"),
+        ("url", "nghi-dinh.pdf"),
+    ],
+)
+def test_bang_chung_sai_khuon(truong, gia_tri):
+    with pytest.raises(LoiKhuonMau, match=truong):
+        kiem_bang_chung(replace(bc("bao"), **{truong: gia_tri}))
+
+
+@pytest.mark.parametrize("loai", ["bao", "tep_chu_app"])
+@pytest.mark.parametrize(
+    "url",
+    [
+        "lanchay/2026-12-27.json",
+        "dubao/dubao.jsonl",
+        "dulieu/brent.csv",
+        "docs/index.html",
+        "./docs/index.html",
+        "/docs/index.html",
+        "../lanchay/2026-12-27.json",
+        "tam/../lanchay/2026-12-27.json",
+        "lanchay\\2026-12-27.json",
+        "/home/user/macrostudy/dulieu/brent.csv",
+        "file:///home/user/macrostudy/docs/index.html",
+        "https://claude.ai/code/artifact/abc",
+        "HTTPS://Claude.AI/share/abc",
+        "https://www.claude.ai",
+        "https://claude.ai:443/share/abc",
+        "claude.ai/share/abc",
+        "https://github.com/ai-do/macrostudy",
+        "https://github.com/ai-do/MacroStudy/blob/main/sukien/a.yaml",
+        "https://github.com/ai-do/macrostudy.git",
+        "https://github.com/ai-do/macrostudy?tab=readme",
+        "github.com/ai-do/macrostudy/issues/1",
+        "https://raw.githubusercontent.com/ai-do/macrostudy/main/a.md",
+        "https://api.github.com/repos/ai-do/macrostudy/contents/a.md",
+        "https://ai-do.github.io/macrostudy/",
+    ],
+)
+def test_moi_duong_ve_bao_cao_cua_app_deu_bi_chan(loai, url):
+    with pytest.raises(LoiKhuonMau, match="báo cáo của app"):
+        kiem_bang_chung(bc(loai, url=url))
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://vidu.gov.vn/docs/80-2026-nd-cp.pdf",
+        "https://vidu.gov.vn/dulieu/macrostudy/docs/1",
+        "https://notclaude.ai/bai",
+        "https://claude.ai.vidu.vn/bai",
+        "https://vidu.vn/claude.ai/bai",
+        "https://github.com/ai-do/macrostudy-khac",
+        "https://github.com/macrostudy/khac",
+        "https://github.com/ai-do/khac/tree/main/macrostudy",
+    ],
+)
+def test_trang_ngoai_co_ten_giong_khong_bi_chan_oan(url):
+    kiem_bang_chung(bc("bao", url=url))
+
+
+@pytest.mark.parametrize("url", ["C:\\Users\\a\\docs\\nghi-dinh.pdf", "docs.pdf", ""])
+def test_tep_chu_app_khong_can_la_trang_web(url):
+    kiem_bang_chung(bc("tep_chu_app", url=url))
+
+
+# --- Đọc tệp ---
+
+SU_KIEN_YAML = """\
+id: vn-thue-gia
+loai: chinh_sach
+ten: Thuế giả để thử
+ban_hanh: Chính phủ
+so_hieu: 80/2026/NĐ-CP
+thay_doi: Thuế suất từ 10% xuống 8%
+ngay_cong_bo: 2026-06-01
+ngay_hieu_luc: 2026-07-01
+ngay_het_han:
+sau_khi_het_han:
+kenh: giá tiêu dùng
+the: [vn-cpi]
+giai_doan: da_ban_hanh
+bang_chung: [ev-001]
+thay_the_boi:
+"""
+BANG_CHUNG_YAML = """\
+id: ev-001
+url: https://vidu.vn/bai-1
+ngay_lay: 2026-12-20
+khang_dinh: Thuế suất giảm còn 8%
+doan_trich: Nghị định 80/2026/NĐ-CP quy định thuế suất 8%
+loai: bao
+nguon_goc: Báo Ví Dụ
+trang_thai: da_mo_nguon
+"""
+
+
+def ghi(thu_muc, ten, noi_dung):
+    tep = thu_muc / ten
+    tep.write_text(noi_dung, encoding="utf-8")
+    return tep
+
+
+def test_doc_su_kien_dua_ngay_ve_chu(tmp_path):
+    tep = ghi(tmp_path, "vn-thue-gia.yaml", SU_KIEN_YAML)
+    assert isinstance(yaml.safe_load(SU_KIEN_YAML)["ngay_hieu_luc"], date)
+    assert doc_su_kien(tep) == chinh_sach()
+
+
+def test_doc_bang_chung(tmp_path):
+    tep = ghi(tmp_path, "ev-001.yaml", BANG_CHUNG_YAML)
+    assert doc_bang_chung(tep) == bc("bao", ma_van_ban="")
+    ghi(tmp_path, "ev-001.yaml", BANG_CHUNG_YAML + f"ma_van_ban: {'ab' * 32}\n")
+    assert doc_bang_chung(tep).ma_van_ban == "ab" * 32
+
+
+def test_ma_trong_nhu_ngay_van_doc_duoc(tmp_path):
+    noi_dung = SU_KIEN_YAML.replace("id: vn-thue-gia", "id: 2026-12-24").replace(
+        "[ev-001]", "[2026-12-20]"
+    )
+    sk = doc_su_kien(ghi(tmp_path, "2026-12-24.yaml", noi_dung))
+    assert (sk.id, sk.bang_chung) == ("2026-12-24", ["2026-12-20"])
+
+
+@pytest.mark.parametrize(
+    "doc, ten, dung, lop, khong_bat_buoc",
+    [
+        (doc_su_kien, "vn-thue-gia.yaml", SU_KIEN_YAML, SuKien, set()),
+        (doc_bang_chung, "ev-001.yaml", BANG_CHUNG_YAML, BangChung, {"ma_van_ban"}),
+    ],
+    ids=["su_kien", "bang_chung"],
+)
+class TestDocTep:
+    def loi(self, tmp_path, doc, ten, noi_dung):
+        with pytest.raises(LoiKhuonMau) as loi:
+            doc(ghi(tmp_path, ten, noi_dung))
+        assert str(loi.value).startswith(f"{ten}: ")
+        return str(loi.value)
+
+    def test_thieu_truong(self, tmp_path, doc, ten, dung, lop, khong_bat_buoc):
+        for truong in {f.name for f in fields(lop)} - khong_bat_buoc:
+            con_lai = {k: v for k, v in yaml.safe_load(dung).items() if k != truong}
+            loi = self.loi(tmp_path, doc, ten, yaml.safe_dump(con_lai))
+            assert f"thiếu trường: {truong}" in loi
+
+    def test_truong_la(self, tmp_path, doc, ten, dung, lop, khong_bat_buoc):
+        assert "trường lạ: ghi_chu, 5" in self.loi(
+            tmp_path, doc, ten, dung + "ghi_chu: x\n5: y\n"
+        )
+
+    def test_khoa_viet_hai_lan(self, tmp_path, doc, ten, dung, lop, khong_bat_buoc):
+        assert "viết hai lần" in self.loi(tmp_path, doc, ten, dung + dung.splitlines()[0])
+
+    def test_id_khac_ten_tep(self, tmp_path, doc, ten, dung, lop, khong_bat_buoc):
+        assert "tên tệp" in self.loi(tmp_path, doc, "khac.yaml", dung)
+
+    def test_sai_khuon_thi_neu_ten_tep(self, tmp_path, doc, ten, dung, lop, khong_bat_buoc):
+        sai = yaml.safe_load(dung) | {"loai": "la"}
+        assert "loai" in self.loi(tmp_path, doc, ten, yaml.safe_dump(sai))
+
+    def test_ngay_kem_gio_khong_phai_ngay(self, tmp_path, doc, ten, dung, lop, khong_bat_buoc):
+        for truong, gia_tri in yaml.safe_load(dung).items():
+            if isinstance(gia_tri, date):
+                sai = dung.replace(f"{truong}: {gia_tri}", f"{truong}: {gia_tri} 08:00:00")
+                assert truong in self.loi(tmp_path, doc, ten, sai)
+
+
+# --- Mốc sắp đến hạn ---
+
+
+def test_sap_den_han_xep_theo_ngay_va_tinh_ca_hai_dau():
+    a = chinh_sach(id="a", ngay_hieu_luc="2027-02-22", ngay_het_han="2027-02-23")
+    b = chinh_sach(id="b", ngay_hieu_luc="2026-12-24", ngay_het_han="2027-01-31")
+    c = chinh_sach(id="c", ngay_hieu_luc="2026-12-23")
+    assert sap_den_han([a, b, c], HN) == [
+        (date(2026, 12, 24), b, "có hiệu lực"),
+        (date(2027, 1, 31), b, "hết hạn"),
+        (date(2027, 2, 22), a, "có hiệu lực"),
+    ]
+    assert sap_den_han([a, b, c], HN, so_ngay=0) == [(HN, b, "có hiệu lực")]
+
+
+def test_sap_den_han_cung_ngay_thi_giu_thu_tu_dua_vao():
+    cu = chinh_sach(id="z", ngay_het_han="2027-01-01")
+    moi = chinh_sach(id="a", ngay_hieu_luc="2027-01-01")
+    assert [sk.id for _, sk, _ in sap_den_han([cu, moi], HN)] == ["z", "a"]
+
+
+def test_sap_den_han_giu_du_thao_va_tam_ngung_bo_ban_bi_thay():
+    ds = [
+        chinh_sach(id=g.replace("_", "-"), giai_doan=g, ngay_hieu_luc="2027-01-01")
+        for g in ("de_xuat", "tam_ngung", "bi_thay_the")
+    ]
+    assert [sk.id for _, sk, _ in sap_den_han(ds, HN)] == ["de-xuat", "tam-ngung"]
+
+
+def test_sap_den_han_khong_lang_le_bo_ngay_sai():
+    with pytest.raises(LoiKhuonMau, match="ngay_het_han"):
+        sap_den_han([chinh_sach(ngay_het_han="31/12/2026")], HN)

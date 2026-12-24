@@ -1,0 +1,338 @@
+"""Bằng chứng, sổ sự kiện và giai đoạn cao nhất mà bằng chứng cho phép."""
+
+import hashlib
+import posixpath
+import re
+import unicodedata
+from collections.abc import Callable
+from dataclasses import MISSING, dataclass, fields, replace
+from datetime import date, timedelta
+from itertools import pairwise
+from pathlib import Path
+
+from macrostudy.chuoi import LoiKhuonMau, doc_yaml, la_chu, ngay_dau
+
+GIAI_DOAN = [
+    "tin_don",
+    "phat_tin_hieu",
+    "de_xuat",
+    "thong_nhat_nguyen_tac",
+    "da_ban_hanh",
+    "co_hieu_luc",
+    "het_han",
+]
+NGOAI_CHUOI = ["tam_ngung", "bi_thay_the"]
+GIAI_DOAN_CHINH_TRI = ["am_i", "leo_thang", "xay_ra", "ha_nhiet", "ket_thuc"]
+_GIAI_DOAN_CUA = {
+    "chinh_sach": [*GIAI_DOAN, *NGOAI_CHUOI],
+    "chinh_tri": GIAI_DOAN_CHINH_TRI,
+}
+_BAN_GOC = ("toan_van_co_quan", "tep_chu_app")
+_LOAI_BANG_CHUNG = (*_BAN_GOC, "trang_luat", "bao")
+_TRANG_THAI = ("da_mo_nguon", "chi_thay_tom_tat")
+_CHUA_DOI_CHIEU = "chưa đối chiếu bản gốc"
+
+_TEN_REPO = "macrostudy"
+_THU_MUC_CUA_APP = ("lanchay", "dubao", "dulieu", "docs")
+
+
+@dataclass(frozen=True)
+class BangChung:
+    id: str
+    url: str
+    ngay_lay: str
+    khang_dinh: str
+    doan_trich: str
+    loai: str
+    nguon_goc: str
+    trang_thai: str
+    ma_van_ban: str = ""  # SHA-256 của văn bản đã dùng để đối chiếu đoạn trích
+
+
+@dataclass(frozen=True)
+class SuKien:
+    id: str
+    loai: str
+    ten: str
+    ban_hanh: str
+    so_hieu: str
+    thay_doi: str
+    ngay_cong_bo: str
+    ngay_hieu_luc: str
+    ngay_het_han: str
+    sau_khi_het_han: str
+    kenh: str
+    the: list[str]
+    giai_doan: str
+    bang_chung: list[str]
+    thay_the_boi: str | None
+
+
+def xac_nhan_trich(bc: BangChung, van_ban: str) -> BangChung:
+    """Bản mới của `bc`: `da_mo_nguon` chỉ khi đoạn trích có nguyên văn trong `van_ban`."""
+    trich = _gop(bc.doan_trich)
+    if trich and trich in _gop(van_ban):
+        ma = hashlib.sha256(van_ban.encode("utf-8")).hexdigest()
+        return replace(bc, trang_thai="da_mo_nguon", ma_van_ban=ma)
+    return replace(bc, trang_thai="chi_thay_tom_tat", ma_van_ban="")
+
+
+# --- Luật giai đoạn ---
+
+
+def giai_doan_cho_phep(sk: SuKien, bc: list[BangChung], hom_nay: date) -> tuple[str, str]:
+    """Trả (giai đoạn, nhãn). Chỉ hạ giai đoạn đã khai; riêng `co_hieu_luc` tự thành `het_han`."""
+    loi = _loi_giai_doan(sk)
+    if loi:
+        raise LoiKhuonMau(f"{sk.id}: {loi}")
+    da_mo = [b for b in bc if b.trang_thai == "da_mo_nguon"]
+    if sk.loai == "chinh_tri":
+        nguon = {_chuan(b.nguon_goc) for b in da_mo} - {""}
+        if sk.giai_doan != "am_i" and len(nguon) < 2:
+            return "am_i", "cần hai nguồn độc lập"
+        return sk.giai_doan, ""
+
+    co_ban_goc = any(b.loai in _BAN_GOC for b in da_mo)
+    if sk.giai_doan in NGOAI_CHUOI:
+        if not da_mo:
+            return "phat_tin_hieu", "chưa đủ bằng chứng"
+        return sk.giai_doan, "" if co_ban_goc else _CHUA_DOI_CHIEU
+
+    khai = GIAI_DOAN.index(sk.giai_doan)
+    thieu_van_ban = []
+    if khai >= GIAI_DOAN.index("da_ban_hanh"):
+        if not la_chu(sk.so_hieu):
+            thieu_van_ban.append("chưa có số hiệu")
+        if not co_ban_goc and not _hai_trang_luat_khop(sk.so_hieu, da_mo):
+            thieu_van_ban.append("chưa có toàn văn")
+        if not thieu_van_ban:
+            giai_doan, ly_do = _theo_ngay(sk, hom_nay)
+            nhan = ["" if co_ban_goc else _CHUA_DOI_CHIEU, ly_do]
+            return giai_doan, "; ".join(filter(None, nhan))
+
+    if not bc:
+        tran, nhan = "tin_don", "chưa có bằng chứng"
+    elif not da_mo:
+        tran, nhan = "phat_tin_hieu", "chưa mở nguồn nào để đọc"
+    elif co_ban_goc or _co_tin_cua_co_quan(sk.ban_hanh, da_mo):
+        tran, nhan = "thong_nhat_nguyen_tac", "; ".join(thieu_van_ban)
+    else:
+        tran = "de_xuat"
+        nhan = "; ".join(thieu_van_ban) or "chưa có tin từ chính cơ quan ban hành"
+    if khai <= GIAI_DOAN.index(tran):
+        return sk.giai_doan, ""
+    return tran, nhan
+
+
+def _theo_ngay(sk: SuKien, hom_nay: date) -> tuple[str, str]:
+    """(giai đoạn, lý do hạ) theo lịch, khi đã đủ bằng chứng là văn bản được ban hành."""
+    if sk.giai_doan == "da_ban_hanh":
+        return "da_ban_hanh", ""
+    hieu_luc, het_han = _ngay(sk, "ngay_hieu_luc"), _ngay(sk, "ngay_het_han")
+    if hieu_luc is None:
+        return "da_ban_hanh", "chưa ghi ngày hiệu lực"
+    if hom_nay < hieu_luc:
+        return "da_ban_hanh", "chưa tới ngày hiệu lực"
+    if het_han is not None and hom_nay > het_han:
+        return "het_han", ""
+    if sk.giai_doan == "co_hieu_luc":
+        return "co_hieu_luc", ""
+    return "co_hieu_luc", "chưa ghi ngày hết hạn" if het_han is None else "chưa qua ngày hết hạn"
+
+
+def _hai_trang_luat_khop(so_hieu: str, da_mo: list[BangChung]) -> bool:
+    so_hieu = _chuan(so_hieu)
+    if not so_hieu:
+        return False
+    # Chặn hai đầu: 80/2026/NĐ-CP không phải là 180/2026/NĐ-CP.
+    khuon = re.compile(rf"(?<![\w/-]){re.escape(so_hieu)}(?![\w/-])")
+    nguon = {
+        _chuan(b.nguon_goc)
+        for b in da_mo
+        if b.loai == "trang_luat" and khuon.search(_chuan(b.doan_trich))
+    }
+    return len(nguon - {""}) >= 2
+
+
+def _co_tin_cua_co_quan(ban_hanh: str, da_mo: list[BangChung]) -> bool:
+    co_quan = _chuan(ban_hanh)
+    return co_quan != "" and any(_chuan(b.nguon_goc) == co_quan for b in da_mo)
+
+
+def _gop(chu: str | None) -> str:
+    return " ".join(unicodedata.normalize("NFC", chu or "").split())
+
+
+def _chuan(chu: str | None) -> str:
+    return _gop(chu).lower()
+
+
+def sap_den_han(
+    ds: list[SuKien], hom_nay: date, so_ngay: int = 60
+) -> list[tuple[date, SuKien, str]]:
+    """Các mốc từ hôm nay đến hết `so_ngay` ngày nữa, theo giai đoạn đã khai."""
+    cuoi = hom_nay + timedelta(days=so_ngay)
+    moc = []
+    for sk in ds:
+        if sk.giai_doan == "bi_thay_the":
+            continue
+        for truong, viec in (("ngay_hieu_luc", "có hiệu lực"), ("ngay_het_han", "hết hạn")):
+            ngay = _ngay(sk, truong)
+            if ngay is not None and hom_nay <= ngay <= cuoi:
+                moc.append((ngay, sk, viec))
+    return sorted(moc, key=lambda m: m[0])
+
+
+# --- Kiểm khuôn ---
+
+
+def kiem_khuon(sk: SuKien) -> None:
+    loi = _loi_kieu_chu(sk, tru=("the", "bang_chung"))
+    for truong in ("the", "bang_chung"):
+        muc = getattr(sk, truong)
+        if not isinstance(muc, list) or not all(la_chu(m) for m in muc):
+            loi.append(f"{truong} phải là danh sách, mỗi mục là chữ")
+    _bao(loi)
+
+    if not re.fullmatch(r"[a-z0-9-]+", sk.id or ""):
+        loi.append("id chỉ được gồm chữ thường không dấu, số và dấu gạch ngang")
+    loi += _loi_trong(sk, ("ten", "thay_doi", "kenh"))
+    loi_giai_doan = _loi_giai_doan(sk)
+    if loi_giai_doan:
+        loi.append(loi_giai_doan)
+    ngay = {}
+    for truong in ("ngay_cong_bo", "ngay_hieu_luc", "ngay_het_han"):
+        try:
+            ngay[truong] = _ngay(sk, truong)
+        except LoiKhuonMau as sai:
+            loi.append(str(sai))
+    hieu_luc, het_han = ngay.get("ngay_hieu_luc"), ngay.get("ngay_het_han")
+    if hieu_luc and het_han and het_han < hieu_luc:
+        loi.append("ngay_het_han không được trước ngay_hieu_luc")
+    if sk.ngay_het_han and not la_chu(sk.sau_khi_het_han):
+        loi.append("có ngay_het_han thì sau_khi_het_han phải nói điều gì áp dụng sau đó")
+    _bao(loi)
+
+
+def kiem_bang_chung(bc: BangChung) -> None:
+    _bao(_loi_kieu_chu(bc))
+
+    loi = _loi_trong(bc, ("id", "khang_dinh", "nguon_goc"))
+    for truong, cho_phep in (("loai", _LOAI_BANG_CHUNG), ("trang_thai", _TRANG_THAI)):
+        if getattr(bc, truong) not in cho_phep:
+            loi.append(f"{truong} phải là một trong: {', '.join(cho_phep)}")
+    if ngay_dau(bc.ngay_lay, "ngay") is None:
+        loi.append("ngay_lay phải là ngày có thật, dạng 2026-12-24")
+    if bc.trang_thai == "da_mo_nguon" and not la_chu(bc.doan_trich):
+        loi.append("da_mo_nguon thì phải có doan_trich")
+    if _la_cua_app(bc.url or ""):
+        loi.append("url trỏ về báo cáo của app, không được dùng làm bằng chứng")
+    elif bc.loai != "tep_chu_app" and not re.match(r"https?://[^/\s]", bc.url or ""):
+        loi.append("url phải bắt đầu bằng http:// hoặc https://")
+    _bao(loi)
+
+
+def _bao(loi: list[str]) -> None:
+    if loi:
+        raise LoiKhuonMau("; ".join(loi))
+
+
+def _loi_kieu_chu(muc: BangChung | SuKien, tru: tuple[str, ...] = ()) -> list[str]:
+    return [
+        f"{f.name} phải là chữ, nên đặt trong ngoặc kép"
+        for f in fields(muc)
+        if f.name not in tru and not isinstance(getattr(muc, f.name), str | None)
+    ]
+
+
+def _loi_trong(muc: BangChung | SuKien, truong: tuple[str, ...]) -> list[str]:
+    return [f"{t} không được để trống" for t in truong if not la_chu(getattr(muc, t))]
+
+
+def _loi_giai_doan(sk: SuKien) -> str:
+    cho_phep = _GIAI_DOAN_CUA.get(sk.loai)
+    if cho_phep is None:
+        return f"loai phải là một trong: {', '.join(_GIAI_DOAN_CUA)}"
+    if sk.giai_doan not in cho_phep:
+        return f"giai_doan của {sk.loai} phải là một trong: {', '.join(cho_phep)}"
+    return ""
+
+
+def _ngay(sk: SuKien, truong: str) -> date | None:
+    """None khi để trống. Ngày sai thì báo lỗi, vì bỏ qua là lặng lẽ mất một mốc."""
+    chu = getattr(sk, truong)
+    if not chu:
+        return None
+    ngay = ngay_dau(chu, "ngay")
+    if ngay is None:
+        raise LoiKhuonMau(f"{truong} phải là ngày có thật, dạng 2026-12-24, hoặc để trống")
+    return ngay
+
+
+def _la_cua_app(url: str) -> bool:
+    chu = url.strip().lower().replace("\\", "/")
+    dia_chi = re.sub(r"^[a-z][a-z0-9+.-]*://", "", chu)
+    may, *doan = re.split(r"[/?#]+", dia_chi)
+    may = may.partition(":")[0]
+    if _thuoc(may, "claude.ai"):
+        return True
+    if _thuoc(may, "github.com") or _thuoc(may, "githubusercontent.com"):
+        if doan[:1] == ["repos"]:  # api.github.com/repos/<chủ>/<tên>
+            del doan[0]
+        return len(doan) > 1 and doan[1].removesuffix(".git") == _TEN_REPO
+    if _thuoc(may, "github.io"):
+        return doan[:1] == [_TEN_REPO]
+    if chu.startswith(("http://", "https://")):
+        return False
+    doan = [d for d in posixpath.normpath(dia_chi).split("/") if d not in ("", "..")]
+    # Đường dẫn tính từ gốc repo, hoặc đường dẫn đầy đủ đi qua thư mục của repo.
+    return any(
+        cha == _TEN_REPO and con in _THU_MUC_CUA_APP for cha, con in pairwise([_TEN_REPO, *doan])
+    )
+
+
+def _thuoc(may: str, ten_mien: str) -> bool:
+    return may == ten_mien or may.endswith(f".{ten_mien}")
+
+
+# --- Đọc tệp ---
+
+
+def doc_su_kien(tep: Path) -> SuKien:
+    return _doc(tep, SuKien, kiem_khuon)
+
+
+def doc_bang_chung(tep: Path) -> BangChung:
+    return _doc(tep, BangChung, kiem_bang_chung)
+
+
+def _doc[T: (SuKien, BangChung)](tep: Path, lop: type[T], kiem: Callable[[T], None]) -> T:
+    noi_dung = doc_yaml(tep)
+    kieu = {f.name: f.type for f in fields(lop)}
+    thieu = [f.name for f in fields(lop) if f.default is MISSING and f.name not in noi_dung]
+    la = [str(t) for t in noi_dung if t not in kieu]
+    loi = []
+    if thieu:
+        loi.append(f"thiếu trường: {', '.join(thieu)}")
+    if la:
+        loi.append(f"trường lạ: {', '.join(la)}")
+    try:
+        _bao(loi)
+        # 'so_hieu:' bỏ trống thì YAML cho None.
+        muc = lop(**{
+            ten: "" if gia_tri is None and kieu[ten] is str else _ngay_ve_chu(gia_tri)
+            for ten, gia_tri in noi_dung.items()
+        })
+        kiem(muc)
+    except LoiKhuonMau as sai:
+        raise LoiKhuonMau(f"{tep.name}: {sai}") from None
+    if muc.id != tep.stem:
+        raise LoiKhuonMau(f"{tep.name}: id {muc.id} phải trùng tên tệp")
+    return muc
+
+
+def _ngay_ve_chu(gia_tri: object) -> object:
+    """YAML tự đổi 2027-01-01 không có ngoặc kép thành kiểu ngày."""
+    if isinstance(gia_tri, list):
+        return [g.isoformat() if isinstance(g, date) else g for g in gia_tri]
+    return gia_tri.isoformat() if isinstance(gia_tri, date) else gia_tri

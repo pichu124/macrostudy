@@ -66,7 +66,7 @@ def la_so(gia_tri: object) -> bool:
         return False
 
 
-def _la_chu(gia_tri: object) -> bool:
+def la_chu(gia_tri: object) -> bool:
     return isinstance(gia_tri, str) and gia_tri.strip() != ""
 
 
@@ -155,7 +155,7 @@ def _loi_mo_ta(m: dict) -> list[str]:
     if not isinstance(m["ma"], str) or not re.fullmatch(r"[a-z0-9_]+", m["ma"]):
         loi.append("ma chỉ được gồm chữ thường không dấu, số và dấu gạch dưới")
     for ten in ("ten", "don_vi"):
-        if not _la_chu(m[ten]):
+        if not la_chu(m[ten]):
             loi.append(f"{ten} phải là chữ và không để trống")
     for ten, cho_phep in (("tan_suat", tuple(_KHUON_KY)), ("kieu", _KIEU)):
         if m[ten] not in cho_phep:
@@ -180,7 +180,7 @@ def _loi_quyen(quyen: object) -> list[str]:
         return ["quyen phải ghi ít nhất một nguồn, dạng 'nguồn: mức quyền'"]
     loi = []
     for nguon, muc in quyen.items():
-        if not _la_chu(nguon):
+        if not la_chu(nguon):
             loi.append(f"quyen: tên nguồn {nguon!r} phải là chữ")
         if muc not in _MUC_QUYEN:
             loi.append(f"quyen của {nguon} phải là một trong: {', '.join(_MUC_QUYEN)}")
@@ -203,7 +203,7 @@ def _loi_lay_qua(lay_qua: object, quyen: object) -> list[str]:
             kieu = _TRUONG_LAY_QUA.get(ten)
             if kieu is None:
                 loi.append(f"{cho}: trường lạ {ten}")
-            elif kieu is str and not _la_chu(gia_tri):
+            elif kieu is str and not la_chu(gia_tri):
                 loi.append(f"{cho}: {ten} phải là chữ và không để trống")
             elif kieu is dict and not isinstance(gia_tri, dict):
                 loi.append(f"{cho}: {ten} phải gồm các cặp 'tên: giá trị'")
