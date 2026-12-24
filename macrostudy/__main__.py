@@ -6,8 +6,11 @@ chưa xác nhận được là riêng tư.
 
 import hashlib
 import json
+import os
+import re
 import sys
 import traceback
+from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, fields, replace
 from datetime import UTC, date, datetime, timedelta, timezone
@@ -57,6 +60,8 @@ from macrostudy.sukien import (
     doc_bang_chung,
     doc_su_kien,
     giai_doan_cho_phep,
+    ha_vi_bang_chung,
+    la_buoc_tien,
     sap_den_han,
     xac_nhan_trich,
 )
@@ -66,6 +71,7 @@ from macrostudy.thuthap import (
     chay_nhap,
     chay_tai,
     doc_danh_sach,
+    kiem_cho_luu,
     ly_do_qua_cu,
     ten_loi,
     viet_so,
@@ -92,8 +98,18 @@ _TEN_GIAI_DOAN = {
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
     goc = Path(__file__).resolve().parents[1]
-    return chay(sys.argv[1:], MoiTruong(goc, ngay_viet_nam(datetime.now(UTC))))
+    hom_nay = ngay_viet_nam(datetime.now(UTC))
+    return chay(sys.argv[1:], MoiTruong(goc, hom_nay, in_ra=_in_ra))
+
+
+def _in_ra(chu: str) -> None:
+    """Bên đọc đã đóng đầu ra (như `| head`) thì thôi in, còn việc của lệnh vẫn làm hết."""
+    try:
+        print(chu, flush=True)
+    except BrokenPipeError:
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
 
 
 def ngay_viet_nam(luc: datetime) -> date:
@@ -111,7 +127,7 @@ def chay(argv: list[str], mt: MoiTruong) -> int:
         if lenh.chi_doc:
             return lenh.ham(mt, *argv[1:])
         bat_buoc_rieng_tu(lambda: mt.lay_repo(mt.goc))
-        ch = doc_cau_hinh(mt.goc / "cauhinh" / "app.yaml")
+        ch = _cau_hinh(mt)
         kiem_chi_them(mt.goc, ch.da_dong_y_sua)
         return lenh.ham(mt, ch, *argv[1:])
     except LoiCongKhai as loi:
@@ -123,6 +139,10 @@ def chay(argv: list[str], mt: MoiTruong) -> int:
     except Exception as loi:
         mt.in_ra(f"{argv[0]}: DỪNG, {_mo_ta_loi(loi)}. Bước này chưa được tính là xong.")
         return 1
+
+
+def _cau_hinh(mt: MoiTruong) -> CauHinh:
+    return doc_cau_hinh(mt.goc / "cauhinh" / "app.yaml")
 
 
 def _mo_ta_loi(loi: Exception) -> str:
@@ -168,14 +188,10 @@ def _doi_chieu(mt: MoiTruong, ch: CauHinh, ma: str, ten_tep: str) -> int:
 
 
 def _doc_van_ban(mt: MoiTruong, tep: Path) -> str:
-    that, goc = tep.resolve(), mt.goc.resolve()
     # Tệp bằng chứng luôn chứa đoạn trích của chính nó, nên so với nó thì cái gì cũng khớp.
-    if that.is_relative_to(goc) and not that.is_relative_to(goc / "tam"):
-        raise LoiKhuonMau(
-            f"{tep.name} là tệp của kho, không phải văn bản vừa tải. Hãy lưu văn bản vào tam/"
-        )
+    kiem_cho_luu(mt, tep)
     try:
-        return that.read_bytes().decode("utf-8")
+        return tep.read_bytes().decode("utf-8")
     except OSError as loi:
         raise LoiKhuonMau(f"Không mở được tệp {tep.name}") from loi
     except ValueError as loi:
@@ -206,19 +222,40 @@ def _su_kien(mt: MoiTruong, ch: CauHinh) -> int:
                 " văn bản vào tam/ rồi chạy doi-chieu, sau đó chạy lại su-kien."
             )
 
+    truoc = lan_hoan_tat_truoc(mt.goc / "lanchay", mt.hom_nay)
+    truoc_giai_doan = truoc.giai_doan if truoc else {}
+    thieu = defaultdict(list, {ma: [ly_do] for ma, ly_do in sk_hong.items()})
     duoc_phep = []
     for ma, sk in cac_sk.items():
+        if f"su_kien:{ma}" in ch.da_dong_y_bo:
+            thieu[ma].append(
+                f"sự kiện vẫn còn mà su_kien:{ma} lại nằm ở da_dong_y_bo trong app.yaml;"
+                " còn theo dõi thì xóa mã đó khỏi da_dong_y_bo"
+            )
         khong_dung = [m for m in sk.bang_chung if m not in cac_bc]
         if khong_dung:
-            sk_hong[ma] = f"bằng chứng thiếu hoặc hỏng: {', '.join(khong_dung)}"
+            thieu[ma].append(f"bằng chứng thiếu hoặc hỏng: {', '.join(khong_dung)}")
             continue
         cua_sk = [cac_bc[m] for m in dict.fromkeys(sk.bang_chung)]
         giai_doan, nhan = giai_doan_cho_phep(sk, cua_sk, mt.hom_nay)
-        dc.giai_doan[ma] = giai_doan
         duoc_phep.append(replace(sk, giai_doan=giai_doan))
+        lan_truoc = truoc_giai_doan.get(ma, giai_doan)
+        if (
+            lan_truoc != giai_doan
+            and ha_vi_bang_chung(sk, giai_doan)
+            and not la_buoc_tien(lan_truoc, giai_doan)
+        ):
+            # Không ghi giai đoạn hôm nay: nhật ký giữ giai đoạn cũ, và đây không phải thay đổi.
+            thieu[ma].append(
+                "bằng chứng nay không còn đủ cho giai đoạn"
+                f" {_TEN_GIAI_DOAN.get(lan_truoc, lan_truoc)} của lần trước: {nhan}"
+            )
+            continue
+        dc.giai_doan[ma] = giai_doan
         if giai_doan != sk.giai_doan or nhan:
             mt.in_ra(_loi_giai_doan(sk, giai_doan, nhan))
-    for ma, ly_do in sk_hong.items():
+    for ma, cac_ly_do in thieu.items():
+        ly_do = "; ".join(cac_ly_do)
         bao_thieu(dc, f"su_kien:{ma}", ly_do)
         mt.in_ra(f"Cảnh báo, sự kiện {ma} tính là THIẾU: {ly_do}. Hãy sửa rồi chạy lại su-kien.")
 
@@ -227,8 +264,8 @@ def _su_kien(mt: MoiTruong, ch: CauHinh) -> int:
         mt.in_ra(f"Mốc sắp tới, {ngay}: {sk.id} ({sk.ten}) {viec}.{sau_do}")
     dc.buoc.append("su-kien")
     ghi_dang_chay(dc, mt.dang_chay)
-    mt.in_ra(f"Xong bước su-kien: {len(duoc_phep)} sự kiện đọc được, {len(sk_hong)} tính là thiếu.")
-    return 1 if bc_hong or sk_hong else 0
+    mt.in_ra(f"Xong bước su-kien: {len(duoc_phep)} sự kiện đọc được, {len(thieu)} tính là thiếu.")
+    return 1 if bc_hong or thieu else 0
 
 
 def _bo_buoc_su_kien(dc: DangChay) -> None:
@@ -241,18 +278,18 @@ def _bo_buoc_su_kien(dc: DangChay) -> None:
 
 
 def _ma_tep_su_kien(mt: MoiTruong) -> dict[str, str]:
-    """Tên -> SHA-256 của mọi tệp mà su-kien đọc."""
+    """Tên -> SHA-256 của mọi mục mà su-kien thấy; rỗng khi mục đó không phải tệp."""
     return {
-        f"{ten}/{tep.name}": hashlib.sha256(tep.read_bytes()).hexdigest()
+        f"{ten}/{muc.name}": hashlib.sha256(muc.read_bytes()).hexdigest() if muc.is_file() else ""
         for ten in ("sukien", "bangchung")
-        for tep in _cac_tep_yaml(mt.goc / ten)
+        for muc in _cac_muc(mt.goc / ten)
     }
 
 
-def _cac_tep_yaml(thu_muc: Path) -> list[Path]:
-    """Cả đuôi .yml và đuôi viết hoa, để bước đọc báo là sai. Chưa có thư mục thì rỗng."""
-    cac_tep = sorted(thu_muc.iterdir()) if thu_muc.exists() else []
-    return [tep for tep in cac_tep if tep.name.lower().endswith((".yaml", ".yml"))]
+def _cac_muc(thu_muc: Path) -> list[Path]:
+    """Mọi thứ trong thư mục, trừ tên bắt đầu bằng dấu chấm. Chưa có thư mục thì rỗng."""
+    cac_muc = sorted(thu_muc.iterdir()) if thu_muc.exists() else []
+    return [muc for muc in cac_muc if not muc.name.startswith(".")]
 
 
 def _doc_thu_muc[T: (SuKien, BangChung)](
@@ -260,15 +297,17 @@ def _doc_thu_muc[T: (SuKien, BangChung)](
 ) -> tuple[dict[str, T], dict[str, str]]:
     """Trả (mã -> nội dung, mã -> lý do hỏng)."""
     tot, hong = {}, {}
-    for tep in _cac_tep_yaml(thu_muc):
-        if not tep.name.endswith(".yaml"):
-            hong[tep.stem] = f"{tep.name}: đuôi tệp phải là .yaml viết thường"
+    for tep in _cac_muc(thu_muc):
+        if not tep.name.endswith(".yaml") or not tep.is_file():
+            # vn-thue.yaml.txt là bản lưu nhầm đuôi của vn-thue.
+            ma = re.sub(r"(\.ya?ml.*|\.[^.]*)$", "", tep.name, flags=re.IGNORECASE)
+            hong[ma] = f"{tep.name}: ở đây chỉ được có tệp mang đuôi .yaml viết thường"
             continue
         try:
             tot[tep.stem] = doc_tep(tep)
         except LoiKhuonMau as loi:
             hong[tep.stem] = str(loi)
-    # Một mã có cả tệp .yaml lẫn .yml thì không biết tệp nào đúng.
+    # Một mã có cả tệp .yaml lẫn tệp sai đuôi thì không biết tệp nào đúng.
     return {ma: muc for ma, muc in tot.items() if ma not in hong}, hong
 
 
@@ -421,10 +460,12 @@ def _ket_luan(mt: MoiTruong, ch: CauHinh) -> int:
     thieu = {ma: _ly_do_thieu(mt, ch, dc, cac_mo_ta, ma) for ma in bat_buoc}
     thieu = {ma: ly_do for ma, ly_do in thieu.items() if ly_do}
     thieu |= {ma: ly_do for ma, ly_do in dc.thieu.items() if ma.startswith("su_kien:")}
+    # Sự kiện vẫn còn tệp, chỉ là chưa dùng được, thì lời đồng ý bỏ không làm mất giai đoạn cũ.
+    da_dong_y_bo = [ma for ma in ch.da_dong_y_bo if ma not in dc.thieu]
     thay_doi = []
     # Chưa chạy su-kien thì chưa đọc sự kiện nào, không phải là sự kiện bị mất.
     if "su-kien" in dc.buoc:
-        thay_doi, vang_mat = so_giai_doan(truoc_giai_doan, dc.giai_doan, ch.da_dong_y_bo)
+        thay_doi, vang_mat = so_giai_doan(truoc_giai_doan, dc.giai_doan, da_dong_y_bo)
         thieu = vang_mat | thieu
     thieu |= {f"buoc:{buoc}": ly_do for buoc, ly_do in chua_xong.items()}
 
@@ -437,7 +478,7 @@ def _ket_luan(mt: MoiTruong, ch: CauHinh) -> int:
         hoan_tat=not chua_xong,
         so_voi=truoc.ngay if truoc else None,
         khoang_trong=chu_nhat_bi_bo(date.fromisoformat(truoc.ngay) if truoc else None, mt.hom_nay),
-        giai_doan=giu_giai_doan(truoc_giai_doan, dc.giai_doan, ch.da_dong_y_bo),
+        giai_doan=giu_giai_doan(truoc_giai_doan, dc.giai_doan, da_dong_y_bo),
     )
     try:
         ghi_lan_chay(lc, mt.goc / "lanchay")
@@ -519,10 +560,14 @@ class _Lenh:
 
 _LENH = {
     "an-toan": _Lenh(_an_toan, "kiểm repo riêng tư và dữ liệu cũ còn nguyên"),
-    "tai": _Lenh(lambda mt, ch: chay_tai(mt, ch.trang_quet), "tải số và trang từ nguồn công khai"),
-    "can-nhap": _Lenh(chay_can_nhap, "xem chuỗi nào phải lấy qua kết nối", chi_doc=True),
+    "tai": _Lenh(chay_tai, "tải số và trang từ nguồn công khai"),
+    "can-nhap": _Lenh(
+        lambda mt: chay_can_nhap(mt, _cau_hinh(mt)),
+        "xem chuỗi nào phải lấy qua kết nối",
+        chi_doc=True,
+    ),
     "nhap": _Lenh(
-        lambda mt, ch, tep: chay_nhap(mt, Path(tep)), "nhận số lấy qua kết nối", ("tệp.json",)
+        lambda mt, ch, tep: chay_nhap(mt, ch, Path(tep)), "nhận số lấy qua kết nối", ("tệp.json",)
     ),
     "doi-chieu": _Lenh(
         _doi_chieu, "kiểm đoạn trích có trong văn bản gốc", ("mã bằng chứng", "tệp văn bản")

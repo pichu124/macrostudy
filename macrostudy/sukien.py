@@ -22,6 +22,7 @@ GIAI_DOAN = [
     "co_hieu_luc",
     "het_han",
 ]
+_DA_BAN_HANH = GIAI_DOAN.index("da_ban_hanh")
 NGOAI_CHUOI = ["tam_ngung", "bi_thay_the"]
 GIAI_DOAN_CHINH_TRI = ["am_i", "leo_thang", "xay_ra", "ha_nhiet", "ket_thuc"]
 _GIAI_DOAN_CUA = {
@@ -137,7 +138,7 @@ def giai_doan_cho_phep(sk: SuKien, bc: list[BangChung], hom_nay: date) -> tuple[
 
     khai = GIAI_DOAN.index(sk.giai_doan)
     thieu_van_ban = ""
-    if khai >= GIAI_DOAN.index("da_ban_hanh"):
+    if khai >= _DA_BAN_HANH:
         so_hieu = _so_hieu(sk)
         khop = [b for b in da_mo if _neu_so_hieu(b, so_hieu)]
         goc_khop = any(b.loai in _BAN_GOC for b in khop)
@@ -166,6 +167,18 @@ def giai_doan_cho_phep(sk: SuKien, bc: list[BangChung], hom_nay: date) -> tuple[
     if khai <= GIAI_DOAN.index(tran):
         return sk.giai_doan, ""
     return tran, nhan
+
+
+def ha_vi_bang_chung(sk: SuKien, giai_doan: str) -> bool:
+    """Giai đoạn được phép thấp hơn giai đoạn khai vì thiếu bằng chứng, không phải vì ngày.
+
+    Đủ bằng chứng thì ngày chỉ đưa về `da_ban_hanh` trở lên; thiếu thì không bao giờ tới đó.
+    """
+    return giai_doan != sk.giai_doan and giai_doan not in GIAI_DOAN[_DA_BAN_HANH:]
+
+
+def la_buoc_tien(tu: str, den: str) -> bool:
+    return tu in GIAI_DOAN and den in GIAI_DOAN and GIAI_DOAN.index(tu) < GIAI_DOAN.index(den)
 
 
 def _theo_ngay(sk: SuKien, hom_nay: date) -> tuple[str, str]:
