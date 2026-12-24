@@ -3,6 +3,7 @@
 import io
 import json
 import operator
+import re
 from dataclasses import asdict, dataclass, fields
 from datetime import date
 from pathlib import Path
@@ -106,14 +107,23 @@ def _moi_truong_mot_lan(cap: list[tuple[str, object]]) -> dict:
 def _loi_du_bao(db: DuBao, ngay_cong_bo: date) -> list[str]:
     loi = [
         f"{truong} phải là chữ và không để trống"
-        for truong in ("id", "chuoi", "cach_tinh_nen", "lan_cong_bo")
+        for truong in ("chuoi", "cach_tinh_nen")
         if not la_chu(getattr(db, truong))
+    ]
+    # Chỉ nhận một cách viết, để hai mã trông như nhau không bị coi là hai mã khác nhau.
+    loi += [
+        f"{truong} phải là mã chỉ gồm chữ thường không dấu, số và dấu gạch ngang"
+        for truong in ("id", "lan_cong_bo")
+        if not _la_ma(getattr(db, truong))
     ]
     # Kho số không nhận kỳ sai dạng, nên dự báo như vậy sẽ không bao giờ được chấm.
     if not any(ngay_dau(db.ky, tan_suat) for tan_suat in _TAN_SUAT):
         loi.append("ky phải có dạng 2026-12-24, 2026-12, 2026-Q4 hoặc 2026")
-    if db.the is not None and not la_chu(db.the):
-        loi.append("the phải là chữ, hoặc null khi không gắn với thẻ nào")
+    if db.the is not None and not _la_ma(db.the):
+        loi.append(
+            "the phải là mã chỉ gồm chữ thường không dấu, số và dấu gạch ngang,"
+            " hoặc null khi không gắn với thẻ nào"
+        )
     if db.dieu_kien not in tuple(_SO_SANH):
         loi.append(f"dieu_kien phải là một trong: {', '.join(_SO_SANH)}")
     if not la_so(db.nguong):
@@ -131,6 +141,10 @@ def _loi_du_bao(db: DuBao, ngay_cong_bo: date) -> list[str]:
             f" ngày công bố {ngay_cong_bo}"
         )
     return loi
+
+
+def _la_ma(gia_tri: object) -> bool:
+    return isinstance(gia_tri, str) and re.fullmatch(r"[a-z0-9-]+", gia_tri) is not None
 
 
 # --- Chấm ---

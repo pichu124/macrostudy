@@ -1,5 +1,6 @@
 import json
 import math
+import unicodedata
 from dataclasses import asdict, fields
 from datetime import date
 from itertools import permutations
@@ -118,6 +119,16 @@ def test_trung_ma_thi_tep_khong_doi(tmp_path):
     assert tep.read_bytes() == truoc
 
 
+@pytest.mark.parametrize("ma", ["vn-cpi-t12 ", "VN-CPI-T12", "vn-cpi-t12\u200b"])
+def test_khong_ghi_lai_du_bao_cu_duoi_ma_trong_giong_het(tmp_path, ma):
+    tep = tmp_path / "d.jsonl"
+    ghi(db(id="vn-cpi-t12", xac_suat=0.7), tep, CONG_BO)
+    truoc = tep.read_bytes()
+    with pytest.raises(LoiKhuonMau, match="id phải"):
+        ghi(db(id=ma, xac_suat=0.95), tep, CONG_BO)
+    assert tep.read_bytes() == truoc
+
+
 def test_ghi_truoc_ngay_cong_bo_mot_ngay_la_duoc(tmp_path):
     ghi(db(ngay_ghi="2027-01-05"), tmp_path / "d.jsonl", CONG_BO)
     assert len(doc_du_bao(tmp_path / "d.jsonl")) == 1
@@ -163,6 +174,23 @@ SAI = [
     # Kho số không nhận kỳ như thế này, nên dự báo sẽ không bao giờ được chấm.
     *(("ky", x) for x in ("2026-13", "2026-12 ", "12/2026", "2026-Q5", "2026-02-30")),
     *(("the", x) for x in ("", "  ", 5)),
+    # Trông như một mã khác đã có, nhưng máy coi là hai mã.
+    *(
+        (truong, x)
+        for truong in ("id", "lan_cong_bo", "the")
+        for x in (
+            "vn-cpi ",
+            " vn-cpi",
+            "vn-cpi\n",
+            "VN-CPI",
+            "Vn-cpi",
+            "vn-cpi\u200b",
+            "vn\u2011cpi",
+            "vn-\u0441pi",  # chữ "с" Nga
+            "lạm-phát",
+            unicodedata.normalize("NFD", "lạm-phát"),
+        )
+    ),
 ]
 
 
@@ -239,6 +267,9 @@ def dong_json(bo=(), **sua):
         (dong_json(nguong=math.nan), "nguong"),
         (dong_json()[:-1] + b', "xac_suat": 0.9}', "xac_suat viết hai lần"),
         (dong_json(id="a", xac_suat=0.9), "a đã có ở dòng 1"),
+        (dong_json(id="A", xac_suat=0.9), "id phải"),
+        (dong_json(lan_cong_bo="NSO-2026-12"), "lan_cong_bo phải"),
+        (dong_json(the="vn-cpi "), "the phải"),
     ],
 )
 def test_dong_hong_bao_ten_tep_so_dong_va_ly_do(tmp_path, dong, ly_do):
