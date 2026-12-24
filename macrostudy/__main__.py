@@ -19,7 +19,7 @@ from pathlib import Path
 import yaml
 
 from macrostudy.cauhinh import CauHinh, doc_cau_hinh
-from macrostudy.chithem import LoiSuaLichSu, kiem_chi_them
+from macrostudy.chithem import LoiSuaLichSu, kiem_chi_them, la_ban_sao_nong
 from macrostudy.chuoi import (
     LoiKhuonMau,
     MoTa,
@@ -161,7 +161,13 @@ def _mo_ta_loi(loi: Exception) -> str:
 
 
 def _an_toan(mt: MoiTruong, ch: CauHinh) -> int:
-    mt.in_ra("An toàn: repo đang riêng tư, dữ liệu và dự báo cũ còn nguyên.")
+    if la_ban_sao_nong(mt.goc):
+        mt.in_ra(
+            "An toàn: repo đang riêng tư. Dữ liệu và dự báo mới chỉ kiểm được ở các commit gần đây,"
+            " chưa thấy bị sửa; muốn kiểm đủ thì chạy git fetch --unshallow rồi chạy lại an-toan."
+        )
+    else:
+        mt.in_ra("An toàn: repo đang riêng tư, dữ liệu và dự báo cũ còn nguyên.")
     return 0
 
 

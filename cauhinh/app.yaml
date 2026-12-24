@@ -38,15 +38,39 @@ da_dong_y_so: []
 so_ngay_sap_den_han: 60
 
 # Các trang chính sách phải mở được mỗi tuần. Mỗi trang là một nguồn bắt buộc tên "quet:<tên>".
-# `dau_hieu` là đoạn chữ chắc chắn có khi trang tải đúng.
+# `dau_hieu` là đoạn chữ chỉ có khi danh sách không trống. `mau_ngay` tìm ngày của từng văn bản
+# trong trang (đúng một nhóm), `dang_ngay` là cách viết ngày đó: danh sách không lùi tới lần chạy
+# trước thì trang bị tính là thiếu.
 trang_quet:
   federal_register:
-    url: https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=Vietnam&order=newest&per_page=20
-    dau_hieu: '"results"'
+    url: "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=Vietnam&order=newest&per_page=100\
+      &fields%5B%5D=document_number&fields%5B%5D=publication_date&fields%5B%5D=type&fields%5B%5D=action\
+      &fields%5B%5D=title&fields%5B%5D=abstract&fields%5B%5D=effective_on&fields%5B%5D=html_url"
+    dau_hieu: '"document_number"'
+    mau_ngay: '"publication_date":\s*"(\d{4}-\d\d-\d\d)"'
+    dang_ngay: '%Y-%m-%d'
   fed_fomc:
     url: https://www.federalreserve.gov/feeds/press_monetary.xml
-    dau_hieu: <rss
-  van_ban_chinh_phu:
-    url: https://vanban.chinhphu.vn/
-    # Tiêu đề cột của bảng văn bản: trang lỗi còn giữ khung trang thì không có.
-    dau_hieu: Trích yếu</th>
+    dau_hieu: <item>
+    mau_ngay: '<pubDate>(?:<!\[CDATA\[)?\w{3}, (\d{1,2} \w{3} \d{4})'
+    dang_ngay: '%d %b %Y'
+  vb_quoc_hoi:
+    url: https://vanban.chinhphu.vn/he-thong-van-ban?classid=1&mode=1&orggroupid=1
+    dau_hieu: docid=
+    mau_ngay: 'issue-v2">\s*(\d\d/\d\d/\d{4})'
+    dang_ngay: '%d/%m/%Y'
+  vb_chinh_phu:
+    url: https://vanban.chinhphu.vn/he-thong-van-ban?classid=1&mode=1&orggroupid=2
+    dau_hieu: docid=
+    mau_ngay: 'issue-v2">\s*(\d\d/\d\d/\d{4})'
+    dang_ngay: '%d/%m/%Y'
+  vb_thu_tuong:
+    url: https://vanban.chinhphu.vn/he-thong-van-ban?classid=1&mode=1&orggroupid=3
+    dau_hieu: docid=
+    mau_ngay: 'issue-v2">\s*(\d\d/\d\d/\d{4})'
+    dang_ngay: '%d/%m/%Y'
+  vb_thong_tu:
+    url: https://vanban.chinhphu.vn/he-thong-van-ban?classid=1&mode=1&typegroupid=6
+    dau_hieu: docid=
+    mau_ngay: 'issue-v2">\s*(\d\d/\d\d/\d{4})'
+    dang_ngay: '%d/%m/%Y'

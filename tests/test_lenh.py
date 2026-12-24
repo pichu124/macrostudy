@@ -46,6 +46,8 @@ CHU_NHAT = "2026-12-27"
 NSO = "https://www.nso.gov.vn/"
 BAI_CPI = f"{NSO}cpi-thang-11/"
 TIN_FED = "https://vidu.gov/tin.xml"
+# Tin cũ nhất đủ xa để lần chạy nào trong kiểm thử cũng coi là lùi đủ.
+TIN_CU = "<item><pubDate>Wed, 01 Jan 2020 14:00:00 GMT</pubDate></item>"
 FED_TRAI_PHIEU, FED_USD = fed.URL["us_10y"], fed.URL["usd_index"]
 
 
@@ -125,7 +127,14 @@ APP = {
     "da_dong_y_sua": [],
     "da_dong_y_so": [],
     "so_ngay_sap_den_han": 60,
-    "trang_quet": {"fed_fomc": {"url": TIN_FED, "dau_hieu": "<rss"}},
+    "trang_quet": {
+        "fed_fomc": {
+            "url": TIN_FED,
+            "dau_hieu": "<item>",
+            "mau_ngay": r"<pubDate>(?:<!\[CDATA\[)?\w{3}, (\d{1,2} \w{3} \d{4})",
+            "dang_ngay": "%d %b %Y",
+        }
+    },
 }
 SU_KIEN = {
     "id": "vn-thue-gia",
@@ -235,7 +244,7 @@ class Kho:
         self.ghi_app()
         self.ghi_yaml("sukien/vn-thue-gia.yaml", SU_KIEN)
         self.ghi_yaml("bangchung/ev-001.yaml", BANG_CHUNG)
-        self.mang.trang |= trang_cpi() | {TIN_FED: "<rss>tin</rss>"}
+        self.mang.trang |= trang_cpi() | {TIN_FED: f"<rss>{TIN_CU}</rss>"}
         self.ngay(CHU_NHAT)
         self.da_co = self.cac_tep()
 
@@ -683,13 +692,18 @@ def test_app_yaml_that():
     assert ch.da_dong_y_bo == ch.da_dong_y_sua == ch.da_dong_y_so == []
     assert ch.so_ngay_sap_den_han == 60
     assert {ten: trang["dau_hieu"] for ten, trang in ch.trang_quet.items()} == {
-        "federal_register": '"results"',
-        "fed_fomc": "<rss",
-        "van_ban_chinh_phu": "Trích yếu</th>",
+        "federal_register": '"document_number"',
+        "fed_fomc": "<item>",
+        "vb_quoc_hoi": "docid=",
+        "vb_chinh_phu": "docid=",
+        "vb_thu_tuong": "docid=",
+        "vb_thong_tu": "docid=",
     }
     assert {ten_may_chu(trang["url"]) for trang in ch.trang_quet.values()} == {
         "www.federalregister.gov", "www.federalreserve.gov", "vanban.chinhphu.vn",
     }  # fmt: skip
+    # Mỗi trang một danh sách khác nhau.
+    assert len({trang["url"] for trang in ch.trang_quet.values()}) == 6
 
 
 @pytest.mark.parametrize("khoa", APP)
@@ -742,10 +756,22 @@ TRANG = APP["trang_quet"]["fed_fomc"]
         ({"trang_quet": ["fed_fomc"]}, "trang_quet"),
         ({"trang_quet": {"../fed": TRANG}}, "trang_quet"),
         ({"trang_quet": {"fed_fomc": TIN_FED}}, "fed_fomc"),
-        ({"trang_quet": {"fed_fomc": {"url": TIN_FED}}}, "dau_hieu"),
+        *(
+            ({"trang_quet": {"fed_fomc": {k: v for k, v in TRANG.items() if k != thieu}}}, thieu)
+            for thieu in TRANG
+        ),
         ({"trang_quet": {"fed_fomc": TRANG | {"dau_hieu": " "}}}, "dau_hieu"),
         ({"trang_quet": {"fed_fomc": TRANG | {"url": "vidu.gov"}}}, "url"),
         ({"trang_quet": {"fed_fomc": TRANG | {"la": 1}}}, "la"),
+        ({"trang_quet": {"fed_fomc": TRANG | {"mau_ngay": None}}}, "mau_ngay"),
+        ({"trang_quet": {"fed_fomc": TRANG | {"mau_ngay": r"(\d{4}"}}}, "mau_ngay"),
+        ({"trang_quet": {"fed_fomc": TRANG | {"mau_ngay": r"\d{4}"}}}, "mau_ngay"),
+        ({"trang_quet": {"fed_fomc": TRANG | {"mau_ngay": r"(\d{4})-(\d\d)"}}}, "mau_ngay"),
+        ({"trang_quet": {"fed_fomc": TRANG | {"dang_ngay": 2026}}}, "dang_ngay"),
+        ({"trang_quet": {"fed_fomc": TRANG | {"dang_ngay": "%d/%m"}}}, "dang_ngay"),
+        ({"trang_quet": {"fed_fomc": TRANG | {"dang_ngay": "%m/%Y"}}}, "dang_ngay"),
+        ({"trang_quet": {"fed_fomc": TRANG | {"dang_ngay": "%d/%Q/%Y"}}}, "dang_ngay"),
+        ({"trang_quet": {"fed_fomc": TRANG | {"dang_ngay": "dd/mm/yyyy"}}}, "dang_ngay"),
         ({"bat_buocc": ["us_2y"]}, "bat_buocc"),
     ],
 )
@@ -778,7 +804,7 @@ def test_tai_ghi_so_va_noi_con_thieu_gi(kho):
     assert "finhay" in dc.thieu["brent"] and "finhay, ssi" in dc.thieu["usd_vnd"]
     assert len(kq.dong("brent")) == 1 and "finhay" in kq.dong("brent")[0]
     assert f"thêm {kq.so_dong_them} dòng" in kq.chu.splitlines()[-1]
-    assert (kho.goc / "tam/quet/fed_fomc.txt").read_text("utf-8") == "<rss>tin</rss>"
+    assert (kho.goc / "tam/quet/fed_fomc.txt").read_text("utf-8") == kho.mang.trang[TIN_FED]
 
 
 def test_nguon_hong_thi_dung_nguon_ke(kho):
@@ -1006,8 +1032,7 @@ def test_trang_quet_loi_thi_khong_ra_khong_doi(kho):
 
 
 def test_trang_quet_nem_loi_la_khong_lam_hong_trang_khac(kho):
-    hong = {"url": "https://vidu.gov/a", "dau_hieu": "a"}
-    kho.ghi_app(trang_quet={"hong": hong} | APP["trang_quet"])
+    kho.ghi_app(trang_quet={"hong": TRANG | {"url": "https://vidu.gov/a"}} | APP["trang_quet"])
     kho.mang.trang["https://vidu.gov/a"] = KeyError("lạ")
     kq = kho.lenh("tai")
     dc = kho.trang_thai()
@@ -2249,7 +2274,7 @@ def test_doi_chieu_khong_nhan_tep_cua_chinh_kho(kho, ten):
 
 
 def test_doi_chieu_voi_trang_vua_tai_vao_tam(kho):
-    kho.mang.trang[TIN_FED] = f"<rss>{TRICH}</rss>"
+    kho.mang.trang[TIN_FED] = f"<rss>{TIN_CU}{TRICH}</rss>"
     kho.ghi_bang_chung(trang_thai="chi_thay_tom_tat", ma_van_ban="")
     kho.lenh("tai")
     assert kho.lenh("doi-chieu", "ev-001", kho.goc / "tam/quet/fed_fomc.txt").ma_thoat == 0

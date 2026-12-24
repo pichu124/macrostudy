@@ -28,7 +28,16 @@ from macrostudy.chuoi import (
 )
 from macrostudy.kiemtra import khop_nhau, ky_mong_doi, qua_cu, xet
 from macrostudy.nguon import NGUON
-from macrostudy.phien import DangChay, bao_thieu, da_lay, doc_dang_chay, ghi_dang_chay
+from macrostudy.phien import (
+    DangChay,
+    LanChay,
+    bao_thieu,
+    cac_lan_hoan_tat_truoc,
+    da_lay,
+    doc_dang_chay,
+    ghi_dang_chay,
+)
+from macrostudy.quet import can_lui_toi, de_doc, ly_do_chua_du
 from macrostudy.tai import ThieuNguon
 from macrostudy.trave import cac_so
 
@@ -138,6 +147,7 @@ def chay_tai(mt: MoiTruong, ch: CauHinh) -> int:
     dc = DangChay(mt.hom_nay.isoformat())
     # Ghi bản trống ngay: hỏng giữa chừng thì bước `tai` đã chạy buổi sáng không còn được tính.
     ghi_dang_chay(dc, mt.dang_chay)
+    cac_lan = cac_lan_hoan_tat_truoc(mt.goc / "lanchay", mt.hom_nay)
     lay = _moi_dia_chi_mot_lan(mt.lay)
     so_dong, co_loi = 0, False
     for mo_ta in mt.doc_mo_ta().values():
@@ -145,7 +155,7 @@ def chay_tai(mt: MoiTruong, ch: CauHinh) -> int:
         so_dong += them
         co_loi |= loi
     for ten, trang in ch.trang_quet.items():
-        co_loi |= _tai_trang_quet(mt, ten, trang, lay, dc)
+        co_loi |= _tai_trang_quet(mt, ten, trang, lay, dc, cac_lan)
     dc.buoc.append("tai")
     ghi_dang_chay(dc, mt.dang_chay)
     mt.in_ra(
@@ -289,14 +299,23 @@ def _loi_ky(mo_ta: MoTa, ky: str, hom_nay: date) -> str:
 
 
 def _tai_trang_quet(
-    mt: MoiTruong, ten: str, trang: dict, lay: Callable[..., str], dc: DangChay
+    mt: MoiTruong,
+    ten: str,
+    trang: dict,
+    lay: Callable[..., str],
+    dc: DangChay,
+    cac_lan: list[LanChay],
 ) -> bool:
-    """Tải một trang chính sách vào `tam/quet/` cho phiên đọc. Trả True khi có lỗi lạ."""
+    """Tải một trang chính sách vào `tam/quet/` cho phiên đọc. Trả True khi có lỗi lạ.
+
+    Danh sách chưa lùi đủ xa thì vẫn để lại tệp, nhưng trang bị tính là thiếu.
+    """
     ma, tep = f"quet:{ten}", mt.goc / "tam" / "quet" / f"{ten}.txt"
     # Bản tải lần trước còn nằm đó thì phiên sẽ đọc nhầm là của hôm nay.
     tep.unlink(missing_ok=True)
     try:
         noi_dung = lay(trang["url"], trang["dau_hieu"])
+        chu = de_doc(noi_dung, trang["url"])
     except Exception as loi:
         thieu_nguon = isinstance(loi, ThieuNguon)
         ly_do = str(loi) if thieu_nguon else ten_loi(loi)
@@ -304,9 +323,15 @@ def _tai_trang_quet(
         mt.in_ra(f"{ma}: KHÔNG MỞ ĐƯỢC. {ly_do}.")
         return not thieu_nguon
     tep.parent.mkdir(parents=True, exist_ok=True)
-    tep.write_bytes(noi_dung.encode("utf-8"))
-    da_lay(dc, ma)
-    mt.in_ra(f"{ma}: đã tải, đọc ở tam/quet/{ten}.txt.")
+    tep.write_bytes(chu.encode("utf-8"))
+    can_toi = can_lui_toi(ma, cac_lan, mt.hom_nay)
+    ly_do = ly_do_chua_du(noi_dung, trang, can_toi, mt.hom_nay)
+    if ly_do:
+        bao_thieu(dc, ma, ly_do)
+    else:
+        da_lay(dc, ma)
+    tinh_thieu = f" Vẫn tính là THIẾU: {ly_do}." if ly_do else ""
+    mt.in_ra(f"{ma}: đã tải, đọc ở tam/quet/{ten}.txt.{tinh_thieu}")
     return False
 
 

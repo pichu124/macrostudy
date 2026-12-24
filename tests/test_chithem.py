@@ -1,4 +1,5 @@
 import os
+import shlex
 import shutil
 import subprocess
 from pathlib import Path
@@ -82,6 +83,17 @@ def test_sua_ban_da_commit_thi_dung_va_neu_ten_tep(kho, ten, noi_dung):
     assert ten in kho.loi()
 
 
+def test_lenh_khoi_phuc_in_san_chay_duoc_voi_ten_tep_co_dau_cach(kho):
+    for ten in (CPI, "dulieu/lãi suất 12 tháng.csv"):
+        kho.viet(ten, "a\nb\n")
+    kho.commit()
+    (kho.goc / CPI).unlink()
+    kho.viet("dulieu/lãi suất 12 tháng.csv", "b\n")
+    [lenh] = [d for d in kho.loi().splitlines() if "git checkout" in d]
+    kho.git(*shlex.split(lenh)[1:])
+    kho.kiem()
+
+
 def test_xoa_tep_da_commit_thi_dung(kho):
     kho.viet_va_commit(CPI, "a\n")
     (kho.goc / CPI).unlink()
@@ -147,7 +159,7 @@ def test_commit_chen_vao_phan_da_co_thi_dung(kho, ten, noi_dung):
     ma = kho.viet_va_commit(ten, noi_dung)
     kho.viet_va_commit(ten, noi_dung + "c\n")
     loi = kho.loi()
-    assert loi.count(ten) == loi.count(ma) == 1
+    assert loi.count(ten) == loi.count(f"commit {ma} ") == loi.count(f'- "{ma}"') == 1
     kho.kiem(ma)
 
 
@@ -283,7 +295,7 @@ def test_commit_gop_lam_mat_dong_cua_mot_nhanh_thi_dung(kho, noi_dung):
     ma = kho.viet_va_commit(CPI, noi_dung)
     kho.viet_va_commit(CPI, noi_dung + "moi\n")
     loi = kho.loi()
-    assert loi.count(CPI) == loi.count(ma) == 1
+    assert loi.count(CPI) == loi.count(f"commit gộp {ma} ") == loi.count(f'- "{ma}"') == 1
     kho.kiem(ma)
 
 
@@ -388,8 +400,9 @@ def test_ban_sao_nong_khong_thay_cho_tach_nhanh_thi_van_bao_commit_gop(kho, tmp_
         assert (dich / ".git" / "shallow").exists()
         return dich
 
-    with pytest.raises(LoiSuaLichSu, match=ma_gop):
+    with pytest.raises(LoiSuaLichSu, match=ma_gop) as loi:
         kiem_chi_them(sao(2), [ma])
+    assert "git fetch --unshallow" in str(loi.value)
     kiem_chi_them(sao(4), [ma])
 
 

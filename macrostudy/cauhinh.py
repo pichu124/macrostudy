@@ -4,6 +4,7 @@ import re
 from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass, fields
+from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
 
@@ -111,15 +112,36 @@ def _loi_trang(ten: object, trang: object) -> str:
     if not la_ma_chuoi(ten):
         return f"{cho}: tên chỉ được gồm chữ thường không dấu, số và dấu gạch dưới"
     if not isinstance(trang, dict):
-        return f"{cho}: phải gồm hai trường url và dau_hieu"
-    lech = trang.keys() ^ {"url", "dau_hieu"}
+        return f"{cho}: phải gồm bốn trường url, dau_hieu, mau_ngay, dang_ngay"
+    lech = trang.keys() ^ {"url", "dau_hieu", "mau_ngay", "dang_ngay"}
     if lech:
         return f"{cho}: thiếu hoặc thừa trường: {', '.join(sorted(map(str, lech)))}"
     if not la_chu(trang["dau_hieu"]):
         return f"{cho}: dau_hieu phải là chữ và không để trống"
     if not isinstance(trang["url"], str) or not re.match(r"https://[^/\s]", trang["url"]):
         return f"{cho}: url phải bắt đầu bằng https://"
+    if not _la_mau_ngay(trang["mau_ngay"]):
+        return f"{cho}: mau_ngay phải là biểu thức chính quy có đúng một nhóm, là chỗ ghi ngày"
+    if not _la_dang_ngay(trang["dang_ngay"]):
+        return f"{cho}: dang_ngay phải ghi đủ ngày, tháng, năm, như %d/%m/%Y"
     return ""
+
+
+def _la_mau_ngay(gia_tri: object) -> bool:
+    try:
+        return isinstance(gia_tri, str) and re.compile(gia_tri).groups == 1
+    except re.error:
+        return False
+
+
+def _la_dang_ngay(gia_tri: object) -> bool:
+    if not isinstance(gia_tri, str) or "%Y" not in gia_tri:
+        return False
+    thu = date(2026, 12, 24)
+    try:
+        return datetime.strptime(thu.strftime(gia_tri), gia_tri).date() == thu
+    except ValueError:
+        return False
 
 
 def _la_danh_sach(gia_tri: object, dung: Callable[[object], bool]) -> bool:

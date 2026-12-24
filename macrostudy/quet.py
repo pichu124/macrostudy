@@ -1,0 +1,134 @@
+"""Trang chính sách: đổi sang chữ cho phiên đọc, và kiểm danh sách có lùi đủ xa không."""
+
+import re
+from datetime import date, datetime, timedelta
+from html.parser import HTMLParser
+from urllib.parse import urljoin
+
+from macrostudy.phien import LanChay
+
+_CHI_LUI_TOI = "trang chỉ lùi tới ngày"
+_BAY_NGAY = timedelta(days=7)
+_BO = ("script", "style")
+_LA_HTML = re.compile(
+    r"\ufeff?\s*(?:(?:<\?xml[^>]*>|<!--.*?-->)\s*)*<(?:!doctype )?html[\s>]", re.I | re.S
+)
+_TRONG_DONG = set("a abbr b em font i img label mark small span strong sub sup time u wbr".split())
+
+
+# --- Danh sách có lùi đủ xa không ---
+
+
+def can_lui_toi(ma: str, cac_lan: list[LanChay], hom_nay: date) -> date:
+    """Danh sách phải lùi tới ngày này thì mới không sót văn bản nào.
+
+    `cac_lan` là các lần chạy hoàn tất trước hôm nay, cũ đứng trước. Tính từ lần gần nhất đã mở
+    được trang, kể cả lần trang chưa lùi đủ, vì khoảng hở khi đó đã được báo. Lùi thêm 7 ngày vì
+    văn bản lên trang chậm vài ngày sau khi ký.
+    """
+    da_mo = [
+        lc.ngay
+        for lc in cac_lan
+        if ma in lc.lay_duoc or lc.thieu.get(ma, "").startswith(_CHI_LUI_TOI)
+    ]
+    if da_mo:
+        return date.fromisoformat(da_mo[-1]) - _BAY_NGAY
+    # Chưa lần nào mở được: tính từ lần đầu tiên trang này bị báo thiếu.
+    tu_lan = [lc.ngay for lc in cac_lan if ma in lc.thieu or lc is cac_lan[-1]]
+    return min([hom_nay - _BAY_NGAY, *map(date.fromisoformat, tu_lan)]) - _BAY_NGAY
+
+
+def ly_do_chua_du(noi_dung: str, trang: dict[str, str], can_toi: date, hom_nay: date) -> str:
+    """Rỗng khi văn bản cũ nhất trong danh sách không mới hơn ngày `can_toi`."""
+    doc_duoc = (
+        _doc_ngay(chu, trang["dang_ngay"]) for chu in re.findall(trang["mau_ngay"], noi_dung)
+    )
+    # Ngày ở xa sau hôm nay là gõ nhầm, không phải ngày của văn bản.
+    cac_ngay = [ngay for ngay in doc_duoc if ngay and ngay <= hom_nay + _BAY_NGAY]
+    if not cac_ngay:
+        return (
+            "không đọc được ngày nào, trang đã đổi khuôn; phải sửa mau_ngay, dang_ngay của trang"
+            " này trong cauhinh/app.yaml"
+        )
+    cu_nhat = min(cac_ngay)
+    if cu_nhat <= can_toi:
+        return ""
+    return (
+        f"{_CHI_LUI_TOI} {cu_nhat}, cần lùi tới {can_toi}; hãy mở các trang sau của danh sách,"
+        " xem văn bản trong khoảng đó"
+    )
+
+
+def _doc_ngay(chu: str, dang_ngay: str) -> date | None:
+    try:
+        return datetime.strptime(chu, dang_ngay).date()
+    except ValueError:
+        return None
+
+
+# --- Đổi HTML sang chữ ---
+
+
+def de_doc(noi_dung: str, url: str) -> str:
+    """Trang HTML thành chữ, mỗi khối một dòng, liên kết dạng `chữ [địa chỉ đầy đủ]`.
+
+    JSON và RSS giữ nguyên.
+    """
+    if not _LA_HTML.match(noi_dung):
+        return noi_dung
+    trang = _RaChu(url)
+    trang.feed(noi_dung)
+    trang.close()
+    trang.het_lien_ket()
+    cac_dong = (" ".join(dong.split()) for dong in "".join(trang.phan).split("\n"))
+    return "".join(f"{dong}\n" for dong in cac_dong if dong)
+
+
+class _RaChu(HTMLParser):
+    def __init__(self, url: str):
+        super().__init__()
+        self.url = url
+        self.phan: list[str] = []
+        self.dang_bo = False
+        self.lien_ket: tuple[int, str] | None = None  # (chỗ bắt đầu trong `phan`, địa chỉ)
+
+    def handle_starttag(self, tag, attrs):
+        if tag in _BO:
+            self.dang_bo = True
+        elif tag == "a":
+            self.het_lien_ket()
+            if dia_chi := self._dia_chi(dict(attrs).get("href") or ""):
+                self.lien_ket = len(self.phan), dia_chi
+        elif tag not in _TRONG_DONG:
+            self.phan.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in _BO:
+            self.dang_bo = False
+        elif tag == "a":
+            self.het_lien_ket()
+        elif tag not in _TRONG_DONG:
+            self.phan.append("\n")
+
+    def handle_data(self, data):
+        if not self.dang_bo:
+            self.phan.append(re.sub(r"\s+", " ", data))
+
+    def het_lien_ket(self) -> None:
+        """Gom chữ của liên kết vào một dòng, rồi thêm địa chỉ."""
+        if self.lien_ket:
+            dau, dia_chi = self.lien_ket
+            chu = "".join(self.phan[dau:]).replace("\n", " ")
+            self.phan[dau:] = [f" {chu} [{dia_chi}] "]
+            self.lien_ket = None
+
+    def _dia_chi(self, href: str) -> str:
+        """Rỗng khi không dẫn tới trang nào khác, như `#` và `javascript:`."""
+        href = href.strip()
+        if not href or href.startswith("#"):
+            return ""
+        try:
+            dia_chi = urljoin(self.url, href)
+        except ValueError:
+            return ""
+        return dia_chi if dia_chi.startswith(("https://", "http://")) else ""

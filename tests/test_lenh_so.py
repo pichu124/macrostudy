@@ -13,6 +13,7 @@ from test_lenh import (
     GIA_BZ,
     LAY_BRENT,
     NSO,
+    TIN_FED,
     ban_sao_chuong_trinh,
     bo_ba,
     brent,
@@ -404,3 +405,243 @@ def test_dau_ra_da_dong_tu_dau_thi_van_lam_het_viec(
         assert dang_chay["buoc"] == ["su-kien"]
     else:
         assert kho.tep_moi() == []
+
+
+# --- Trang quét: danh sách phải lùi đủ xa, tệp để lại phải đọc được ---
+
+FED = "quet:fed_fomc"
+
+
+def tin(*cac_ngay):
+    cac_muc = "".join(f"<item><pubDate>Mon, {n} 14:00:00 GMT</pubDate></item>" for n in cac_ngay)
+    return f"<rss>{cac_muc}</rss>"
+
+
+def tuan_quet(kho, ngay, *cac_ngay):
+    """Một Chủ nhật, danh sách có tin của các ngày này; không ngày nào là trang không mở được."""
+    kho.ngay(ngay)
+    kho.mang.trang.pop(TIN_FED, None)
+    if cac_ngay:
+        kho.mang.trang[TIN_FED] = tin(*cac_ngay)
+    kq = kho.chay("tai", "su-kien", "ket-luan")
+    assert kq.lan_chay.hoan_tat
+    return kq.lan_chay.thieu.get(FED, "")
+
+
+def chi_lui_toi(ngay, can):
+    return (
+        f"trang chỉ lùi tới ngày {ngay}, cần lùi tới {can}; hãy mở các trang sau của danh sách,"
+        " xem văn bản trong khoảng đó"
+    )
+
+
+def test_lan_chay_dau_tien_phai_lui_hai_tuan(kho):
+    chua_du = chi_lui_toi("2026-12-14", "2026-12-13")
+    assert tuan_quet(kho, "2026-12-27", "26 Dec 2026", "14 Dec 2026") == chua_du
+    assert (kho.goc / "tam/quet/fed_fomc.txt").read_text("utf-8") == kho.mang.trang[TIN_FED]
+    # Chạy lại trong ngày thì vẫn cần lùi như vậy, vì lần sáng nay không tính là lần trước.
+    assert tuan_quet(kho, "2026-12-27", "26 Dec 2026", "14 Dec 2026") == chua_du
+    assert tuan_quet(kho, "2026-12-27", "26 Dec 2026", "13 Dec 2026") == ""
+
+
+def test_trang_chua_lui_du_thi_noi_ngay_o_buoc_tai_ma_khong_phai_loi(kho):
+    kho.mang.trang[TIN_FED] = tin("26 Dec 2026")
+    kq = kho.lenh("tai")
+    assert kq.ma_thoat == 0
+    [dong] = kq.dong(FED)
+    assert "tam/quet/fed_fomc.txt" in dong and "trang chỉ lùi tới ngày 2026-12-26" in dong
+    assert FED in kho.trang_thai().thieu and FED not in kho.trang_thai().lay_duoc
+
+
+def test_lan_sau_phai_lui_qua_lan_truoc_bay_ngay(kho):
+    assert tuan_quet(kho, "2026-12-20", "01 Dec 2026") == ""
+    assert tuan_quet(kho, "2026-12-27", "14 Dec 2026") == chi_lui_toi("2026-12-14", "2026-12-13")
+    # Khoảng hở đã được báo một lần, nên tuần sau tính lại từ lần vừa rồi.
+    assert tuan_quet(kho, "2027-01-03", "20 Dec 2026") == ""
+    # Bỏ hai Chủ nhật thì phải lùi xa hơn.
+    assert tuan_quet(kho, "2027-01-24", "28 Dec 2026") == chi_lui_toi("2026-12-28", "2026-12-27")
+
+
+def test_trang_khong_mo_duoc_thi_lan_sau_lui_toi_lan_da_mo(kho):
+    assert tuan_quet(kho, "2026-12-06", "01 Nov 2026") == ""
+    assert "503" in tuan_quet(kho, "2026-12-13")
+    assert "503" in tuan_quet(kho, "2026-12-20")
+    assert tuan_quet(kho, "2026-12-27", "30 Nov 2026") == chi_lui_toi("2026-11-30", "2026-11-29")
+
+
+def test_trang_chua_bao_gio_mo_duoc_thi_lui_toi_lan_dau_bao_thieu(kho):
+    for ngay in ("2026-12-06", "2026-12-13", "2026-12-20"):
+        assert "503" in tuan_quet(kho, ngay)
+    assert tuan_quet(kho, "2026-12-27", "30 Nov 2026") == chi_lui_toi("2026-11-30", "2026-11-29")
+
+
+def test_trang_moi_them_thi_lui_toi_lan_chay_truoc(kho):
+    kho.ghi_app(trang_quet={"trang_cu": kho.app["trang_quet"]["fed_fomc"]})
+    kho.da_chay("2026-12-06")
+    kho.ghi_app(trang_quet={"fed_fomc": kho.app["trang_quet"]["trang_cu"]})
+    assert tuan_quet(kho, "2026-12-27", "30 Nov 2026") == chi_lui_toi("2026-11-30", "2026-11-29")
+
+
+@pytest.mark.parametrize(
+    "noi_dung",
+    [
+        "<rss><item><pubDate>2026-12-20</pubDate></item></rss>",
+        tin("99 Dec 2026"),
+        tin("04 Jan 2027"),
+    ],
+    ids=["khuon_khac", "ngay_khong_co_that", "chi_co_ngay_xa_sau_hom_nay"],
+)
+def test_khong_doc_duoc_ngay_nao_thi_bao_trang_doi_khuon(kho, noi_dung):
+    kho.mang.trang[TIN_FED] = noi_dung
+    assert kho.lenh("tai").ma_thoat == 0
+    ly_do = kho.trang_thai().thieu[FED]
+    assert "không đọc được ngày nào" in ly_do and "đã đổi khuôn" in ly_do
+    assert (kho.goc / "tam/quet/fed_fomc.txt").read_text("utf-8") == noi_dung
+
+
+def test_ngay_go_nham_o_xa_khong_lam_hong_viec_kiem(kho):
+    assert tuan_quet(kho, "2026-12-27", "20 Dec 2062", "13 Dec 2026") == ""
+    # Văn bản được đăng trước ngày ghi trên đó vài hôm thì ngày đó vẫn là ngày thật.
+    ly_do = tuan_quet(kho, "2026-12-27", "20 Dec 2062", "03 Jan 2027")
+    assert ly_do == chi_lui_toi("2027-01-03", "2026-12-13")
+
+
+def test_nhat_ky_cu_hong_thi_dung_truoc_khi_tai_va_ghi(kho):
+    kho.da_chay("2026-12-20")
+    (kho.goc / "lanchay/2026-12-20.json").write_text("hỏng", "utf-8")
+    kho.ngay(CHU_NHAT)
+    kho.mang.goi.clear()
+    kq = kho.lenh("tai")
+    assert kq.ma_thoat == 1 and "2026-12-20.json" in kq.chu
+    assert kho.mang.goi == [] and kq.so_dong_them == 0 and kho.trang_thai().buoc == []
+
+
+def test_trang_html_de_lai_dang_chu(kho):
+    trang = {
+        "url": "https://vidu.gov.vn/ds?loai=2",
+        "dau_hieu": "docid=",
+        "mau_ngay": r'issue-v2">\s*(\d\d/\d\d/\d{4})',
+        "dang_ngay": "%d/%m/%Y",
+    }
+    kho.ghi_app(trang_quet={"vb": trang})
+    kho.mang.trang[trang["url"]] = (
+        "\n\n<!DOCTYPE html>\n<html><script>var a = 1;</script><table><tr><td>\n"
+        '<a href="/?docid=1&amp;loai=2"><span>1/2026/NĐ-CP</span>\n'
+        '<span class="issue-v2">\n01/12/2026</span></a></td><td>Về việc thử</td></tr></table></html>'
+    )
+    kho.lenh("tai")
+    assert "quet:vb" in kho.trang_thai().lay_duoc
+    assert (kho.goc / "tam/quet/vb.txt").read_text("utf-8") == (
+        "1/2026/NĐ-CP 01/12/2026 [https://vidu.gov.vn/?docid=1&loai=2]\nVề việc thử\n"
+    )
+
+
+# --- Lối ra khi dữ liệu cũ bị sửa ---
+
+US_10Y = "dulieu/us_10y.csv"
+
+
+@pytest.fixture
+def kho_da_commit(kho):
+    kho.ghi_so("us_10y", ("2026-12-18", 4.5, "2026-12-20", "treasury", "nhan"))
+    kho.commit()
+    return kho
+
+
+def sua_so(kho, cu, moi):
+    tep = kho.goc / US_10Y
+    tep.write_text(tep.read_text("utf-8").replace(cu, moi), "utf-8")
+
+
+def dong_y_sua(kho, chu):
+    """Làm như chủ app: chép nguyên các dòng trong lời báo vào app.yaml."""
+    cac_dong = re.findall(r'^ +- "\w+"$', chu, re.MULTILINE)
+    tep = kho.goc / "cauhinh/app.yaml"
+    truoc = tep.read_text("utf-8")
+    assert cac_dong and "da_dong_y_sua: []\n" in truoc
+    moi = "\n".join(["da_dong_y_sua:", *cac_dong, ""])
+    tep.write_text(truoc.replace("da_dong_y_sua: []\n", moi), "utf-8")
+    return re.findall(r'"(\w+)"', "\n".join(cac_dong))
+
+
+def test_sua_chua_commit_thi_lam_theo_loi_bao_la_qua(kho_da_commit):
+    kho = kho_da_commit
+    truoc = (kho.goc / US_10Y).read_bytes()
+    sua_so(kho, "4.5", "4.4")
+    kho.git("add", "-A")
+    kq = kho.lenh("an-toan")
+    assert kq.ma_thoat == 1 and "da_dong_y_sua" not in kq.chu
+    [lenh] = re.findall(r"git checkout HEAD -- \S+", kq.chu)
+    kho.git(*lenh.split()[1:])
+    assert (kho.goc / US_10Y).read_bytes() == truoc
+    assert kho.lenh("an-toan").ma_thoat == 0
+
+
+def test_sua_da_commit_thi_chu_app_chep_dong_in_san_la_qua(kho_da_commit):
+    kho = kho_da_commit
+    sua_so(kho, "4.5", "4.4")
+    mot = kho.commit()
+    sua_so(kho, "4.4", "4.3")
+    hai = kho.commit()
+    kq = kho.lenh("an-toan")
+    assert kq.ma_thoat == 1 and "git checkout" not in kq.chu and "unshallow" not in kq.chu
+    assert "chủ app" in kq.chu and "cauhinh/app.yaml" in kq.chu
+    assert "không amend, rebase hay squash" in kq.chu
+    assert sorted(dong_y_sua(kho, kq.chu)) == sorted([mot, hai])
+    assert kho.lenh("an-toan").ma_thoat == 0
+
+
+def test_mot_commit_sua_hai_tep_chi_in_mot_dong_de_chep(kho_da_commit):
+    kho = kho_da_commit
+    kho.ghi_so("us_2y", ("2026-12-18", 4.5, "2026-12-20", "treasury", "nhan"))
+    kho.commit()
+    for ten in ("us_10y", "us_2y"):
+        (kho.goc / f"dulieu/{ten}.csv").write_text("")
+    ma = kho.commit()
+    kq = kho.lenh("an-toan")
+    assert len(kq.dong(f"commit {ma} ")) == 2
+    assert dong_y_sua(kho, kq.chu) == [ma]
+
+
+def test_lan_sua_nam_o_commit_gop_thi_chep_dong_in_san_la_qua(kho_da_commit):
+    kho = kho_da_commit
+    kho.git("checkout", "-q", "-b", "phu")
+    sua_so(kho, "4.5", "4.4")
+    mot = kho.commit()
+    kho.git("checkout", "-q", "main")
+    (kho.goc / "CLAUDE.md").write_text("x")
+    kho.commit()
+    kho.git("merge", "-q", "--no-ff", "--no-commit", "phu")
+    sua_so(kho, "4.4", "4.3")
+    gop = kho.commit()
+    kq = kho.lenh("an-toan")
+    assert sorted(dong_y_sua(kho, kq.chu)) == sorted([mot, gop])
+    assert kho.lenh("an-toan").ma_thoat == 0
+
+
+def test_vua_sua_da_commit_vua_sua_chua_commit_thi_noi_ca_hai_loi_ra(kho_da_commit):
+    kho = kho_da_commit
+    sua_so(kho, "4.5", "4.4")
+    ma = kho.commit()
+    sua_so(kho, "4.4", "4.3")
+    kq = kho.lenh("an-toan")
+    assert f"git checkout HEAD -- {US_10Y}" in kq.chu
+    assert dong_y_sua(kho, kq.chu) == [ma]
+    assert kho.lenh("an-toan").ma_thoat == 1
+    kho.git("checkout", "HEAD", "--", US_10Y)
+    assert kho.lenh("an-toan").ma_thoat == 0
+
+
+def test_ban_sao_nong_thi_noi_chi_kiem_duoc_commit_gan_day(kho_da_commit, tmp_path):
+    kho = kho_da_commit
+    assert "còn nguyên" in kho.lenh("an-toan").chu
+    kho.commit()
+    goc, kho.goc = kho.goc, tmp_path / "nong"
+    subprocess.run(["git", "clone", "-q", "--depth", "1", goc.as_uri(), kho.goc], check=True)
+    kq = kho.lenh("an-toan")
+    assert kq.ma_thoat == 0 and "riêng tư" in kq.chu
+    assert "các commit gần đây" in kq.chu and "git fetch --unshallow" in kq.chu
+    assert "còn nguyên" not in kq.chu
+    kho.git("fetch", "-q", "--unshallow")
+    kq = kho.lenh("an-toan")
+    assert "còn nguyên" in kq.chu and "unshallow" not in kq.chu

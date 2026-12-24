@@ -79,8 +79,13 @@ def doc_lan_chay(tep: Path) -> LanChay:
 
 def lan_hoan_tat_truoc(thu_muc: Path, hom_nay: date) -> LanChay | None:
     """Lần hoàn tất gần nhất trước `hom_nay`, không tính các lần chạy trong chính ngày đó."""
-    lan = _cac_lan_hoan_tat(thu_muc, date.min, hom_nay)
+    lan = cac_lan_hoan_tat_truoc(thu_muc, hom_nay)
     return lan[-1] if lan else None
+
+
+def cac_lan_hoan_tat_truoc(thu_muc: Path, hom_nay: date) -> list[LanChay]:
+    """Mọi lần hoàn tất trước `hom_nay`, cũ đứng trước."""
+    return _cac_lan_hoan_tat(thu_muc, date.min, hom_nay)
 
 
 def da_chay_chu_nhat(thu_muc: Path, hom_nay: date) -> bool:

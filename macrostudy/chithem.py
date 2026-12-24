@@ -2,8 +2,9 @@
 
 import io
 import os
+import shlex
 import subprocess
-from collections.abc import Collection
+from collections.abc import Collection, Iterable
 from itertools import batched
 from pathlib import Path
 
@@ -35,13 +36,43 @@ def kiem_chi_them(goc: Path, duoc_sua: list[str]) -> None:
     _kiem_goc(goc)
     if not _co_commit(goc):
         return
-    vi_pham = [
-        *_sua_ban_dang_co(goc),
-        *_sua_o_commit_thuong(goc, duoc_sua),
-        *_bot_dong_o_commit_gop(goc, duoc_sua),
+    chua_commit = _sua_ban_dang_co(goc)
+    da_commit = [*_sua_o_commit_thuong(goc, duoc_sua), *_bot_dong_o_commit_gop(goc, duoc_sua)]
+    if not chua_commit and not da_commit:
+        return
+    dong = [_BI_SUA, *(f"- {loi}" for _, loi in chua_commit + da_commit)]
+    if chua_commit:
+        dong += _loi_ra_chua_commit(ten for ten, _ in chua_commit)
+    if da_commit:
+        dong += _loi_ra_da_commit(goc, (ma for ma, _ in da_commit))
+    raise LoiSuaLichSu("\n".join(dong))
+
+
+def la_ban_sao_nong(goc: Path) -> bool:
+    """Bản sao chỉ có các commit gần đây, nên phần cũ hơn không kiểm được."""
+    return _git(goc, "rev-parse", "--is-shallow-repository").strip() == b"true"
+
+
+def _loi_ra_chua_commit(cac_ten: Iterable[str]) -> list[str]:
+    return [
+        "Phần chưa commit: đưa tệp về bản đã commit bằng lệnh dưới đây. Các dòng vừa thêm mà chưa"
+        " commit cũng mất, nên sau đó làm lại bước đã thêm chúng.",
+        f"  git checkout HEAD -- {shlex.join(cac_ten)}",
     ]
-    if vi_pham:
-        raise LoiSuaLichSu("\n- ".join([_BI_SUA, *vi_pham]))
+
+
+def _loi_ra_da_commit(goc: Path, cac_ma: Iterable[str]) -> list[str]:
+    kiem_lai = [
+        "Bản sao này thiếu các commit cũ nên có thể báo nhầm commit gộp: chạy"
+        " git fetch --unshallow rồi kiểm lại trước đã."
+    ]
+    return [
+        *(kiem_lai if la_ban_sao_nong(goc) else []),
+        "Phần đã commit: báo chủ app và dừng ở đây. Chỉ khi chủ app đồng ý với lần sửa đó mới chép"
+        " các dòng sau vào da_dong_y_sua trong cauhinh/app.yaml (đang là [] thì bỏ [] đi); không"
+        " amend, rebase hay squash.",
+        *dict.fromkeys(f'  - "{ma}"' for ma in cac_ma),
+    ]
 
 
 def moi_truong_git() -> dict[str, str]:
@@ -78,28 +109,34 @@ def _chi_noi_them(cu: bytes, moi: bytes) -> bool:
     return moi.startswith(cu)
 
 
-def _sua_ban_dang_co(goc: Path) -> list[str]:
+def _sua_ban_dang_co(goc: Path) -> list[tuple[str, str]]:
+    """Trả (tên tệp, lời báo)."""
     vi_pham = []
     for muc in _git(goc, "ls-tree", "-z", "HEAD", *_DUOI).split(b"\0")[:-1]:
         thong_tin, ten = muc.split(b"\t", 1)
         thu_muc = ten[: ten.index(b"/") + 1].decode()
         if not ten.endswith(_DUOI[thu_muc].encode()):
             continue
+        ten_tep = _doc_ten(ten)
         da_commit = _git(goc, "cat-file", "blob", thong_tin.split()[2].decode())
         try:
             dang_co = (goc / os.fsdecode(ten)).read_bytes()
         except OSError:
-            vi_pham.append(f"{_doc_ten(ten)}: đã commit mà nay không còn hoặc không mở được")
+            loi = f"{ten_tep}: đã commit mà nay không còn hoặc không mở được"
+            vi_pham.append((ten_tep, loi))
             continue
         if not _chi_noi_them(da_commit, dang_co):
-            vi_pham.append(f"{_doc_ten(ten)}: phần đã commit bị sửa hoặc bớt")
+            vi_pham.append((ten_tep, f"{ten_tep}: phần đã commit bị sửa hoặc bớt"))
     return vi_pham
 
 
-def _sua_o_commit_thuong(goc: Path, duoc_sua: list[str]) -> list[str]:
-    """Nội dung ở mỗi commit phải bắt đầu bằng đúng nội dung ở commit cha."""
+def _sua_o_commit_thuong(goc: Path, duoc_sua: list[str]) -> list[tuple[str, str]]:
+    """Nội dung ở mỗi commit phải bắt đầu bằng đúng nội dung ở commit cha.
+
+    Trả (mã commit, lời báo).
+    """
     vi_pham = []
-    da_doi = []  # (tệp và commit để báo, mã nội dung ở commit cha, mã nội dung ở commit)
+    da_doi = []  # (mã commit, chỗ để báo, mã nội dung ở commit cha, mã nội dung ở commit)
     ma = ""
     cac_muc = iter(_lich_su(goc, "--no-merges", "--raw", "--no-abbrev"))
     for muc in cac_muc:
@@ -111,21 +148,24 @@ def _sua_o_commit_thuong(goc: Path, duoc_sua: list[str]) -> list[str]:
         if viec == b"A" or ma in duoc_sua:
             continue
         if viec == b"D":
-            vi_pham.append(f"{noi} xóa hoặc đổi tên tệp")
+            vi_pham.append((ma, f"{noi} xóa hoặc đổi tên tệp"))
         else:
-            da_doi.append((noi, cu, moi))
+            da_doi.append((ma, noi, cu, moi))
     for lo in batched(da_doi, _SO_TEP_MOI_LO):
-        noi_dung = _doc_noi_dung(goc, {ma_tep for _, *cac_ma in lo for ma_tep in cac_ma})
+        noi_dung = _doc_noi_dung(goc, {ma_tep for _, _, *cac_ma in lo for ma_tep in cac_ma})
         vi_pham += [
-            f"{noi} sửa, bớt hoặc chèn vào phần đã có"
-            for noi, cu, moi in lo
+            (ma, f"{noi} sửa, bớt hoặc chèn vào phần đã có")
+            for ma, noi, cu, moi in lo
             if not _chi_noi_them(noi_dung[cu], noi_dung[moi])
         ]
     return vi_pham
 
 
-def _bot_dong_o_commit_gop(goc: Path, duoc_sua: list[str]) -> list[str]:
-    """Gộp hai nhánh cùng thêm dòng là chèn hợp lệ, nên commit gộp chỉ bị xét việc bớt dòng."""
+def _bot_dong_o_commit_gop(goc: Path, duoc_sua: list[str]) -> list[tuple[str, str]]:
+    """Gộp hai nhánh cùng thêm dòng là chèn hợp lệ, nên commit gộp chỉ bị xét việc bớt dòng.
+
+    Trả (mã commit, lời báo).
+    """
     vi_pham = []
     ma = ""
     # Mặc định `git log` không so commit gộp với từng nhánh cha.
@@ -137,7 +177,7 @@ def _bot_dong_o_commit_gop(goc: Path, duoc_sua: list[str]) -> list[str]:
         if bot == b"0" or ma in duoc_sua or _chi_nhan_ban_cua_mot_nhanh(goc, ma, ten):
             continue
         viec = "đổi mà git không đếm được dòng" if bot == b"-" else "bớt dòng"
-        vi_pham.append(f"{_doc_ten(ten)}: commit gộp {ma} {viec}")
+        vi_pham.append((ma, f"{_doc_ten(ten)}: commit gộp {ma} {viec}"))
     return list(dict.fromkeys(vi_pham))
 
 
