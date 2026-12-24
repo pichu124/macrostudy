@@ -400,7 +400,7 @@ App ghi "chưa đủ dữ liệu" về khả năng dự báo cho đến khi có 
 
 ## 15. Tài liệu có sẵn cho người dựng
 
-54 thẻ nháp kèm kết quả đối chiếu, bản đồ khoảng 80 nguồn dữ liệu và chính sách, và mã tính ở mục 3. Chúng được đưa vào `docs/research/` ngay khi repo chuyển sang riêng tư. Đây là điểm xuất phát, không phải kiến thức đã kiểm.
+54 thẻ nháp kèm kết quả đối chiếu, bản đồ hơn 100 nguồn dữ liệu và chính sách, và mã tính ở mục 3. Chúng được đưa vào `docs/research/` ngay khi repo chuyển sang riêng tư. Đây là điểm xuất phát, không phải kiến thức đã kiểm.
 
 ## 16. Để người dựng tự quyết
 
