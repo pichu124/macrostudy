@@ -7,7 +7,7 @@ import unicodedata
 from collections.abc import Callable
 from dataclasses import MISSING, dataclass, fields, replace
 from datetime import date, timedelta
-from itertools import pairwise
+from itertools import combinations, pairwise
 from pathlib import Path
 
 from macrostudy.chuoi import LoiKhuonMau, doc_yaml, la_chu, ngay_dau
@@ -31,6 +31,8 @@ _BAN_GOC = ("toan_van_co_quan", "tep_chu_app")
 _LOAI_BANG_CHUNG = (*_BAN_GOC, "trang_luat", "bao")
 _TRANG_THAI = ("da_mo_nguon", "chi_thay_tom_tat")
 _CHUA_DOI_CHIEU = "chưa đối chiếu bản gốc"
+# Chỗ không nằm giữa một con số: 8% không phải là một phần của 18%, 10 không phải của 10,5.
+_NGOAI_CON_SO = r"(?!(?<=\d)[.,]?\d)(?!(?<=\d[.,])\d)"
 
 _TEN_REPO = "macrostudy"
 _THU_MUC_CUA_APP = ("lanchay", "dubao", "dulieu", "docs")
@@ -71,7 +73,8 @@ class SuKien:
 def xac_nhan_trich(bc: BangChung, van_ban: str) -> BangChung:
     """Bản mới của `bc`: `da_mo_nguon` chỉ khi đoạn trích có nguyên văn trong `van_ban`."""
     trich = _gop(bc.doan_trich)
-    if trich and trich in _gop(van_ban):
+    khuon = _NGOAI_CON_SO + re.escape(trich) + _NGOAI_CON_SO
+    if trich and re.search(khuon, _gop(van_ban)):
         ma = hashlib.sha256(van_ban.encode("utf-8")).hexdigest()
         return replace(bc, trang_thai="da_mo_nguon", ma_van_ban=ma)
     return replace(bc, trang_thai="chi_thay_tom_tat", ma_van_ban="")
@@ -87,7 +90,7 @@ def giai_doan_cho_phep(sk: SuKien, bc: list[BangChung], hom_nay: date) -> tuple[
         raise LoiKhuonMau(f"{sk.id}: {loi}")
     da_mo = [b for b in bc if b.trang_thai == "da_mo_nguon"]
     if sk.loai == "chinh_tri":
-        nguon = {_chuan(b.nguon_goc) for b in da_mo} - {""}
+        nguon = {_ten_nguon(b.nguon_goc) for b in da_mo} - {""}
         if sk.giai_doan != "am_i" and len(nguon) < 2:
             return "am_i", "cần hai nguồn độc lập"
         return sk.giai_doan, ""
@@ -101,9 +104,10 @@ def giai_doan_cho_phep(sk: SuKien, bc: list[BangChung], hom_nay: date) -> tuple[
     khai = GIAI_DOAN.index(sk.giai_doan)
     thieu_van_ban = []
     if khai >= GIAI_DOAN.index("da_ban_hanh"):
-        if not la_chu(sk.so_hieu):
+        so_hieu = _so_hieu(sk)
+        if not so_hieu:
             thieu_van_ban.append("chưa có số hiệu")
-        if not co_ban_goc and not _hai_trang_luat_khop(sk.so_hieu, da_mo):
+        if not co_ban_goc and not _hai_trang_luat_khop(so_hieu, da_mo):
             thieu_van_ban.append("chưa có toàn văn")
         if not thieu_van_ban:
             giai_doan, ly_do = _theo_ngay(sk, hom_nay)
@@ -140,18 +144,26 @@ def _theo_ngay(sk: SuKien, hom_nay: date) -> tuple[str, str]:
     return "co_hieu_luc", "chưa ghi ngày hết hạn" if het_han is None else "chưa qua ngày hết hạn"
 
 
+def _so_hieu(sk: SuKien) -> str:
+    """Rỗng khi chưa có. Số hiệu thật có cả chữ lẫn số, khác với 'chưa có', '-' hay '8/2026'."""
+    chu = _chuan(sk.so_hieu)
+    return chu if any(map(str.isdigit, chu)) and any(map(str.isalpha, chu)) else ""
+
+
 def _hai_trang_luat_khop(so_hieu: str, da_mo: list[BangChung]) -> bool:
-    so_hieu = _chuan(so_hieu)
     if not so_hieu:
         return False
     # Chặn hai đầu: 80/2026/NĐ-CP không phải là 180/2026/NĐ-CP.
     khuon = re.compile(rf"(?<![\w/-]){re.escape(so_hieu)}(?![\w/-])")
-    nguon = {
-        _chuan(b.nguon_goc)
+    khop = [
+        (_ten_nguon(b.nguon_goc), _ten_nguon(b.url))
         for b in da_mo
         if b.loai == "trang_luat" and khuon.search(_chuan(b.doan_trich))
-    }
-    return len(nguon - {""}) >= 2
+    ]
+    # Khác cả tên lẫn địa chỉ: một trang ghi dưới hai tên vẫn là một trang.
+    return any(
+        "" not in a + b and a[0] != b[0] and a[1] != b[1] for a, b in combinations(khop, 2)
+    )
 
 
 def _co_tin_cua_co_quan(ban_hanh: str, da_mo: list[BangChung]) -> bool:
@@ -165,6 +177,18 @@ def _gop(chu: str | None) -> str:
 
 def _chuan(chu: str | None) -> str:
     return _gop(chu).lower()
+
+
+def _ten_nguon(chu: str | None) -> str:
+    """'Luật Việt Nam', 'luatvietnam.vn' và 'https://m.luatvietnam.vn/a' đều ra 'luatvietnam'."""
+    chu = unicodedata.normalize("NFKD", _chuan(chu)).replace("đ", "d")
+    # Bỏ dấu và các ký tự không nhìn thấy.
+    chu = "".join(c for c in chu if unicodedata.category(c) not in ("Mn", "Cf"))
+    dia_chi = re.fullmatch(r"(?:https?://)?([^\s/?#:]+)\.[a-z]{2,}\.?(?:[/?#:].*)?", chu)
+    if dia_chi:
+        ten_mien = re.sub(r"\.(com|net|org|gov|edu|co)$", "", dia_chi[1])
+        chu = ten_mien.rpartition(".")[2]  # bỏ www., m.
+    return "".join(filter(str.isalnum, chu))
 
 
 def sap_den_han(
@@ -197,6 +221,8 @@ def kiem_khuon(sk: SuKien) -> None:
     if not re.fullmatch(r"[a-z0-9-]+", sk.id or ""):
         loi.append("id chỉ được gồm chữ thường không dấu, số và dấu gạch ngang")
     loi += _loi_trong(sk, ("ten", "thay_doi", "kenh"))
+    if la_chu(sk.so_hieu) and not _so_hieu(sk):
+        loi.append("so_hieu phải có cả chữ lẫn số, ví dụ 80/2026/NĐ-CP; chưa có thì để trống")
     loi_giai_doan = _loi_giai_doan(sk)
     if loi_giai_doan:
         loi.append(loi_giai_doan)
