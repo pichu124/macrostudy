@@ -13,7 +13,8 @@ import pytest
 import yaml
 
 from macrostudy import chuoi, phien
-from macrostudy.__main__ import chay, doc_cau_hinh, ngay_viet_nam
+from macrostudy.__main__ import chay, ngay_viet_nam
+from macrostudy.cauhinh import doc_cau_hinh
 from macrostudy.chuoi import Diem
 from macrostudy.dubao import doc_du_bao
 from macrostudy.nguon import bls, fed, treasury
