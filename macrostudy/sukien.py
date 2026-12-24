@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from macrostudy.chuoi import LoiKhuonMau, doc_yaml, la_chu, ngay_dau
+from macrostudy.phien import LanChay
 
 GIAI_DOAN = [
     "tin_don",
@@ -29,6 +30,22 @@ GIAI_DOAN_CHINH_TRI = ["am_i", "leo_thang", "xay_ra", "ha_nhiet", "ket_thuc"]
 _GIAI_DOAN_CUA = {
     "chinh_sach": [*GIAI_DOAN, *NGOAI_CHUOI],
     "chinh_tri": GIAI_DOAN_CHINH_TRI,
+}
+TEN_GIAI_DOAN = {
+    "tin_don": "tin đồn",
+    "phat_tin_hieu": "phát tín hiệu",
+    "de_xuat": "đề xuất",
+    "thong_nhat_nguyen_tac": "thống nhất nguyên tắc",
+    "da_ban_hanh": "đã ban hành",
+    "co_hieu_luc": "có hiệu lực",
+    "het_han": "hết hạn",
+    "tam_ngung": "tạm ngưng",
+    "bi_thay_the": "bị thay thế",
+    "am_i": "âm ỉ",
+    "leo_thang": "leo thang",
+    "xay_ra": "xảy ra",
+    "ha_nhiet": "hạ nhiệt",
+    "ket_thuc": "kết thúc",
 }
 _BAN_GOC = ("toan_van_co_quan", "tep_chu_app")
 _LOAI_BANG_CHUNG = (*_BAN_GOC, "trang_luat", "bao")
@@ -249,6 +266,92 @@ def thieu_bang_chung_moi(sk: SuKien, giai_doan: str, bc: list[BangChung], tu_nga
     return can_moi and not any(b.trang_thai == "da_mo_nguon" and b.ngay_lay > tu_ngay for b in bc)
 
 
+# --- Xét một sự kiện trong một lần chạy ---
+
+
+@dataclass(frozen=True)
+class XetSuKien:
+    giai_doan: str  # rỗng thì hôm nay chưa kết luận được, nhật ký giữ giai đoạn cũ
+    nhan: str
+    thieu: list[str]  # vì sao sự kiện này tính là thiếu
+    nhac: list[str]
+    giai_doan_xet_moc: str  # dùng khi tìm mốc sắp đến hạn
+
+
+def xet_su_kien(
+    sk: SuKien, cac_bc: dict[str, BangChung], cac_lan: list[LanChay], hom_nay: date
+) -> XetSuKien:
+    """`cac_bc` là các bằng chứng dùng được, `cac_lan` là các lần hoàn tất trước, cũ đứng trước."""
+    truoc = cac_lan[-1].giai_doan.get(sk.id, "") if cac_lan else ""
+    nhac = _moc_qua_luc_tam_ngung(sk, cac_lan, hom_nay)
+    khong_dung = [ma for ma in sk.bang_chung if ma not in cac_bc]
+    if khong_dung:
+        ly_do = f"bằng chứng thiếu hoặc hỏng: {', '.join(khong_dung)}"
+        return XetSuKien("", "", [ly_do], nhac, truoc or "tin_don")
+
+    bc = [cac_bc[ma] for ma in dict.fromkeys(sk.bang_chung)]
+    giai_doan, nhan = giai_doan_cho_phep(sk, bc, hom_nay)
+    thieu, nhac_moc = _xet_moc_da_toi(sk, giai_doan, hom_nay)
+    nhac += nhac_moc
+    if truoc not in ("", giai_doan):
+        ten_truoc = TEN_GIAI_DOAN.get(truoc, truoc)
+        if ha_vi_bang_chung(sk, giai_doan) and not la_buoc_tien(truoc, giai_doan):
+            ly_do = f"bằng chứng nay không còn đủ cho giai đoạn {ten_truoc} của lần trước: {nhan}"
+            # Sự kiện bị thay thế thì không còn mốc nào, mà nay không còn chắc là bị thay thế.
+            xet_moc = giai_doan if truoc == "bi_thay_the" else truoc
+            return XetSuKien("", "", [ly_do], nhac, xet_moc)
+        tu_ngay = _ngay_du_gan_nhat(sk.id, cac_lan)
+        if tu_ngay and thieu_bang_chung_moi(sk, giai_doan, bc, tu_ngay):
+            ly_do = (
+                f"đổi từ {ten_truoc} sang {TEN_GIAI_DOAN[giai_doan]} mà chưa có bằng chứng nào"
+                f" lấy sau lần chạy {tu_ngay}"
+            )
+            return XetSuKien("", "", [ly_do], nhac, truoc)
+    return XetSuKien(
+        giai_doan, nhan, thieu, nghi_ngay_hieu_luc(sk, giai_doan, bc) + nhac, giai_doan
+    )
+
+
+def _ngay_du_gan_nhat(ma: str, cac_lan: list[LanChay]) -> str:
+    """Ngày của lần gần nhất mà sự kiện này không bị thiếu gì; rỗng khi chưa có lần nào."""
+    du = [lc.ngay for lc in cac_lan if ma in lc.giai_doan and f"su_kien:{ma}" not in lc.thieu]
+    return du[-1] if du else ""
+
+
+def _xet_moc_da_toi(sk: SuKien, giai_doan: str, hom_nay: date) -> tuple[list[str], list[str]]:
+    """Trả (lý do thiếu, lời nhắc) khi một mốc đã tới mà giai đoạn được phép chưa theo kịp."""
+    moc = moc_da_toi(sk, hom_nay)
+    if not moc:
+        return [], []
+    if giai_doan == "da_ban_hanh":
+        if sk.ngay_hieu_luc:
+            can_sua = "giai_doan vẫn khai là đã ban hành; hãy sửa giai_doan"
+        else:  # mốc đã tới chỉ có thể là ngày hết hạn
+            can_sua = (
+                "chưa ghi ngay_hieu_luc nên chỉ được tính là đã ban hành;"
+                " hãy ghi ngay_hieu_luc và khai giai_doan là het_han"
+            )
+        return [f"{moc} mà {can_sua}, hoặc sửa ngày nếu ngày đã đổi"], []
+    if sk.giai_doan in TRUOC_BAN_HANH:
+        return [], [f"{moc} mà giai_doan vẫn khai là {TEN_GIAI_DOAN[sk.giai_doan]}"]
+    if sk.giai_doan in TU_BAN_HANH and ha_vi_bang_chung(sk, giai_doan):
+        tinh_la = f"chỉ được tính là {TEN_GIAI_DOAN[giai_doan]}"
+        return [], [f"{moc} mà còn thiếu bằng chứng nên {tinh_la}, cần tìm văn bản gốc"]
+    return [], []
+
+
+def _moc_qua_luc_tam_ngung(sk: SuKien, cac_lan: list[LanChay], hom_nay: date) -> list[str]:
+    """Mốc vừa qua từ sau lần chạy trước; lần sau thì không nhắc lại."""
+    if sk.giai_doan != "tam_ngung" or not cac_lan:
+        return []
+    tu = date.fromisoformat(cac_lan[-1].ngay)
+    return [
+        f"đã tới {ten} {ngay} mà giai_doan đang khai là tạm ngưng"
+        for truong, ten in (("ngay_hieu_luc", "ngày hiệu lực"), ("ngay_het_han", "ngày hết hạn"))
+        if (ngay := _ngay(sk, truong)) and tu < ngay <= hom_nay
+    ]
+
+
 def moc_da_toi(sk: SuKien, hom_nay: date) -> str:
     """Mốc mới nhất đã tới, viết thành lời; rỗng khi chưa tới mốc nào."""
     hieu_luc, het_han = _ngay(sk, "ngay_hieu_luc"), _ngay(sk, "ngay_het_han")
@@ -369,6 +472,12 @@ def _ten_nguon(chu: str | None) -> tuple[str, str]:
             phan.pop()
         chu = phan[-1]
     return "".join(filter(str.isalnum, chu)), nuoc
+
+
+def viet_moc(sk: SuKien) -> str:
+    """Ngày hiệu lực và ngày hết hạn viết thành lời; rỗng khi chưa ghi ngày nào."""
+    cac_moc = (("hiệu lực", sk.ngay_hieu_luc), ("hết hạn", sk.ngay_het_han))
+    return ", ".join(f"{ten} {ngay}" for ten, ngay in cac_moc if ngay)
 
 
 def sap_den_han(

@@ -4,11 +4,12 @@ import json
 import operator
 import re
 from dataclasses import asdict, dataclass, fields
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from macrostudy.chuoi import (
     LoiKhuonMau,
+    MoTa,
     doc,
     la_chu,
     la_ma_chuoi,
@@ -19,6 +20,8 @@ from macrostudy.chuoi import (
 )
 
 _SO_SANH = {">": operator.gt, "<": operator.lt}
+_TEN_THU = dict(enumerate("thứ Hai,thứ Ba,thứ Tư,thứ Năm,thứ Sáu,thứ Bảy,Chủ nhật".split(","), 1))
+_DU_KY_DE_BIET_THU = 5
 
 
 @dataclass(frozen=True)
@@ -149,6 +152,39 @@ def _loi_du_bao(db: DuBao, ngay_cong_bo: date) -> list[str]:
 
 def _la_ma(gia_tri: object) -> bool:
     return isinstance(gia_tri, str) and re.fullmatch(r"[a-z0-9-]+", gia_tri) is not None
+
+
+# --- Chuỗi theo ngày: dự báo được cho ngày nào ---
+
+
+def loi_ngay_du_bao(mo_ta: MoTa, ngay: date, da_nhan: set[str]) -> str:
+    """Rỗng khi lần chạy hằng tuần sẽ lưu số của ngày này. `da_nhan` là các kỳ kho đã nhận."""
+    cac_thu, vi_sao = _thu_duoc_luu(mo_ta, da_nhan)
+    if ngay.isoweekday() in cac_thu:
+        return ""
+    ke_tiep = next(
+        d for n in range(1, 8) if (d := ngay + timedelta(days=n)).isoweekday() in cac_thu
+    )
+    return (
+        f"kỳ {ngay} là {_TEN_THU[ngay.isoweekday()]}, mà với {mo_ta.ma} lần chạy hằng tuần chỉ lưu"
+        f" số của ngày {', '.join(_TEN_THU[thu] for thu in sorted(cac_thu))} ({vi_sao});"
+        f" ngày hợp lệ kế tiếp là {ke_tiep}"
+    )
+
+
+def _thu_duoc_luu(mo_ta: MoTa, da_nhan: set[str]) -> tuple[set[int], str]:
+    """Trả (các thứ trong tuần, 7 là Chủ nhật; vì sao)."""
+    cac_ngay = (ngay_dau(ky, "ngay") for ky in sorted(da_nhan))
+    thu_da_co = [ngay.isoweekday() for ngay in cac_ngay if ngay]
+    if "luu" in mo_ta.quyen.values():
+        if len(thu_da_co) >= _DU_KY_DE_BIET_THU:
+            return set(thu_da_co), "đúng những thứ kho đang có"
+        return {1, 2, 3, 4, 5}, "cuối tuần không có số"
+    vi_sao = "mỗi Chủ nhật nguồn chỉ cho lưu số mới nhất"
+    # Bảng ghi theo ngày gọi, như lãi suất tiền gửi, thì số mới nhất là của chính Chủ nhật.
+    if thu_da_co and thu_da_co[-1] == 7:
+        return {7}, f"{vi_sao}, và kỳ mới nhất trong kho là Chủ nhật"
+    return {5}, f"{vi_sao}, là của thứ Sáu"
 
 
 # --- Chấm ---

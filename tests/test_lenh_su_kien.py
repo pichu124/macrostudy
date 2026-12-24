@@ -4,6 +4,7 @@ import json
 
 import pytest
 from test_lenh import (
+    APP,
     CHU_NHAT,
     DU_BAO,
     HA,
@@ -12,6 +13,7 @@ from test_lenh import (
     bang_chung_trich,
     brent,
     dong_da_cham,
+    mo_ta,
     tep_van_ban,
     trang_cpi,
     tuan_sau,
@@ -22,6 +24,7 @@ from test_lenh import kho_co_cpi as kho_co_cpi  # fixture
 MA = "vn-thue-gia"
 MA_THIEU = f"su_kien:{MA}"
 TEN = "VAT xăng dầu 10%"
+TEN_GIA = "Thuế giả để thử"
 SAP_CO_HIEU_LUC = {
     "ten": TEN,
     "giai_doan": "da_ban_hanh",
@@ -58,7 +61,7 @@ def test_van_ban_co_hieu_luc_giua_hai_lan_chay(kho):
     kho.ghi_su_kien(**SAP_CO_HIEU_LUC | {"giai_doan": "co_hieu_luc"})
     kq = kho.chay("su-kien", "ket-luan")
     assert kq.ket_luan == "CÓ THAY ĐỔI" and kq.lan_chay.thieu == {}
-    assert kq.dong(f"Thay đổi, {MA}: giai đoạn từ đã ban hành sang có hiệu lực")
+    assert kq.dong(f"Thay đổi, {MA} ({TEN}): giai đoạn từ đã ban hành sang có hiệu lực")
     assert kho.da_chay("2027-01-10").ket_luan == "KHÔNG ĐỔI"
 
 
@@ -134,7 +137,7 @@ def test_luat_het_han_ma_chua_ghi_ngay_hieu_luc_thi_khong_im_lang(kho):
     kho.ghi_su_kien(giai_doan="het_han", **het_han | {"ngay_hieu_luc": "2026-07-01"})
     kq = kho.da_chay("2027-01-03")
     assert kq.ket_luan == "CÓ THAY ĐỔI" and kq.lan_chay.thieu == {}
-    assert kq.dong(f"Thay đổi, {MA}: giai đoạn từ đã ban hành sang hết hạn")
+    assert kq.dong(f"Thay đổi, {MA} ({TEN_GIA}): giai đoạn từ đã ban hành sang hết hạn")
     assert kho.da_chay("2027-01-10").ket_luan == "KHÔNG ĐỔI"
 
 
@@ -205,6 +208,145 @@ def test_bang_chung_hong_tu_lan_dau_thi_moc_chi_la_tin_don(kho):
     lam_hong_bang_chung(kho)
     [moc] = kho.lenh("su-kien").dong("Mốc sắp tới, 2027-02-01")
     assert "tin đồn) dự kiến hết hạn" in moc and kho.trang_thai().giai_doan == {}
+
+
+@pytest.mark.parametrize(
+    "truoc, ten",
+    [
+        ("co_hieu_luc", "có hiệu lực) hết hạn"),
+        ("tam_ngung", "tạm ngưng) dự kiến hết hạn"),
+        # Lần trước đã bị thay thế thì mốc vẫn phải còn, theo giai đoạn được phép hôm nay.
+        ("bi_thay_the", "phát tín hiệu) dự kiến hết hạn"),
+    ],
+)
+def test_bang_chung_kem_di_thi_moc_van_theo_giai_doan_lan_truoc(kho, truoc, ten):
+    kho.ghi_su_kien(giai_doan=truoc)
+    su_kien, kq = tuan_sau(kho, lambda: kho.ghi_bang_chung(**HA))
+    assert "không còn đủ" in kq.lan_chay.thieu[MA_THIEU]
+    [moc] = su_kien.dong("Mốc sắp tới, 2027-02-01")
+    assert ten in moc
+
+
+# --- Mốc đã qua ---
+
+MOC = [
+    ({"ngay_hieu_luc": "2027-01-01"}, "đã tới ngày hiệu lực 2027-01-01"),
+    ({"ngay_het_han": "2027-01-02"}, "ngày hết hạn 2027-01-02"),
+]
+
+
+@pytest.mark.parametrize("khai", ["da_ban_hanh", "co_hieu_luc", "het_han"])
+@pytest.mark.parametrize("ngay, noi_ve", MOC)
+def test_thieu_bang_chung_ma_moc_da_qua_thi_nhac(kho, khai, ngay, noi_ve):
+    bang_chung_trich(kho, TRICH, **BAO)
+    kho.ghi_su_kien(**{"giai_doan": khai, "ngay_hieu_luc": "", "ngay_het_han": ""} | ngay)
+    assert not kho.da_chay("2026-12-27").dong("Nhắc, ")
+    kq = kho.da_chay("2027-01-03")
+    [nhac] = kq.dong("Nhắc, ")
+    assert MA in nhac and noi_ve in nhac and "thiếu bằng chứng" in nhac and "đề xuất" in nhac
+    assert kq.lan_chay.thieu == {} and kq.ket_luan == "KHÔNG ĐỔI"
+
+
+@pytest.mark.parametrize(
+    "ngay, noi_ve",
+    [
+        *MOC,
+        # Đúng ngày chạy thì nhắc luôn hôm đó.
+        ({"ngay_hieu_luc": "2027-01-03"}, "ngày hiệu lực 2027-01-03"),
+        ({"ngay_het_han": "2027-01-03"}, "ngày hết hạn 2027-01-03"),
+    ],
+)
+def test_dang_tam_ngung_ma_moc_vua_qua_thi_nhac_dung_mot_lan(kho, ngay, noi_ve):
+    kho.ghi_su_kien(**{"giai_doan": "tam_ngung", "ngay_hieu_luc": "", "ngay_het_han": ""} | ngay)
+    assert not kho.da_chay("2026-12-27").dong("Nhắc, ")
+    kq = kho.da_chay("2027-01-03")
+    [nhac] = kq.dong("Nhắc, ")
+    assert MA in nhac and noi_ve in nhac and "tạm ngưng" in nhac
+    assert kq.lan_chay.thieu == {} and kq.ket_luan == "KHÔNG ĐỔI"
+    assert not kho.da_chay("2027-01-10").dong("Nhắc, ")
+
+
+def test_tam_ngung_co_moc_qua_tu_lau_thi_khong_nhac(kho):
+    kho.ghi_su_kien(giai_doan="tam_ngung")  # có hiệu lực từ 1/7/2026
+    for ngay in ("2026-12-20", CHU_NHAT):
+        assert not kho.da_chay(ngay).dong("Nhắc, ")
+
+
+@pytest.mark.parametrize("lam_hong", [xoa_bang_chung, lambda kho: kho.ghi_bang_chung(**HA)])
+def test_tam_ngung_dang_thieu_bang_chung_thi_van_nhac_moc_vua_qua(kho, lam_hong):
+    kho.ghi_su_kien(giai_doan="tam_ngung", ngay_hieu_luc="2027-01-01")
+    kho.da_chay("2026-12-27")
+    lam_hong(kho)
+    kq = kho.da_chay("2027-01-03")
+    assert MA_THIEU in kq.lan_chay.thieu
+    [nhac] = kq.dong("Nhắc, ")
+    assert "ngày hiệu lực 2027-01-01" in nhac
+
+
+# --- Ngày của luật bị đổi ---
+
+
+def test_doi_ngay_cua_luat_thi_ket_luan_nhac_mot_lan(kho):
+    luat = {"ten": "Thuế xăng", "giai_doan": "da_ban_hanh"}
+    luat |= {"ngay_het_han": "", "sau_khi_het_han": ""}
+    kho.ghi_su_kien(**luat, ngay_hieu_luc="2027-04-01")
+    kq = kho.da_chay("2026-12-20")
+    assert not kq.dong("Lưu ý, ") and kq.lan_chay.moc == {MA: "hiệu lực 2027-04-01"}
+
+    kho.ghi_su_kien(**luat, ngay_hieu_luc="2027-10-01")
+    kq = kho.da_chay(CHU_NHAT)
+    assert kq.dong("Lưu ý, ") == [
+        f"Lưu ý, {MA} (Thuế xăng): mốc đổi từ hiệu lực 2027-04-01 sang hiệu lực 2027-10-01."
+    ]
+    assert kq.ket_luan == "KHÔNG ĐỔI" and kq.lan_chay.thay_doi == []
+    assert not kho.da_chay("2027-01-03").dong("Lưu ý, ")
+
+
+def test_them_hay_bo_ngay_het_han_cung_duoc_nhac(kho):
+    kho.da_chay("2026-12-20")
+    kho.ghi_su_kien(ngay_het_han="", sau_khi_het_han="")
+    [dong] = kho.da_chay(CHU_NHAT).dong("Lưu ý, ")
+    assert "từ hiệu lực 2026-07-01, hết hạn 2027-02-01 sang hiệu lực 2026-07-01." in dong
+    kho.ghi_su_kien(giai_doan="de_xuat", ngay_hieu_luc="", ngay_het_han="", sau_khi_het_han="")
+    kq = kho.da_chay("2027-01-03")
+    assert "từ hiệu lực 2026-07-01 sang chưa ghi ngày nào." in kq.dong("Lưu ý, ")[0]
+    assert kq.lan_chay.moc == {}
+
+
+def test_su_kien_moi_thi_khong_noi_la_doi_ngay(kho):
+    kho.da_chay("2026-12-20")
+    kho.ghi_su_kien(id="vn-moi")
+    assert not kho.da_chay(CHU_NHAT).dong("Lưu ý, ")
+
+
+def test_dang_thieu_thi_giu_moc_cu_roi_nhac_khi_da_du(kho):
+    kho.da_chay("2026-12-20")
+    moc_cu = {MA: "hiệu lực 2026-07-01, hết hạn 2027-02-01"}
+    kho.ghi_su_kien(ngay_het_han="2027-06-01")
+    kho.ghi_bang_chung(**HA)
+    kq = kho.da_chay(CHU_NHAT)
+    assert MA_THIEU in kq.lan_chay.thieu and kq.lan_chay.moc == moc_cu
+    assert not kq.dong("Lưu ý, ")
+
+    tep = kho.goc / f"sukien/{MA}.yaml"
+    noi_dung = tep.read_bytes()
+    tep.unlink()
+    assert kho.da_chay("2027-01-03").lan_chay.moc == moc_cu
+
+    tep.write_bytes(noi_dung)
+    kho.ghi_bang_chung()
+    [dong] = kho.da_chay("2027-01-10").dong("Lưu ý, ")
+    assert "hết hạn 2027-02-01 sang hiệu lực 2026-07-01, hết hạn 2027-06-01." in dong
+
+
+def test_tep_doi_sau_su_kien_thi_khong_dung_moc_da_luu(kho):
+    kho.da_chay("2026-12-20")
+    kho.ngay(CHU_NHAT)
+    kho.ghi_su_kien(ngay_het_han="2027-06-01")
+    kho.chay("tai", "su-kien")
+    kho.ghi_su_kien()
+    kq = kho.lenh("ket-luan")
+    assert not kq.dong("Lưu ý, ") and "2027-02-01" in kq.lan_chay.moc[MA]
 
 
 # --- Kiểm lại ngày hiệu lực ---
@@ -463,8 +605,59 @@ def test_ghi_nham_la_bi_thay_the_thi_khong_mat_moc_het_han(kho):
     assert "có hiệu lực) hết hạn" in moc
     # Để nguyên như vậy thì tuần sau vẫn thiếu, vẫn nhắc.
     kq = kho.da_chay("2027-01-03")
-    assert "lấy sau lần chạy 2026-12-27" in kq.lan_chay.thieu[MA_THIEU]
+    assert "lấy sau lần chạy 2026-12-20" in kq.lan_chay.thieu[MA_THIEU]
     assert kq.dong("Mốc sắp tới, 2027-02-01")
+
+
+def bi_thay_the(kho, *bang_chung):
+    kho.ghi_su_kien(giai_doan="bi_thay_the", bang_chung=["ev-001", *bang_chung])
+    bang_chung_trich(
+        kho, "Nghị định này thay thế Nghị định 80/2026/NĐ-CP", id="ev-003", ngay_lay="2027-01-03"
+    )
+
+
+def test_bang_chung_moi_lay_trong_tuan_bi_thieu_thi_khong_doi_lay_lai(kho):
+    kho.ghi_su_kien(bang_chung=["ev-001", "ev-002"])
+    bang_chung_trich(kho, TRICH, id="ev-002", **BAO)
+    kho.da_chay("2026-12-27")
+
+    bi_thay_the(kho, "ev-002", "ev-003")
+    (kho.goc / "bangchung/ev-002.yaml").write_text("id: ev-002\n")
+    kq = kho.da_chay("2027-01-03")
+    assert "thiếu hoặc hỏng: ev-002" in kq.lan_chay.thieu[MA_THIEU]
+    assert kq.ket_luan == "CHƯA ĐỦ DỮ LIỆU"
+
+    bang_chung_trich(kho, TRICH, id="ev-002", **BAO)
+    kq = kho.da_chay("2027-01-10")
+    assert kq.ket_luan == "CÓ THAY ĐỔI" and kq.lan_chay.thieu == {}
+    assert kq.dong("giai đoạn từ có hiệu lực sang bị thay thế")
+    assert kho.da_chay("2027-01-17").lan_chay.thay_doi == []
+
+
+def test_bang_chung_moi_lay_trong_lan_chay_do_dang_van_la_moi(kho):
+    kho.da_chay("2026-12-27")
+    kho.ngay("2027-01-03")
+    bi_thay_the(kho, "ev-003")
+    assert not kho.chay("tai", "ket-luan").lan_chay.hoan_tat
+    kq = kho.da_chay("2027-01-10")
+    assert kq.ket_luan == "CÓ THAY ĐỔI" and kq.lan_chay.thieu == {}
+
+
+@pytest.mark.parametrize("co_tu_lan_dau", [True, False])
+def test_su_kien_chua_lan_nao_du_thi_khong_doi_bang_chung_moi(kho, co_tu_lan_dau):
+    qua_moc = {"giai_doan": "da_ban_hanh", "ngay_het_han": "", "sau_khi_het_han": ""}
+    if co_tu_lan_dau:
+        kho.ghi_su_kien(**qua_moc)
+    else:
+        (kho.goc / f"sukien/{MA}.yaml").unlink()
+    kho.da_chay("2026-12-20")
+    kho.ghi_su_kien(**qua_moc)
+    lc = kho.da_chay(CHU_NHAT).lan_chay
+    assert MA_THIEU in lc.thieu and lc.giai_doan == {MA: "da_ban_hanh"}
+
+    kho.ghi_su_kien(**qua_moc | {"giai_doan": "tam_ngung"})
+    kq = kho.da_chay("2027-01-03")
+    assert kq.lan_chay.thieu == {} and kq.dong("giai đoạn từ đã ban hành sang tạm ngưng")
 
 
 def test_su_kien_moi_hay_khong_doi_thi_khong_doi_bang_chung_moi(kho):
@@ -513,9 +706,9 @@ def test_nhan_in_o_dong_thay_doi_va_duoc_ghi_nhat_ky(kho):
     kq = kho.da_chay(CHU_NHAT)
     dong = kq.dong("Thay đổi, ")
     assert sorted(dong) == [
-        f"Thay đổi, vn-moi: sự kiện mới, giai đoạn có hiệu lực (lưu ý: {NHAN}).",
-        "Thay đổi, vn-ro: sự kiện mới, giai đoạn có hiệu lực.",
-        f"Thay đổi, {MA}: giai đoạn từ đề xuất sang có hiệu lực (lưu ý: {NHAN}).",
+        f"Thay đổi, vn-moi ({TEN_GIA}): sự kiện mới, giai đoạn có hiệu lực (lưu ý: {NHAN}).",
+        f"Thay đổi, vn-ro ({TEN_GIA}): sự kiện mới, giai đoạn có hiệu lực.",
+        f"Thay đổi, {MA} ({TEN_GIA}): giai đoạn từ đề xuất sang có hiệu lực (lưu ý: {NHAN}).",
     ]
     assert nhan_trong_nhat_ky(kho, CHU_NHAT) == {MA: NHAN, "vn-moi": NHAN}
 
@@ -612,14 +805,15 @@ def test_so_da_ra_thi_chay_tai_xong_moi_biet_la_het_du_bao_duoc(kho_co_cpi):
 
 
 def test_chuoi_lay_qua_ket_noi_thi_nhap_xong_moi_du_bao_ky_da_het(kho):
-    hom_qua = {"chuoi": "brent", "ky": "2026-12-29", "ngay_cong_bo": "2026-12-31"}
-    kho.ngay("2026-12-29")
-    kho.ghi_so("brent", ("2026-12-28", 77.5, "2026-12-29", "finhay", "nhan"))
+    # 2027-01-08 là thứ Sáu.
+    hom_qua = {"chuoi": "brent", "ky": "2027-01-08", "ngay_cong_bo": "2027-01-10"}
+    kho.ngay("2027-01-08")
+    kho.ghi_so("brent", ("2027-01-07", 77.5, "2027-01-08", "finhay", "nhan"))
     assert kho.du_bao(DU_BAO | hom_qua | {"id": "trong-ngay"}).ma_thoat == 0
     (kho.goc / "dubao/dubao.jsonl").unlink()
-    kho.ngay("2026-12-30")
+    kho.ngay("2027-01-09")
     assert "hãy chạy tai trước" in tu_choi(kho, hom_qua)
-    kho.nhap([brent("2026-12-28", 77.5)])
+    kho.nhap([brent("2027-01-07", 77.5)])
     assert "brent" in kho.trang_thai().lay_duoc
     assert kho.du_bao(DU_BAO | hom_qua).ma_thoat == 0
 
@@ -654,6 +848,88 @@ def test_chuoi_theo_ngay_khong_co_so_cuoi_tuan(kho, ky, thu):
     assert kho.du_bao(DU_BAO | thu_sau).ma_thoat == 0
 
 
+def ghi_cac_ky(kho, ma, nguon, *cac_ky):
+    kho.ghi_so(ma, *((ky, 4.0, max(ky, CHU_NHAT), nguon, "nhan") for ky in cac_ky))
+
+
+def du_bao_ngay(kho, chuoi, ky, so_ngay_cho="2027-02-07"):
+    return kho.du_bao(
+        DU_BAO | {"id": f"db-{ky}", "chuoi": chuoi, "ky": ky, "ngay_cong_bo": so_ngay_cho}
+    )
+
+
+@pytest.mark.parametrize(
+    "ky, thu",
+    [
+        ("2027-01-25", "thứ Hai"),
+        ("2027-01-27", "thứ Tư"),
+        ("2027-01-28", "thứ Năm"),
+        ("2027-01-23", "thứ Bảy"),
+        ("2027-01-24", "Chủ nhật"),
+    ],
+)
+def test_chuoi_qua_ket_noi_chi_nhan_du_bao_thu_sau(kho, ky, thu):
+    """Nguồn chỉ được lưu một kỳ mỗi lần chạy, nên kho chỉ có ngày giao dịch cuối tuần."""
+    ghi_cac_ky(kho, "brent", "finhay", "2026-12-24")
+    dong = tu_choi(kho, {"chuoi": "brent", "ky": ky, "ngay_cong_bo": "2027-02-07"})
+    assert f"kỳ {ky} là {thu}" in dong and "chỉ lưu số của ngày thứ Sáu" in dong
+    assert "ngày hợp lệ kế tiếp là 2027-01-29" in dong
+    assert du_bao_ngay(kho, "brent", "2027-01-29").ma_thoat == 0
+
+
+def test_bang_ghi_theo_ngay_goi_thi_chi_nhan_du_bao_chu_nhat(kho):
+    kho.ngay("2026-12-28")
+    ghi_cac_ky(kho, "brent", "finhay", "2026-12-24")
+    kho.ghi_so("brent", (CHU_NHAT, 5.2, "2026-12-28", "finhay", "nhan"))
+    sua = {"chuoi": "brent", "ky": "2027-01-29", "ngay_cong_bo": "2027-02-07"}
+    dong = tu_choi(kho, sua)
+    assert "kỳ 2027-01-29 là thứ Sáu" in dong and "chỉ lưu số của ngày Chủ nhật" in dong
+    assert "ngày hợp lệ kế tiếp là 2027-01-31" in dong
+    assert du_bao_ngay(kho, "brent", "2027-01-31").ma_thoat == 0
+
+
+def test_so_cho_xac_nhan_cua_chu_nhat_thi_khong_doi_thanh_chu_nhat(kho):
+    ghi_cac_ky(kho, "brent", "finhay", "2026-12-24")
+    kho.ghi_so("usd_vnd", ("2026-12-24", 26000, "2026-12-24", "finhay", "nhan"))
+    kho.ghi_so("usd_vnd", (CHU_NHAT, 39000, CHU_NHAT, "ssi", "cho_xac_nhan"))
+    assert du_bao_ngay(kho, "usd_vnd", "2027-01-29").ma_thoat == 0
+
+
+@pytest.mark.parametrize("hom_nay", ["2027-01-03", "2027-01-04"])
+def test_chu_nhat_da_toi_ma_chua_co_so_thi_phai_tai_truoc(kho, hom_nay):
+    """Bảng ghi theo ngày gọi thì ngay Chủ nhật đó đã có số: không còn là dự báo."""
+    ghi_cac_ky(kho, "brent", "finhay", CHU_NHAT)
+    kho.ngay(hom_nay)
+    sua = {"chuoi": "brent", "ky": "2027-01-03", "ngay_cong_bo": "2027-01-05"}
+    dong = tu_choi(kho, sua)
+    assert "kỳ 2027-01-03 đã kết thúc" in dong and "hãy chạy tai trước" in dong
+
+
+THU_TU = ("2026-11-25", "2026-12-02", "2026-12-09", "2026-12-16", "2026-12-23")
+
+
+@pytest.mark.parametrize("ky, thu", [("2027-01-28", "thứ Năm"), ("2027-01-30", "thứ Bảy")])
+def test_chuoi_hang_tuan_chi_nhan_du_bao_dung_thu_da_co_trong_kho(kho, ky, thu):
+    kho.ghi_mo_ta(mo_ta("us_ls_fed", quyen={"fed": "luu"}, tre_cong_bo_ngay=9))
+    ghi_cac_ky(kho, "us_ls_fed", "fed", *THU_TU)
+    dong = tu_choi(kho, {"chuoi": "us_ls_fed", "ky": ky, "ngay_cong_bo": "2027-02-07"})
+    assert f"kỳ {ky} là {thu}" in dong and "chỉ lưu số của ngày thứ Tư" in dong
+    assert "ngày hợp lệ kế tiếp là 2027-02-03" in dong
+    assert du_bao_ngay(kho, "us_ls_fed", "2027-01-27").ma_thoat == 0
+
+
+def test_kho_con_it_so_thi_nhan_du_bao_moi_ngay_lam_viec(kho):
+    kho.ghi_mo_ta(mo_ta("us_ls_fed", quyen={"fed": "luu"}, tre_cong_bo_ngay=9))
+    ghi_cac_ky(kho, "us_ls_fed", "fed", *THU_TU[1:])
+    # Hai nguồn cùng ghi một kỳ thì vẫn chỉ là một kỳ.
+    kho.ghi_mo_ta(mo_ta("us_ls_fed", quyen={"fed": "luu", "bls": "luu"}, tre_cong_bo_ngay=9))
+    ghi_cac_ky(kho, "us_ls_fed", "bls", THU_TU[-1])
+    for ngay in range(25, 30):
+        assert du_bao_ngay(kho, "us_ls_fed", f"2027-01-{ngay}").ma_thoat == 0
+    kq = du_bao_ngay(kho, "us_ls_fed", "2027-01-30")
+    assert kq.ma_thoat == 1 and "ngày hợp lệ kế tiếp là 2027-02-01" in kq.chu
+
+
 def test_ky_thang_bat_dau_vao_cuoi_tuan_thi_van_du_bao_duoc(kho_co_cpi):
     # 2027-05-01 là thứ Bảy.
     thang_5 = {"ky": "2027-05", "ngay_cong_bo": "2027-06-06"}
@@ -676,3 +952,146 @@ def test_cham_noi_khi_da_co_so_ma_chua_toi_ngay_cong_bo(kho_co_cpi):
     assert kho.lenh("cham").dong("ĐÚNG") and len(dong_da_cham(kho)) == 1
     kho.ngay("2027-01-05")
     assert not kho.lenh("cham").dong("cpi-2026-12")
+
+
+@pytest.fixture
+def kho_du_bao_ngay_nghi(kho):
+    """Dự báo cho thứ Sáu 1/1/2027, ngày nghỉ lễ nên không có số."""
+    for ma, nguon in (("brent", "finhay"), ("us_10y", "treasury")):
+        ghi_cac_ky(kho, ma, nguon, "2026-12-24")
+        muc = {"id": f"tet-{ma.replace('_', '-')}", "chuoi": ma, "ky": "2027-01-01"}
+        assert kho.du_bao(DU_BAO | muc | {"ngay_cong_bo": "2027-01-03"}).ma_thoat == 0
+    return kho
+
+
+def test_ngay_nghi_khong_co_so_thi_cham_noi_khong_cham_duoc(kho_du_bao_ngay_nghi):
+    kho = kho_du_bao_ngay_nghi
+    kho.ngay("2027-01-03")
+    kho.ghi_so("brent", ("2026-12-31", 4.0, "2027-01-03", "finhay", "nhan"))
+    assert "chưa có số được nhận" in kho.lenh("cham").dong("tet-brent")[0]
+
+    kho.ngay("2027-01-10")
+    kho.ghi_so("brent", ("2027-01-08", 4.0, "2027-01-10", "finhay", "nhan"))
+    kq = kho.lenh("cham")
+    assert (
+        "không chấm được: kho đã có kỳ 2027-01-08 mà không có số của kỳ này, có thể là ngày nghỉ"
+        in kq.dong("tet-brent")[0]
+    )
+    assert kq.ma_thoat == 0 and dong_da_cham(kho) == []
+
+
+def test_so_toi_muon_thi_van_cham_duoc(kho_du_bao_ngay_nghi):
+    kho = kho_du_bao_ngay_nghi
+    kho.ngay("2027-01-10")
+    kho.ghi_so("us_10y", ("2027-01-08", 4.0, "2027-01-10", "treasury", "nhan"))
+    assert "có thể là ngày nghỉ" in kho.lenh("cham").dong("tet-us-10y")[0]
+    kho.ghi_so("us_10y", ("2027-01-01", 9.0, "2027-01-10", "treasury", "cho_xac_nhan"))
+    assert "chưa có số được nhận" in kho.lenh("cham").dong("tet-us-10y")[0]
+    kho.ghi_so("us_10y", ("2027-01-01", 4.0, "2027-01-10", "fed", "nhan"))
+    assert "ĐÚNG" in kho.lenh("cham").dong("tet-us-10y")[0]
+    assert [d["id"] for d in dong_da_cham(kho)] == ["tet-us-10y"]
+
+
+def test_ky_thang_chua_co_so_thi_khong_noi_la_ngay_nghi(kho_co_cpi):
+    kho = kho_co_cpi
+    kho.du_bao(DU_BAO)
+    kho.ngay("2027-02-07")
+    kho.ghi_so("vn_cpi_yoy", ("2027-01", 3.5, "2027-02-07", "nso", "nhan"))
+    [dong] = kho.lenh("cham").dong("cpi-2026-12")
+    assert "chưa có số được nhận" in dong and "ngày nghỉ" not in dong
+
+
+# --- Lời chỉ dẫn nối các bước, và tên đời thường ---
+
+
+def dong_cuoi(kq):
+    return kq.chu.splitlines()[-1]
+
+
+def test_loi_chi_dan_tu_su_kien_toi_khi_day_len_github(kho):
+    kho.lenh("tai")
+    cuoi = dong_cuoi(kho.lenh("su-kien"))
+    assert cuoi.endswith("Việc tiếp theo: chạy cham, rồi ket-luan.") and "để thiếu" not in cuoi
+    assert dong_cuoi(kho.lenh("cham")).endswith("Việc tiếp theo: chạy ket-luan.")
+    cuoi = dong_cuoi(kho.lenh("ket-luan"))
+    assert cuoi == "Việc tiếp theo: commit rồi đẩy dữ liệu và nhật ký lên GitHub."
+
+
+def test_con_su_kien_thieu_thi_van_co_duong_di_tiep(kho):
+    xoa_bang_chung(kho)
+    cuoi = dong_cuoi(kho.lenh("su-kien"))
+    assert "không sửa được hôm nay thì để thiếu và chạy tiếp" in cuoi
+    assert cuoi.endswith("Việc tiếp theo: chạy cham, rồi ket-luan.")
+
+
+def test_ket_luan_do_dang_thi_nhac_chay_lai_truoc_khi_day_len(kho):
+    cuoi = dong_cuoi(kho.lenh("ket-luan"))
+    # Chạy lại tai thì kết quả của các bước sau nó cũng mất, nên phải làm lại cả chuỗi.
+    assert "từ tai tới ket-luan" in cuoi and "commit rồi đẩy dữ liệu và nhật ký" in cuoi
+    kho.lenh("tai")
+    cuoi = dong_cuoi(kho.lenh("ket-luan"))
+    assert "chạy su-kien, rồi chạy lại ket-luan" in cuoi and "commit rồi đẩy" in cuoi
+    # Không ghi được nhật ký thì không có gì để đẩy.
+    kho.chay("tai", "su-kien", "ket-luan")
+    kho.lenh("tai")
+    kq = kho.lenh("ket-luan")
+    assert kq.dong("KHÔNG GHI ĐƯỢC NHẬT KÝ") and not kq.dong("commit")
+
+
+def test_ket_luan_nhac_du_bao_toi_han_ma_chua_cham(kho_co_cpi):
+    kho = kho_co_cpi
+    kho.du_bao(DU_BAO, DU_BAO | {"id": "nguoc", "dieu_kien": "<"})
+    kho.du_bao(DU_BAO | {"id": "chua-toi", "ngay_cong_bo": "2027-01-20"})
+    canh_bao = (
+        "Cảnh báo: còn 2 dự báo đã tới ngày công bố, kho đã có số mà chưa chấm;"
+        " hãy chạy cham rồi chạy lại ket-luan."
+    )
+    kho.ngay("2027-01-10")
+    assert not kho.chay("tai", "su-kien", "ket-luan").dong("chưa chấm")  # kho chưa có số
+    kho.ghi_so("vn_cpi_yoy", ("2026-12", 3.5, "2027-01-10", "nso", "nhan"))
+    kq = kho.lenh("ket-luan")
+    assert kq.dong("chưa chấm") == [canh_bao] and "chạy lại ket-luan" in dong_cuoi(kq)
+    assert kq.ma_thoat == 0 and kq.lan_chay.hoan_tat and kq.ket_luan == "KHÔNG ĐỔI"
+    kho.lenh("cham")
+    assert not kho.lenh("ket-luan").dong("chưa chấm")
+
+
+def test_so_du_bao_hong_thi_ket_luan_van_ghi_nhat_ky(kho):
+    kho.chay("tai", "su-kien")
+    (kho.goc / "dubao").mkdir()
+    (kho.goc / "dubao/dubao.jsonl").write_text("hỏng\n", "utf-8")
+    kq = kho.lenh("ket-luan")
+    assert kq.lan_chay.hoan_tat and kq.ket_luan == "KHÔNG ĐỔI"
+    assert "dubao.jsonl dòng 1" in kq.dong("Cảnh báo: ")[0]
+
+
+def test_ket_luan_va_cham_in_ten_doi_thuong(kho_co_cpi):
+    kho = kho_co_cpi
+    kho.du_bao(DU_BAO)
+    kho.da_chay("2026-12-20")
+    kho.ngay("2027-01-10")
+    kho.mang.trang.clear()
+    xoa_bang_chung(kho)
+    kho.ghi_su_kien(id="vn-moi", ten="Giảm thuế GTGT", bang_chung=[])
+    kho.chay("tai", "su-kien")
+    kq = kho.lenh("ket-luan")
+    trang = APP["trang_quet"]["fed_fomc"]["ten"]
+    assert kq.dong("Thiếu, us_10y (Chuỗi us_10y): ")
+    assert kq.dong(f"Thiếu, quet:fed_fomc ({trang}): ")
+    assert kq.dong(f"Thiếu, {MA_THIEU} ({TEN_GIA}): ")
+    assert kq.dong("Thay đổi, vn-moi (Giảm thuế GTGT): sự kiện mới")
+    assert kq.dong("Cảnh báo, chuỗi không bắt buộc brent (Chuỗi brent): ")
+    assert "vn_cpi_yoy (Chuỗi vn_cpi_yoy) kỳ 2026-12" in kho.lenh("cham").dong("cpi-2026-12")[0]
+
+
+def test_su_kien_khong_con_tep_thi_chi_in_ma(kho):
+    kho.da_chay("2026-12-20")
+    (kho.goc / f"sukien/{MA}.yaml").unlink()
+    assert kho.da_chay(CHU_NHAT).dong(f"Thiếu, {MA_THIEU}: có ở lần chạy trước")
+
+
+def test_tep_su_kien_sai_khuon_ma_con_doc_duoc_ten_thi_van_in_ten(kho):
+    kho.ghi_su_kien(ten=TEN, giai_doan="la")
+    (kho.goc / "sukien/vn-hong.yaml").write_text("ten: [", "utf-8")
+    kq = kho.da_chay(CHU_NHAT)
+    assert kq.dong(f"Thiếu, {MA_THIEU} ({TEN}): ") and kq.dong("Thiếu, su_kien:vn-hong: ")

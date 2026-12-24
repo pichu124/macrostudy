@@ -37,7 +37,7 @@ from macrostudy.phien import (
     doc_dang_chay,
     ghi_dang_chay,
 )
-from macrostudy.quet import can_lui_toi, de_doc, ly_do_chua_du
+from macrostudy.quet import can_lui_toi, de_doc, ly_do_chua_du, ngay_cu_nhat
 from macrostudy.tai import ThieuNguon
 from macrostudy.trave import cac_so
 
@@ -324,6 +324,8 @@ def _tai_trang_quet(
         return not thieu_nguon
     tep.parent.mkdir(parents=True, exist_ok=True)
     tep.write_bytes(chu.encode("utf-8"))
+    if ngay_cu_nhat(noi_dung, trang, mt.hom_nay):
+        dc.trang_da_mo.append(ma)
     can_toi = can_lui_toi(ma, cac_lan, mt.hom_nay)
     ly_do = ly_do_chua_du(noi_dung, trang, can_toi, mt.hom_nay)
     if ly_do:

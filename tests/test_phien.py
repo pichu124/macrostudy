@@ -174,6 +174,9 @@ def test_ngay_khong_co_that_bi_tu_choi(ngay):
         ("giai_doan", {"vn-thue-xang": 3}),
         ("nhan", None),
         ("nhan", {"vn-thue-xang": None}),
+        ("moc", {"vn-thue-xang": None}),
+        ("trang_da_mo", None),
+        ("trang_da_mo", [1]),
     ],
 )
 def test_truong_sai_kieu_bi_tu_choi_truoc_khi_ghi(truong, gia_tri):
@@ -191,6 +194,8 @@ def test_ghi_roi_doc_lai_y_nguyen(tmp_path):
         khoang_trong=["2026-12-13"],
         giai_doan={"vn-thue-xang": "de_xuat"},
         nhan={"vn-thue-xang": "chưa có toàn văn"},
+        moc={"vn-thue-xang": "hiệu lực 2027-01-01"},
+        trang_da_mo=["quet:fed_fomc"],
     )
     tep = ghi_lan_chay(lc, tmp_path / "lanchay")
     assert tep == tmp_path / "lanchay" / "2026-12-27.json"
@@ -280,6 +285,8 @@ def test_nhat_ky_hong_thi_bao_loi_neu_ten_tep(tmp_path, noi_dung):
         {"giai_doan": {"vn-thue-xang": 3}},
         {"nhan": ...},
         {"nhan": {"vn-thue-xang": 3}},
+        {"moc": ...},
+        {"trang_da_mo": ...},
         {"thay_doi": {}},
         {"thay_doi": ["vn-thue-xang"]},
         {"thay_doi": [{"loai": "so_lieu_moi", "id": "brent"}]},
@@ -355,7 +362,12 @@ def test_nhat_ky_ten_la_thi_khong_lang_le_bo_qua(tmp_path, ten):
         (date(2026, 12, 27), date(2027, 1, 10), ["2027-01-03"]),
         (date(2026, 12, 20), date(2027, 1, 10), ["2026-12-27", "2027-01-03"]),
         (date(2026, 12, 28), date(2027, 1, 10), ["2027-01-03"]),
-        (date(2026, 12, 26), date(2026, 12, 28), ["2026-12-27"]),
+        # Chạy bù trong tuần thì tính cho Chủ nhật vừa rồi.
+        (date(2026, 12, 26), date(2026, 12, 28), []),
+        (date(2026, 12, 20), date(2026, 12, 28), []),
+        (date(2026, 12, 20), date(2027, 1, 2), []),
+        (date(2026, 12, 20), date(2027, 1, 4), ["2026-12-27"]),
+        (date(2026, 12, 20), date(2027, 1, 3), ["2026-12-27"]),
         (date(2026, 12, 26), date(2026, 12, 27), []),
         (date(2026, 12, 27), date(2026, 12, 27), []),
         (date(2027, 1, 10), date(2026, 12, 27), []),
@@ -491,6 +503,8 @@ def test_trang_thai_ghi_roi_doc_lai_trong_ngay(tmp_path):
     tep = tmp_path / "tam" / "dang_chay.json"
     dc = DangChay("2026-12-27", ["tai"], ["brent"], {"vn_cpi_yoy": "lỗi"}, {"x": "de_xuat"})
     dc.nhan["x"] = "chưa có toàn văn"
+    dc.moc["x"] = "hiệu lực 2027-01-01"
+    dc.trang_da_mo.append("quet:fed_fomc")
     ghi_dang_chay(dc, tep)
     assert doc_dang_chay(tep, CHU_NHAT) == dc
     assert os.listdir(tep.parent) == [tep.name]

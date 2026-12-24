@@ -129,6 +129,7 @@ APP = {
     "so_ngay_sap_den_han": 60,
     "trang_quet": {
         "fed_fomc": {
+            "ten": "Tin của Fed, vidu.gov",
             "url": TIN_FED,
             "dau_hieu": "<item>",
             "mau_ngay": r"<pubDate>(?:<!\[CDATA\[)?\w{3}, (\d{1,2} \w{3} \d{4})",
@@ -702,8 +703,10 @@ def test_app_yaml_that():
     assert {ten_may_chu(trang["url"]) for trang in ch.trang_quet.values()} == {
         "www.federalregister.gov", "www.federalreserve.gov", "vanban.chinhphu.vn",
     }  # fmt: skip
-    # Mỗi trang một danh sách khác nhau.
+    # Mỗi trang một danh sách khác nhau, một tên khác nhau.
     assert len({trang["url"] for trang in ch.trang_quet.values()}) == 6
+    assert len({trang["ten"] for trang in ch.trang_quet.values()}) == 6
+    assert ch.trang_quet["vb_thong_tu"]["ten"] == "Thông tư các bộ, vanban.chinhphu.vn"
 
 
 @pytest.mark.parametrize("khoa", APP)
@@ -760,6 +763,8 @@ TRANG = APP["trang_quet"]["fed_fomc"]
             ({"trang_quet": {"fed_fomc": {k: v for k, v in TRANG.items() if k != thieu}}}, thieu)
             for thieu in TRANG
         ),
+        ({"trang_quet": {"fed_fomc": TRANG | {"ten": " "}}}, "ten phải là chữ"),
+        ({"trang_quet": {"fed_fomc": TRANG | {"ten": 8}}}, "ten phải là chữ"),
         ({"trang_quet": {"fed_fomc": TRANG | {"dau_hieu": " "}}}, "dau_hieu"),
         ({"trang_quet": {"fed_fomc": TRANG | {"url": "vidu.gov"}}}, "url"),
         ({"trang_quet": {"fed_fomc": TRANG | {"la": 1}}}, "la"),
@@ -2794,6 +2799,8 @@ def test_ket_luan_ghi_du_nhat_ky(kho):
         so_voi=None,
         khoang_trong=[],
         giai_doan={"vn-thue-gia": "co_hieu_luc"},
+        moc={"vn-thue-gia": "hiệu lực 2026-07-01, hết hạn 2027-02-01"},
+        trang_da_mo=["quet:fed_fomc"],
     )
     assert "KHÔNG ĐỔI" in kq.dong("KẾT LUẬN")[0]
 
@@ -2950,6 +2957,15 @@ def test_in_khoang_trong_va_ngay_so_voi(kho):
     kq = kho.da_chay("2027-01-10")
     assert "2026-12-20" in kq.chu
     assert kq.dong("2026-12-27, 2027-01-03")
+
+
+def test_chay_bu_thu_hai_thi_khong_bao_la_bo_chu_nhat(kho):
+    kho.da_chay("2026-12-20")
+    kq = kho.da_chay("2026-12-28")
+    assert kq.lan_chay.khoang_trong == [] and not kq.dong("bị bỏ")
+    assert kho.lenh("kiem-lan-chay").ma_thoat == 0
+    # Chủ nhật sau so với lần chạy bù, cũng không thiếu tuần nào.
+    assert kho.da_chay("2027-01-03").lan_chay.khoang_trong == []
 
 
 def test_nhat_ky_cu_hong_thi_khong_ket_luan(kho):

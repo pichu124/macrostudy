@@ -6,7 +6,8 @@ from pathlib import Path
 import pytest
 
 from macrostudy.cauhinh import doc_cau_hinh
-from macrostudy.quet import de_doc, ly_do_chua_du
+from macrostudy.phien import LanChay
+from macrostudy.quet import can_lui_toi, de_doc, ly_do_chua_du
 
 URL = "https://vidu.gov.vn/he-thong-van-ban?classid=1&mode=1&orggroupid=2"
 TRANG = """
@@ -112,3 +113,12 @@ def test_mau_ngay_trong_app_yaml_doc_dung_khuon_trang(ten, trang_gia, cac_ngay):
     can_toi, hom_nay = date(2026, 12, 13), date(2026, 12, 27)
     assert ly_do_chua_du(du, trang, can_toi, hom_nay) == ""
     assert "chỉ lùi tới ngày 2026-12-14" in ly_do_chua_du(chua_du, trang, can_toi, hom_nay)
+
+
+def test_lui_toi_lan_da_mo_khong_phu_thuoc_cau_chu_trong_nhat_ky():
+    def lan(ngay, trang_da_mo):
+        ly_do = {"quet:vb": "lời báo viết kiểu nào cũng vậy"}
+        return LanChay(ngay, ["quet:vb"], [], ly_do, [], True, None, [], trang_da_mo=trang_da_mo)
+
+    cac_lan = [lan("2026-12-06", []), lan("2026-12-13", ["quet:vb"]), lan("2026-12-20", [])]
+    assert can_lui_toi("quet:vb", cac_lan, date(2026, 12, 27)) == date(2026, 12, 6)

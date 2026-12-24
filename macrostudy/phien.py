@@ -22,6 +22,9 @@ class LanChay:
     khoang_trong: list[str]  # các Chủ nhật bị bỏ từ lần đó tới nay
     giai_doan: dict[str, str] = field(default_factory=dict)  # sự kiện -> giai đoạn được phép
     nhan: dict[str, str] = field(default_factory=dict)  # sự kiện -> điều phải lưu ý, nếu có
+    moc: dict[str, str] = field(default_factory=dict)  # sự kiện -> ngày hiệu lực, ngày hết hạn
+    # Trang quét đã tải và đọc được ngày, kể cả trang chưa lùi đủ nên vẫn nằm ở `thieu`.
+    trang_da_mo: list[str] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         _kiem_kieu(self)
@@ -48,7 +51,10 @@ class DangChay:
     da_hoi: dict[str, str] = field(default_factory=dict)  # nguồn đã trả lời -> kỳ mới nhất nó có
     bi_tu_choi: list[str] = field(default_factory=list)  # mỗi lần nhập bị từ chối là một mục
     nguon_loi: dict[str, str] = field(default_factory=dict)  # chuỗi -> vì sao `tai` không lấy được
-    nhan: dict[str, str] = field(default_factory=dict)  # như trong LanChay
+    # Ba trường dưới như trong LanChay.
+    nhan: dict[str, str] = field(default_factory=dict)
+    moc: dict[str, str] = field(default_factory=dict)
+    trang_da_mo: list[str] = field(default_factory=list)
 
 
 def ket_luan(lc: LanChay) -> str:
@@ -91,9 +97,14 @@ def cac_lan_hoan_tat_truoc(thu_muc: Path, hom_nay: date) -> list[LanChay]:
 
 
 def da_chay_chu_nhat(thu_muc: Path, hom_nay: date) -> bool:
-    """Có lần hoàn tất nào từ Chủ nhật gần nhất, tính cả hôm nay, đến hôm nay không."""
-    chu_nhat = hom_nay - timedelta(days=hom_nay.isoweekday() % 7)
-    return bool(_cac_lan_hoan_tat(thu_muc, chu_nhat, hom_nay + timedelta(days=1)))
+    """Có lần hoàn tất nào từ Chủ nhật gần nhất đến hôm nay không."""
+    tu = chu_nhat_gan_nhat(hom_nay)
+    return bool(_cac_lan_hoan_tat(thu_muc, tu, hom_nay + timedelta(days=1)))
+
+
+def chu_nhat_gan_nhat(hom_nay: date) -> date:
+    """Chủ nhật mở đầu tuần này; hôm nay là Chủ nhật thì là hôm nay."""
+    return hom_nay - timedelta(days=hom_nay.isoweekday() % 7)
 
 
 def _cac_lan_hoan_tat(thu_muc: Path, tu: date, truoc: date) -> list[LanChay]:
@@ -116,10 +127,14 @@ def _cac_lan_hoan_tat(thu_muc: Path, tu: date, truoc: date) -> list[LanChay]:
 
 
 def chu_nhat_bi_bo(so_voi: date | None, hom_nay: date) -> list[str]:
-    """Các Chủ nhật nằm giữa hai ngày, không tính hai đầu."""
+    """Các Chủ nhật không có lần chạy nào từ sau `so_voi`.
+
+    Chủ nhật gần nhất không tính, vì lần chạy hôm nay là cho Chủ nhật đó.
+    """
     if so_voi is None:
         return []
-    o_giua = (so_voi + timedelta(days=n) for n in range(1, (hom_nay - so_voi).days))
+    so_ngay = (chu_nhat_gan_nhat(hom_nay) - so_voi).days
+    o_giua = (so_voi + timedelta(days=n) for n in range(1, so_ngay))
     return [ngay.isoformat() for ngay in o_giua if ngay.isoweekday() == 7]
 
 
@@ -152,6 +167,18 @@ def giu_giai_doan(
 def giu_nhan(truoc: LanChay | None, dc: DangChay, da_dong_y_bo: list[str]) -> dict[str, str]:
     """Nhãn để ghi vào nhật ký: giai đoạn cũ được giữ thì đi kèm nhãn cũ."""
     return _vang_mat(truoc.nhan if truoc else {}, dc.giai_doan, da_dong_y_bo) | dc.nhan
+
+
+def giu_moc(truoc: LanChay | None, dc: DangChay, da_dong_y_bo: list[str]) -> dict[str, str]:
+    """Mốc để ghi vào nhật ký: giai đoạn cũ được giữ thì đi kèm mốc cũ."""
+    return _vang_mat(truoc.moc if truoc else {}, dc.giai_doan, da_dong_y_bo) | dc.moc
+
+
+def doi_moc(truoc: LanChay | None, dc: DangChay) -> dict[str, tuple[str, str]]:
+    """Sự kiện -> (mốc lần trước, mốc nay), chỉ gồm sự kiện đã có ở lần trước mà mốc đã đổi."""
+    cu = truoc.giai_doan if truoc else {}
+    hai_moc = {ma: (truoc.moc.get(ma, ""), dc.moc.get(ma, "")) for ma in dc.giai_doan if ma in cu}
+    return {ma: (tu, den) for ma, (tu, den) in hai_moc.items() if tu != den}
 
 
 def _vang_mat(

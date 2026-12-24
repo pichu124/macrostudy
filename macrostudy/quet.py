@@ -7,7 +7,6 @@ from urllib.parse import urljoin
 
 from macrostudy.phien import LanChay
 
-_CHI_LUI_TOI = "trang chỉ lùi tới ngày"
 _BAY_NGAY = timedelta(days=7)
 _BO = ("script", "style")
 _LA_HTML = re.compile(
@@ -26,11 +25,7 @@ def can_lui_toi(ma: str, cac_lan: list[LanChay], hom_nay: date) -> date:
     được trang, kể cả lần trang chưa lùi đủ, vì khoảng hở khi đó đã được báo. Lùi thêm 7 ngày vì
     văn bản lên trang chậm vài ngày sau khi ký.
     """
-    da_mo = [
-        lc.ngay
-        for lc in cac_lan
-        if ma in lc.lay_duoc or lc.thieu.get(ma, "").startswith(_CHI_LUI_TOI)
-    ]
+    da_mo = [lc.ngay for lc in cac_lan if ma in lc.trang_da_mo]
     if da_mo:
         return date.fromisoformat(da_mo[-1]) - _BAY_NGAY
     # Chưa lần nào mở được: tính từ lần đầu tiên trang này bị báo thiếu.
@@ -38,24 +33,29 @@ def can_lui_toi(ma: str, cac_lan: list[LanChay], hom_nay: date) -> date:
     return min([hom_nay - _BAY_NGAY, *map(date.fromisoformat, tu_lan)]) - _BAY_NGAY
 
 
-def ly_do_chua_du(noi_dung: str, trang: dict[str, str], can_toi: date, hom_nay: date) -> str:
-    """Rỗng khi văn bản cũ nhất trong danh sách không mới hơn ngày `can_toi`."""
+def ngay_cu_nhat(noi_dung: str, trang: dict[str, str], hom_nay: date) -> date | None:
+    """Ngày của văn bản cũ nhất trong danh sách; None khi không đọc được ngày nào."""
     doc_duoc = (
         _doc_ngay(chu, trang["dang_ngay"]) for chu in re.findall(trang["mau_ngay"], noi_dung)
     )
     # Ngày ở xa sau hôm nay là gõ nhầm, không phải ngày của văn bản.
     cac_ngay = [ngay for ngay in doc_duoc if ngay and ngay <= hom_nay + _BAY_NGAY]
-    if not cac_ngay:
+    return min(cac_ngay, default=None)
+
+
+def ly_do_chua_du(noi_dung: str, trang: dict[str, str], can_toi: date, hom_nay: date) -> str:
+    """Rỗng khi văn bản cũ nhất trong danh sách không mới hơn ngày `can_toi`."""
+    cu_nhat = ngay_cu_nhat(noi_dung, trang, hom_nay)
+    if cu_nhat is None:
         return (
             "không đọc được ngày nào, trang đã đổi khuôn; phải sửa mau_ngay, dang_ngay của trang"
             " này trong cauhinh/app.yaml"
         )
-    cu_nhat = min(cac_ngay)
     if cu_nhat <= can_toi:
         return ""
     return (
-        f"{_CHI_LUI_TOI} {cu_nhat}, cần lùi tới {can_toi}; hãy mở các trang sau của danh sách,"
-        " xem văn bản trong khoảng đó"
+        f"trang chỉ lùi tới ngày {cu_nhat}, cần lùi tới {can_toi}; hãy mở các trang sau của danh"
+        " sách, xem văn bản trong khoảng đó"
     )
 
 

@@ -31,7 +31,7 @@ from test_lenh import (
     ty_gia_ssi,
 )
 
-from macrostudy import chuoi
+from macrostudy import chuoi, phien
 from macrostudy.nguon import bls
 
 
@@ -532,6 +532,20 @@ def test_khong_doc_duoc_ngay_nao_thi_bao_trang_doi_khuon(kho, noi_dung):
     assert (kho.goc / "tam/quet/fed_fomc.txt").read_text("utf-8") == noi_dung
 
 
+def test_nhat_ky_ghi_rieng_cac_trang_da_mo(kho):
+    """Lần sau lùi tới đâu là theo trường này, không theo câu chữ của lời báo thiếu."""
+
+    def da_mo(ngay, *cac_ngay):
+        tuan_quet(kho, ngay, *cac_ngay)
+        return phien.doc_lan_chay(kho.goc / f"lanchay/{ngay}.json").trang_da_mo
+
+    assert da_mo("2026-12-06", "01 Nov 2026") == [FED]
+    assert da_mo("2026-12-13", "10 Dec 2026") == [FED]  # chưa lùi đủ
+    assert da_mo("2026-12-20", "99 Dec 2026") == []  # trang đổi khuôn
+    assert da_mo("2026-12-27") == []  # không mở được
+    assert tuan_quet(kho, "2027-01-03", "07 Dec 2026") == chi_lui_toi("2026-12-07", "2026-12-06")
+
+
 def test_ngay_go_nham_o_xa_khong_lam_hong_viec_kiem(kho):
     assert tuan_quet(kho, "2026-12-27", "20 Dec 2062", "13 Dec 2026") == ""
     # Văn bản được đăng trước ngày ghi trên đó vài hôm thì ngày đó vẫn là ngày thật.
@@ -551,6 +565,7 @@ def test_nhat_ky_cu_hong_thi_dung_truoc_khi_tai_va_ghi(kho):
 
 def test_trang_html_de_lai_dang_chu(kho):
     trang = {
+        "ten": "Danh sách thử",
         "url": "https://vidu.gov.vn/ds?loai=2",
         "dau_hieu": "docid=",
         "mau_ngay": r'issue-v2">\s*(\d\d/\d\d/\d{4})',

@@ -107,17 +107,21 @@ def _loi_dong_y_so(muc: object) -> str:
     return ""
 
 
+_TRUONG_TRANG = ("ten", "url", "dau_hieu", "mau_ngay", "dang_ngay")
+
+
 def _loi_trang(ten: object, trang: object) -> str:
     cho = f"trang_quet {ten!r}"
     if not la_ma_chuoi(ten):
         return f"{cho}: tên chỉ được gồm chữ thường không dấu, số và dấu gạch dưới"
     if not isinstance(trang, dict):
-        return f"{cho}: phải gồm bốn trường url, dau_hieu, mau_ngay, dang_ngay"
-    lech = trang.keys() ^ {"url", "dau_hieu", "mau_ngay", "dang_ngay"}
+        return f"{cho}: phải gồm năm trường {', '.join(_TRUONG_TRANG)}"
+    lech = trang.keys() ^ {*_TRUONG_TRANG}
     if lech:
         return f"{cho}: thiếu hoặc thừa trường: {', '.join(sorted(map(str, lech)))}"
-    if not la_chu(trang["dau_hieu"]):
-        return f"{cho}: dau_hieu phải là chữ và không để trống"
+    for truong in ("ten", "dau_hieu"):
+        if not la_chu(trang[truong]):
+            return f"{cho}: {truong} phải là chữ và không để trống"
     if not isinstance(trang["url"], str) or not re.match(r"https://[^/\s]", trang["url"]):
         return f"{cho}: url phải bắt đầu bằng https://"
     if not _la_mau_ngay(trang["mau_ngay"]):
