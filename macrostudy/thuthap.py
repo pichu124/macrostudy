@@ -20,6 +20,7 @@ from macrostudy.chuoi import (
     doc_mo_ta,
     ghi_them,
     la_chu,
+    la_nhan_lai,
     la_so,
     moi_nhat,
     ngay_dau,
@@ -97,7 +98,10 @@ def ly_do_chua_co(mt: MoiTruong, dc: DangChay, mo_ta: MoTa) -> str:
     if mo_ta.ma not in dc.lay_duoc:
         return dc.thieu.get(mo_ta.ma, "hôm nay chưa lấy số")
     ly_do = ly_do_qua_cu(mt, mo_ta)
-    return "; ".join([ly_do, *_cac_ly_do_tu_choi(dc, mo_ta.ma)]) if ly_do else ""
+    if not ly_do:
+        return ""
+    # Tệp số liệu hỏng thì hai bên cùng một lời.
+    return "; ".join(dict.fromkeys([ly_do, *_cac_ly_do_tu_choi(dc, mo_ta.ma)]))
 
 
 def _cac_ly_do_tu_choi(dc: DangChay, ma: str) -> list[str]:
@@ -170,7 +174,7 @@ def chay_tai(mt: MoiTruong, ch: CauHinh) -> int:
     so_dong, co_loi = 0, False
     for mo_ta in mt.doc_mo_ta().values():
         them, loi = _tai_chuoi(mt, mo_ta, lay, dc, ch.so_da_dong_y)
-        so_dong += them
+        so_dong += them + _nhan_so_cu_da_dong_y(mt, mo_ta, ch.so_da_dong_y)
         co_loi |= loi
         for loi_nhac in _nhac_so_da_sua(mt, mo_ta, ch.so_da_dong_y):
             mt.in_ra(loi_nhac)
@@ -321,16 +325,17 @@ def _loi_ky(mo_ta: MoTa, ky: str, hom_nay: date) -> str:
 
 
 def _ky_cuoi_tuan_thua(mo_ta: MoTa, cac_ky: Iterable[str], hom_nay: date) -> set[str]:
-    """Các kỳ thứ Bảy, Chủ nhật phải bỏ, vì cùng câu trả lời đã có ngày trong tuần.
+    """Các kỳ thứ Bảy, Chủ nhật phải bỏ, vì cùng câu trả lời đã có ngày trong tuần đủ mới.
 
     Lịch sử giá có dòng Chủ nhật với khối lượng rất thấp. Còn bảng ghi theo ngày gọi, như lãi
-    suất tiền gửi, thì có thể chỉ có đúng ngày Chủ nhật, và số đó vẫn dùng.
+    suất tiền gửi, thì ngoài ngày Chủ nhật chỉ có thể sót vài dòng cũ, và số Chủ nhật vẫn dùng.
     """
     if mo_ta.tan_suat != "ngay":
         return set()
     da_toi = {ky for ky in cac_ky if not _loi_ky(mo_ta, ky, hom_nay)}
     cuoi_tuan = {ky for ky in da_toi if date.fromisoformat(ky).isoweekday() > 5}
-    return cuoi_tuan if cuoi_tuan != da_toi else set()
+    ky_can = ky_mong_doi(mo_ta, hom_nay)
+    return cuoi_tuan if any(ky >= ky_can for ky in da_toi - cuoi_tuan) else set()
 
 
 def _tai_trang_quet(
@@ -457,7 +462,12 @@ def _so_da_ghi_hom_nay(mo_ta: MoTa, nguon: str, dong: list[Diem], hom_nay: str) 
     """Số hôm nay đã nhận từ nguồn này, nếu mỗi ngày nó chỉ được ghi một kỳ."""
     if mo_ta.quyen[nguon] == "luu":
         return None
-    da_ghi = (d for d in dong if (d.nguon, d.ngay_lay, d.trang_thai) == (nguon, hom_nay, "nhan"))
+    da_ghi = (
+        d
+        for i, d in enumerate(dong)
+        if (d.nguon, d.ngay_lay, d.trang_thai) == (nguon, hom_nay, "nhan")
+        and not la_nhan_lai(dong[:i], d)
+    )
     return next(da_ghi, None)
 
 
@@ -548,6 +558,30 @@ def _viec_dong_y(mo_ta: MoTa, d: Diem, dong_y: _DongY) -> str:
     return f"chủ app {viec} da_dong_y_so trong cauhinh/app.yaml, rồi chạy lại từ bước tai"
 
 
+def _nhan_so_cu_da_dong_y(mt: MoiTruong, mo_ta: MoTa, dong_y: _DongY) -> int:
+    """Nhận số đang chờ của kỳ cũ mà chủ app đã đồng ý. Trả số dòng đã thêm.
+
+    Kho đã sang kỳ mới thì không nhập lại kỳ đó được nữa, nên phải lấy số có sẵn trong kho.
+    """
+    try:
+        dong = doc(mo_ta.ma, mt.du_lieu)
+    except LoiKhuonMau:  # `_tai_chuoi` đã báo tệp hỏng
+        return 0
+    so_dong, ky_moi_nhat = 0, _ky_da_nhan(dong)
+    for d in {(d.ky, d.nguon): d for d in dong}.values():
+        da_dong_y = (mo_ta.ma, d.ky, d.gia_tri) in dong_y
+        if d.trang_thai == "nhan" or d.ky >= ky_moi_nhat or not da_dong_y:
+            continue
+        nhan = replace(d, trang_thai="nhan", ngay_lay=mt.hom_nay.isoformat())
+        try:
+            so_dong += ghi_them(mo_ta, [nhan], mt.du_lieu, so_trong_kho=True)
+            loi_bao = "đã nhận theo lời đồng ý của chủ app ở da_dong_y_so"
+        except (LoiKhuonMau, LoiQuyen) as loi:
+            loi_bao = f"chưa nhận được dù chủ app đã đồng ý: {loi}"
+        mt.in_ra(f"{mo_ta.ma}: số {viet_so(d.gia_tri)} của kỳ {d.ky} từ {d.nguon} {loi_bao}.")
+    return so_dong
+
+
 def _nhac_so_da_sua(mt: MoiTruong, mo_ta: MoTa, dong_y: _DongY) -> list[str]:
     """Lời nhắc cho kỳ cũ mà nguồn đang dùng đã sửa số, nhưng số mới bất thường nên bị giữ."""
     try:
@@ -617,7 +651,7 @@ def chay_can_nhap(mt: MoiTruong, ch: CauHinh) -> int:
                 f"{mo_ta.ma}: lấy từ {nguon}{du_phong}, công cụ {cach['cong_cu']},"
                 f" tham số {_dien_ngay(_ve_json(cach['tham_so']), mt.hom_nay)},"
                 f" số ở {_cho_co_so(cach)}{so_tho}."
-                f" Kỳ mong đợi: {ky_can} hoặc mới hơn."
+                f" Kỳ mong đợi: {ky_can}. {_ky_can_nhap(mt, mo_ta, con_cho)}."
                 f" Lý do: {'; '.join([ly_do, *het_luot.values()])}."
             )
     for dong in [*can_lay, *het_duong]:
@@ -635,6 +669,18 @@ def chay_can_nhap(mt: MoiTruong, ch: CauHinh) -> int:
             f"Không còn chuỗi nào lấy thêm được qua kết nối. Việc tiếp theo: {DOC_TIN_ROI_SU_KIEN}."
         )
     return 0
+
+
+def _ky_can_nhap(mt: MoiTruong, mo_ta: MoTa, con_cho: list[Diem]) -> str:
+    hom_nay = mt.hom_nay.isoformat()
+    if mo_ta.tan_suat != "ngay":
+        return "Cần nhập kỳ mới nhất đã kết thúc"
+    if any(d.ky == hom_nay for d in con_cho):
+        return (
+            f"Cần nhập kỳ {hom_nay} để đối chiếu số đang chờ;"
+            " không có thì nhập kỳ mới nhất trước đó"
+        )
+    return "Cần nhập kỳ mới nhất trước hôm nay; không có kỳ nào đủ mới thì nhập kỳ hôm nay"
 
 
 def _nguon_het_luot(
@@ -777,7 +823,7 @@ class _MucNhap:
 
     @property
     def ky_moi_nhat(self) -> str:
-        """Số của hôm nay có thể chưa chốt: được nhập, nhưng không được chặn kỳ đã kết thúc."""
+        """Số của hôm nay có thể chưa chốt, nên không được chặn kỳ đã kết thúc."""
         return max({self.diem.ky} | self.cac_ky - {self.diem.ngay_lay})
 
 
@@ -803,9 +849,10 @@ def _doc_muc(
     cac_ky, vo_ly = _xep_ky(mo_ta, so_cua, he_so, hom_nay)
     nay = hom_nay.isoformat()
     if ky in thua:
+        du_moi = {k for k in cac_ky if k >= ky_mong_doi(mo_ta, hom_nay)}
         raise LoiKhuonMau(
             f"{cho}: kỳ {ky} là cuối tuần mà công cụ có trả cả số của ngày trong tuần;"
-            f" hãy nhập kỳ {_ky_nen_nhap(cac_ky, nay) or max(vo_ly)}"
+            f" hãy nhập kỳ {_ky_nen_nhap(du_moi or cac_ky, nay) or max(vo_ly)}"
         )
     tho = float(gia_tri)
     so = _nhan_he_so(tho, he_so)
@@ -943,6 +990,17 @@ def _ly_do_ky_cu(mt: MoiTruong, muc: _MucNhap, so: str, dong_y: _DongY) -> str:
             f" số hôm nay; hãy nhập kỳ {hom_nay}"
         )
     ky_can = ky_mong_doi(mo_ta, mt.hom_nay)
+    da_chot = max((ky for ky in muc.cac_ky if ky_can <= ky < hom_nay), default="")
+    # Số hôm nay đang chờ đối chiếu, hoặc nguồn này đã ghi nó nên không quay về kỳ trước được nữa.
+    can_so_hom_nay = any(
+        d.nguon == moi.nguon or d.trang_thai == "cho_xac_nhan"
+        for d in _dong_cuoi(dong, hom_nay).values()
+    )
+    if moi.ky == hom_nay and da_chot and not can_so_hom_nay:
+        raise LoiKhuonMau(
+            f"{cho}: số của hôm nay có thể chưa chốt, mà công cụ có cả kỳ trước đó;"
+            f" hãy nhập kỳ {da_chot}"
+        )
     if moi.ky < muc.ky_moi_nhat and muc.ky_moi_nhat >= ky_can:
         raise LoiKhuonMau(
             f"{cho}: công cụ đã trả kỳ mới hơn, hãy nhập kỳ mới nhất là {muc.ky_moi_nhat}"

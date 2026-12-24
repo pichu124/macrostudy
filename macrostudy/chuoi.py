@@ -325,8 +325,29 @@ def thu_tu_uu_tien(mo_ta: MoTa, nguon: str) -> int:
     return [*mo_ta.quyen, nguon].index(nguon)
 
 
-def ghi_them(mo_ta: MoTa, diem: Iterable[Diem], thu_muc: Path) -> int:
-    """Thêm các điểm chưa có, trả số dòng đã thêm. Một điểm sai thì không ghi điểm nào."""
+def la_nhan_lai(truoc: list[Diem], d: Diem) -> bool:
+    """`d` chỉ nhận một số của kỳ cũ đã chờ trong kho từ hôm trước, không phải số vừa lấy về.
+
+    `truoc` là các dòng ghi trước nó.
+    """
+    return (
+        d.trang_thai == "nhan"
+        and any(t.trang_thai == "nhan" and t.ky > d.ky for t in truoc)
+        and any(
+            (t.ky, t.nguon, t.gia_tri, t.trang_thai) == (d.ky, d.nguon, d.gia_tri, "cho_xac_nhan")
+            and t.ngay_lay < d.ngay_lay
+            for t in truoc
+        )
+    )
+
+
+def ghi_them(
+    mo_ta: MoTa, diem: Iterable[Diem], thu_muc: Path, *, so_trong_kho: bool = False
+) -> int:
+    """Thêm các điểm chưa có, trả số dòng đã thêm. Một điểm sai thì không ghi điểm nào.
+
+    `so_trong_kho`: mọi điểm đều là số kho đã có, nên không phải là chép thêm lịch sử.
+    """
     diem = list(diem)
     da_luu = doc(mo_ta.ma, thu_muc)
     for d in da_luu:
@@ -340,7 +361,7 @@ def ghi_them(mo_ta: MoTa, diem: Iterable[Diem], thu_muc: Path) -> int:
         if dau_ky is None:
             raise LoiKhuonMau(f"{cho}: ky {d.ky!r} không khớp tan_suat {mo_ta.tan_suat}")
         _kiem_diem(d, dau_ky, f"{cho}, kỳ {d.ky}")
-    _kiem_quyen(mo_ta, diem, da_luu)
+    _kiem_quyen(mo_ta, diem, da_luu, so_trong_kho)
 
     gan_nhat = {(d.ky, d.nguon): (d.gia_tri, d.trang_thai) for d in da_luu}
     hang_moi = []
@@ -368,7 +389,7 @@ def _kiem_diem(d: Diem, dau_ky: date, cho: str) -> None:
         raise LoiKhuonMau(f"{cho}: trang_thai phải là một trong: {', '.join(_TRANG_THAI)}")
 
 
-def _kiem_quyen(mo_ta: MoTa, diem: list[Diem], da_luu: list[Diem]) -> None:
+def _kiem_quyen(mo_ta: MoTa, diem: list[Diem], da_luu: list[Diem], so_trong_kho: bool) -> None:
     for nguon in dict.fromkeys(d.nguon for d in diem):
         cho = f"{mo_ta.ma}, nguồn {nguon}"
         muc = mo_ta.quyen.get(nguon)
@@ -378,12 +399,16 @@ def _kiem_quyen(mo_ta: MoTa, diem: list[Diem], da_luu: list[Diem]) -> None:
             continue
         if muc not in _QUYEN_MOT_KY:
             raise LoiQuyen(f"{cho}: quyền {muc}, không được ghi giá trị")
+        if so_trong_kho:
+            continue
         moi = [d for d in diem if d.nguon == nguon]
         if len({(d.ky, float(d.gia_tri)) for d in moi}) > 1:
             raise LoiQuyen(f"{cho}: quyền {muc}, mỗi lần chỉ được ghi một giá trị của một kỳ")
         # Không có hai điều kiện dưới thì gọi nhiều lần vẫn chép được cả lịch sử.
         ky = moi[0].ky
-        cu = [d for d in da_luu if d.nguon == nguon]
+        cu = [
+            d for i, d in enumerate(da_luu) if d.nguon == nguon and not la_nhan_lai(da_luu[:i], d)
+        ]
         ky_da_luu = max((d.ky for d in cu), default=ky)
         if ky < ky_da_luu:
             raise LoiQuyen(f"{cho}: quyền {muc}, đã có kỳ {ky_da_luu} nên không ghi lùi kỳ {ky}")

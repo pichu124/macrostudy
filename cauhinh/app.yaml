@@ -41,6 +41,8 @@ so_ngay_sap_den_han: 60
 # `ten` là tên đời thường, in cạnh mã khi báo thiếu. `dau_hieu` là đoạn chữ chỉ có khi danh sách
 # không trống. `mau_ngay` tìm ngày của từng văn bản trong trang (đúng một nhóm), `dang_ngay` là
 # cách viết ngày đó: danh sách không lùi tới lần chạy trước thì trang bị tính là thiếu.
+# Đổi địa chỉ (`url`) của một trang thì giữ nguyên <tên> trong mã, như federal_register: tên mới
+# được coi là trang mới, không bị đòi lùi về những tuần chưa đọc.
 trang_quet:
   federal_register:
     ten: Công báo liên bang Mỹ, văn bản nhắc tới Việt Nam

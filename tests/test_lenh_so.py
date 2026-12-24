@@ -18,6 +18,7 @@ from test_lenh import (
     CAC_MO_TA,
     CHU_NHAT,
     DOC_TIN_ROI_SU_KIEN,
+    DU_BAO,
     GIA_BZ,
     LAY_BRENT,
     NSO,
@@ -335,6 +336,89 @@ def test_so_sua_lai_cua_ky_cu_bi_giu_thi_tuan_nao_cung_nhac(kho):
     assert ("2026-12-24", 5.6, "treasury", "nhan") in bo_ba(kho.doc("us_10y"))
 
 
+def test_dong_y_so_sua_lai_cua_ky_cu_thi_buoc_tai_nhan_ngay(kho_brent):
+    """Finhay không được ghi lùi kỳ, nên không có cách nào nhập lại số của kỳ cũ."""
+    kho = kho_brent
+    kho.ghi_so(
+        "brent",
+        ("2026-12-24", 77.5, "2026-12-24", "finhay", "nhan"),
+        ("2026-12-24", 95.0, "2026-12-26", "finhay", "cho_xac_nhan"),
+        ("2026-12-25", 77.6, CHU_NHAT, "finhay", "nhan"),
+    )
+    kho.ngay("2027-01-03")
+    kq = kho.lenh("tai")
+    assert kq.dong("Nhắc, brent") and len(kho.doc("brent")) == 4
+    chep_dong_y(kho, kq.chu)
+
+    kq = kho.lenh("tai")
+    [dong] = kq.dong("đã nhận")
+    assert "brent: số 95 của kỳ 2026-12-24 từ finhay" in dong and "da_dong_y_so" in dong
+    assert not kq.dong("Nhắc, brent") and "thêm 1 dòng" in kq.chu.splitlines()[-1]
+    da_nhan = chuoi.Diem("2026-12-24", 95.0, "2027-01-03", "finhay", "nhan")
+    assert kho.doc("brent")[4:] == [da_nhan]
+    assert so_dang_dung(kho, "brent") == ("2026-12-25", 77.6, "finhay")
+    assert not kho.lenh("tai").dong("đã nhận") and len(kho.doc("brent")) == 5
+
+    # Finhay vẫn còn nguyên lượt ghi số mới của hôm nay.
+    assert "lấy từ finhay" in kho.lenh("can-nhap").dong("brent")[0]
+    assert "đã ghi" in kho.nhap([brent("2027-01-01", 77.7)]).dong("Mục 1")[0]
+    assert so_dang_dung(kho, "brent") == ("2027-01-01", 77.7, "finhay")
+    assert kho.chay("su-kien", "ket-luan").ket_luan == "KHÔNG ĐỔI"
+
+
+def test_dong_y_so_cu_khi_ky_moi_la_cua_nguon_kia_thi_van_con_luot_ghi(kho):
+    kho.ghi_so(
+        "usd_vnd",
+        ("2026-12-10", 26000, "2026-12-13", "finhay", "nhan"),
+        ("2026-12-17", 27000, "2026-12-20", "finhay", "cho_xac_nhan"),
+        ("2026-12-24", 26100, CHU_NHAT, "ssi", "nhan"),
+    )
+    kho.ghi_app(da_dong_y_so=[{"ma": "usd_vnd", "ky": "2026-12-17", "gia_tri": 27000}])
+    kho.ngay("2027-01-03")
+    kho.lenh("tai")
+    assert bo_ba(kho.doc("usd_vnd"))[3:] == [("2026-12-17", 27000, "finhay", "nhan")]
+    assert "đã ghi" in kho.nhap([ty_gia_finhay("2027-01-01", 26150)]).dong("Mục 1")[0]
+    # Lượt đó cũng chỉ có một.
+    kq = kho.nhap([ty_gia_finhay("2027-01-02", 26160)])
+    assert "hôm nay đã lấy kỳ 2027-01-01" in kq.dong("KHÔNG GHI")[0]
+
+
+def test_so_cu_vua_lay_hom_nay_roi_duoc_dong_y_thi_da_het_luot_hom_nay(kho):
+    kho.ghi_so(
+        "usd_vnd",
+        ("2026-12-25", 26000, "2026-12-26", "ssi", "nhan"),
+        ("2026-12-24", 27000, CHU_NHAT, "finhay", "cho_xac_nhan"),
+    )
+    kho.ghi_app(da_dong_y_so=[{"ma": "usd_vnd", "ky": "2026-12-24", "gia_tri": 27000}])
+    kho.lenh("tai")
+    assert len(kho.doc("usd_vnd")) == 3
+    kq = kho.nhap([ty_gia_finhay("2026-12-25", 26010)])
+    assert "hôm nay đã lấy kỳ 2026-12-24" in kq.dong("KHÔNG GHI")[0]
+
+
+def test_nhap_lai_so_da_dong_y_o_ky_moi_nhat_thi_van_het_luot_hom_nay(kho_brent):
+    kho = kho_brent
+    kho.ghi_so("brent", ("2026-12-25", 95.0, CHU_NHAT, "finhay", "cho_xac_nhan"))
+    kho.ghi_app(da_dong_y_so=[{"ma": "brent", "ky": "2026-12-25", "gia_tri": 95.0}])
+    kho.ngay("2026-12-28")
+    kho.lenh("tai")
+    assert len(kho.doc("brent")) == 2
+    assert kho.nhap([brent("2026-12-25", 95.0)]).so_dong_them == 1
+    kq = kho.nhap([brent("2026-12-28", 95.5)])
+    assert "hôm nay đã lấy kỳ 2026-12-25" in kq.dong("KHÔNG GHI")[0]
+
+
+def test_dong_y_so_cu_cua_nguon_nay_khong_con_duoc_ghi_thi_noi_ro(kho_brent):
+    kho = kho_brent
+    kho.ghi_so("brent", ("2026-12-24", 95.0, "2026-12-24", "finhay", "cho_xac_nhan"))
+    kho.ghi_so("brent", ("2026-12-25", 77.6, CHU_NHAT, "finhay", "nhan"))
+    kho.ghi_app(da_dong_y_so=[{"ma": "brent", "ky": "2026-12-24", "gia_tri": 95.0}])
+    kho.ghi_mo_ta(mo_ta("brent", quyen={"finhay": "chi_xem"}))
+    kq = kho.lenh("tai")
+    [dong] = kq.dong("kỳ 2026-12-24")
+    assert "chưa nhận được" in dong and "chi_xem" in dong and len(kho.doc("brent")) == 3
+
+
 @pytest.mark.parametrize(
     "cac_dong",
     [
@@ -479,21 +563,65 @@ def test_so_chua_chot_cua_hom_nay_khong_chan_ngay_giao_dich_cuoi(kho):
     kho.ghi_app(bat_buoc=["brent"])
     kho.ngay("2026-12-28")
     kho.lenh("tai")
-    assert "Kỳ mong đợi: 2026-12-25" in kho.lenh("can-nhap").dong("brent")[0]
+    [dong] = kho.lenh("can-nhap").dong("brent")
+    assert "Kỳ mong đợi: 2026-12-25. Cần nhập kỳ mới nhất trước hôm nay;" in dong
+    assert "mới hơn" not in dong
     cac_so = [("2026-12-25", 77.5), SO_CHUA_CHOT]
     assert kho.nhap([brent_nhieu_ngay("2026-12-25", 77.5, cac_so)]).ma_thoat == 0
     assert bo_ba(kho.doc("brent")) == [("2026-12-25", 77.5, "finhay", "nhan")]
     assert kho.chay("su-kien", "ket-luan").ket_luan == "KHÔNG ĐỔI"
 
 
-def test_nhap_sai_ky_thi_chi_sang_ky_da_chot_nhung_van_nhan_so_hom_nay(kho):
+@pytest.mark.parametrize("sai", [("2026-12-24", 77.0), SO_CHUA_CHOT], ids=["cu", "hom_nay"])
+def test_nhap_sai_ky_thi_chi_sang_ky_da_chot_moi_nhat(kho, sai):
     kho.ngay("2026-12-28")
     kho.lenh("tai")
     cac_so = [("2026-12-24", 77.0), ("2026-12-25", 77.5), SO_CHUA_CHOT]
-    kq = kho.nhap([brent_nhieu_ngay("2026-12-24", 77.0, cac_so)])
-    assert kq.dong("TỪ CHỐI")[0].endswith("hãy nhập kỳ mới nhất là 2026-12-25.")
+    [dong] = kho.nhap([brent_nhieu_ngay(*sai, cac_so)]).dong("TỪ CHỐI")
+    assert dong.endswith("2026-12-25.") and kho.doc("brent") == []
+    assert kho.nhap([brent_nhieu_ngay("2026-12-25", 77.5, cac_so)]).ma_thoat == 0
+
+
+def test_chay_bu_giua_tuan_thi_chi_sang_ngay_moi_nhat_truoc_hom_nay(kho):
+    kho.ngay("2026-12-30")
+    kho.lenh("tai")
+    cac_so = [("2026-12-28", 77.0), ("2026-12-29", 77.5), ("2026-12-30", 74.0)]
+    [dong] = kho.nhap([brent_nhieu_ngay("2026-12-30", 74.0, cac_so)]).dong("TỪ CHỐI")
+    assert dong.endswith("hãy nhập kỳ 2026-12-29.")
+
+
+def test_chay_bu_thu_hai_thi_du_bao_cho_thu_sau_van_cham_duoc(kho):
+    """Nhận số của thứ Hai thì kho không bao giờ có số của thứ Sáu nữa."""
+    kho.ghi_so("brent", ("2026-12-24", 77.0, CHU_NHAT, "finhay", "nhan"))
+    muc = {"id": "gia-dau", "chuoi": "brent", "ky": "2027-01-01", "ngay_cong_bo": "2027-01-03"}
+    assert kho.du_bao(DU_BAO | muc).ma_thoat == 0
+    kho.ngay("2027-01-04")
+    kho.lenh("tai")
+    cac_so = [("2027-01-01", 77.5), ("2027-01-04", 74.0)]
+    [dong] = kho.nhap([brent_nhieu_ngay("2027-01-04", 74.0, cac_so)]).dong("TỪ CHỐI")
+    assert "có thể chưa chốt" in dong and dong.endswith("hãy nhập kỳ 2027-01-01.")
+    assert kho.nhap([brent_nhieu_ngay("2027-01-01", 77.5, cac_so)]).ma_thoat == 0
+    assert bo_ba(kho.doc("brent"))[1:] == [("2027-01-01", 77.5, "finhay", "nhan")]
+    assert "ĐÚNG" in kho.lenh("cham").dong("gia-dau")[0]
+
+
+def test_truoc_hom_nay_chi_co_ky_qua_cu_thi_van_nhan_so_hom_nay(kho):
+    kho.ngay("2026-12-28")
+    kho.lenh("tai")
+    cac_so = [("2026-12-24", 77.0), SO_CHUA_CHOT]
     assert kho.nhap([brent_nhieu_ngay(*SO_CHUA_CHOT, cac_so)]).ma_thoat == 0
     assert bo_ba(kho.doc("brent")) == [(*SO_CHUA_CHOT, "finhay", "nhan")]
+
+
+def test_so_hom_nay_dang_cho_duoc_dong_y_thi_nhap_lai_duoc(kho_brent):
+    """Nguồn đã ghi kỳ hôm nay thì không quay về kỳ trước được nữa."""
+    kho = kho_brent
+    kho.ngay("2026-12-28")
+    _, kq = ca_tuan(kho, brent("2026-12-28", 95.0))
+    chep_dong_y(kho, kq.chu)
+    cac_so = [("2026-12-25", 94.0), ("2026-12-28", 95.0)]
+    nhap, kq = ca_tuan(kho, brent_nhieu_ngay("2026-12-28", 95.0, cac_so))
+    assert nhap.ma_thoat == 0 and kq.ket_luan == "KHÔNG ĐỔI"
 
 
 def test_ngoai_so_chua_chot_chi_co_ky_qua_cu_thi_bao_nguon_qua_cu(kho):
@@ -670,11 +798,29 @@ def test_nhap_dong_cuoi_tuan_vao_thu_hai_thi_chi_sang_thu_sau_da_chot(kho):
     assert dong.endswith("hãy nhập kỳ 2026-12-25.")
 
 
+def test_nhap_dong_cuoi_tuan_ma_truoc_do_chi_co_ky_qua_cu_thi_chi_sang_hom_nay(kho):
+    """Chỉ sang kỳ quá cũ là mất số của hôm nay: kỳ đó không được ghi, và phiên thôi hỏi."""
+    kho.ngay("2026-12-28")
+    kho.lenh("tai")
+    cac_so = [("2026-12-22", 77.0), (CHU_NHAT, 74.0), ("2026-12-28", 77.5)]
+    [dong] = kho.nhap([brent_nhieu_ngay(CHU_NHAT, 74.0, cac_so)]).dong("TỪ CHỐI")
+    assert dong.endswith("hãy nhập kỳ 2026-12-28.")
+    assert kho.nhap([brent_nhieu_ngay("2026-12-28", 77.5, cac_so)]).ma_thoat == 0
+
+
 def test_ngay_trong_tuan_deu_co_so_vo_ly_thi_van_khong_dung_dong_chu_nhat(kho):
     kho.lenh("tai")
     cac_so = [("2026-12-25", 9999), (CHU_NHAT, 74.0)]
     kq = kho.nhap([brent_nhieu_ngay(CHU_NHAT, 74.0, cac_so)])
     assert "hãy nhập kỳ 2026-12-25" in kq.dong("TỪ CHỐI")[0] and kho.doc("brent") == []
+
+
+def test_ngay_trong_tuan_da_qua_cu_thi_khong_chan_so_chu_nhat(kho):
+    """Bảng lãi suất ghi theo ngày gọi, còn sót một dòng của tuần trước nữa."""
+    kho.lenh("tai")
+    cac_so = [("2026-12-17", 74.0), (CHU_NHAT, 74.5)]
+    assert kho.nhap([brent_nhieu_ngay(CHU_NHAT, 74.5, cac_so)]).ma_thoat == 0
+    assert bo_ba(kho.doc("brent")) == [(CHU_NHAT, 74.5, "finhay", "nhan")]
 
 
 def test_ngay_trong_tuan_con_o_phia_truoc_thi_khong_chan_so_chu_nhat(kho):
@@ -685,8 +831,12 @@ def test_ngay_trong_tuan_con_o_phia_truoc_thi_khong_chan_so_chu_nhat(kho):
 
 @pytest.mark.parametrize(
     "cac_ky, duoc_ghi",
-    [(["2026-12-24", "2026-12-26"], ["2026-12-24"]), (["2026-12-20", "2026-12-26"], None)],
-    ids=["co_ngay_trong_tuan", "chi_co_cuoi_tuan"],
+    [
+        (["2026-12-24", "2026-12-26"], ["2026-12-24"]),
+        (["2026-12-20", "2026-12-26"], None),
+        (["2026-12-17", "2026-12-26"], None),
+    ],
+    ids=["co_ngay_trong_tuan", "chi_co_cuoi_tuan", "ngay_trong_tuan_qua_cu"],
 )
 def test_nguon_cong_khai_co_dong_cuoi_tuan_cung_theo_luat_do(kho, cac_ky, duoc_ghi):
     kho.mang.trang |= trang_treasury({ky: (4.2, 4.5) for ky in cac_ky})
@@ -754,6 +904,15 @@ def test_dang_cho_so_cua_hom_nay_thi_nguon_kia_phai_dua_so_hom_nay(kho):
 def test_so_hom_nay_cua_nguon_kia_khac_so_dang_cho_thi_van_duoc_nhap(kho):
     kho_cho_so_thu_hai(kho)
     assert kho.nhap([ssi_hai_ngay("2026-12-28", {"2026-12-28": 26100})]).ma_thoat == 0
+    assert so_dang_dung(kho, "usd_vnd") == ("2026-12-28", 26100, "ssi")
+
+
+def test_dang_cho_so_hom_nay_thi_van_nhan_so_hom_nay_du_co_ca_thu_sau(kho):
+    kho_cho_so_thu_hai(kho)
+    [dong] = kho.lenh("can-nhap").dong("lấy từ ssi")
+    assert "Cần nhập kỳ 2026-12-28 để đối chiếu số đang chờ;" in dong
+    cac_so = {"2026-12-25": 26050, "2026-12-28": 26100}
+    assert kho.nhap([ssi_hai_ngay("2026-12-28", cac_so)]).ma_thoat == 0
     assert so_dang_dung(kho, "usd_vnd") == ("2026-12-28", 26100, "ssi")
 
 
@@ -865,6 +1024,15 @@ def test_nguon_kia_ghi_so_cu_thi_ly_do_tu_choi_van_toi_ket_luan(kho):
     assert "usd_vnd" in kho.trang_thai().lay_duoc
     ly_do = kho.chay("su-kien", "ket-luan").lan_chay.thieu["usd_vnd"]
     assert "đang có kỳ 2026-12-10" in ly_do and "không thấy số 5 của kỳ 2026-12-25" in ly_do
+
+
+def test_mot_ly_do_thi_ket_luan_chi_noi_mot_lan(kho):
+    """Tệp số liệu hỏng sau bước tai: vừa là lý do từ chối, vừa là lý do chuỗi còn thiếu."""
+    kho.lenh("tai")
+    (kho.goc / "dulieu/vn_cpi_yoy.csv").write_text("hỏng", "utf-8")
+    assert kho.nhap([cpi_finhay("2026-11", 3.1)]).ma_thoat == 1
+    kq = kho.chay("su-kien", "ket-luan")
+    assert kq.lan_chay.thieu["vn_cpi_yoy"].count("vn_cpi_yoy.csv") == 1
 
 
 def test_ly_do_tu_choi_khong_luu_chu_co_the_chep_tu_cong_cu(kho):
@@ -991,6 +1159,8 @@ def test_trang_them_giua_chung_ma_chua_mo_duoc_thi_tinh_tu_lan_dau_phai_mo(kho):
 
 def test_trang_moi_them_thi_lui_toi_lan_chay_truoc(kho):
     kho.ghi_app(trang_quet={"trang_cu": kho.app["trang_quet"]["fed_fomc"]})
+    # Có hai lần hoàn tất thì tính từ lần gần nhất.
+    kho.da_chay("2026-11-22")
     kho.da_chay("2026-12-06")
     kho.ghi_app(trang_quet={"fed_fomc": kho.app["trang_quet"]["trang_cu"]})
     assert tuan_quet(kho, "2026-12-27", "30 Nov 2026") == chi_lui_toi("2026-11-30", "2026-11-29")
