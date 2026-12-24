@@ -275,11 +275,15 @@ def _su_kien(mt: MoiTruong, ch: CauHinh) -> int:
             mt.in_ra(_loi_giai_doan(sk, giai_doan, nhan))
         nhac = nghi_ngay_hieu_luc(sk, giai_doan, cua_sk)
         moc = moc_da_toi(sk, mt.hom_nay)
-        if moc and sk.giai_doan == giai_doan == "da_ban_hanh":
-            thieu[ma].append(
-                f"{moc} mà giai_doan vẫn khai là đã ban hành;"
-                " hãy sửa giai_doan, hoặc sửa ngày nếu ngày đã đổi"
-            )
+        if moc and giai_doan == "da_ban_hanh":
+            if sk.ngay_hieu_luc:
+                can_sua = "giai_doan vẫn khai là đã ban hành; hãy sửa giai_doan"
+            else:  # mốc đã tới chỉ có thể là ngày hết hạn
+                can_sua = (
+                    "chưa ghi ngay_hieu_luc nên chỉ được tính là đã ban hành;"
+                    " hãy ghi ngay_hieu_luc và khai giai_doan là het_han"
+                )
+            thieu[ma].append(f"{moc} mà {can_sua}, hoặc sửa ngày nếu ngày đã đổi")
         elif moc and sk.giai_doan in TRUOC_BAN_HANH:
             nhac.append(f"{moc} mà giai_doan vẫn khai là {_TEN_GIAI_DOAN[sk.giai_doan]}")
         if nhac:

@@ -98,11 +98,44 @@ def test_ha_vi_thieu_bang_chung_thi_khong_phai_la_quen_sua_giai_doan(kho):
     assert kq.ma_thoat == 0 and kho.trang_thai().giai_doan == {MA: "de_xuat"}
 
 
-def test_ha_vi_chua_ghi_ngay_hieu_luc_thi_noi_dung_cho_thieu(kho):
-    kho.ghi_su_kien(giai_doan="co_hieu_luc", ngay_hieu_luc="", ngay_het_han="2026-12-26")
+@pytest.mark.parametrize("khai", ["da_ban_hanh", "co_hieu_luc", "het_han"])
+def test_ha_vi_chua_ghi_ngay_hieu_luc_thi_noi_dung_cho_thieu(kho, khai):
+    kho.ghi_su_kien(giai_doan=khai, ngay_hieu_luc="", ngay_het_han="2026-12-26")
     kq = kho.lenh("su-kien")
-    assert kq.ma_thoat == 0 and kho.trang_thai().giai_doan == {MA: "da_ban_hanh"}
-    assert "chưa ghi ngày hiệu lực" in kq.dong(f"{MA}: khai là")[0]
+    assert kq.ma_thoat == 1 and kho.trang_thai().giai_doan == {MA: "da_ban_hanh"}
+    assert kho.trang_thai().thieu == {
+        MA_THIEU: "đã qua ngày hết hạn 2026-12-26 mà chưa ghi ngay_hieu_luc nên chỉ được tính là"
+        " đã ban hành; hãy ghi ngay_hieu_luc và khai giai_doan là het_han, hoặc sửa ngày nếu ngày"
+        " đã đổi"
+    }
+    if khai != "da_ban_hanh":
+        assert "chưa ghi ngày hiệu lực" in kq.dong(f"{MA}: khai là")[0]
+
+
+def test_chua_ghi_ngay_hieu_luc_ma_chua_het_han_thi_khong_thieu(kho):
+    kho.ghi_su_kien(giai_doan="co_hieu_luc", ngay_hieu_luc="", ngay_het_han=CHU_NHAT)
+    assert kho.lenh("su-kien").ma_thoat == 0 and kho.trang_thai().thieu == {}
+
+
+def test_luat_het_han_ma_chua_ghi_ngay_hieu_luc_thi_khong_im_lang(kho):
+    het_han = {"ngay_hieu_luc": "", "ngay_het_han": "2026-12-26", "sau_khi_het_han": "về lại 10%"}
+    kho.ghi_su_kien(giai_doan="da_ban_hanh", **het_han)
+    assert kho.da_chay("2026-12-20").ket_luan == "KHÔNG ĐỔI"
+    assert kho.da_chay("2026-12-27").ket_luan == "CHƯA ĐỦ DỮ LIỆU"
+
+    # Mới sửa giai đoạn thì vẫn thiếu, tuần sau cũng vậy.
+    kho.ghi_su_kien(giai_doan="het_han", **het_han)
+    for ngay in ("2026-12-27", "2027-01-03"):
+        kq = kho.da_chay(ngay)
+        assert kq.ket_luan == "CHƯA ĐỦ DỮ LIỆU"
+        assert "hãy ghi ngay_hieu_luc" in kq.lan_chay.thieu[MA_THIEU]
+
+    # Làm đủ như lời báo thì ra thay đổi, rồi yên.
+    kho.ghi_su_kien(giai_doan="het_han", **het_han | {"ngay_hieu_luc": "2026-07-01"})
+    kq = kho.da_chay("2027-01-03")
+    assert kq.ket_luan == "CÓ THAY ĐỔI" and kq.lan_chay.thieu == {}
+    assert kq.dong(f"Thay đổi, {MA}: giai đoạn từ đã ban hành sang hết hạn")
+    assert kho.da_chay("2027-01-10").ket_luan == "KHÔNG ĐỔI"
 
 
 @pytest.mark.parametrize(
@@ -257,6 +290,57 @@ def test_thong_bao_de_xuat_cua_my_co_so_rieng_van_la_de_xuat(kho):
     kq = kho.lenh("su-kien")
     assert kho.trang_thai().giai_doan == {MA: "thong_nhat_nguyen_tac"}
     assert 'văn bản có chữ "request for comments", mới là đề xuất' in kq.dong("khai là")[0]
+
+
+LUAT_EU = """\
+REGULATION (EU) 2026/9999 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL
+of 10 May 2026
+THE EUROPEAN PARLIAMENT AND THE COUNCIL OF THE EUROPEAN UNION,
+Having regard to the Treaty on the Functioning of the European Union,
+Having regard to the proposal from the European Commission,
+After transmission of the draft legislative act to the national parliaments,
+HAVE ADOPTED THIS REGULATION:
+"""
+NGHI_DINH_TIENG_ANH = """\
+No. 80/2026/ND-CP
+Hanoi, June 1, 2026
+DECREE
+Pursuant to the Law on Organization of the Government;
+At the proposal of the Minister of Finance;
+The Government hereby promulgates the Decree on value-added tax reduction.
+"""
+QUY_DINH_MY_MOT_DONG = (
+    "[Federal Register Volume 91] [Rules and Regulations] AGENCY: U.S. Customs and Border"
+    " Protection. ACTION: Final rule. SUMMARY: In May we proposed duties. This rule adopts them."
+    " [FR Doc. 2026-99999 Filed 11-5-26; 8:45 am]"
+)
+
+
+@pytest.mark.parametrize(
+    "van_ban, trich, so_hieu, url",
+    [
+        (
+            LUAT_EU, "REGULATION (EU) 2026/9999", "(EU) 2026/9999",
+            "https://eur-lex.europa.eu/eli/reg/2026/9999/oj",
+        ),
+        (
+            NGHI_DINH_TIENG_ANH, "No. 80/2026/ND-CP", "80/2026/ND-CP",
+            "https://en.baochinhphu.gov.vn/vi-du",
+        ),
+        (
+            QUY_DINH_MY_MOT_DONG, "[FR Doc. 2026-99999 Filed 11-5-26; 8:45 am]",
+            "FR Doc. 2026-99999", "https://www.federalregister.gov/d/2026-99999",
+        ),
+    ],
+    ids=["luat_eu", "nghi_dinh_tieng_anh", "quy_dinh_my_mot_dong"],
+)  # fmt: skip
+def test_luat_da_thong_qua_co_nhac_toi_de_xuat_van_la_luat(kho, van_ban, trich, so_hieu, url):
+    kho.ghi_bang_chung(url=url, doan_trich=trich, trang_thai="chi_thay_tom_tat")
+    kho.ghi_su_kien(so_hieu=so_hieu)
+    assert kho.lenh("doi-chieu", "ev-001", tep_van_ban(kho, van_ban)).ma_thoat == 0
+    kq = kho.lenh("su-kien")
+    assert kq.ma_thoat == 0 and kho.trang_thai().giai_doan == {MA: "co_hieu_luc"}
+    assert kho.trang_thai().nhan == {}
 
 
 def test_hai_to_bao_ghi_la_trang_luat_thi_khong_thanh_luat(kho):

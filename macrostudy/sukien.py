@@ -44,6 +44,8 @@ _NGOAI_CON_SO = (
     r"(?!(?<=\d)(?<!\d{4}) \d{3}(?!\d))(?!(?<=\d )(?<!\d{4} )\d{3}(?!\d))"
 )
 _CHUA_BAN_HANH = re.compile(r"dự thảo|dự án|tờ trình|draft|proposed|\bttr\b")
+# Câu dẫn của luật đã thông qua: quy định của EU và nghị định Việt Nam bản tiếng Anh.
+_CAU_DAN_DE_NGHI = re.compile(r"having regard to the (?:joint )?proposal|at the proposal of")
 _THOI_AP_DUNG = re.compile(
     r"thay thế|bãi bỏ|ngưng|hết hiệu lực|rút(?! gọn)"
     r"|suspend|terminat|rescind|revok|withdr|supersed"
@@ -119,11 +121,14 @@ def _chu_de_xuat(van_ban: str) -> str:
 
     Không dò chữ "dự thảo": trang của nghị định thật cũng có chữ này ở thực đơn.
     """
-    dong = re.search(r"^[^\w\n]*ACTION:", van_ban, re.MULTILINE)
+    # Văn bản lưu thành một dòng thì mục ACTION nằm giữa dòng, ngay trước mục SUMMARY.
+    dong = re.search(r"^[^\w\n]*ACTION:", van_ban, re.MULTILINE) or re.search(
+        r"\bACTION:(?=.{0,500}\bSUMMARY:)", van_ban, re.DOTALL
+    )
     if dong:
         dau = _gop(van_ban[dong.start() :]).partition("SUMMARY:")[0][:500].lower()
     else:
-        dau = _gop(van_ban)[:2000].lower()
+        dau = _CAU_DAN_DE_NGHI.sub("", _gop(van_ban).lower())[:2000]
     cum = re.search(r"\w*propos\w*", dau)
     if cum is None and "final rule" not in dau:
         cum = re.search(r"request for comments?", dau)
