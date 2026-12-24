@@ -70,6 +70,10 @@ def la_chu(gia_tri: object) -> bool:
     return isinstance(gia_tri, str) and gia_tri.strip() != ""
 
 
+def la_ma_chuoi(gia_tri: object) -> bool:
+    return isinstance(gia_tri, str) and re.fullmatch(r"[a-z0-9_]+", gia_tri) is not None
+
+
 def ngay_dau(ky: object, tan_suat: str) -> date | None:
     """Ngày đầu tiên của kỳ; None khi kỳ sai dạng hoặc không có thật."""
     if not isinstance(ky, str) or not re.fullmatch(_KHUON_KY[tan_suat], ky):
@@ -81,6 +85,22 @@ def ngay_dau(ky: object, tan_suat: str) -> date | None:
         return date.fromisoformat(ngay)
     except ValueError:
         return None
+
+
+def ngay_dau_bat_ky(ky: object) -> date | None:
+    """Như `ngay_dau`, khi không biết tần suất: nhận kỳ ở mọi dạng của kho."""
+    return next(filter(None, (ngay_dau(ky, tan_suat) for tan_suat in _KHUON_KY)), None)
+
+
+def them_cuoi(tep: Path, khoi: bytes) -> None:
+    """Thêm các dòng vào cuối tệp, không động vào phần đã có. `khoi` tự kết thúc bằng xuống dòng."""
+    tep.parent.mkdir(parents=True, exist_ok=True)
+    with tep.open("a+b") as f:
+        if f.tell() > 0:
+            f.seek(-1, io.SEEK_END)
+            if f.read(1) != b"\n":
+                khoi = b"\n" + khoi
+        f.write(khoi)
 
 
 # --- Mô tả ---
@@ -152,7 +172,7 @@ def _loi_mo_ta(m: dict) -> list[str]:
     if loi:
         return loi
 
-    if not isinstance(m["ma"], str) or not re.fullmatch(r"[a-z0-9_]+", m["ma"]):
+    if not la_ma_chuoi(m["ma"]):
         loi.append("ma chỉ được gồm chữ thường không dấu, số và dấu gạch dưới")
     for ten in ("ten", "don_vi"):
         if not la_chu(m[ten]):
@@ -240,7 +260,7 @@ def _doc_hang(hang: list[str], cho: str) -> Diem:
     except ValueError as loi:
         raise LoiKhuonMau(f"{cho}: gia_tri không phải là số") from loi
     d = Diem(ky, so, ngay_lay, nguon, trang_thai)
-    dau_ky = next(filter(None, (ngay_dau(ky, tan_suat) for tan_suat in _KHUON_KY)), None)
+    dau_ky = ngay_dau_bat_ky(ky)
     if dau_ky is None:
         raise LoiKhuonMau(f"{cho}: ky {ky!r} không đúng dạng")
     _kiem_diem(d, dau_ky, cho)
@@ -330,13 +350,7 @@ def _kiem_quyen(mo_ta: MoTa, diem: list[Diem], da_luu: list[Diem]) -> None:
 def _them_hang(tep: Path, hang: list[list]) -> None:
     khoi = io.StringIO()
     viet = csv.writer(khoi, lineterminator="\n")
-    tep.parent.mkdir(parents=True, exist_ok=True)
-    with tep.open("a+b") as f:
-        if f.tell() == 0:
-            viet.writerow(_COT)
-        else:
-            f.seek(-1, io.SEEK_END)
-            if f.read(1) != b"\n":
-                khoi.write("\n")
-        viet.writerows(hang)
-        f.write(khoi.getvalue().encode("utf-8"))
+    if not tep.exists():
+        viet.writerow(_COT)
+    viet.writerows(hang)
+    them_cuoi(tep, khoi.getvalue().encode("utf-8"))

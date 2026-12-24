@@ -14,6 +14,7 @@ from macrostudy.chuoi import (
     doc_yaml,
     ghi_them,
     moi_nhat,
+    them_cuoi,
 )
 
 TIEU_DE = "ky,gia_tri,ngay_lay,nguon,trang_thai\n"
@@ -623,3 +624,17 @@ def test_dong_hong_thi_neu_so_dong(tmp_path):
     )
     with pytest.raises(LoiKhuonMau, match="dòng 3"):
         doc(CPI.ma, tmp_path)
+
+
+@pytest.mark.parametrize(
+    "cu, moi",
+    [(None, b"b\n"), (b"", b"b\n"), (b"a\n", b"a\nb\n"), (b"a", b"a\nb\n")],
+    ids=["chua_co_tep", "tep_rong", "du_xuong_dong", "thieu_xuong_dong"],
+)
+def test_them_cuoi_khong_dinh_vao_dong_cu(tmp_path, cu, moi):
+    tep = tmp_path / "kho" / "a.jsonl"
+    if cu is not None:
+        tep.parent.mkdir()
+        tep.write_bytes(cu)
+    them_cuoi(tep, b"b\n")
+    assert tep.read_bytes() == moi

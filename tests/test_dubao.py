@@ -8,7 +8,7 @@ from itertools import permutations
 import pytest
 
 from macrostudy.chuoi import Diem, LoiKhuonMau, MoTa, ghi_them
-from macrostudy.dubao import DuBao, cham, dem_doc_lap, doc_du_bao, ghi
+from macrostudy.dubao import DuBao, cham, da_biet_truoc, dem_doc_lap, doc_du_bao, ghi
 
 CONG_BO = date(2027, 1, 6)
 
@@ -173,6 +173,21 @@ SAI = [
     *(("ngay_ghi", x) for x in ("", "2026-02-30", "27/12/2026", "2026-12", "20261227", None)),
     # Kho số không nhận kỳ như thế này, nên dự báo sẽ không bao giờ được chấm.
     *(("ky", x) for x in ("2026-13", "2026-12 ", "12/2026", "2026-Q5", "2026-02-30")),
+    # Không mô tả nào có mã như thế này, nên cũng sẽ không bao giờ được chấm.
+    *(
+        ("chuoi", x)
+        for x in (
+            "vn_cpi_yoy ",
+            " vn_cpi_yoy",
+            "vn_cpi_yoy\n",
+            "VN_CPI_YOY",
+            "vn-cpi-yoy",
+            "vn_cpi\0yoy",
+            "vn_cpi_yoy\u200b",
+            "../vn_cpi_yoy",
+            "lạm_phát",
+        )
+    ),
     *(("the", x) for x in ("", "  ", 5)),
     # Trông như một mã khác đã có, nhưng máy coi là hai mã.
     *(
@@ -270,6 +285,7 @@ def dong_json(bo=(), **sua):
         (dong_json(id="A", xac_suat=0.9), "id phải"),
         (dong_json(lan_cong_bo="NSO-2026-12"), "lan_cong_bo phải"),
         (dong_json(the="vn-cpi "), "the phải"),
+        (dong_json(chuoi="vn_cpi\0yoy"), "chuoi phải"),
     ],
 )
 def test_dong_hong_bao_ten_tep_so_dong_va_ly_do(tmp_path, dong, ly_do):
@@ -331,6 +347,54 @@ def test_chi_cham_dung_chuoi_dung_ky(tmp_path):
     ]
     kq = cham(ds, tmp_path, "2027-01-10")
     assert [(k["id"], k["so_dung_de_cham"]) for k in kq] == [("du-so", 3.6)]
+
+
+@pytest.mark.parametrize(
+    "cac_dong",
+    [
+        [(3.6, "nhan", "2026-12-26")],
+        [(3.6, "nhan", "2026-12-27")],
+        [(3.6, "cho_xac_nhan", "2026-12-26"), (3.6, "nhan", "2027-01-10")],
+    ],
+    ids=["hom_truoc", "cung_ngay", "cho_xac_nhan_roi_moi_nhan"],
+)
+def test_da_biet_so_roi_moi_ghi_thi_khong_cham(tmp_path, cac_dong):
+    ghi_so(tmp_path, "vn_cpi_yoy", "2026-12", *cac_dong)
+    du_bao = db(ngay_ghi="2026-12-27")
+    assert da_biet_truoc(du_bao, tmp_path) is True
+    assert cham([du_bao], tmp_path, "2027-01-10") == []
+
+
+def test_so_lay_sau_ngay_ghi_mot_ngay_thi_cham(tmp_path):
+    ghi_so(tmp_path, "vn_cpi_yoy", "2026-12", (3.6, "nhan", "2026-12-28"))
+    du_bao = db(ngay_ghi="2026-12-27")
+    assert da_biet_truoc(du_bao, tmp_path) is False
+    assert [k["so_dung_de_cham"] for k in cham([du_bao], tmp_path, "2027-01-10")] == [3.6]
+
+
+@pytest.mark.parametrize(
+    ("chuoi", "ky"), [("vn_cpi_yoy", "2026-11"), ("us_cpi_yoy", "2026-12")]
+)
+def test_biet_so_cua_ky_khac_hay_chuoi_khac_thi_van_cham(tmp_path, chuoi, ky):
+    ghi_so(tmp_path, chuoi, ky, (9.0, "nhan", "2026-12-20"))
+    assert da_biet_truoc(db(), tmp_path) is False
+    ghi_so(tmp_path, "vn_cpi_yoy", "2026-12", (3.6, "nhan", "2027-01-10"))
+    assert da_biet_truoc(db(), tmp_path) is False
+    assert [k["so_dung_de_cham"] for k in cham([db()], tmp_path, "2027-01-10")] == [3.6]
+
+
+def test_du_bao_khong_cham_duoc_khong_can_du_bao_khac(tmp_path):
+    ghi_so(tmp_path, "vn_cpi_yoy", "2026-12", (3.6, "nhan", "2027-01-10"))
+    ghi_so(tmp_path, "us_cpi_yoy", "2026-12", (3.1, "nhan", "2026-12-20"))
+    ds = [
+        db(id="da-biet", chuoi="us_cpi_yoy"),
+        db(id="cham-duoc"),
+        db(id="chua-co-so", ky="2027-01"),
+        db(id="ghi-sau-khi-co-so", ngay_ghi="2027-01-10"),
+        db(id="cham-duoc-nua", nguong=4.0),
+    ]
+    kq = cham(ds, tmp_path, "2027-01-10")
+    assert [(k["id"], k["dung"]) for k in kq] == [("cham-duoc", True), ("cham-duoc-nua", False)]
 
 
 def test_tep_so_lieu_hong_thi_bao_loi_chu_khong_bo_qua(tmp_path):

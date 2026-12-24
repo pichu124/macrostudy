@@ -1,6 +1,5 @@
 """Dự báo ghi trước khi có kết quả, và chấm điểm. Không có hàm nào sửa dòng đã ghi."""
 
-import io
 import json
 import operator
 import re
@@ -8,10 +7,18 @@ from dataclasses import asdict, dataclass, fields
 from datetime import date
 from pathlib import Path
 
-from macrostudy.chuoi import LoiKhuonMau, doc, la_chu, la_so, ngay_dau
+from macrostudy.chuoi import (
+    LoiKhuonMau,
+    doc,
+    la_chu,
+    la_ma_chuoi,
+    la_so,
+    ngay_dau,
+    ngay_dau_bat_ky,
+    them_cuoi,
+)
 
 _SO_SANH = {">": operator.gt, "<": operator.lt}
-_TAN_SUAT = ("ngay", "thang", "quy", "nam")
 
 
 @dataclass(frozen=True)
@@ -43,15 +50,7 @@ def ghi(db: DuBao, tep: Path, ngay_cong_bo: date) -> None:
     if any(cu.id == db.id for cu, _ in doc_du_bao(tep)):
         raise LoiKhuonMau(f"Dự báo {db.id} đã có trong {tep.name}, không được sửa")
     noi_dung = asdict(db) | {"ngay_cong_bo": ngay_cong_bo.isoformat()}
-    dong = json.dumps(noi_dung, ensure_ascii=False).encode("utf-8") + b"\n"
-
-    tep.parent.mkdir(parents=True, exist_ok=True)
-    with tep.open("a+b") as f:
-        if f.tell() > 0:
-            f.seek(-1, io.SEEK_END)
-            if f.read(1) != b"\n":
-                dong = b"\n" + dong
-        f.write(dong)
+    them_cuoi(tep, json.dumps(noi_dung, ensure_ascii=False).encode("utf-8") + b"\n")
 
 
 def doc_du_bao(tep: Path) -> list[tuple[DuBao, date]]:
@@ -105,20 +104,20 @@ def _moi_truong_mot_lan(cap: list[tuple[str, object]]) -> dict:
 
 
 def _loi_du_bao(db: DuBao, ngay_cong_bo: date) -> list[str]:
-    loi = [
-        f"{truong} phải là chữ và không để trống"
-        for truong in ("chuoi", "cach_tinh_nen")
-        if not la_chu(getattr(db, truong))
-    ]
+    loi = []
+    # Kho số không có mã hay kỳ sai khuôn, nên dự báo như vậy sẽ không bao giờ được chấm.
+    if not la_ma_chuoi(db.chuoi):
+        loi.append("chuoi phải là mã chỉ gồm chữ thường không dấu, số và dấu gạch dưới")
+    if not ngay_dau_bat_ky(db.ky):
+        loi.append("ky phải có dạng 2026-12-24, 2026-12, 2026-Q4 hoặc 2026")
+    if not la_chu(db.cach_tinh_nen):
+        loi.append("cach_tinh_nen phải là chữ và không để trống")
     # Chỉ nhận một cách viết, để hai mã trông như nhau không bị coi là hai mã khác nhau.
     loi += [
         f"{truong} phải là mã chỉ gồm chữ thường không dấu, số và dấu gạch ngang"
         for truong in ("id", "lan_cong_bo")
         if not _la_ma(getattr(db, truong))
     ]
-    # Kho số không nhận kỳ sai dạng, nên dự báo như vậy sẽ không bao giờ được chấm.
-    if not any(ngay_dau(db.ky, tan_suat) for tan_suat in _TAN_SUAT):
-        loi.append("ky phải có dạng 2026-12-24, 2026-12, 2026-Q4 hoặc 2026")
     if db.the is not None and not _la_ma(db.the):
         loi.append(
             "the phải là mã chỉ gồm chữ thường không dấu, số và dấu gạch ngang,"
@@ -150,10 +149,20 @@ def _la_ma(gia_tri: object) -> bool:
 # --- Chấm ---
 
 
+def da_biet_truoc(db: DuBao, du_lieu: Path) -> bool:
+    """Kho đã có số của kỳ này, kể cả số chờ xác nhận, từ ngày ghi dự báo trở về trước."""
+    return any(d.ky == db.ky and d.ngay_lay <= db.ngay_ghi for d in doc(db.chuoi, du_lieu))
+
+
 def cham(ds: list[DuBao], du_lieu: Path, ngay: str) -> list[dict]:
-    """Chấm theo số được nhận đầu tiên của kỳ, không theo số sửa sau. Chưa có số thì bỏ qua."""
+    """Chấm theo số được nhận đầu tiên của kỳ, không theo số sửa sau.
+
+    Bỏ qua dự báo chưa có số, và dự báo ghi khi đã biết số.
+    """
     ket_qua = []
     for db in ds:
+        if da_biet_truoc(db, du_lieu):
+            continue
         da_nhan = (
             d.gia_tri
             for d in doc(db.chuoi, du_lieu)
