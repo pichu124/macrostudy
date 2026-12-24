@@ -24,3 +24,4 @@
 - CLAUDE.md: dự báo cho chuỗi qua kết nối chọn thứ Sáu, us_ls_fed chọn thứ Tư; văn bản lùi ngày hay sửa đổi thì ghi thành sự kiện riêng.
 - CLAUDE.md: tránh đặt dự báo vào ngày nghỉ (1/1, Tết, 30/4, 1/5, 2/9, 25/12 với giá thế giới); số đầu tiên của mỗi chuỗi phải xem bằng mắt.
 - CLAUDE.md: khi ghi tạm ngưng hoặc bị thay thế, điền `can_cu_thoi_ap_dung` là mã của văn bản chấm dứt luật (không phải toàn văn của chính luật đó, không phải đề xuất).
+- Nghiên cứu nháp (54 thẻ, bản đồ nguồn, đối chiếu văn bản, mã tính dầu và CPI) đang giữ ở trang riêng tư của chủ app trên claude.ai, tên "Bản lưu nghiên cứu nháp". Repo riêng tư rồi thì lấy các tệp ở đó đưa vào `docs/research/`.
