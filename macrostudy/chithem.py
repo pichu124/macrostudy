@@ -1,13 +1,26 @@
 """Kiểm bằng git rằng dữ liệu và dự báo chỉ được thêm, không bị sửa. Chỉ đọc repo."""
 
+import io
 import os
 import subprocess
+from collections.abc import Collection
+from itertools import batched
 from pathlib import Path
 
 _DUOI = {"dulieu/": ".csv", "dubao/": ".jsonl"}
 _BI_SUA = "Dữ liệu và dự báo chỉ được thêm, không được sửa. Dừng, không ghi gì."
 _CHUA_KIEM_DUOC = "Chưa kiểm được dữ liệu và dự báo có bị sửa không. Dừng, không ghi gì. Lý do:"
 _GIAY_CHO = 60
+_SO_TEP_MOI_LO = 200
+_BIEN_DOI_REPO = (
+    "GIT_DIR",
+    "GIT_WORK_TREE",
+    "GIT_COMMON_DIR",
+    "GIT_OBJECT_DIRECTORY",
+    "GIT_INDEX_FILE",
+    "GIT_NAMESPACE",
+    "GIT_SHALLOW_FILE",
+)
 
 
 class LoiSuaLichSu(Exception):
@@ -15,16 +28,31 @@ class LoiSuaLichSu(Exception):
 
 
 def kiem_chi_them(goc: Path, duoc_sua: list[str]) -> None:
-    """Báo lỗi khi bản đang có hay một commit làm mất dòng cũ, và cả khi không kiểm được.
+    """Báo lỗi khi bản đang có hay một commit đổi phần đã có, và cả khi không kiểm được.
 
     `duoc_sua` là mã đầy đủ của các commit chủ app đã đồng ý.
     """
     _kiem_goc(goc)
     if not _co_commit(goc):
         return
-    vi_pham = [*_sua_ban_dang_co(goc), *_sua_trong_lich_su(goc, duoc_sua)]
+    vi_pham = [
+        *_sua_ban_dang_co(goc),
+        *_sua_o_commit_thuong(goc, duoc_sua),
+        *_bot_dong_o_commit_gop(goc, duoc_sua),
+    ]
     if vi_pham:
         raise LoiSuaLichSu("\n- ".join([_BI_SUA, *vi_pham]))
+
+
+def moi_truong_git() -> dict[str, str]:
+    """Biến môi trường để git chỉ đọc đúng repo được chỉ, với lịch sử thật của nó."""
+    sach = {
+        ten: gia_tri
+        for ten, gia_tri in os.environ.items()
+        if ten not in _BIEN_DOI_REPO and not (ten.startswith("GIT_") and ten.endswith("_PATHSPECS"))
+    }
+    # Để trống thì git cũng bỏ qua tệp .git/info/grafts, một cách khác để che bớt lịch sử.
+    return sach | {"GIT_NO_REPLACE_OBJECTS": "1", "GIT_GRAFT_FILE": ""}
 
 
 def _kiem_goc(goc: Path) -> None:
@@ -61,16 +89,40 @@ def _sua_ban_dang_co(goc: Path) -> list[str]:
     return vi_pham
 
 
-def _sua_trong_lich_su(goc: Path, duoc_sua: list[str]) -> list[str]:
-    # Mặc định `git log` không xét commit gộp, bỏ qua nhánh phụ không đổi kết quả cuối,
-    # và coi đổi tên tệp là không bớt dòng nào.
-    xet_het = ("--full-history", "--diff-merges=separate", "--no-renames")
-    khuon_in = ("-z", "--numstat", "--format=%H", "--no-show-signature")
-    cac_tep = (f":(glob){thu_muc}*{duoi}" for thu_muc, duoi in _DUOI.items())
-    ra = _git(goc, "log", *xet_het, *khuon_in, "HEAD", "--", *cac_tep)
+def _sua_o_commit_thuong(goc: Path, duoc_sua: list[str]) -> list[str]:
+    """Nội dung ở mỗi commit phải bắt đầu bằng đúng nội dung ở commit cha."""
+    vi_pham = []
+    da_doi = []  # (tệp và commit để báo, mã nội dung ở commit cha, mã nội dung ở commit)
+    ma = ""
+    cac_muc = iter(_lich_su(goc, "--no-merges", "--raw", "--no-abbrev"))
+    for muc in cac_muc:
+        if b":" not in muc:
+            ma = muc.decode()
+            continue
+        _, _, cu, moi, viec = muc.split()
+        noi = f"{_doc_ten(next(cac_muc))}: commit {ma}"
+        if viec == b"A" or ma in duoc_sua:
+            continue
+        if viec == b"D":
+            vi_pham.append(f"{noi} xóa hoặc đổi tên tệp")
+        else:
+            da_doi.append((noi, cu, moi))
+    for lo in batched(da_doi, _SO_TEP_MOI_LO):
+        noi_dung = _doc_noi_dung(goc, {ma_tep for _, *cac_ma in lo for ma_tep in cac_ma})
+        vi_pham += [
+            f"{noi} sửa, bớt hoặc chèn vào phần đã có"
+            for noi, cu, moi in lo
+            if not noi_dung[moi].startswith(noi_dung[cu])
+        ]
+    return vi_pham
+
+
+def _bot_dong_o_commit_gop(goc: Path, duoc_sua: list[str]) -> list[str]:
+    """Gộp hai nhánh cùng thêm dòng là chèn hợp lệ, nên commit gộp chỉ bị xét việc bớt dòng."""
     vi_pham = []
     ma = ""
-    for muc in ra.split(b"\0"):
+    # Mặc định `git log` không so commit gộp với từng nhánh cha.
+    for muc in _lich_su(goc, "--merges", "--diff-merges=separate", "--numstat"):
         if b"\t" not in muc:
             ma = muc.decode()
             continue
@@ -78,8 +130,31 @@ def _sua_trong_lich_su(goc: Path, duoc_sua: list[str]) -> list[str]:
         if bot == b"0" or ma in duoc_sua or _chi_nhan_ban_cua_mot_nhanh(goc, ma, ten):
             continue
         viec = "đổi mà git không đếm được dòng" if bot == b"-" else "bớt dòng"
-        vi_pham.append(f"{_doc_ten(ten)}: commit {ma} {viec}")
+        vi_pham.append(f"{_doc_ten(ten)}: commit gộp {ma} {viec}")
     return list(dict.fromkeys(vi_pham))
+
+
+def _lich_su(goc: Path, *cach_xem: str) -> list[bytes]:
+    # Mặc định `git log` bỏ qua nhánh phụ không đổi kết quả cuối, và coi đổi tên là không đổi gì.
+    xet_het = ("--full-history", "--no-renames")
+    khuon_in = ("-z", "--format=%H", "--no-show-signature")
+    cac_tep = (f":(glob){thu_muc}*{duoi}" for thu_muc, duoi in _DUOI.items())
+    ra = _git(goc, "log", *xet_het, *khuon_in, *cach_xem, "HEAD", "--", *cac_tep)
+    return ra.split(b"\0")[:-1]
+
+
+def _doc_noi_dung(goc: Path, cac_ma: Collection[bytes]) -> dict[bytes, bytes]:
+    """Đọc một lượt nhiều tệp theo mã nội dung của chúng trong git."""
+    nhap = b"".join(ma + b"\n" for ma in cac_ma)
+    ra = io.BytesIO(_git(goc, "cat-file", "--batch", "--buffer", nhap=nhap))
+    noi_dung = {}
+    for ma in cac_ma:
+        _, loai, *co = ra.readline().split()
+        if loai != b"blob":
+            raise LoiSuaLichSu(f"{_CHUA_KIEM_DUOC} git không đọc được nội dung {ma.decode()}.")
+        noi_dung[ma] = ra.read(int(co[0]))
+        ra.read(1)  # dấu xuống dòng git thêm sau mỗi tệp
+    return noi_dung
 
 
 def _chi_nhan_ban_cua_mot_nhanh(goc: Path, ma: str, ten: bytes) -> bool:
@@ -104,8 +179,8 @@ def _doc_ten(ten: bytes) -> str:
     return ten.decode("utf-8", "replace")
 
 
-def _git(goc: Path, *lenh: str) -> bytes:
-    kq = _chay_git(goc, *lenh)
+def _git(goc: Path, *lenh: str, nhap: bytes | None = None) -> bytes:
+    kq = _chay_git(goc, *lenh, nhap=nhap)
     if kq.returncode != 0:
         dong = kq.stderr.decode("utf-8", "replace").strip().splitlines()
         chi_tiet = dong[0] if dong else f"mã thoát {kq.returncode}"
@@ -113,10 +188,16 @@ def _git(goc: Path, *lenh: str) -> bytes:
     return kq.stdout
 
 
-def _chay_git(goc: Path, *lenh: str) -> subprocess.CompletedProcess[bytes]:
+def _chay_git(
+    goc: Path, *lenh: str, nhap: bytes | None = None
+) -> subprocess.CompletedProcess[bytes]:
     try:
         return subprocess.run(
-            ["git", "-C", str(goc), *lenh], capture_output=True, timeout=_GIAY_CHO
+            ["git", "-C", str(goc), *lenh],
+            input=nhap,
+            capture_output=True,
+            timeout=_GIAY_CHO,
+            env=moi_truong_git(),
         )
     except OSError as loi:
         raise LoiSuaLichSu(f"{_CHUA_KIEM_DUOC} máy không chạy được lệnh git.") from loi

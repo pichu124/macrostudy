@@ -1,7 +1,7 @@
 import json
 import os
 from dataclasses import asdict
-from datetime import date
+from datetime import date, timedelta
 from itertools import product
 
 import pytest
@@ -18,6 +18,7 @@ from macrostudy.phien import (
     doc_lan_chay,
     ghi_dang_chay,
     ghi_lan_chay,
+    giu_giai_doan,
     ket_luan,
     lan_hoan_tat_truoc,
     nguon_bat_buoc,
@@ -70,6 +71,20 @@ def test_dem_moi_muc_thieu():
     assert ket_luan(lan_chay(thieu=thieu, thay_doi=[DOI_GIAI_DOAN])) == (
         "CÓ THAY ĐỔI (thiếu 3 nguồn)"
     )
+
+
+@pytest.mark.parametrize(
+    "lay_duoc, thieu, so_nguon",
+    [
+        (["brent"], {}, 1),
+        ([], {}, 2),
+        (["brent"], {"vn_cpi_yoy": "trang lỗi"}, 1),
+        (["brent"], {"su_kien:vn-thue-xang": KHONG_DOC_DUOC}, 2),
+    ],
+)
+def test_nguon_bat_buoc_khong_ai_nhac_toi_van_duoc_dem_la_thieu(lay_duoc, thieu, so_nguon):
+    lc = lan_chay(lay_duoc=lay_duoc, thieu=thieu, thay_doi=[DOI_GIAI_DOAN])
+    assert ket_luan(lc) == f"CÓ THAY ĐỔI (thiếu {so_nguon} nguồn)"
 
 
 def test_chua_khai_nguon_nao_thi_chua_du_du_lieu():
@@ -136,6 +151,32 @@ def test_thay_doi_sai_khuon_bi_tu_choi(muc):
 def test_ngay_khong_co_that_bi_tu_choi(ngay):
     with pytest.raises(LoiKhuonMau, match="ngay"):
         lan_chay(ngay=ngay)
+
+
+@pytest.mark.parametrize(
+    "truong, gia_tri",
+    [
+        ("hoan_tat", "false"),
+        ("hoan_tat", 1),
+        ("hoan_tat", None),
+        ("bat_buoc", "brent"),
+        ("bat_buoc", [1]),
+        ("lay_duoc", None),
+        ("thieu", None),
+        ("thieu", ["brent"]),
+        ("thieu", {"brent": None}),
+        ("thieu", {1: "403"}),
+        ("thay_doi", None),
+        ("thay_doi", {}),
+        ("so_voi", date(2026, 12, 20)),
+        ("khoang_trong", None),
+        ("giai_doan", None),
+        ("giai_doan", {"vn-thue-xang": 3}),
+    ],
+)
+def test_truong_sai_kieu_bi_tu_choi_truoc_khi_ghi(truong, gia_tri):
+    with pytest.raises(LoiKhuonMau, match=truong):
+        lan_chay(**{truong: gia_tri})
 
 
 # --- Ghi và đọc nhật ký ---
@@ -342,6 +383,70 @@ def test_lan_truoc_khong_co_su_kien_nao_khac_lan_dau_tien():
 def test_su_kien_bien_mat_thi_chua_du_du_lieu():
     thay_doi, thieu = so_giai_doan({"vn-thue-xang": "de_xuat"}, {})
     assert ket_luan(lan_chay(thay_doi=thay_doi, thieu=thieu)) == "CHƯA ĐỦ DỮ LIỆU"
+
+
+def chay_cac_tuan(thu_muc, *cac_tuan):
+    """Mỗi tuần là (giai đoạn đọc được, danh sách đồng ý bỏ), so với nhật ký trên đĩa."""
+    cac_lan = []
+    for so_tuan, (nay, da_dong_y_bo) in enumerate(cac_tuan):
+        hom_nay = CHU_NHAT + timedelta(weeks=so_tuan)
+        lan_truoc = lan_hoan_tat_truoc(thu_muc, hom_nay)
+        truoc = lan_truoc.giai_doan if lan_truoc else None
+        thay_doi, thieu = so_giai_doan(truoc, nay, da_dong_y_bo)
+        lc = lan_chay(
+            ngay=hom_nay.isoformat(),
+            thay_doi=thay_doi,
+            thieu=thieu,
+            giai_doan=giu_giai_doan(truoc, nay, da_dong_y_bo),
+        )
+        ghi_lan_chay(lc, thu_muc)
+        cac_lan.append(lc)
+    return cac_lan
+
+
+DE_XUAT = {"vn-thue-xang": "de_xuat"}
+DA_BAN_HANH = {"vn-thue-xang": "da_ban_hanh"}
+
+
+def test_su_kien_mat_ba_tuan_thi_tuan_nao_cung_bao_thieu(tmp_path):
+    cac_lan = chay_cac_tuan(tmp_path, (DE_XUAT, []), *[({}, [])] * 3, (DE_XUAT, []))
+    assert [ket_luan(lc) for lc in cac_lan] == [
+        "KHÔNG ĐỔI", *["CHƯA ĐỦ DỮ LIỆU"] * 3, "KHÔNG ĐỔI"
+    ]
+    for lc in cac_lan[1:4]:
+        assert lc.thieu == {"su_kien:vn-thue-xang": KHONG_DOC_DUOC}
+    assert [lc.thay_doi for lc in cac_lan] == [[]] * 5
+
+
+def test_su_kien_mat_ba_tuan_roi_quay_lai_voi_giai_doan_khac(tmp_path):
+    lc = chay_cac_tuan(tmp_path, (DE_XUAT, []), *[({}, [])] * 3, (DA_BAN_HANH, []))[-1]
+    assert lc.thay_doi == [DOI_GIAI_DOAN | {"tu": "de_xuat", "den": "da_ban_hanh"}]
+    assert ket_luan(lc) == "CÓ THAY ĐỔI"
+
+
+def test_dong_y_bo_su_kien_thi_het_bao(tmp_path):
+    bo = ["su_kien:vn-thue-xang"]
+    con_lai = {"us-thue-quan": "de_xuat"}
+    cac_lan = chay_cac_tuan(
+        tmp_path, (DE_XUAT | con_lai, []), (con_lai, []), (con_lai, bo), (con_lai, bo)
+    )
+    assert [ket_luan(lc) for lc in cac_lan] == [
+        "KHÔNG ĐỔI", "CHƯA ĐỦ DỮ LIỆU", "KHÔNG ĐỔI", "KHÔNG ĐỔI"
+    ]
+    assert cac_lan[-1].giai_doan == con_lai
+
+
+def test_dong_y_bo_phai_dung_ma_cua_su_kien_do(tmp_path):
+    bo = ["vn-thue-xang", "su_kien:vn-thue", "su_kien:us-thue-quan"]
+    lc = chay_cac_tuan(tmp_path, (DE_XUAT, []), ({}, bo))[-1]
+    assert lc.thieu == {"su_kien:vn-thue-xang": KHONG_DOC_DUOC} and lc.giai_doan == DE_XUAT
+
+
+def test_su_kien_da_dong_y_bo_ma_van_doc_duoc_thi_van_so(tmp_path):
+    bo = ["su_kien:vn-thue-xang"]
+    lc = chay_cac_tuan(tmp_path, (DE_XUAT, bo), (DA_BAN_HANH, bo))[-1]
+    assert lc.thay_doi == [DOI_GIAI_DOAN | {"tu": "de_xuat", "den": "da_ban_hanh"}]
+    assert lc.giai_doan == DA_BAN_HANH
 
 
 @pytest.mark.parametrize(

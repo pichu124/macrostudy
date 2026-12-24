@@ -1,10 +1,12 @@
 import os
 import shutil
 import subprocess
+from pathlib import Path
 
 import pytest
 
-from macrostudy.chithem import LoiSuaLichSu, kiem_chi_them
+from macrostudy.chithem import LoiSuaLichSu, kiem_chi_them, moi_truong_git
+from macrostudy.chuoi import them_cuoi
 
 CPI = "dulieu/vn_cpi_yoy.csv"
 DU_BAO = "dubao/dubao.jsonl"
@@ -138,6 +140,68 @@ def test_commit_bot_dong_thi_dung_va_neu_ma_commit(kho, ten, noi_dung):
     assert ten in loi and ma in loi
 
 
+@pytest.mark.parametrize("ten", [CPI, DU_BAO, "dulieu/lãi suất 12 tháng.csv"])
+@pytest.mark.parametrize("noi_dung", ["a\nx\nb\n", "x\na\nb\n", "a\na\nb\n", "a\nxb\n"])
+def test_commit_chen_vao_phan_da_co_thi_dung(kho, ten, noi_dung):
+    kho.viet_va_commit(ten, "a\nb\n")
+    ma = kho.viet_va_commit(ten, noi_dung)
+    kho.viet_va_commit(ten, noi_dung + "c\n")
+    loi = kho.loi()
+    assert loi.count(ten) == loi.count(ma) == 1
+    kho.kiem(ma)
+
+
+def test_commit_chen_o_nhanh_phu_thi_dung(kho):
+    kho.viet_va_commit(CPI, "a\nb\n")
+    kho.git("checkout", "-q", "-b", "phu")
+    ma = kho.viet_va_commit(CPI, "a\nx\nb\n")
+    ma_gop = gop(kho, "phu")
+    loi = kho.loi()
+    assert ma in loi and ma_gop not in loi
+
+
+def test_them_vao_tep_thieu_xuong_dong_cuoi_thi_qua(kho):
+    kho.viet_va_commit(CPI, "a\nb")
+    them_cuoi(kho.goc / CPI, b"c\n")
+    kho.kiem()
+    kho.commit()
+    kho.viet_va_commit(CPI, "a\nb\nc\nd\n")
+    kho.kiem()
+
+
+def test_bao_het_cac_commit_va_tep_vi_pham_trong_lich_su(kho, monkeypatch):
+    # Đọc theo lô nhỏ hơn số tệp để thấy lô nào cũng được xét.
+    monkeypatch.setattr("macrostudy.chithem._SO_TEP_MOI_LO", 2)
+    cac_ten = [f"dulieu/{so}.csv" for so in range(5)]
+    for ten in cac_ten:
+        kho.viet(ten, "a\nb\n")
+    kho.commit()
+    vi_pham = [(kho.viet_va_commit(ten, "a\nx\nb\n"), ten) for ten in cac_ten]
+    loi = kho.loi()
+    for ma, ten in vi_pham:
+        assert f"{ten}: commit {ma} " in loi
+    assert vi_pham[0][0] in kho.loi(*(ma for ma, _ in vi_pham[1:]))
+    kho.kiem(*(ma for ma, _ in vi_pham))
+
+
+def test_so_lan_goi_git_khong_tang_theo_so_commit(kho, monkeypatch):
+    def dem():
+        cac_lan = []
+        that = subprocess.run
+        with monkeypatch.context() as m:
+            m.setattr(subprocess, "run", lambda *a, **k: cac_lan.append(a) or that(*a, **k))
+            kho.kiem()
+        return len(cac_lan)
+
+    noi_dung = "a\n"
+    kho.viet_va_commit(CPI, noi_dung)
+    kho.viet_va_commit(CPI, noi_dung := noi_dung + "b\n")
+    it_commit = dem()
+    for _ in range(10):
+        kho.viet_va_commit(CPI, noi_dung := noi_dung + "c\n")
+    assert dem() == it_commit
+
+
 def test_commit_xoa_tep_roi_them_lai_van_dung(kho):
     kho.viet_va_commit(CPI, "a\n")
     (kho.goc / CPI).unlink()
@@ -260,7 +324,17 @@ def test_commit_gop_tu_bot_dong_thi_dung(kho):
     kho.viet_va_commit("CLAUDE.md", "x\n")
     gop(kho, "phu", "--no-commit")
     ma = kho.viet_va_commit(CPI, "a\n")
-    assert ma in kho.loi()
+    assert f"commit gộp {ma}" in kho.loi()
+
+
+def test_commit_gop_doi_tep_git_coi_la_nhi_phan_thi_dung(kho):
+    kho.viet(".gitattributes", "*.csv binary\n")
+    kho.viet_va_commit(CPI, "a\nb\n")
+    kho.git("checkout", "-q", "-b", "phu")
+    kho.viet_va_commit("CLAUDE.md", "x\n")
+    gop(kho, "phu", "--no-commit")
+    ma = kho.viet_va_commit(CPI, "a\n")
+    assert f"commit gộp {ma}" in kho.loi()
 
 
 def test_commit_gop_ba_nhanh_lam_bot_dong_thi_van_bao(kho):
@@ -331,6 +405,78 @@ def test_ban_sao_nong_van_kiem_duoc(kho, tmp_path):
     kiem_chi_them(ba, [ma])
 
 
+# --- Kiểm đúng repo này, với lịch sử thật của nó ---
+
+
+@pytest.fixture
+def kho_bi_sua(kho):
+    """Repo có một commit bớt dòng, rồi một commit chỉ thêm. Trả (kho, commit xấu, commit cuối)."""
+    kho.viet_va_commit(CPI, "a\nb\n")
+    ma = kho.viet_va_commit(CPI, "a\n")
+    return kho, ma, kho.viet_va_commit(CPI, "a\nc\n")
+
+
+@pytest.mark.parametrize(
+    "bien, gia_tri",
+    [
+        ("GIT_DIR", "{khac}/.git"),
+        ("GIT_WORK_TREE", "{khac}"),
+        ("GIT_COMMON_DIR", "{khac}/.git"),
+        ("GIT_OBJECT_DIRECTORY", "{khac}/.git/objects"),
+        ("GIT_INDEX_FILE", "{khac}/.git/index"),
+        ("GIT_NAMESPACE", "khac"),
+        ("GIT_LITERAL_PATHSPECS", "1"),
+        ("GIT_GLOB_PATHSPECS", "1"),
+        ("GIT_NOGLOB_PATHSPECS", "1"),
+        ("GIT_ICASE_PATHSPECS", "1"),
+        ("GIT_SHALLOW_FILE", "{cat}"),
+        ("GIT_GRAFT_FILE", "{cat}"),
+    ],
+)
+def test_bien_moi_truong_git_khong_doi_duoc_ket_qua(
+    kho_bi_sua, tmp_path, monkeypatch, bien, gia_tri
+):
+    kho, ma, cuoi = kho_bi_sua
+    khac = Kho(tmp_path / "khac")
+    khac.viet_va_commit("CLAUDE.md", "x\n")
+    cat = tmp_path / "cat"  # nói rằng commit cuối không có cha
+    cat.write_text(f"{cuoi}\n", encoding="utf-8")
+    monkeypatch.setenv(bien, gia_tri.format(khac=khac.goc, cat=cat))
+    assert ma in kho.loi()
+    kho.kiem(ma)
+
+
+def test_lich_su_bi_git_replace_che_van_thay(kho_bi_sua):
+    kho, ma, cuoi = kho_bi_sua
+    kho.git("replace", "--graft", cuoi)
+    assert ma in kho.loi()
+
+
+def test_lich_su_bi_tep_grafts_che_van_thay(kho_bi_sua):
+    kho, ma, cuoi = kho_bi_sua
+    kho.viet(".git/info/grafts", f"{cuoi}\n")
+    assert ma in kho.loi()
+
+
+def test_moi_truong_git_giu_cac_bien_khac(monkeypatch):
+    monkeypatch.setenv("GIT_DIR", "/khac/.git")
+    monkeypatch.setenv("GIT_SSL_CAINFO", "/chung_chi.pem")
+    sach = moi_truong_git()
+    assert "GIT_DIR" not in sach and sach["GIT_NO_REPLACE_OBJECTS"] == "1"
+    assert sach["GIT_SSL_CAINFO"] == "/chung_chi.pem" and sach["PATH"] == os.environ["PATH"]
+    assert os.environ["GIT_DIR"] == "/khac/.git"
+
+
+def test_ban_sao_tu_doi_xuong_dong_khong_bi_bao_nham(kho, tmp_path):
+    shutil.copy(Path(__file__).parents[1] / ".gitattributes", kho.goc)
+    for ten in (CPI, DU_BAO, "dulieu/lãi suất 12 tháng.csv"):
+        kho.viet(ten, "a\nb\n")
+    kho.commit()
+    dich = tmp_path / "ban_sao"
+    kho.git("clone", "-q", "-c", "core.autocrlf=true", kho.goc.as_uri(), str(dich))
+    kiem_chi_them(dich, [])
+
+
 # --- Khi không có gì để kiểm, và khi không kiểm được ---
 
 
@@ -378,6 +524,14 @@ def test_thieu_doi_tuong_git_thi_bao_loi(kho):
     assert "Chưa kiểm được" in kho.loi()
 
 
+def test_thieu_ban_cu_cua_tep_thi_bao_loi(kho):
+    kho.viet_va_commit(CPI, "a\n")
+    blob = kho.git("rev-parse", f"HEAD:{CPI}")
+    kho.viet_va_commit(CPI, "a\nb\n")
+    (kho.goc / ".git/objects" / blob[:2] / blob[2:]).unlink()
+    assert "Chưa kiểm được" in kho.loi()
+
+
 def test_may_khong_co_git_thi_bao_loi(kho, tmp_path, monkeypatch):
     kho.viet_va_commit(CPI, "a\n")
     monkeypatch.setenv("PATH", str(tmp_path))
@@ -391,7 +545,7 @@ def test_git_khong_tra_loi_thi_bao_loi(kho, tmp_path, monkeypatch):
     (lenh / "git").chmod(0o755)
     monkeypatch.setenv("PATH", f"{lenh}{os.pathsep}{os.environ['PATH']}")
     monkeypatch.setattr("macrostudy.chithem._GIAY_CHO", 0.2)
-    assert "Chưa kiểm được" in kho.loi()
+    assert "Chưa kiểm được" in (loi := kho.loi()) and "không trả lời" in loi
 
 
 def test_kiem_khong_doi_gi_trong_repo(kho):

@@ -23,10 +23,11 @@ class LanChay:
     giai_doan: dict[str, str] = field(default_factory=dict)  # sự kiện -> giai đoạn được phép
 
     def __post_init__(self) -> None:
+        _kiem_kieu(self)
         if ngay_dau(self.ngay, "ngay") is None:
             raise LoiKhuonMau(f"ngay {self.ngay!r} phải là ngày có thật, dạng 2026-12-27")
         for muc in self.thay_doi:
-            if not isinstance(muc, dict) or muc.get("loai") not in _LOAI_THAY_DOI:
+            if muc.get("loai") not in _LOAI_THAY_DOI:
                 raise LoiKhuonMau(
                     f"thay_doi {muc!r}: loai phải là một trong: {', '.join(_LOAI_THAY_DOI)}"
                 )
@@ -46,11 +47,11 @@ class DangChay:
 def ket_luan(lc: LanChay) -> str:
     if not lc.bat_buoc:
         return "CHƯA ĐỦ DỮ LIỆU"
-    if lc.thay_doi:
-        return "CÓ THAY ĐỔI" + (f" (thiếu {len(lc.thieu)} nguồn)" if lc.thieu else "")
     # Nguồn bắt buộc không nằm ở lay_duoc lẫn thieu thì cũng là chưa lấy được.
-    du = lc.hoan_tat and not lc.thieu and set(lc.bat_buoc) <= set(lc.lay_duoc)
-    return "KHÔNG ĐỔI" if du else "CHƯA ĐỦ DỮ LIỆU"
+    thieu = lc.thieu.keys() | (set(lc.bat_buoc) - set(lc.lay_duoc))
+    if lc.thay_doi:
+        return "CÓ THAY ĐỔI" + (f" (thiếu {len(thieu)} nguồn)" if thieu else "")
+    return "KHÔNG ĐỔI" if lc.hoan_tat and not thieu else "CHƯA ĐỦ DỮ LIỆU"
 
 
 # --- Nhật ký ---
@@ -111,7 +112,7 @@ def chu_nhat_bi_bo(so_voi: date | None, hom_nay: date) -> list[str]:
 
 
 def so_giai_doan(
-    truoc: dict[str, str] | None, nay: dict[str, str]
+    truoc: dict[str, str] | None, nay: dict[str, str], da_dong_y_bo: list[str] = []
 ) -> tuple[list[dict], dict[str, str]]:
     """Trả (thay_doi, thieu). `truoc` là None ở lần chạy đầu tiên, khi chưa có gì để so."""
     if truoc is None:
@@ -122,9 +123,28 @@ def so_giai_doan(
         if truoc.get(ma) != giai_doan
     ]
     thieu = {
-        f"su_kien:{ma}": "có ở lần chạy trước, nay không đọc được" for ma in truoc if ma not in nay
+        f"su_kien:{ma}": "có ở lần chạy trước, nay không đọc được"
+        for ma in _vang_mat(truoc, nay, da_dong_y_bo)
     }
     return thay_doi, thieu
+
+
+def giu_giai_doan(
+    truoc: dict[str, str] | None, nay: dict[str, str], da_dong_y_bo: list[str]
+) -> dict[str, str]:
+    """Giai đoạn để ghi vào nhật ký. Sự kiện đang vắng mặt giữ giai đoạn cũ, để các tuần sau
+    vẫn báo thiếu và khi nó quay lại vẫn có cái mà so."""
+    return _vang_mat(truoc or {}, nay, da_dong_y_bo) | nay
+
+
+def _vang_mat(
+    truoc: dict[str, str], nay: dict[str, str], da_dong_y_bo: list[str]
+) -> dict[str, str]:
+    return {
+        ma: giai_doan
+        for ma, giai_doan in truoc.items()
+        if ma not in nay and f"su_kien:{ma}" not in da_dong_y_bo
+    }
 
 
 def nguon_bat_buoc(
@@ -177,8 +197,14 @@ _DUNG_KIEU = {
     str | None: lambda g: g is None or isinstance(g, str),
     list[str]: lambda g: _la_danh_sach(g, str),
     list[dict]: lambda g: _la_danh_sach(g, dict),
-    dict[str, str]: lambda g: isinstance(g, dict) and _la_danh_sach([*g.values()], str),
+    dict[str, str]: lambda g: isinstance(g, dict) and _la_danh_sach([*g, *g.values()], str),
 }
+
+
+def _kiem_kieu(muc: LanChay | DangChay) -> None:
+    sai = [f.name for f in fields(muc) if not _DUNG_KIEU[f.type](getattr(muc, f.name))]
+    if sai:
+        raise LoiKhuonMau(f"sai kiểu ở trường: {', '.join(sai)}")
 
 
 def _doc_json[T: (LanChay, DangChay)](tep: Path, lop: type[T], them: tuple[str, ...] = ()) -> T:
@@ -189,17 +215,16 @@ def _doc_json[T: (LanChay, DangChay)](tep: Path, lop: type[T], them: tuple[str, 
         raise LoiKhuonMau(f"{tep.name}: tệp hỏng, không phải JSON hợp lệ") from loi
     if not isinstance(noi_dung, dict):
         raise LoiKhuonMau(f"{tep.name}: tệp hỏng, phải gồm các trường của một lần chạy")
-    kieu = {f.name: f.type for f in fields(lop)}
-    lech = noi_dung.keys() ^ {*kieu, *them}
+    cac_truong = [f.name for f in fields(lop)]
+    lech = noi_dung.keys() ^ {*cac_truong, *them}
     if lech:
         raise LoiKhuonMau(f"{tep.name}: thiếu hoặc thừa trường: {', '.join(sorted(lech))}")
-    sai = [ten for ten in kieu if not _DUNG_KIEU[kieu[ten]](noi_dung[ten])]
-    if sai:
-        raise LoiKhuonMau(f"{tep.name}: sai kiểu ở trường: {', '.join(sai)}")
     try:
-        return lop(**{ten: noi_dung[ten] for ten in kieu})
+        muc = lop(**{ten: noi_dung[ten] for ten in cac_truong})
+        _kiem_kieu(muc)
     except LoiKhuonMau as loi:
         raise LoiKhuonMau(f"{tep.name}: {loi}") from loi
+    return muc
 
 
 def _ghi_json(tep: Path, noi_dung: dict) -> None:
