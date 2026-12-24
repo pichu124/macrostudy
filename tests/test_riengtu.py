@@ -235,3 +235,26 @@ def test_gh_khong_tra_loi_thi_noi_ly_do(kho_gia, tmp_path, monkeypatch):
 def test_gh_tra_ve_khong_phai_json_thi_noi_ly_do(kho_gia):
     kho_gia("https://github.com/o/r", "<html>lỗi</html>")
     assert ly_do_khi_hoi_github() == "gh trả lời không phải JSON."
+
+
+def test_hoi_repo_cua_thu_muc_duoc_chi_khong_phai_thu_muc_hien_hanh(kho_gia, tmp_path, monkeypatch):
+    so_goi = kho_gia("https://github.com/o/dung", '{"private": true}')
+    khac = tmp_path / "khac"
+    subprocess.run(["git", "init", "-q", str(khac)], check=True)
+    subprocess.run(
+        ["git", "-C", str(khac), "remote", "add", "origin", "https://github.com/o/khac"], check=True
+    )
+    monkeypatch.chdir(khac)
+    lay_tu_github(tmp_path / "kho")
+    # GIT_DIR trỏ sang một repo riêng tư khác không được làm repo này qua cửa.
+    monkeypatch.setenv("GIT_DIR", str(khac / ".git"))
+    lay_tu_github(tmp_path / "kho")
+    assert so_goi.read_text().splitlines() == ["api repos/o/dung"] * 2
+
+
+def test_thu_muc_khong_phai_repo_thi_dung(kho_gia, tmp_path):
+    so_goi = kho_gia("https://github.com/o/r", '{"private": true}')
+    for goc in (tmp_path, tmp_path / "khong-co"):
+        with pytest.raises(LoiCongKhai, match="git báo lỗi"):
+            bat_buoc_rieng_tu(lambda goc=goc: lay_tu_github(goc))
+    assert not so_goi.exists()

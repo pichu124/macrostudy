@@ -1,0 +1,46 @@
+# Đổi danh sách nguồn bắt buộc hay ngưỡng ở tệp này luôn cần chủ app đồng ý.
+
+# Thiếu bất kỳ mã nào dưới đây thì lần chạy không được kết luận "KHÔNG ĐỔI".
+bat_buoc:
+  - vn_cpi_yoy
+  - vn_cpi_mom
+  - vn_xuat_khau
+  - vn_gdp_yoy
+  - vn_ls_tien_gui_12t
+  - usd_vnd
+  - vnindex
+  - brent
+  - us_cpi_yoy
+  - us_cpi_loi_yoy
+  - us_that_nghiep
+  - us_viec_lam
+  - us_ls_fed
+  - us_2y
+  - us_10y
+  - usd_index
+
+# Các mã chủ app đã đồng ý bỏ. Nhận mã chuỗi số, "quet:<tên>" và cả "su_kien:<id>".
+# Muốn dùng lại một mã thì phải xóa nó khỏi đây.
+da_dong_y_bo: []
+
+# Mã đầy đủ, trong ngoặc kép, của các commit chủ app đã đồng ý cho sửa dữ liệu hoặc dự báo cũ.
+# Lần sửa đi qua commit gộp thì có thể phải ghi cả mã của commit gộp. Gộp kiểu squash hay
+# rebase tạo ra mã mới, nên mã đã ghi ở đây sẽ không còn khớp.
+da_dong_y_sua: []
+
+# Mốc hiệu lực, hết hạn trong bấy nhiêu ngày tới thì được nhắc. Phỏng đoán ban đầu.
+so_ngay_sap_den_han: 60
+
+# Các trang chính sách phải mở được mỗi tuần. Mỗi trang là một nguồn bắt buộc tên "quet:<tên>".
+# `dau_hieu` là đoạn chữ chắc chắn có khi trang tải đúng.
+trang_quet:
+  federal_register:
+    url: https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=Vietnam&order=newest&per_page=20
+    dau_hieu: '"results"'
+  fed_fomc:
+    url: https://www.federalreserve.gov/feeds/press_monetary.xml
+    dau_hieu: <rss
+  van_ban_chinh_phu:
+    url: https://vanban.chinhphu.vn/
+    # Tiêu đề cột của bảng văn bản: trang lỗi còn giữ khung trang thì không có.
+    dau_hieu: Trích yếu</th>

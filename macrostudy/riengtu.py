@@ -4,7 +4,10 @@ import json
 import re
 import subprocess
 from collections.abc import Callable
+from pathlib import Path
 from urllib.parse import urlsplit
+
+from macrostudy.chithem import moi_truong_git
 
 _CONG_KHAI = "Repo đang công khai. Dừng, không ghi gì."
 _CHUA_XAC_NHAN = "Chưa xác nhận được repo là riêng tư. Dừng, không ghi gì."
@@ -68,7 +71,12 @@ def doc_chu_va_ten(dia_chi: str) -> tuple[str, str]:
 def _chay(*lenh: str) -> str:
     try:
         return subprocess.run(
-            lenh, capture_output=True, text=True, check=True, timeout=_GIAY_CHO
+            lenh,
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=_GIAY_CHO,
+            env=moi_truong_git(),
         ).stdout
     except FileNotFoundError as loi:
         raise _LoiLenh(f"Máy chưa có lệnh {lenh[0]}.") from loi
@@ -80,8 +88,10 @@ def _chay(*lenh: str) -> str:
         raise _LoiLenh(f"{lenh[0]} báo lỗi: {chi_tiet}") from loi
 
 
-def lay_tu_github() -> dict:
-    chu, ten = doc_chu_va_ten(_chay("git", "remote", "get-url", "origin"))
+def lay_tu_github(goc: Path | None = None) -> dict:
+    """Hỏi GitHub về origin của repo ở `goc`; None là repo của thư mục hiện hành."""
+    noi = () if goc is None else ("-C", str(goc))
+    chu, ten = doc_chu_va_ten(_chay("git", *noi, "remote", "get-url", "origin"))
     tra_loi = _chay("gh", "api", f"repos/{chu}/{ten}")
     try:
         return json.loads(tra_loi)

@@ -44,13 +44,18 @@ _TRUONG = {*(f.name for f in fields(DuBao)), "ngay_cong_bo"}
 
 def ghi(db: DuBao, tep: Path, ngay_cong_bo: date) -> None:
     """Thêm một dòng vào cuối tệp. Sai khuôn, muộn hay trùng id thì không ghi gì."""
-    loi = _loi_du_bao(db, ngay_cong_bo)
-    if loi:
-        raise LoiKhuonMau(f"Dự báo {db.id}: {'; '.join(loi)}")
+    kiem(db, ngay_cong_bo)
     if any(cu.id == db.id for cu, _ in doc_du_bao(tep)):
         raise LoiKhuonMau(f"Dự báo {db.id} đã có trong {tep.name}, không được sửa")
     noi_dung = asdict(db) | {"ngay_cong_bo": ngay_cong_bo.isoformat()}
     them_cuoi(tep, json.dumps(noi_dung, ensure_ascii=False).encode("utf-8") + b"\n")
+
+
+def kiem(db: DuBao, ngay_cong_bo: date) -> None:
+    """Báo lỗi khi dự báo sai khuôn, hoặc ghi không trước ngày công bố."""
+    loi = _loi_du_bao(db, ngay_cong_bo)
+    if loi:
+        raise LoiKhuonMau(f"Dự báo {db.id}: {'; '.join(loi)}")
 
 
 def doc_du_bao(tep: Path) -> list[tuple[DuBao, date]]:
@@ -75,7 +80,7 @@ def doc_du_bao(tep: Path) -> list[tuple[DuBao, date]]:
 
 def _doc_dong(dong: bytes) -> tuple[DuBao, date]:
     try:
-        noi_dung = json.loads(dong.decode("utf-8"), object_pairs_hook=_moi_truong_mot_lan)
+        noi_dung = json.loads(dong.decode("utf-8"), object_pairs_hook=moi_truong_mot_lan)
     except ValueError as loi:
         raise LoiKhuonMau("không phải JSON hợp lệ") from loi
     if not isinstance(noi_dung, dict):
@@ -93,7 +98,7 @@ def _doc_dong(dong: bytes) -> tuple[DuBao, date]:
     return db, ngay_cong_bo
 
 
-def _moi_truong_mot_lan(cap: list[tuple[str, object]]) -> dict:
+def moi_truong_mot_lan(cap: list[tuple[str, object]]) -> dict:
     """json lặng lẽ lấy giá trị sau khi một trường viết hai lần; ở đây thì báo lỗi."""
     noi_dung = {}
     for truong, gia_tri in cap:
