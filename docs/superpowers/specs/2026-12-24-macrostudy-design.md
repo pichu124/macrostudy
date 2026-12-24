@@ -1,6 +1,6 @@
 # Thiết kế: macrostudy, kho nghiên cứu macro/micro có tích lũy
 
-Ngày 24/12/2026. Trạng thái: **chờ duyệt**.
+Ngày 24/12/2026. Trạng thái: **đã duyệt ngày 24/12/2026**.
 
 **[Bạn chọn]** là điều chủ app đã nói hoặc đã đồng ý. **[Tôi chọn]** là quyết định của người thiết kế, chủ app sửa được.
 
