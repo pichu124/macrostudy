@@ -1,0 +1,26 @@
+# Ghi chú cho việc 8: số liệu thật và CLAUDE.md (chờ repo riêng tư)
+- Chưa có lịch nghỉ lễ: chuỗi ngày bắt buộc của Việt Nam (usd_vnd, vnindex) có thể bị báo quá cũ dịp Tết. Chọn `tre_cong_bo_ngay` có tính tới điều này.
+- `tre_cong_bo_ngay` của CPI Việt Nam đặt sát ngày công bố thật: đây là lưới cuối bắt bài CPI cũ của Cục Thống kê.
+- Kiểm `vn_xuat_khau` ở Finhay là số tháng hay cộng dồn trước khi đặt `kieu`.
+- `buoc_bat_thuong` lấy từ lịch sử 5 năm; ghi rõ cách tính.
+- Trong yaml, ngày ở `lay_qua` để trong ngoặc kép.
+- Chạy BLS thật một lần khi còn hạn mức, đối chiếu khuôn trả lời thành công.
+- `CLAUDE.md` phải dặn: `so_hieu` để trống khi mới là dự thảo; văn bản của Mỹ ghi có chữ, ví dụ "FR Doc. 2025-06063"; mỗi văn bản đã ban hành cần một bằng chứng có đoạn trích chứa số hiệu; `nguon_goc` viết tên gốc thống nhất ("New York Times", không phải "nytimes.com"); `tep_chu_app` chỉ dùng cho tệp chủ app thật sự gửi.
+- Chuỗi đọc được bất cứ lúc nào trong tháng (lãi suất tiền gửi, lãi suất Fed theo tuần) phải khai `tan_suat: ngay`: số của tháng chưa kết thúc bị từ chối.
+- `CLAUDE.md` nêu khuôn mã dự báo, lần công bố, thẻ: chữ thường không dấu, số, gạch ngang. Một văn bản khác chỉ nhắc tới số hiệu ("thay thế Nghị định 80/2026/NĐ-CP") không phải là toàn văn của văn bản đó.
+- `CLAUDE.md`: đầu phiên chạy `git fetch --unshallow` (nếu là bản sao nông) để phép kiểm "chỉ thêm" thấy đủ lịch sử. Không amend, rebase hay squash các commit có dữ liệu.
+- `lay_qua` phải khai `truong_ky`, `truong` (đường đi, ví dụ `interests.value`), `loc` đủ để chỉ còn một số (SSI lãi suất cần cả `bank_name` lẫn `interest_term`). Khuôn trả lời của từng công cụ (số giả) ở `tests/mau_tra_ve.py`.
+- Tìm nguồn thứ hai cho `brent` và `usd_index`. Chưa có thì một cú nhảy thật phải nhờ chủ app thêm vào `da_dong_y_so`. `tests/test_cauhinh.py` liệt kê các chuỗi bắt buộc chỉ có một nguồn.
+- Kiểm `updated_at` của Finhay vào Chủ nhật: là giờ của phiên giao dịch cuối hay giờ gọi. Nếu là giờ gọi thì kỳ sẽ sai ngày.
+- `CLAUDE.md`: `can-nhap` chạy tối đa hai lần; nguồn mới có kỳ cũ thì để thiếu, không hỏi lại. Tệp nhập lưu ở `tam/nhap.json`. Đổi tệp bằng chứng thì chạy lại `su-kien`. `doi-chieu` viết lại tệp bằng chứng, ghi chú `#` trong đó sẽ mất.
+- Kiểm thật 24/12: `vn-exports` của Finhay là số từng tháng, tỷ USD, không cộng dồn → `kieu` thường. Chương trình đọc Cục Thống kê mới có hai chuỗi CPI, nên `vn_xuat_khau`, `vn_gdp_yoy`, `vn_ban_le_yoy` chỉ có Finhay là nguồn duy nhất.
+- `brent`, `vang`: dùng `get_commodity_history` (`date`, `c`), không dùng giá tức thời. Finhay có nến Chủ nhật với khối lượng rất nhỏ (phiên mở lại tối Chủ nhật); sáng Chủ nhật giờ Việt Nam chưa có nến này. `vnindex`, `usd_vnd`: xem công cụ lịch sử tương tự.
+- `vn_ls_tien_gui_12t`: chọn một ngân hàng cố định (Vietcombank có ở cả Finhay lẫn SSI). Finhay ghi phân số, cần `he_so: 100`.
+- Nguồn thứ hai cho `brent`: DBnomics không có giá ngày (EIA ở đó chỉ có dự báo năm). `usd_index`: DBnomics `FED/H10` chép lại chính bảng của Fed, không phải nguồn độc lập. Cả hai dựa vào `da_dong_y_so`.
+- `vnindex`: Finhay `get_index_history` (`date`, `c`); dự phòng SSI `marketdata_list_index_daily_data` (`indexCode`, `range: 1d`; `trading_date` kiểu `%d/%m/%Y`, `close` dạng chữ). Dòng của hôm nay có trước khi hết phiên: phiên chạy sáng Chủ nhật thì không sao; chạy lại trong giờ giao dịch sẽ lấy số chưa chốt.
+- `usd_vnd`: Finhay `get_forex_history` là giá liên ngân hàng (`date`, `c`); SSI là giá niêm yết của Vietcombank (`buy`, `sell`, `transfer`), cao hoặc thấp hơn khoảng 0,5–1%. Mức khớp 2% của phép đối chiếu nhận được cả hai, nhưng khi SSI là nguồn dự phòng thì số sẽ nhảy bậc: ghi rõ trong mô tả.
+- Danh sách thông tư (`vb_thong_tu`) chỉ có 50 dòng: 24/12 lùi được 16 ngày, cần 14. Nếu báo thiếu nhiều tuần liền thì tách theo bộ (Tài chính, Ngân hàng Nhà nước, Công Thương); địa chỉ hiện chưa có tham số lọc theo từng bộ, phải tìm.
+- Trước khi chốt mô tả lãi suất tiền gửi: gọi thử hai công cụ vào một Chủ nhật, xem ngày trong bảng là ngày gọi hay ngày làm việc cuối.
+- CLAUDE.md: dự báo cho chuỗi qua kết nối chọn thứ Sáu, us_ls_fed chọn thứ Tư; văn bản lùi ngày hay sửa đổi thì ghi thành sự kiện riêng.
+- CLAUDE.md: tránh đặt dự báo vào ngày nghỉ (1/1, Tết, 30/4, 1/5, 2/9, 25/12 với giá thế giới); số đầu tiên của mỗi chuỗi phải xem bằng mắt.
+- CLAUDE.md: khi ghi tạm ngưng hoặc bị thay thế, điền `can_cu_thoi_ap_dung` là mã của văn bản chấm dứt luật (không phải toàn văn của chính luật đó, không phải đề xuất).
