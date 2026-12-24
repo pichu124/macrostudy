@@ -262,6 +262,72 @@ def test_nso_thieu_cau_cpi_thi_bao_thieu_khong_lay_so_khac(cau):
         nso.phan_tich(bai_cpi(f"<p>{cau}</p>", CAU_VANG), "vn_cpi_yoy", NGAY)
 
 
+@pytest.mark.parametrize(
+    "thang, cau, mom, yoy",
+    [  # câu thật của tháng 4 và tháng 5/2026
+        (
+            "tháng Tư và 4 tháng đầu năm 2026",
+            "Chỉ số giá tiêu dùng (CPI) tháng Tư tăng 0,84% so với tháng trước chủ yếu do giá gas trong nước tăng "
+            "theo giá nhiên liệu thế giới. CPI tháng Tư tăng 3,31% so với tháng 12/2025 và tăng 5,46% so với cùng kỳ năm trước.",
+            ("2026-04", 0.84),
+            ("2026-04", 5.46),
+        ),
+        (
+            "tháng Năm và 5 tháng đầu năm 2026",
+            "Chỉ số giá tiêu dùng (CPI) tháng Năm tăng 0,29% so với tháng trước do giá điện, nước sinh hoạt tăng. "
+            "CPI tháng Năm tăng 3,61% so với tháng 12/2025 và tăng 5,60% so với cùng kỳ năm trước.",
+            ("2026-05", 0.29),
+            ("2026-05", 5.6),
+        ),
+    ],
+)
+def test_nso_ly_do_viet_lien_khong_co_dau_phay(thang, cau, mom, yoy):
+    bai = bai_cpi(f"<p>{cau}</p>", thang=thang)
+    assert cap(nso.phan_tich(bai, "vn_cpi_mom", NGAY)) == [mom]
+    assert cap(nso.phan_tich(bai, "vn_cpi_yoy", NGAY)) == [yoy]
+
+
+@pytest.mark.parametrize("noi", ["do", "chủ yếu do"])
+def test_nso_so_trong_phan_ly_do_khong_phai_cpi(noi):
+    cau = (
+        "<p>CPI tháng Mười Một tăng {} {} giá điện tăng 5,55% so với tháng trước, "
+        "giá gas tăng 6,66% so với cùng kỳ năm trước và tăng 7,77% so với tháng trước.</p>"
+    )
+    bai = bai_cpi(cau.format("0,29% so với tháng trước", noi))
+    assert cap(nso.phan_tich(bai, "vn_cpi_mom", NGAY)) == [("2026-11", 0.29)]
+    with pytest.raises(ThieuNguon, match="không đọc được"):
+        nso.phan_tich(bai, "vn_cpi_yoy", NGAY)
+    bai = bai_cpi(cau.format("3,14% so với cùng kỳ năm trước", noi))
+    assert cap(nso.phan_tich(bai, "vn_cpi_yoy", NGAY)) == [("2026-11", 3.14)]
+    with pytest.raises(ThieuNguon, match="không đọc được"):
+        nso.phan_tich(bai, "vn_cpi_mom", NGAY)
+
+
+@pytest.mark.parametrize(
+    "ve_sau",
+    [
+        " trong khi lạm phát cơ bản tăng 4,19% so với cùng kỳ năm trước.",
+        " trong khi lạm phát cơ bản, tăng 4,19% so với cùng kỳ năm trước.",
+        " nhưng bình quân mười một tháng tăng 4,44% so với cùng kỳ năm trước.",
+        " còn chỉ số giá vàng giảm 8,92% so với cùng kỳ năm trước.",
+        " – bình quân mười một tháng tăng 4,44% so với cùng kỳ năm trước.",
+        " (bình quân mười một tháng tăng 4,44% so với cùng kỳ năm trước, lạm phát cơ bản tăng 4,19%).",
+        " và lạm phát cơ bản tăng 4,19% so với cùng kỳ năm trước.",
+        "; tăng 3,33% so với cùng kỳ năm trước ở khu vực thành thị.",
+    ],
+)
+def test_nso_ve_noi_lien_noi_ve_thu_khac_thi_khong_lay(ve_sau):
+    bai = bai_cpi(f"<p>CPI tháng Mười Một giảm 1,41% so với tháng trước{ve_sau}</p>")
+    with pytest.raises(ThieuNguon, match="không đọc được"):
+        nso.phan_tich(bai, "vn_cpi_yoy", NGAY)
+
+
+@pytest.mark.parametrize("goc", ["tháng 12/2025", "tháng 12 năm 2025", "tháng 12 năm trước"])
+def test_nso_doc_tiep_sau_ve_so_voi_thang_12(goc):
+    cau = f"CPI tháng Mười Một tăng 2,94% so với {goc} và tăng 3,14% so với cùng kỳ năm trước."
+    assert nso.phan_tich(bai_cpi(f"<p>{cau}</p>"), "vn_cpi_yoy", NGAY)[0].gia_tri == 3.14
+
+
 def test_nso_hai_so_khac_nhau_thi_bao_thieu():
     cau = "<p>CPI tháng Mười Một tăng {}% so với cùng kỳ năm trước.</p>"
     with pytest.raises(ThieuNguon, match="không đọc được"):
@@ -286,6 +352,7 @@ def test_nso_hai_so_khac_nhau_thi_bao_thieu():
         ("tháng 2/2026", "2026-02"),
         ("tháng 10 và 10 tháng năm 2026", "2026-10"),
         ("tháng 12, quý IV và năm 2025", "2025-12"),
+        ("tháng Sáu, quý II và 6 tháng đầu năm 2026", "2026-06"),
     ],
 )
 def test_nso_ky_lay_tu_tieu_de(thang, ky):
@@ -343,6 +410,67 @@ def test_nso_tim_bai_moi_nhat_khong_phai_bai_dau_tien():
         + the_a("/thang-10", "tháng Mười và mười tháng năm 2026")
     )
     assert nso.tim_bai(trang) == "https://www.nso.gov.vn/thang-11?a=1&b=2"
+
+
+TIEU_DE_THANG_12 = "Chỉ số giá tiêu dùng, chỉ số giá vàng và chỉ số giá đô la Mỹ tháng Mười Hai và năm 2026"
+
+
+@pytest.mark.parametrize(
+    "href, chu",
+    [
+        (  # khung lớn đầu trang: tên bài khác, rồi đoạn trích có nhắc CPI
+            "/bai-top/bao-cao",
+            "Báo cáo tình hình kinh tế - xã hội tháng Mười Một và 11 tháng năm 2026 "
+            "Chỉ số giá tiêu dùng tháng Mười Một giảm 1,41% so với tháng trước. (03/12/2026)",
+        ),
+        (
+            "/bai-top/bao-cao",
+            "Báo cáo tình hình kinh tế - xã hội tháng Mười Hai và năm 2026 "
+            "Chỉ số giá tiêu dùng tháng Mười Hai tăng 0,10% so với tháng trước. (06/01/2027)",
+        ),
+        (
+            "/bai-top/bao-cao",
+            "Báo cáo tình hình kinh tế - xã hội Chỉ số giá tiêu dùng tháng Mười Hai và 12 tháng năm 2026 được kiểm soát.",
+        ),
+        ("/bai-top/bao-cao", "CPI tháng Mười Hai tăng 3,10% so với cùng kỳ năm 2025"),
+        ("/bai-top/bao-cao", "CPI tháng Mười Hai tăng nhẹ (06/01/2027)"),
+        ("/quoc-te/cpi-my", "Chỉ số giá tiêu dùng của Mỹ tháng Mười Hai năm 2026"),
+        ("/quoc-te/cpi-my", "Chỉ số giá tiêu dùng Mỹ tháng Mười Hai năm 2026"),
+        ("https://bao-nao-do.vn/cpi", "CPI tháng 12/2026 giảm mạnh"),
+        ("https://www.nso.gov.vn.bao-nao-do.vn/cpi", TIEU_DE_THANG_12),
+        ("/wp-content/uploads/2027/01/CPI-thang-12.docx", TIEU_DE_THANG_12),
+        ("/wp-content/uploads/2027/01/CPI-thang-12.xlsx?ver=1", TIEU_DE_THANG_12),
+    ],
+)
+def test_nso_tim_bai_bo_qua_duong_dan_khong_phai_bai_cpi(href, chu):
+    trang = f'<a href="{href}">{chu}</a>'
+    assert nso.tim_bai(trang + MAU_NSO_TRANG_CHU) == BAI_THANG_11
+    with pytest.raises(ThieuNguon, match="bài CPI"):
+        nso.tim_bai(trang)
+
+
+@pytest.mark.parametrize(
+    "chu",
+    [
+        TIEU_DE_THANG_12,
+        "Chỉ số giá tiêu dùng (CPI), chỉ số giá vàng và chỉ số giá đô la Mỹ tháng Mười Hai và 12 tháng năm 2026",
+        "CPI, chỉ số giá vàng và đô la Mỹ tháng 12 năm 2026",
+        "\n <h3>CPI tháng 12/2026</h3> CPI tháng 12 tăng 0,10% so với tháng trước. (06/01/2027)",
+    ],
+)
+def test_nso_tim_bai_nhan_cac_cach_viet_tieu_de(chu):
+    dia_chi = "https://nso.gov.vn/thang-12/?ver=1.2"
+    trang = f'<a href="{dia_chi}">{chu}</a>'
+    assert nso.tim_bai(MAU_NSO_TRANG_CHU + trang) == dia_chi
+
+
+def test_nso_bai_ve_cpi_nuoc_khac_thi_bao_thieu():
+    bai = (
+        "<title>Chỉ số giá tiêu dùng của Mỹ tháng Mười Một năm 2026</title>"
+        "<p>CPI tháng Mười Một tăng 2,70% so với cùng kỳ năm trước.</p>"
+    )
+    with pytest.raises(ThieuNguon, match="không đọc được"):
+        nso.phan_tich(bai, "vn_cpi_yoy", NGAY)
 
 
 @pytest.mark.parametrize(

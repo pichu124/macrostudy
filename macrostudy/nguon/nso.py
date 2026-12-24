@@ -5,13 +5,15 @@ import re
 import unicodedata
 from collections.abc import Iterator
 from datetime import date
-from urllib.parse import urljoin
+from pathlib import PurePosixPath
+from urllib.parse import urljoin, urlsplit
 
 from macrostudy import tai
 from macrostudy.chuoi import Diem
 from macrostudy.nguon._chung import lap_diem
 
 _TRANG_CHU = "https://www.nso.gov.vn/"
+_MAY_CHU = ("www.nso.gov.vn", "nso.gov.vn")
 _DAU_HIEU = "Chỉ số giá tiêu dùng"
 URL: dict[str, str] = {"vn_cpi_yoy": _TRANG_CHU, "vn_cpi_mom": _TRANG_CHU}
 
@@ -20,14 +22,18 @@ _TEN_THANG = (
 )  # fmt: skip
 # Đảo thứ tự để thử "Mười Một" trước "Mười". "mười một tháng năm 2026" không nói về tháng Năm.
 _THANG = rf"tháng (?!năm \d)((?>{'|'.join(reversed(_TEN_THANG))}|1[0-2]|0?[1-9]))\b"
+_CPI = r"(?:chỉ số giá tiêu dùng(?: \(CPI\))?|CPI)"
+# Có % hay gạch chéo chen giữa tháng và năm thì đó là đoạn trích hoặc ngày đăng.
 _TIEU_DE = re.compile(
-    rf"(?:chỉ số giá tiêu dùng|\bCPI\b).*?{_THANG}.*?(?:\bnăm |/)(\d{{4}})\b", re.I
+    rf"{_CPI}(?:(?:,|,? và) (?:chỉ số giá )?(?:vàng|đô la Mỹ))* {_THANG}"
+    r"[^%/]*?(?:\bnăm |/)(\d{4})\b",
+    re.I,
 )
-_CHU_NGU = re.compile(
-    rf"(?:chỉ số giá tiêu dùng(?: \(CPI\))?|CPI) {_THANG}(?:(?: năm |/)(\d{{4}}))?", re.I
-)
+_CHU_NGU = re.compile(rf"{_CPI} {_THANG}(?:(?: năm |/)(\d{{4}}))?", re.I)
 _MENH_DE = re.compile(
-    r"[,;]?(?: và)? (tăng|giảm) (\d+(?:,\d+)?)% so với ([^,;.%]+?)(?=[,;.]| và | tăng | giảm |$)",
+    r"[,;]?(?: và)? (tăng|giảm) (\d+(?:,\d+)?)% so với "
+    r"(tháng trước|cùng kỳ năm (?:trước|\d{4})|tháng \d\d?(?:/| năm )(?:trước|\d{4}))"
+    r"(?=[,;.]| và | do | chủ yếu do |$)",
     re.I,
 )
 
@@ -73,7 +79,7 @@ def _muc_tang_cpi(cau: str, nam: int, thang: int) -> Iterator[tuple[str, float]]
 
 def _ky_cua_bai(tieu_de: str) -> tuple[int, int] | None:
     """(năm, tháng) của bài CPI; None khi tiêu đề là của bài khác."""
-    khop = _TIEU_DE.search(" ".join(_chu(tieu_de).split()))
+    khop = _TIEU_DE.match(" ".join(_chu(tieu_de).split()))
     return (int(khop[2]), _so_thang(khop[1])) if khop else None
 
 
@@ -102,7 +108,10 @@ def tim_bai(trang_chu: str) -> str:
         r"<a\b[^>]*?\shref=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>", trang_chu, re.S | re.I
     ):
         if ky := _ky_cua_bai(chu):
-            bai.append((ky, urljoin(_TRANG_CHU, html.unescape(dia_chi))))
+            url = urljoin(_TRANG_CHU, html.unescape(dia_chi))
+            # Bài viết không có đuôi tệp; .docx, .xlsx, .pdf là tệp đính kèm.
+            if tai.ten_may_chu(url) in _MAY_CHU and not PurePosixPath(urlsplit(url).path).suffix:
+                bai.append((ky, url))
     if not bai:
         raise tai.ThieuNguon(tai.ten_may_chu(_TRANG_CHU), "không tìm thấy bài CPI trên trang chủ")
     return max(bai, key=lambda b: b[0])[1]
