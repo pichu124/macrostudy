@@ -751,22 +751,21 @@ def _nhan_muc(
             bao_thieu(dc, ma, f"{_VO_LY}: {kq.ly_do}{vua_nhap}")
         return _TU_CHOI, f"{ma}, {so}: {_VO_LY}. {kq.ly_do}"
 
-    dong = doc(ma, mt.du_lieu)
     if kq.diem.ky != moi.ky:
         ket_qua = _KHONG_GHI
         loi_bao = f"{ma}: không lưu số {so}. {kq.ly_do}; muốn lấy kỳ khác thì để ngày khác"
     else:
         ket_qua, viec = _NHAN, "đã ghi" if kq.so_dong else "kho đã có"
         loi_bao = "; ".join([f"{ma}: {viec} {so}", *kq.ghi_chu])
-    if da_co and (kq.trang_thai == "nhan" or _ky_da_nhan(dong) > kq.diem.ky):
-        return ket_qua, loi_bao
-    con_cho = _con_cho(mo_ta, dong, kq.diem.ky, dong_y)
-    if not con_cho:
-        da_lay(dc, ma)
-        return ket_qua, loi_bao
-    ly_do = _ly_do_cho(mt, mo_ta, con_cho[0], dong, dong_y)
-    bao_dang_cho(ly_do + vua_nhap)
-    return ket_qua, f"{loi_bao}; chuỗi vẫn tính là THIẾU, {ly_do}"
+    # Tính số chờ đúng như can-nhap, nếu không thì can-nhap cứ bảo hỏi lại nguồn này.
+    ly_do = _ly_do_cho_trong_kho(mt, mo_ta, dong_y)
+    if ly_do and not (da_co and kq.trang_thai == "nhan"):
+        bao_dang_cho(ly_do + vua_nhap)
+        return ket_qua, f"{loi_bao}; chuỗi vẫn tính là THIẾU, {ly_do}"
+    da_lay(dc, ma)
+    if kq.trang_thai == "cho_xac_nhan":
+        loi_bao += "; số này bất thường, còn chờ xác nhận"
+    return ket_qua, loi_bao
 
 
 def _xac_nhan_so_dang_cho(mo_ta: MoTa, moi: Diem, dong: list[Diem], dong_y: _DongY) -> bool:

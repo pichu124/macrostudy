@@ -21,6 +21,7 @@ from test_lenh import (
     cpi_finhay,
     kho,  # noqa: F401
     kho_brent,  # noqa: F401
+    lam_theo_loi_in,
     mo_ta,
     muc_nhap,
     qua,
@@ -279,6 +280,34 @@ def test_so_cho_da_bi_vuot_qua_khong_lam_giau_nguon_con_giup_duoc(kho):
     assert "lấy từ finhay" in kho.lenh("can-nhap").dong("brent")[0]
     kho.nhap([brent_nhieu_ngay("2026-12-24", 79.0, cac_so)])
     assert not kho.lenh("can-nhap").dong("brent")
+
+
+@pytest.mark.parametrize("gia_tri", [26050, 28500], ids=["duoc_nhan", "so_la"])
+def test_so_cho_da_bi_vuot_qua_khong_giu_chuoi_o_muc_thieu(kho, gia_tri):
+    """Nếu nhap còn tính số chờ ngày 25 mà can-nhap thì không, phiên cứ hỏi lại finhay mãi."""
+    kho.ghi_app(bat_buoc=["usd_vnd"])
+    kho.ghi_so(
+        "usd_vnd",
+        ("2026-12-18", 26000, "2026-12-20", "ssi", "nhan"),
+        ("2026-12-25", 27000, "2026-12-25", "ssi", "cho_xac_nhan"),
+        ("2026-12-26", 26100, "2026-12-26", "ssi", "nhan"),
+    )
+    cong_cu = {("usd_vnd", "finhay"): ty_gia_finhay("2026-12-24", gia_tri)}
+    so_lan, kq = lam_theo_loi_in(kho, cong_cu)
+    assert so_lan["usd_vnd", "finhay"] == 1 and kq.ket_luan == "KHÔNG ĐỔI"
+    nhap = kho.nhap([cong_cu["usd_vnd", "finhay"]])
+    assert ("còn chờ xác nhận" in nhap.dong("Mục 1")[0]) is (gia_tri == 28500)
+
+
+def test_so_cho_cu_cua_nguon_khac_khong_lam_mat_chuoi_da_lay_duoc(kho):
+    """Bước tai đã nhận số của kỳ đó, nhập thêm một số khớp thì chuỗi vẫn là đã lấy."""
+    quyen = {"treasury": "luu", "finhay": "chua_ro", "ssi": "chua_ro"}
+    lay_qua = {"finhay": LAY_BRENT, "ssi": LAY_BRENT}
+    kho.ghi_mo_ta(mo_ta("us_10y", quyen=quyen, cao=20, buoc_bat_thuong=0.5, lay_qua=lay_qua))
+    kho.ghi_so("us_10y", ("2026-12-25", 6.0, "2026-12-26", "ssi", "cho_xac_nhan"))
+    kho.lenh("tai")
+    kho.nhap([brent("2026-12-25", 4.5) | {"chuoi": "us_10y"}])
+    assert "us_10y" in kho.trang_thai().lay_duoc
 
 
 def test_can_nhap_noi_phai_lam_gi_khi_cong_cu_hong(kho):
