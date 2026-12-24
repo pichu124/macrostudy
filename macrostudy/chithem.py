@@ -71,6 +71,13 @@ def _co_commit(goc: Path) -> bool:
     return False
 
 
+def _chi_noi_them(cu: bytes, moi: bytes) -> bool:
+    """Phần thêm phải bắt đầu ở dòng mới: nối vào dòng cuối dở dang (3.1 thành 3.14) là sửa số."""
+    if cu and not cu.endswith(b"\n") and moi != cu:
+        cu += b"\n"
+    return moi.startswith(cu)
+
+
 def _sua_ban_dang_co(goc: Path) -> list[str]:
     vi_pham = []
     for muc in _git(goc, "ls-tree", "-z", "HEAD", *_DUOI).split(b"\0")[:-1]:
@@ -84,7 +91,7 @@ def _sua_ban_dang_co(goc: Path) -> list[str]:
         except OSError:
             vi_pham.append(f"{_doc_ten(ten)}: đã commit mà nay không còn hoặc không mở được")
             continue
-        if not dang_co.startswith(da_commit):
+        if not _chi_noi_them(da_commit, dang_co):
             vi_pham.append(f"{_doc_ten(ten)}: phần đã commit bị sửa hoặc bớt")
     return vi_pham
 
@@ -112,7 +119,7 @@ def _sua_o_commit_thuong(goc: Path, duoc_sua: list[str]) -> list[str]:
         vi_pham += [
             f"{noi} sửa, bớt hoặc chèn vào phần đã có"
             for noi, cu, moi in lo
-            if not noi_dung[moi].startswith(noi_dung[cu])
+            if not _chi_noi_them(noi_dung[cu], noi_dung[moi])
         ]
     return vi_pham
 

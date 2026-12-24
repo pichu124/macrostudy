@@ -169,6 +169,14 @@ def test_them_vao_tep_thieu_xuong_dong_cuoi_thi_qua(kho):
     kho.kiem()
 
 
+def test_keo_dai_dong_cuoi_thieu_xuong_dong_thi_dung(kho):
+    kho.viet_va_commit(CPI, "ky,gia_tri\n2026-11,3.1")
+    kho.viet(CPI, "ky,gia_tri\n2026-11,3.14\n")
+    assert f"{CPI}: phần đã commit bị sửa hoặc bớt" in kho.loi()
+    ma = kho.commit()
+    assert f"{CPI}: commit {ma}" in kho.loi()
+
+
 def test_bao_het_cac_commit_va_tep_vi_pham_trong_lich_su(kho, monkeypatch):
     # Đọc theo lô nhỏ hơn số tệp để thấy lô nào cũng được xét.
     monkeypatch.setattr("macrostudy.chithem._SO_TEP_MOI_LO", 2)
