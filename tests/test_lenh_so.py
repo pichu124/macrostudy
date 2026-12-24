@@ -15,6 +15,7 @@ from mau_tra_ve import (
 )
 from test_lenh import (
     BAI_CPI,
+    CAC_MO_TA,
     CHU_NHAT,
     DOC_TIN_ROI_SU_KIEN,
     GIA_BZ,
@@ -825,6 +826,45 @@ def test_bi_tu_choi_ma_chuoi_da_lay_duoc_thi_khong_thanh_thieu(kho):
     kho.nhap([brent("2026-12-24", 77.5)])
     assert kho.nhap([brent("2026-12-24", 77.5) | {"gia_tri": 1.0}]).ma_thoat == 1
     assert "brent" in kho.trang_thai().lay_duoc and "brent" not in kho.trang_thai().thieu
+
+
+def cpi_khai_thieu_loc():
+    """Câu trả lời của Finhay có hai số cho cùng tháng 11."""
+    noi_dung = json.loads(cpi_finhay("2026-11", 3.1)["tra_ve"])
+    noi_dung["series"].append({"period": "2026-11", "value": 8.25})
+    return cpi_finhay("2026-11", 3.1) | {"tra_ve": json.dumps(noi_dung)}
+
+
+def test_nguon_cong_khai_chi_co_so_cu_thi_ly_do_tu_choi_van_toi_ket_luan(kho):
+    """Trang mở được nên chuỗi tính là đã lấy, nhưng số quá cũ thì kết luận vẫn báo thiếu."""
+    kho.mang.trang |= trang_cpi(thang=9)
+    kho.lenh("tai")
+    assert "vn_cpi_yoy" in kho.trang_thai().lay_duoc
+    kho.nhap([cpi_khai_thieu_loc()])
+    noi_ro = "có 2 số khác nhau cho kỳ 2026-11"
+    assert noi_ro in kho.lenh("can-nhap").dong("vn_cpi_yoy: ")[0]
+    kq = kho.chay("su-kien", "ket-luan")
+    ly_do = kq.lan_chay.thieu["vn_cpi_yoy"]
+    assert ly_do.startswith("số quá cũ, đang có kỳ 2026-09, ")
+    assert ly_do.count(noi_ro) == 1 and "cần thêm loc" in ly_do and "8,25" not in ly_do
+    assert noi_ro in kq.dong("Thiếu, vn_cpi_yoy")[0]
+    # Nhập đúng rồi thì hết thiếu, không còn nhắc lần bị từ chối.
+    kho.nhap([cpi_finhay("2026-11", 3.1)])
+    assert "vn_cpi_yoy" not in kho.chay("su-kien", "ket-luan").lan_chay.thieu
+
+
+def test_nguon_kia_ghi_so_cu_thi_ly_do_tu_choi_van_toi_ket_luan(kho):
+    """Nguồn được lưu lịch sử thì kỳ cũ cũng được ghi, và chuỗi tính là đã lấy."""
+    quyen = {"finhay": "chua_ro", "ssi": "luu"}
+    [ty_gia] = [m for m in CAC_MO_TA if m["ma"] == "usd_vnd"]
+    kho.ghi_mo_ta(ty_gia | {"quyen": quyen})
+    kho.ghi_app(bat_buoc=["usd_vnd"])
+    kho.lenh("tai")
+    kho.nhap([ty_gia_finhay("2026-12-25", 26000) | {"gia_tri": 5.0}])
+    kho.nhap([ty_gia_ssi("2026-12-10", 26000)])
+    assert "usd_vnd" in kho.trang_thai().lay_duoc
+    ly_do = kho.chay("su-kien", "ket-luan").lan_chay.thieu["usd_vnd"]
+    assert "đang có kỳ 2026-12-10" in ly_do and "không thấy số 5 của kỳ 2026-12-25" in ly_do
 
 
 def test_ly_do_tu_choi_khong_luu_chu_co_the_chep_tu_cong_cu(kho):

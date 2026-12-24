@@ -92,6 +92,19 @@ def ly_do_qua_cu(mt: MoiTruong, mo_ta: MoTa) -> str:
     )
 
 
+def ly_do_chua_co(mt: MoiTruong, dc: DangChay, mo_ta: MoTa) -> str:
+    """Rỗng khi hôm nay đã lấy được chuỗi này và số còn mới."""
+    if mo_ta.ma not in dc.lay_duoc:
+        return dc.thieu.get(mo_ta.ma, "hôm nay chưa lấy số")
+    ly_do = ly_do_qua_cu(mt, mo_ta)
+    return "; ".join([ly_do, *_cac_ly_do_tu_choi(dc, mo_ta.ma)]) if ly_do else ""
+
+
+def _cac_ly_do_tu_choi(dc: DangChay, ma: str) -> list[str]:
+    """Của các nguồn vừa bị từ chối: có khi chính đó mới là chỗ phải sửa."""
+    return [ly_do for khoa, ly_do in dc.ly_do_tu_choi.items() if khoa.startswith(f"{ma}/")]
+
+
 def kiem_cho_luu(mt: MoiTruong, tep: Path) -> None:
     """Tệp vừa lấy về mà để trong kho thì phải ở tam/, thư mục duy nhất không bị commit."""
     that, goc = tep.resolve(), mt.goc.resolve()
@@ -576,11 +589,9 @@ def chay_can_nhap(mt: MoiTruong, ch: CauHinh) -> int:
         return 1
     can_lay, het_duong = [], []
     for mo_ta in mt.doc_mo_ta().values():
-        ly_do = dc.thieu.get(mo_ta.ma, "chưa lấy được")
-        if mo_ta.ma in dc.lay_duoc:
-            ly_do = ly_do_qua_cu(mt, mo_ta)
-            if not ly_do:
-                continue
+        ly_do = ly_do_chua_co(mt, dc, mo_ta)
+        if not ly_do:
+            continue
         try:
             dong = doc(mo_ta.ma, mt.du_lieu)
         except LoiKhuonMau as loi:
@@ -912,9 +923,7 @@ def _nhan_muc(mt: MoiTruong, muc: _MucNhap, dc: DangChay, dong_y: _DongY) -> tup
 
 
 def _bao_thieu_so(dc: DangChay, ma: str, *ly_do: str) -> None:
-    """Kèm lý do của các nguồn vừa bị từ chối: có khi chính đó mới là chỗ phải sửa."""
-    bi_tu_choi = [chu for khoa, chu in dc.ly_do_tu_choi.items() if khoa.startswith(f"{ma}/")]
-    bao_thieu(dc, ma, "; ".join(filter(None, [*ly_do, *bi_tu_choi])))
+    bao_thieu(dc, ma, "; ".join(filter(None, [*ly_do, *_cac_ly_do_tu_choi(dc, ma)])))
 
 
 def _ly_do_ky_cu(mt: MoiTruong, muc: _MucNhap, so: str, dong_y: _DongY) -> str:

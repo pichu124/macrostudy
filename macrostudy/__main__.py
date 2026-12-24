@@ -83,6 +83,7 @@ from macrostudy.thuthap import (
     chay_tai,
     doc_danh_sach,
     kiem_cho_luu,
+    ly_do_chua_co,
     ly_do_qua_cu,
     ten_loi,
     viet_so,
@@ -555,7 +556,7 @@ def _ket_luan(mt: MoiTruong, ch: CauHinh) -> int:
         cho = _kem_ten(ma, ten[f"su_kien:{ma}"])
         mt.in_ra(f"Lưu ý, {cho}: mốc đổi từ {tu or _KHONG_NGAY} sang {den or _KHONG_NGAY}.")
     for ma, mo_ta in cac_mo_ta.items():
-        if ma not in bat_buoc and (ly_do := _ly_do_chua_co(mt, dc, mo_ta)):
+        if ma not in bat_buoc and (ly_do := ly_do_chua_co(mt, dc, mo_ta)):
             mt.in_ra(f"Cảnh báo, chuỗi không bắt buộc {_kem_ten(ma, mo_ta.ten)}: {ly_do}.")
     con_cho_cham = _canh_bao_chua_cham(mt)
     if khong_ghi:
@@ -638,13 +639,7 @@ def _ly_do_thieu(
         return "" if ma in dc.lay_duoc else dc.thieu.get(ma, "hôm nay chưa mở trang này")
     if ma not in cac_mo_ta:
         return "không có mô tả trong cauhinh/chuoi"
-    return _ly_do_chua_co(mt, dc, cac_mo_ta[ma])
-
-
-def _ly_do_chua_co(mt: MoiTruong, dc: DangChay, mo_ta: MoTa) -> str:
-    if mo_ta.ma not in dc.lay_duoc:
-        return dc.thieu.get(mo_ta.ma, "hôm nay chưa lấy số")
-    return ly_do_qua_cu(mt, mo_ta)
+    return ly_do_chua_co(mt, dc, cac_mo_ta[ma])
 
 
 def _in_ket_luan(mt: MoiTruong, lc: LanChay, ten: dict[str, str]) -> None:
