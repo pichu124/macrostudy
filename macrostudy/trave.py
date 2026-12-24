@@ -15,13 +15,21 @@ def cac_so(tra_ve: object, cach: dict, tan_suat: str) -> dict[str, set[float]]:
     for bao_ngoai in _moi_object(tra_ve):
         if truong_ky not in bao_ngoai[-1]:
             continue
-        for so, bao_ngoai_so in _theo_duong(bao_ngoai[-1], duong, bao_ngoai[:-1]):
+        for gia_tri, bao_ngoai_so in _theo_duong(bao_ngoai[-1], duong, bao_ngoai[:-1]):
             # Trên đường đi mà gặp object mang ngày riêng thì số thuộc về ngày đó.
             ky = _doc_ky(_gan_nhat(bao_ngoai_so, truong_ky), tan_suat, cach.get("dang_ngay"))
             dung_muc = all(_bang(_gan_nhat(bao_ngoai_so, ten), g) for ten, g in loc.items())
-            if ky and dung_muc and la_so(so):
+            so = _doc_so(gia_tri)
+            if ky and dung_muc and so is not None:
                 so_cua[ky].add(so)
     return dict(so_cua)
+
+
+def _doc_so(gia_tri: object) -> float | None:
+    """Con số, kể cả khi viết dạng chữ như "1222.22"; None khi viết kiểu khác."""
+    if isinstance(gia_tri, str) and re.fullmatch(r"-?[0-9]+(\.[0-9]+)?", gia_tri):
+        gia_tri = float(gia_tri)
+    return float(gia_tri) if la_so(gia_tri) else None
 
 
 def _moi_object(nut: object, bao_ngoai: tuple[dict, ...] = ()) -> Iterator[tuple[dict, ...]]:

@@ -52,6 +52,51 @@ NGOAI_TE_SSI = {
         ]
     }
 }  # fmt: skip
+# Lãi suất ghi dạng phân số: 0.099 là 9,9%.
+LAI_SUAT_FINHAY = {
+    "no_bank": 20,
+    "effective_date": "24/12/2026",
+    "bank_interest_rates": [
+        {
+            "bank_name": ngan_hang,
+            "rates": [
+                {"effective_date": "24/12/2026", "percent": phan_tram, "value": so,
+                 "duration_name": ky_han, "bank_icon_url": "https://vidu.vn/a.png"}
+                for phan_tram, so, ky_han in cac_so
+            ],
+        }
+        for ngan_hang, cac_so in [
+            ("Ngân hàng A", [("8,8%", 0.088, "6 Tháng"), ("9,9%", 0.099, "12 Tháng")]),
+            ("Ngân hàng B", [("7,7%", 0.077, "12 Tháng")]),
+        ]
+    ],
+    "updated_at": "2026-12-24T09:25:51.216Z",
+}  # fmt: skip
+LICH_SU_GIA = {
+    "symbol": "BZ",
+    "resolution": "1D",
+    "series": [
+        {"t": 1797440400, "o": 75.1, "h": 76.9, "l": 74.5, "c": 76.2, "v": 45, "date": "2026-12-17"},
+        {"t": 1797526800, "o": 76.1, "h": 78.0, "l": 75.5, "c": 77.5, "v": 123, "date": "2026-12-18"},
+    ],
+}  # fmt: skip
+# Mọi con số đều viết dạng chữ.
+CHI_SO_SSI = {
+    "status": "ok",
+    "data": {
+        "indices": [
+            {"symbol": ma, "open": "1111.1", "close": dong_cua, "volume": "123",
+             "trading_date": ngay, "ref_price": "0"}
+            for ma, dong_cua, ngay in [
+                ("VNINDEX", "1222.22", "24/12/2026"),
+                ("VN30", "1333.3", "24/12/2026"),
+                ("VNINDEX", "1200", "23/12/2026"),
+            ]
+        ]
+    },
+    "error": None,
+    "meta": {"asOfUtc": "2026-12-24T01:02:03.1234567+00:00", "nextCursor": None},
+}  # fmt: skip
 CACH_CHI_BAO = {"truong_ky": "period", "truong": "value", "loc": {"indicator": "vn-cpi-yoy"}}
 CACH_HANG_HOA = {"truong_ky": "updated_at", "truong": "price", "loc": {"symbol": "BZ"}}
 CACH_NGOAI_TE = {"truong_ky": "updated_at", "truong": "ask", "loc": {"symbol": "USDVND"}}
@@ -65,5 +110,19 @@ CACH_NGOAI_TE_SSI = {
     "truong_ky": "trading_date",
     "truong": "sell",
     "loc": {"currency_name": "VCB_VND-USD"},
+    "dang_ngay": "%d/%m/%Y",
+}
+CACH_LAI_SUAT_FINHAY = {
+    "truong_ky": "effective_date",
+    "truong": "value",
+    "loc": {"bank_name": "Ngân hàng A", "duration_name": "12 Tháng"},
+    "dang_ngay": "%d/%m/%Y",
+    "he_so": 100,
+}
+CACH_LICH_SU_GIA = {"truong_ky": "date", "truong": "c", "loc": {"symbol": "BZ"}}
+CACH_CHI_SO_SSI = {
+    "truong_ky": "trading_date",
+    "truong": "close",
+    "loc": {"symbol": "VNINDEX"},
     "dang_ngay": "%d/%m/%Y",
 }

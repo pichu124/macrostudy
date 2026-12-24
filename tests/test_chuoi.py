@@ -124,6 +124,46 @@ def test_ket_noi_khong_bat_buoc_loc_va_dang_ngay(tmp_path):
     assert doc_mo_ta(tmp_path)["usd_vnd"].lay_qua == toi_thieu
 
 
+@pytest.mark.parametrize("he_so", [100, 0.001, 1])
+def test_ket_noi_co_the_khai_he_so(tmp_path, he_so):
+    ghi_mo_ta(tmp_path, lay_qua={"ssi": KET_NOI_DUNG | {"he_so": he_so}})
+    assert doc_mo_ta(tmp_path)["usd_vnd"].lay_qua["ssi"]["he_so"] == he_so
+
+
+THAM_SO_CO_NGAY = {
+    "start_date": "{hom_nay-1}",
+    "cac_khoang": [{"tu": "{hom_nay-366}", "den": "{hom_nay}"}, "{hom_nay-30}/{hom_nay-9}"],
+    "symbol": "BZ",
+}
+
+
+def test_tham_so_duoc_viet_ngay_tinh_tu_hom_nay(tmp_path):
+    ghi_mo_ta(tmp_path, lay_qua={"ssi": KET_NOI_DUNG | {"tham_so": THAM_SO_CO_NGAY}})
+    assert doc_mo_ta(tmp_path)["usd_vnd"].lay_qua["ssi"]["tham_so"] == THAM_SO_CO_NGAY
+
+
+@pytest.mark.parametrize(
+    "chu",
+    ["{hom_nay-0}", "{hom_nay-367}", "{hom_nay-1000}", "{hom_nay-07}", "{hom_nay-}", "{hom_nay+7}",
+     "{hom_nay - 7}", "{ hom_nay }", "{hom_nay-1.5}", "{hom_nay-٣}", "{Hom_nay}", "{homnay}",
+     "{hom_qua}", "{{hom_nay}}", "{hom_nay", "hom_nay}", "{}", "{", "}", "hom_nay",
+     "{hom_nay} {ngay}", "{hom{hom_nay}_nay}"],
+)  # fmt: skip
+def test_ngay_trong_tham_so_viet_kieu_khac_thi_bi_tu_choi(tmp_path, chu):
+    for tham_so in ({"tu": chu}, {"a": [{"b": ["x", chu]}]}, {chu: 1}):
+        ghi_mo_ta(tmp_path, lay_qua={"ssi": KET_NOI_DUNG | {"tham_so": tham_so}})
+        loi = loi_mo_ta(tmp_path)
+        assert loi.startswith("a.yaml: ") and "tham_so" in loi and "{hom_nay-N}" in loi
+
+
+def test_ngay_trong_tham_so_quen_ngoac_kep_thi_bi_tu_choi(tmp_path):
+    """Không có ngoặc kép thì YAML hiểu {hom_nay-7} là một nhóm trường."""
+    ghi_mo_ta(tmp_path, lay_qua={"ssi": KET_NOI_DUNG | {"tham_so": {"tu": "NGAY"}}})
+    tep = tmp_path / "a.yaml"
+    tep.write_text(tep.read_text("utf-8").replace("NGAY", "{hom_nay-7}"), "utf-8")
+    assert "ngoặc kép" in loi_mo_ta(tmp_path)
+
+
 def test_neu_ten_tep_va_moi_truong_thieu(tmp_path):
     ghi_mo_ta(tmp_path, "ty_gia.yaml", bo=("don_vi", "quyen", "thap", "tre_cong_bo_ngay"))
     loi = loi_mo_ta(tmp_path)
@@ -217,6 +257,10 @@ def test_gia_tri_sai_bi_tu_choi(tmp_path, truong, gia_tri):
         ({"ssi": KET_NOI_DUNG | {"loc": {12: "12"}}}, "loc"),
         ({"ssi": KET_NOI_DUNG | {"dang_ngay": None}}, "dang_ngay"),
         ({"ssi": KET_NOI_DUNG | {"dangngay": "%d"}}, "dangngay"),
+        *(
+            ({"ssi": KET_NOI_DUNG | {"he_so": he_so}}, "he_so phải là một con số lớn hơn 0")
+            for he_so in (0, -100, "100", None, True, math.inf, math.nan, [100])
+        ),
     ],
 )
 def test_lay_qua_sai_bi_tu_choi(tmp_path, lay_qua, noi_ve):

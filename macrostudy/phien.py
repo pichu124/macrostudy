@@ -43,6 +43,9 @@ class DangChay:
     thieu: dict[str, str] = field(default_factory=dict)
     giai_doan: dict[str, str] = field(default_factory=dict)
     tep_su_kien: dict[str, str] = field(default_factory=dict)  # tệp su-kien đã đọc -> SHA-256
+    # Hai trường dưới ghi mỗi nguồn kết nối dạng "chuỗi/nguồn".
+    da_hoi: dict[str, str] = field(default_factory=dict)  # nguồn đã trả lời -> kỳ mới nhất nó có
+    bi_tu_choi: list[str] = field(default_factory=list)  # mỗi lần nhập bị từ chối là một mục
 
 
 def ket_luan(lc: LanChay) -> str:
@@ -163,7 +166,8 @@ def doc_dang_chay(tep: Path, hom_nay: date) -> DangChay:
     """Trạng thái của hôm nay; chưa có tệp hoặc tệp của ngày khác thì bắt đầu từ trống."""
     trong = DangChay(hom_nay.isoformat())
     try:
-        dc = _doc_json(tep, DangChay)
+        # Tệp do bản cũ của chương trình ghi thì chưa có hai trường này.
+        dc = _doc_json(tep, DangChay, mac_dinh={"da_hoi": {}, "bi_tu_choi": []})
     except FileNotFoundError:
         return trong
     return dc if dc.ngay == trong.ngay else trong
@@ -208,14 +212,20 @@ def _kiem_kieu(muc: LanChay | DangChay) -> None:
         raise LoiKhuonMau(f"sai kiểu ở trường: {', '.join(sai)}")
 
 
-def _doc_json[T: (LanChay, DangChay)](tep: Path, lop: type[T], them: tuple[str, ...] = ()) -> T:
-    """Tệp phải có đúng các trường của `lop` và các trường `them`; `them` được bỏ đi khi đọc."""
+def _doc_json[T: (LanChay, DangChay)](
+    tep: Path, lop: type[T], them: tuple[str, ...] = (), mac_dinh: dict = {}
+) -> T:
+    """Tệp phải có đúng các trường của `lop` và các trường `them`; `them` được bỏ đi khi đọc.
+
+    Trường có trong `mac_dinh` thì được thiếu.
+    """
     try:
         noi_dung = json.loads(tep.read_bytes().decode("utf-8"))
     except ValueError as loi:
         raise LoiKhuonMau(f"{tep.name}: tệp hỏng, không phải JSON hợp lệ") from loi
     if not isinstance(noi_dung, dict):
         raise LoiKhuonMau(f"{tep.name}: tệp hỏng, phải gồm các trường của một lần chạy")
+    noi_dung = mac_dinh | noi_dung
     cac_truong = [f.name for f in fields(lop)]
     lech = noi_dung.keys() ^ {*cac_truong, *them}
     if lech:

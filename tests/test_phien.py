@@ -506,6 +506,13 @@ def test_trang_thai_hong_thi_bao_loi_neu_ten_tep(tmp_path, noi_dung):
         doc_dang_chay(tep, CHU_NHAT)
 
 
+def test_trang_thai_ghi_boi_ban_cu_van_doc_duoc(tmp_path):
+    tep = tmp_path / "dang_chay.json"
+    ghi_dang_chay(DangChay("2026-12-27", ["tai"], ["brent"]), tep)
+    sua_tep(tep, da_hoi=..., bi_tu_choi=...)
+    assert doc_dang_chay(tep, CHU_NHAT) == DangChay("2026-12-27", ["tai"], ["brent"])
+
+
 @pytest.mark.parametrize("sua", [{"buoc": "tai"}, {"lay_duoc": ...}, {"thieu": []}, {"la": 1}])
 def test_trang_thai_sai_khuon_thi_bao_loi(tmp_path, sua):
     tep = tmp_path / "dang_chay.json"

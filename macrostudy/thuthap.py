@@ -4,12 +4,14 @@ import json
 from collections import Counter, defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass, replace
-from datetime import date
+from datetime import date, timedelta
+from decimal import Decimal
 from pathlib import Path
 
 from macrostudy import riengtu, tai
 from macrostudy.cauhinh import CauHinh, dong_de_dong_y
 from macrostudy.chuoi import (
+    KHUON_HOM_NAY,
     Diem,
     LoiKhuonMau,
     LoiQuyen,
@@ -448,26 +450,24 @@ def chay_can_nhap(mt: MoiTruong, ch: CauHinh) -> int:
         ky_can = ky_mong_doi(mo_ta, mt.hom_nay)
         con_cho = _con_cho(mo_ta, dong, "", ch.so_da_dong_y)
         vua_dua_so_la = {d.nguon for d in con_cho if d.ngay_lay == dc.ngay}
-        # Mỗi ngày các nguồn này chỉ được ghi một kỳ, mà hôm nay đã ghi một kỳ quá cũ.
-        het_luot = {
-            n: d.ky
-            for n in _nguon_ket_noi(mo_ta)
-            if (d := _so_da_ghi_hom_nay(mo_ta, n, dong, dc.ngay)) and d.ky < ky_can
-        }
+        het_luot = _nguon_het_luot(mo_ta, dong, bool(con_cho), ky_can, dc)
         cac_nguon = [n for n in _nguon_ket_noi(mo_ta) if n not in {*vua_dua_so_la, *het_luot}]
         if not cac_nguon:
-            da_ghi = "; ".join(f"{n} hôm nay đã ghi kỳ {ky}" for n, ky in het_luot.items())
+            da_thu = "; ".join(["không còn nguồn nào để thử hôm nay", *het_luot.values()])
             het_duong.append(
-                f"{mo_ta.ma}: không còn nguồn nào để thử hôm nay{da_ghi and f' ({da_ghi})'},"
-                f" để thiếu, lấy lại vào ngày khác. Lý do: {ly_do}."
+                f"{mo_ta.ma}: {da_thu}, để thiếu, lấy lại vào ngày khác. Lý do: {ly_do}."
             )
         for nguon in cac_nguon:
             cach = mo_ta.lay_qua[nguon]
             du_phong = f" (dự phòng khi {cac_nguon[0]} không được)" if nguon != cac_nguon[0] else ""
+            he_so = cach.get("he_so", 1)
+            so_tho = f", chép số thô, chương trình tự nhân {viet_so(he_so)}" if he_so != 1 else ""
             can_lay.append(
                 f"{mo_ta.ma}: lấy từ {nguon}{du_phong}, công cụ {cach['cong_cu']},"
-                f" tham số {_ve_json(cach['tham_so'])}, số ở {_cho_co_so(cach)}."
-                f" Kỳ mong đợi: {ky_can} hoặc mới hơn. Lý do: {ly_do}."
+                f" tham số {_dien_ngay(_ve_json(cach['tham_so']), mt.hom_nay)},"
+                f" số ở {_cho_co_so(cach)}{so_tho}."
+                f" Kỳ mong đợi: {ky_can} hoặc mới hơn."
+                f" Lý do: {'; '.join([ly_do, *het_luot.values()])}."
             )
     for dong in [*can_lay, *het_duong]:
         mt.in_ra(dong)
@@ -482,6 +482,24 @@ def chay_can_nhap(mt: MoiTruong, ch: CauHinh) -> int:
     return 0
 
 
+def _nguon_het_luot(
+    mo_ta: MoTa, dong: list[Diem], con_so_cho: bool, ky_can: str, dc: DangChay
+) -> dict[str, str]:
+    """Các nguồn mà hôm nay hỏi lại cũng không được gì hơn -> vì sao."""
+    het_luot = {}
+    for n in _nguon_ket_noi(mo_ta):
+        ky_da_hoi = dc.da_hoi.get(f"{mo_ta.ma}/{n}")
+        da_ghi = _so_da_ghi_hom_nay(mo_ta, n, dong, dc.ngay)
+        # Kỳ đủ mới mà không còn số nào chờ là chủ app vừa đồng ý số lạ: phải nhập lại số đó.
+        if ky_da_hoi and (ky_da_hoi < ky_can or con_so_cho):
+            het_luot[n] = f"hôm nay đã hỏi {n}, mới có kỳ {ky_da_hoi}"
+        elif dc.bi_tu_choi.count(f"{mo_ta.ma}/{n}") > 1:
+            het_luot[n] = f"hôm nay đã hỏi {n}, số bị từ chối hai lần"
+        elif da_ghi and da_ghi.ky < ky_can:  # mỗi ngày nguồn này chỉ được ghi một kỳ
+            het_luot[n] = f"{n} hôm nay đã ghi kỳ {da_ghi.ky}"
+    return het_luot
+
+
 def _cho_co_so(cach: dict) -> str:
     chu = f"trường {cach['truong']}, kỳ ở trường {cach['truong_ky']}"
     if "dang_ngay" in cach:
@@ -489,6 +507,12 @@ def _cho_co_so(cach: dict) -> str:
     if cach.get("loc"):
         chu += f", chỉ lấy ở mục có {_ve_json(cach['loc'])}"
     return chu
+
+
+def _dien_ngay(chu: str, hom_nay: date) -> str:
+    return KHUON_HOM_NAY.sub(
+        lambda khop: (hom_nay - timedelta(days=int(khop[1] or 0))).isoformat(), chu
+    )
 
 
 def _ve_json(gia_tri: dict) -> str:
@@ -512,18 +536,31 @@ def chay_nhap(mt: MoiTruong, ch: CauHinh, tep: Path) -> int:
         mt.in_ra("Lưu ý: hôm nay chưa chạy xong bước tai. Chạy tai xong thì phải nhập lại tệp này.")
     khong_ro = _cap_co_nhieu_so(cac_muc)
     dem = Counter()
+    vua_tu_choi, nen_lay_lai = set(), False
     for thu_tu, muc in enumerate(cac_muc, 1):
+        ma, nguon = _cap(muc)
+        khoa = f"{ma}/{nguon}"
         try:
-            mo_ta, diem, ky_moi_nhat = _doc_muc(muc, cac_mo_ta, khong_ro, mt.hom_nay)
-            ket_qua, loi_bao = _nhan_muc(mt, mo_ta, diem, ky_moi_nhat, dc, ch.so_da_dong_y)
+            mo_ta, diem, so_tho, ky_moi_nhat = _doc_muc(muc, cac_mo_ta, khong_ro, mt.hom_nay)
+            ket_qua, loi_bao = _nhan_muc(mt, mo_ta, diem, so_tho, ky_moi_nhat, dc, ch.so_da_dong_y)
         except (LoiKhuonMau, LoiQuyen) as loi:
             ket_qua, loi_bao = _TU_CHOI, str(loi)
+        if ket_qua != _TU_CHOI:
+            dc.da_hoi[khoa] = ky_moi_nhat
+        elif khoa in dc.bi_tu_choi:
+            loi_bao += ". Đã bị từ chối hai lần, để thiếu, hôm nay không hỏi lại nguồn này"
+        else:
+            nen_lay_lai = True
+        # Tên lạ thì không lưu: đó có thể là chữ bất kỳ chép từ công cụ.
+        if ket_qua == _TU_CHOI and ma in cac_mo_ta and nguon in cac_mo_ta[ma].lay_qua:
+            vua_tu_choi.add(khoa)
         dem[ket_qua] += 1
         mt.in_ra(f"Mục {thu_tu}{ket_qua}{loi_bao}.")
+    dc.bi_tu_choi += sorted(vua_tu_choi)
     ghi_dang_chay(dc, mt.dang_chay)
     viec = (
         "lấy lại đúng số cho các mục bị từ chối"
-        if dem[_TU_CHOI]
+        if nen_lay_lai
         else "chạy lại can-nhap để xem còn thiếu gì"
     )
     if dem[_KHONG_GHI]:
@@ -535,21 +572,26 @@ def chay_nhap(mt: MoiTruong, ch: CauHinh, tep: Path) -> int:
     return 1 if dem[_TU_CHOI] else 0
 
 
+def _cap(muc: object) -> tuple[str, str]:
+    """(chuỗi, nguồn) của một mục chưa kiểm khuôn mẫu."""
+    return (str(muc.get("chuoi")), str(muc.get("nguon"))) if isinstance(muc, dict) else ("", "")
+
+
 def _cap_co_nhieu_so(cac_muc: list) -> set[tuple[str, str]]:
     """Các cặp (chuỗi, nguồn) xuất hiện với nhiều kỳ hoặc nhiều số khác nhau trong tệp."""
     so_cua = defaultdict(set)
     for muc in cac_muc:
         if isinstance(muc, dict):
-            cap = str(muc.get("chuoi")), str(muc.get("nguon"))
-            so_cua[cap].add((repr(muc.get("ky")), repr(muc.get("gia_tri"))))
+            so_cua[_cap(muc)].add((repr(muc.get("ky")), repr(muc.get("gia_tri"))))
     return {cap for cap, cac_so in so_cua.items() if len(cac_so) > 1}
 
 
 def _doc_muc(
     muc: object, cac_mo_ta: dict[str, MoTa], khong_ro: set[tuple[str, str]], hom_nay: date
-) -> tuple[MoTa, Diem, str]:
-    """Trả (mô tả chuỗi, điểm, kỳ mới nhất dùng được trong `tra_ve`).
+) -> tuple[MoTa, Diem, str, str]:
+    """Trả (mô tả chuỗi, điểm, lời nhắc số thô, kỳ mới nhất dùng được trong `tra_ve`).
 
+    Điểm mang số đã nhân `he_so`; lời nhắc số thô rỗng khi không phải nhân.
     Lời báo lỗi không bao giờ nhắc lại nội dung của `tra_ve`.
     """
     _kiem_truong(muc)
@@ -575,10 +617,14 @@ def _doc_muc(
     except (ValueError, RecursionError):
         # `from None`: lỗi gốc của json giữ nguyên văn `tra_ve`.
         raise LoiKhuonMau(f"{cho}: tra_ve không phải JSON đọc được") from None
+    tho, he_so = float(gia_tri), cach.get("he_so", 1)
+    # Nhân trên cách viết thập phân: 0.07 × 100 là 7, còn nhân số thực thì ra 7.000000000000001.
+    so = float(Decimal(str(tho)) * Decimal(str(he_so)))
+    so_tho = f" (số thô {viet_so(tho)} nhân {viet_so(he_so)})" if he_so != 1 else ""
     so_dung_cho = so_cua.get(ky, set())
-    if gia_tri not in so_dung_cho:
+    if tho not in so_dung_cho:
         raise LoiKhuonMau(
-            f"{cho}: không thấy số {viet_so(gia_tri)} của kỳ {ky} ở {_cho_co_so(cach)};"
+            f"{cho}: không thấy số {viet_so(so)}{so_tho} của kỳ {ky} ở {_cho_co_so(cach)};"
             " phải chép đúng số và đúng kỳ công cụ trả về"
         )
     if len(so_dung_cho) > 1:
@@ -587,7 +633,7 @@ def _doc_muc(
             " chưa đủ để chọn một số, cần thêm loc trong tệp của chuỗi này ở cauhinh/chuoi"
         )
     ky_moi_nhat = max(k for k in so_cua if not _loi_ky(mo_ta, k, hom_nay))
-    return mo_ta, Diem(ky, float(gia_tri), hom_nay.isoformat(), nguon, "nhan"), ky_moi_nhat
+    return mo_ta, Diem(ky, so, hom_nay.isoformat(), nguon, "nhan"), so_tho, ky_moi_nhat
 
 
 def _kiem_truong(muc: object) -> None:
@@ -608,10 +654,17 @@ def _kiem_truong(muc: object) -> None:
 
 
 def _nhan_muc(
-    mt: MoiTruong, mo_ta: MoTa, moi: Diem, ky_moi_nhat: str, dc: DangChay, dong_y: _DongY
+    mt: MoiTruong,
+    mo_ta: MoTa,
+    moi: Diem,
+    so_tho: str,
+    ky_moi_nhat: str,
+    dc: DangChay,
+    dong_y: _DongY,
 ) -> tuple[str, str]:
     """Xét, ghi và cập nhật trạng thái hôm nay. Trả (kết quả, lời báo)."""
-    ma, so = mo_ta.ma, f"{viet_so(moi.gia_tri)} của kỳ {moi.ky} từ {moi.nguon}"
+    ma, so = mo_ta.ma, f"{viet_so(moi.gia_tri)}{so_tho} của kỳ {moi.ky} từ {moi.nguon}"
+    vua_nhap = f"; số vừa nhập: {so}" if so_tho else ""
     ky_can = ky_mong_doi(mo_ta, mt.hom_nay)
     # Nguồn chỉ được ghi một kỳ mỗi ngày: nhận nhầm kỳ cũ là hôm nay không ghi được kỳ đúng nữa.
     if (
@@ -632,7 +685,7 @@ def _nhan_muc(
     da_co = ma in dc.lay_duoc
     if kq.trang_thai == "chan":
         if not da_co:
-            bao_thieu(dc, ma, f"{_VO_LY}: {kq.ly_do}")
+            bao_thieu(dc, ma, f"{_VO_LY}: {kq.ly_do}{vua_nhap}")
         return _TU_CHOI, f"{ma}, {so}: {_VO_LY}. {kq.ly_do}"
 
     dong = doc(ma, mt.du_lieu)
@@ -649,7 +702,7 @@ def _nhan_muc(
         da_lay(dc, ma)
         return ket_qua, loi_bao
     ly_do = _ly_do_cho(mo_ta, con_cho[0], dong, dong_y)
-    bao_thieu(dc, ma, ly_do)
+    bao_thieu(dc, ma, ly_do + vua_nhap)
     return ket_qua, f"{loi_bao}; chuỗi vẫn tính là THIẾU, {ly_do}"
 
 

@@ -4,7 +4,7 @@ import csv
 import io
 import math
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field, fields
 from datetime import date
 from pathlib import Path
@@ -23,7 +23,9 @@ _TRANG_THAI = ("nhan", "cho_xac_nhan")
 _QUYEN_MOT_KY = ("chi_trich", "chua_ro")
 _MUC_QUYEN = ("luu", *_QUYEN_MOT_KY, "chi_xem")
 _LAY_QUA_BAT_BUOC = {"cong_cu": str, "tham_so": dict, "truong_ky": str, "truong": str}
-_TRUONG_LAY_QUA = _LAY_QUA_BAT_BUOC | {"loc": dict, "dang_ngay": str}
+_TRUONG_LAY_QUA = _LAY_QUA_BAT_BUOC | {"loc": dict, "dang_ngay": str, "he_so": float}
+# Trong tham_so: hôm nay, hoặc N ngày trước với N từ 1 đến 366.
+KHUON_HOM_NAY = re.compile(r"\{hom_nay(?:-([1-9][0-9]?|[12][0-9]{2}|3[0-5][0-9]|36[0-6]))?\}")
 
 
 class LoiKhuonMau(Exception):
@@ -228,6 +230,17 @@ def _loi_lay_qua(lay_qua: object, quyen: object) -> list[str]:
                 loi.append(f"{cho}: {ten} phải là chữ và không để trống")
             elif kieu is dict and not isinstance(gia_tri, dict):
                 loi.append(f"{cho}: {ten} phải gồm các cặp 'tên: giá trị'")
+            elif kieu is float and not (la_so(gia_tri) and gia_tri > 0):
+                loi.append(f"{cho}: {ten} phải là một con số lớn hơn 0")
+        # Quên ngoặc kép thì YAML đọc {hom_nay-7} thành một nhóm có trường tên hom_nay-7.
+        if any(
+            re.search(r"[{}]|hom_nay", KHUON_HOM_NAY.sub("", chu))
+            for chu in _moi_chu(cach.get("tham_so"))
+        ):
+            loi.append(
+                f'{cho}: ngày trong tham_so chỉ được viết "{{hom_nay}}" hoặc "{{hom_nay-N}}" với N'
+                " từ 1 đến 366, và phải để trong ngoặc kép"
+            )
         truong, loc = cach.get("truong"), cach.get("loc")
         if la_chu(truong) and not all(map(la_chu, truong.split("."))):
             loi.append(f"{cho}: truong là các tên trường nối bằng dấu chấm, như interests.value")
@@ -240,6 +253,17 @@ def _loi_lay_qua(lay_qua: object, quyen: object) -> list[str]:
                 " ngày thì để trong ngoặc kép"
             )
     return loi
+
+
+def _moi_chu(nut: object) -> Iterator[str]:
+    """Mọi đoạn chữ trong một giá trị YAML, kể cả tên trường."""
+    if isinstance(nut, str):
+        yield nut
+    elif isinstance(nut, dict):
+        yield from _moi_chu([*nut, *nut.values()])
+    elif isinstance(nut, list):
+        for con in nut:
+            yield from _moi_chu(con)
 
 
 # --- Dữ liệu ---
