@@ -46,6 +46,7 @@ class DangChay:
     # Hai trường dưới ghi mỗi nguồn kết nối dạng "chuỗi/nguồn".
     da_hoi: dict[str, str] = field(default_factory=dict)  # nguồn đã trả lời -> kỳ mới nhất nó có
     bi_tu_choi: list[str] = field(default_factory=list)  # mỗi lần nhập bị từ chối là một mục
+    nguon_loi: dict[str, str] = field(default_factory=dict)  # chuỗi -> vì sao `tai` không lấy được
 
 
 def ket_luan(lc: LanChay) -> str:
@@ -166,8 +167,8 @@ def doc_dang_chay(tep: Path, hom_nay: date) -> DangChay:
     """Trạng thái của hôm nay; chưa có tệp hoặc tệp của ngày khác thì bắt đầu từ trống."""
     trong = DangChay(hom_nay.isoformat())
     try:
-        # Tệp do bản cũ của chương trình ghi thì chưa có hai trường này.
-        dc = _doc_json(tep, DangChay, mac_dinh={"da_hoi": {}, "bi_tu_choi": []})
+        # Tệp do bản cũ của chương trình ghi thì chưa có các trường này.
+        dc = _doc_json(tep, DangChay, mac_dinh={"da_hoi": {}, "bi_tu_choi": [], "nguon_loi": {}})
     except FileNotFoundError:
         return trong
     return dc if dc.ngay == trong.ngay else trong

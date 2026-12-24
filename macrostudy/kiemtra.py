@@ -58,6 +58,11 @@ def xet(mo_ta: MoTa, moi: Diem, truoc: Diem | None, doi_chieu: Diem | None) -> t
     return "cho_xac_nhan", f"{bat_thuong}; hai nguồn lệch nhau: {hai_so}"
 
 
+def khop_nhau(a: Diem, b: Diem) -> bool:
+    """Hai nguồn ghi gần như cùng một số, theo đúng mức khớp mà `xet` dùng."""
+    return _khop(_so(a.gia_tri), _so(b.gia_tri))
+
+
 def ky_mong_doi(mo_ta: MoTa, hom_nay: date) -> str:
     """Kỳ mới nhất đã qua hạn công bố, tức là hom_nay > cuối kỳ + tre_cong_bo_ngay."""
     # Kỳ cần tìm luôn là kỳ liền trước kỳ chứa ngày này.

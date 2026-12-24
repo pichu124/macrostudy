@@ -169,6 +169,21 @@ def test_them_vao_tep_thieu_xuong_dong_cuoi_thi_qua(kho):
     kho.kiem()
 
 
+def test_tep_thieu_xuong_dong_cuoi_ma_khong_doi_thi_qua(kho):
+    kho.viet_va_commit(CPI, "a\nb")
+    kho.kiem()
+    kho.viet_va_commit("CLAUDE.md", "x\n")
+    kho.kiem()
+
+
+def test_them_vao_tep_rong_da_commit_thi_qua(kho):
+    kho.viet_va_commit(CPI, "")
+    kho.viet(CPI, "a\n")
+    kho.kiem()
+    kho.commit()
+    kho.kiem()
+
+
 def test_keo_dai_dong_cuoi_thieu_xuong_dong_thi_dung(kho):
     kho.viet_va_commit(CPI, "ky,gia_tri\n2026-11,3.1")
     kho.viet(CPI, "ky,gia_tri\n2026-11,3.14\n")

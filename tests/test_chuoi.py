@@ -40,7 +40,7 @@ def test_so_sua_lai_la_dong_moi(tmp_path):
     ghi_them(CPI, [Diem("2026-11", 3.14, "2026-12-06", "nso", "nhan")], tmp_path)
     ghi_them(CPI, [Diem("2026-11", 3.15, "2027-01-06", "nso", "nhan")], tmp_path)
     assert [d.gia_tri for d in doc("vn_cpi_yoy", tmp_path)] == [3.14, 3.15]
-    assert moi_nhat("vn_cpi_yoy", tmp_path).gia_tri == 3.15
+    assert moi_nhat(CPI, tmp_path).gia_tri == 3.15
 
 def test_chay_lai_khong_tao_dong_trung(tmp_path):
     d = [Diem("2026-11", 3.14, "2026-12-06", "nso", "nhan")]
@@ -118,8 +118,16 @@ def test_giu_thu_tu_uu_tien_cua_quyen(tmp_path):
     assert list(doc_mo_ta(tmp_path)["usd_vnd"].quyen) == ["ssi", "nso", "finhay"]
 
 
-def test_ket_noi_khong_bat_buoc_loc_va_dang_ngay(tmp_path):
-    toi_thieu = {"ssi": {"cong_cu": "x", "tham_so": {}, "truong_ky": "d", "truong": "a.v"}}
+def test_ket_noi_khong_bat_buoc_dang_ngay_va_he_so(tmp_path):
+    toi_thieu = {
+        "ssi": {
+            "cong_cu": "x",
+            "tham_so": {},
+            "truong_ky": "d",
+            "truong": "a.v",
+            "loc": {"currency_name": "USD"},
+        }
+    }
     ghi_mo_ta(tmp_path, lay_qua=toi_thieu)
     assert doc_mo_ta(tmp_path)["usd_vnd"].lay_qua == toi_thieu
 
@@ -241,7 +249,7 @@ def test_gia_tri_sai_bi_tu_choi(tmp_path, truong, gia_tri):
         ({"ssi": "lay_ty_gia"}, "ssi"),
         *(
             ({"ssi": {k: v for k, v in KET_NOI_DUNG.items() if k != thieu}}, f"thiếu {thieu}")
-            for thieu in ("cong_cu", "tham_so", "truong_ky", "truong")
+            for thieu in ("cong_cu", "tham_so", "truong_ky", "truong", "loc")
         ),
         ({"ssi": KET_NOI_DUNG | {"cong_cu": ""}}, "cong_cu"),
         ({"ssi": KET_NOI_DUNG | {"tham_so": None}}, "tham_so"),
@@ -251,6 +259,7 @@ def test_gia_tri_sai_bi_tu_choi(tmp_path, truong, gia_tri):
         ({"ssi": KET_NOI_DUNG | {"truong": "interests..value"}}, "truong"),
         ({"ssi": KET_NOI_DUNG | {"truong_ky": None}}, "truong_ky"),
         ({"ssi": KET_NOI_DUNG | {"loc": "USD"}}, "loc"),
+        ({"ssi": KET_NOI_DUNG | {"loc": {}}}, "loc phải có ít nhất một mục"),
         ({"ssi": KET_NOI_DUNG | {"loc": {"ky_han": date(2026, 12, 1)}}}, "loc"),
         ({"ssi": KET_NOI_DUNG | {"loc": {"ky_han": None}}}, "loc"),
         ({"ssi": KET_NOI_DUNG | {"loc": {"ky_han": ["12"]}}}, "loc"),
@@ -298,7 +307,13 @@ def test_tep_khong_phai_mapping_yaml(tmp_path, noi_dung):
     ids=["cap_ngoai_cung", "trong_quyen", "khac_cach_viet", "cap_sau_nhat"],
 )
 def test_khoa_viet_hai_lan(tmp_path, cu, moi, khoa, dong):
-    ket_noi = {"cong_cu": "x", "tham_so": {"loc": {"name": "USD"}}, "truong_ky": "d", "truong": "v"}
+    ket_noi = {
+        "cong_cu": "x",
+        "tham_so": {"loc": {"name": "USD"}},
+        "truong_ky": "d",
+        "truong": "v",
+        "loc": {"ma": "USD"},
+    }
     ghi_mo_ta(tmp_path, lay_qua={"ssi": ket_noi})
     tep = tmp_path / "a.yaml"
     dung = tep.read_text(encoding="utf-8")
@@ -381,7 +396,7 @@ def test_dao_ngay_voi_thang_khong_che_so_that(tmp_path):
     ghi_them(lai_suat, [that], tmp_path)
     with pytest.raises(LoiKhuonMau, match="2027-05-01"):
         ghi_them(lai_suat, [replace(that, ky="2027-05-01")], tmp_path)
-    assert moi_nhat(CPI.ma, tmp_path) == that
+    assert moi_nhat(CPI, tmp_path) == that
 
 
 @pytest.mark.parametrize(
@@ -582,20 +597,38 @@ def test_so_nguyen_ghi_lai_khong_thanh_dong_moi(tmp_path):
 def test_sua_ky_cu_khong_che_ky_moi(tmp_path):
     ghi_them(CPI, [replace(DUNG, ky="2026-10"), DUNG], tmp_path)
     ghi_them(CPI, [replace(DUNG, ky="2026-10", gia_tri=9.0)], tmp_path)
-    assert moi_nhat(CPI.ma, tmp_path) == DUNG
+    assert moi_nhat(CPI, tmp_path) == DUNG
 
 
 def test_moi_nhat_bo_qua_so_cho_xac_nhan(tmp_path):
     cho = replace(DUNG, trang_thai="cho_xac_nhan")
     ghi_them(CPI, [cho], tmp_path)
-    assert moi_nhat(CPI.ma, tmp_path) is None
+    assert moi_nhat(CPI, tmp_path) is None
     ghi_them(CPI, [DUNG, replace(cho, gia_tri=9.0), replace(cho, ky="2026-12")], tmp_path)
-    assert moi_nhat(CPI.ma, tmp_path) == DUNG
+    assert moi_nhat(CPI, tmp_path) == DUNG
+
+
+@pytest.mark.parametrize("dao", [False, True])
+def test_nhieu_nguon_cung_ky_thi_dung_so_cua_nguon_dung_truoc_trong_quyen(tmp_path, dao):
+    nso, finhay = DUNG, replace(DUNG, nguon="finhay", gia_tri=4.0)
+    for d in (finhay, nso) if dao else (nso, finhay):
+        ghi_them(CPI, [d], tmp_path)
+    assert moi_nhat(CPI, tmp_path) == nso
+    assert moi_nhat(replace(CPI, quyen=dict(reversed(CPI.quyen.items()))), tmp_path) == finhay
+    # Nguồn đã bị bỏ khỏi quyen thì đứng cuối.
+    assert moi_nhat(replace(CPI, quyen={"finhay": "chua_ro"}), tmp_path) == finhay
+    # Cùng một nguồn thì lấy dòng ghi sau cùng; kỳ mới hơn thì nguồn nào cũng thắng.
+    sua = replace(nso, gia_tri=3.2, ngay_lay="2027-01-06")
+    ghi_them(CPI, [sua], tmp_path)
+    assert moi_nhat(CPI, tmp_path) == sua
+    ky_moi = replace(finhay, ky="2026-12", ngay_lay="2027-01-07")
+    ghi_them(CPI, [ky_moi], tmp_path)
+    assert moi_nhat(CPI, tmp_path) == ky_moi
 
 
 def test_chuoi_chua_co_tep(tmp_path):
     assert doc("chua_co", tmp_path / "chua_co") == []
-    assert moi_nhat("chua_co", tmp_path) is None
+    assert moi_nhat(CPI, tmp_path) is None
 
 
 # --- Tệp ---

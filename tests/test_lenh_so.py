@@ -1,0 +1,377 @@
+"""Kiểm thử ở mức lệnh: chọn số giữa nhiều nguồn, lối ra khi số bị giữ lại, trang quét."""
+
+import json
+import re
+import subprocess
+import sys
+
+import pytest
+import yaml
+from test_lenh import (
+    BAI_CPI,
+    CHU_NHAT,
+    GIA_BZ,
+    LAY_BRENT,
+    NSO,
+    ban_sao_chuong_trinh,
+    bo_ba,
+    brent,
+    ca_tuan,
+    chep_dong_y,
+    cpi_finhay,
+    kho,  # noqa: F401
+    kho_brent,  # noqa: F401
+    mo_ta,
+    muc_nhap,
+    qua,
+    trang_cpi,
+    ty_gia_finhay,
+    ty_gia_ssi,
+)
+
+from macrostudy import chuoi
+from macrostudy.nguon import bls
+
+
+def so_dang_dung(kho, ma):
+    [m] = [m for m in chuoi.doc_mo_ta(kho.goc / "cauhinh/chuoi").values() if m.ma == ma]
+    d = chuoi.moi_nhat(m, kho.goc / "dulieu")
+    return d.ky, d.gia_tri, d.nguon
+
+
+# --- Nhiều nguồn cho cùng một kỳ ---
+
+
+def tuan_cpi(kho, ngay, nso=None, finhay=None):
+    """Một Chủ nhật. `nso` là (số, năm, tháng), None là trang hỏng; `finhay` là (kỳ, số)."""
+    kho.ngay(ngay)
+    for url in (NSO, BAI_CPI):
+        kho.mang.trang.pop(url, None)
+    if nso:
+        kho.mang.trang |= trang_cpi(*nso)
+    tai = kho.lenh("tai")
+    nhap = kho.nhap([cpi_finhay(*finhay)]) if finhay else None
+    return tai, nhap, kho.chay("su-kien", "ket-luan")
+
+
+def test_so_du_phong_khong_thay_so_chinh_thuc_cua_cung_ky(kho):
+    tuan_cpi(kho, "2026-12-20", nso=("3,10", 2026, 11))
+    _, nhap, kq = tuan_cpi(kho, "2026-12-27", finhay=("2026-11", 4.0))
+    assert "kỳ 2026-11: finhay ghi 4 còn nso ghi 3,1, dùng số của nso" in nhap.dong("Mục 1")[0]
+    # Hai nguồn lệch nhau không phải là thiếu số.
+    assert kq.ket_luan == "KHÔNG ĐỔI"
+    assert so_dang_dung(kho, "vn_cpi_yoy") == ("2026-11", 3.1, "nso")
+    _, _, kq = tuan_cpi(kho, "2027-01-10", nso=("4,90", 2026, 12))
+    ly_do = kq.lan_chay.thieu["vn_cpi_yoy"]
+    assert "chờ nguồn thứ hai" in ly_do and "so với 3,1 của kỳ 2026-11" in ly_do
+
+
+def test_so_chinh_thuc_dung_thi_khong_bi_coi_la_bat_thuong_vi_so_du_phong(kho):
+    tuan_cpi(kho, "2026-12-20", nso=("3,10", 2026, 11))
+    tuan_cpi(kho, "2026-12-27", finhay=("2026-11", 4.0))
+    tuan_cpi(kho, "2027-01-03", nso=("3,10", 2026, 11))
+    assert so_dang_dung(kho, "vn_cpi_yoy") == ("2026-11", 3.1, "nso")
+    _, _, kq = tuan_cpi(kho, "2027-01-10", nso=("2,90", 2026, 12))
+    assert kq.ket_luan == "KHÔNG ĐỔI"
+    assert bo_ba(kho.doc("vn_cpi_yoy"))[-1] == ("2026-12", 2.9, "nso", "nhan")
+
+
+def test_nguon_du_phong_ghi_truoc_roi_nguon_chinh_ve(kho):
+    tuan_cpi(kho, "2026-11-29", nso=("5,09", 2026, 10))
+    tuan_cpi(kho, "2026-12-20", finhay=("2026-11", 5.09))
+    assert so_dang_dung(kho, "vn_cpi_yoy") == ("2026-11", 5.09, "finhay")
+    tai, _, kq = tuan_cpi(kho, "2026-12-27", nso=("4,60", 2026, 11))
+    assert "finhay ghi 5,09 còn nso ghi 4,6, dùng số của nso" in tai.dong("vn_cpi_yoy")[0]
+    assert kq.ket_luan == "KHÔNG ĐỔI"
+    assert so_dang_dung(kho, "vn_cpi_yoy") == ("2026-11", 4.6, "nso")
+    # Số đã nằm trong kho thì tuần sau không nhắc lại.
+    tai, _, _ = tuan_cpi(kho, "2027-01-03", nso=("4,60", 2026, 11))
+    assert "còn nso ghi" not in tai.chu
+
+
+def test_hai_nguon_khop_nhau_thi_khong_nhac(kho):
+    tuan_cpi(kho, "2026-12-20", nso=("3,10", 2026, 11))
+    _, nhap, _ = tuan_cpi(kho, "2026-12-27", finhay=("2026-11", 3.15))
+    assert "dùng số của" not in nhap.chu
+
+
+@pytest.mark.parametrize("dao", [False, True])
+def test_hai_nguon_trong_mot_tep_theo_thu_tu_nao_cung_nhu_nhau(kho, dao):
+    kho.ghi_app(bat_buoc=["usd_vnd"])
+    kho.ghi_so("usd_vnd", ("2026-12-18", 26300, "2026-12-20", "finhay", "nhan"))
+    hai = [ty_gia_finhay("2026-12-25", 26000), ty_gia_ssi("2026-12-25", 26700)]
+    nhap, kq = ca_tuan(kho, *(hai[::-1] if dao else hai))
+    assert "ssi ghi 26700 còn finhay ghi 26000, dùng số của finhay" in nhap.chu
+    assert kq.ket_luan == "KHÔNG ĐỔI"
+    assert so_dang_dung(kho, "usd_vnd") == ("2026-12-25", 26000, "finhay")
+    kho.ngay("2027-01-03")
+    _, kq = ca_tuan(kho, ty_gia_finhay("2027-01-01", 26600))
+    assert "so với 26000 của kỳ 2026-12-25" in kq.lan_chay.thieu["usd_vnd"]
+
+
+# --- Nguồn thứ hai không bao giờ trả lời ---
+
+BLS_HET_LUOT = json.dumps(
+    {"status": "REQUEST_NOT_PROCESSED", "message": ["daily threshold reached"], "Results": {}}
+)
+THAT_NGHIEP = mo_ta(
+    "us_that_nghiep",
+    tan_suat="thang",
+    quyen={"bls": "luu", "finhay": "chua_ro"},
+    buoc_bat_thuong=0.5,
+    tre_cong_bo_ngay=10,
+    lay_qua={"finhay": qua("x", truong_ky="period", truong="value", loc={"indicator": "that"})},
+)
+DONG_THAT_NGHIEP = '- {ma: us_that_nghiep, ky: "2026-11", gia_tri: 5.2}'
+
+
+def that_nghiep(ky, gia_tri):
+    tra_ve = {"indicator": "that", "series": [{"period": ky, "value": gia_tri}]}
+    return muc_nhap("us_that_nghiep", ky, gia_tri, tra_ve)
+
+
+@pytest.fixture
+def kho_bls(kho):
+    """BLS hết lượt mãi, chỉ còn Finhay; tháng 10 ở mức 4,3."""
+    kho.ghi_mo_ta(THAT_NGHIEP)
+    kho.ghi_app(bat_buoc=["us_that_nghiep"])
+    kho.ghi_so("us_that_nghiep", ("2026-10", 4.3, "2026-11-08", "bls", "nhan"))
+    kho.mang.trang[bls.URL["us_that_nghiep"]] = BLS_HET_LUOT
+    return kho
+
+
+def test_nguon_thu_hai_im_lang_thi_tu_tuan_sau_co_dong_de_dong_y(kho_bls):
+    kho = kho_bls
+    nhap, kq = ca_tuan(kho, that_nghiep("2026-11", 5.2))
+    ly_do = kq.lan_chay.thieu["us_that_nghiep"]
+    assert ly_do.startswith("số bất thường, chờ nguồn thứ hai") and "hết lượt" in ly_do
+    assert "da_dong_y_so" not in nhap.chu + kq.chu
+    # Chạy lại trong ngày thì vẫn là tuần đầu.
+    assert "da_dong_y_so" not in kho.lenh("tai").chu
+    for ngay in ("2027-01-03", "2027-01-10"):
+        kho.ngay(ngay)
+        assert DONG_THAT_NGHIEP in kho.lenh("tai").dong("us_that_nghiep")[0]
+        nhap, kq = ca_tuan(kho, that_nghiep("2026-11", 5.2))
+        ly_do = kq.lan_chay.thieu["us_that_nghiep"]
+        assert ly_do.startswith("số bất thường, chờ nguồn thứ hai") and "hết lượt" in ly_do
+        assert DONG_THAT_NGHIEP in ly_do and "cauhinh/app.yaml" in ly_do
+        assert kq.dong(DONG_THAT_NGHIEP)[0].startswith("Thiếu, us_that_nghiep")
+
+    assert chep_dong_y(kho, kq.chu) == DONG_THAT_NGHIEP
+    assert "lấy từ finhay" in kho.lenh("can-nhap").dong("us_that_nghiep")[0]
+    assert ca_tuan(kho, that_nghiep("2026-11", 5.2))[1].ket_luan == "KHÔNG ĐỔI"
+    kho.ngay("2027-01-17")
+    assert ca_tuan(kho, that_nghiep("2026-12", 5.3))[1].ket_luan == "KHÔNG ĐỔI"
+
+
+def test_so_cho_cu_da_bi_vuot_qua_thi_so_la_moi_van_la_tuan_dau(kho_bls):
+    kho_bls.ghi_so("us_that_nghiep", ("2026-09", 9.0, "2026-10-04", "bls", "cho_xac_nhan"))
+    _, kq = ca_tuan(kho_bls, that_nghiep("2026-11", 5.2))
+    ly_do = kq.lan_chay.thieu["us_that_nghiep"]
+    assert ly_do.startswith("số bất thường, chờ nguồn thứ hai") and "da_dong_y_so" not in ly_do
+
+
+def test_nguon_sang_ky_moi_thi_dong_de_dong_y_theo_so_moi_nhat(kho_bls):
+    ca_tuan(kho_bls, that_nghiep("2026-11", 5.2))
+    kho_bls.ngay("2027-01-17")
+    _, kq = ca_tuan(kho_bls, that_nghiep("2026-12", 5.3))
+    assert chep_dong_y(kho_bls, kq.chu) == '- {ma: us_that_nghiep, ky: "2026-12", gia_tri: 5.3}'
+    assert ca_tuan(kho_bls, that_nghiep("2026-12", 5.3))[1].ket_luan == "KHÔNG ĐỔI"
+
+
+def test_dang_cho_ma_nguon_du_phong_chua_sang_ky_moi_thi_van_neu_du_ly_do(kho_bls):
+    ca_tuan(kho_bls, that_nghiep("2026-11", 5.2))
+    kho_bls.ngay("2027-01-17")
+    _, kq = ca_tuan(kho_bls, that_nghiep("2026-11", 5.2))
+    ly_do = kq.lan_chay.thieu["us_that_nghiep"]
+    assert ly_do.startswith("số bất thường, chờ nguồn thứ hai") and DONG_THAT_NGHIEP in ly_do
+    assert "finhay mới có kỳ 2026-11, cần kỳ 2026-12" in ly_do and "hết lượt" in ly_do
+
+
+@pytest.mark.parametrize("dao", [False, True])
+def test_hai_nguon_lech_nhau_thi_dong_y_mot_so_la_xong(kho, dao):
+    """Nguồn kia vẫn ghi số khác, nhưng chủ app đã chọn số cho kỳ đó."""
+    kho.ghi_app(bat_buoc=["usd_vnd"])
+    kho.ghi_so("usd_vnd", ("2026-12-11", 26000, "2026-12-13", "finhay", "nhan"))
+    for ngay, ky in (("2026-12-20", "2026-12-18"), (CHU_NHAT, "2026-12-25")):
+        kho.ngay(ngay)
+        hai = [ty_gia_finhay(ky, 27000), ty_gia_ssi(ky, 27800)]
+        _, kq = ca_tuan(kho, *(hai[::-1] if dao else hai))
+        assert "usd_vnd" in kq.lan_chay.thieu
+    chep_dong_y(kho, kq.chu)
+    assert ca_tuan(kho, *(hai[::-1] if dao else hai))[1].ket_luan == "KHÔNG ĐỔI"
+
+
+# --- Số đã đồng ý mà nguồn sửa lại ---
+
+
+def thay_dong_y(kho, chu):
+    """Làm như chủ app: thay dòng cũ bằng dòng trong lời báo."""
+    [dong] = set(re.findall(r"- \{.*?\}", chu))
+    kho.ghi_app(da_dong_y_so=yaml.safe_load(dong))
+
+
+def test_so_da_dong_y_bi_nguon_sua_thi_bao_thay_dong_cu(kho_brent):
+    kho = kho_brent
+    _, kq = ca_tuan(kho, brent("2026-12-25", 95.0))
+    assert "THAY" not in kq.chu
+    chep_dong_y(kho, kq.chu)
+    ca_tuan(kho, brent("2026-12-25", 95.0))
+    _, kq = ca_tuan(kho, brent("2026-12-25", 96.0))
+    ly_do = kq.lan_chay.thieu["brent"]
+    assert "THAY dòng cũ" in ly_do and '- {ma: brent, ky: "2026-12-25", gia_tri: 96.0}' in ly_do
+    thay_dong_y(kho, kq.chu)
+    assert ca_tuan(kho, brent("2026-12-25", 96.0))[1].ket_luan == "KHÔNG ĐỔI"
+
+
+def test_so_da_dong_y_bi_sua_o_chuoi_co_hai_nguon_thi_cung_bao_thay(kho_bls):
+    kho = kho_bls
+    ca_tuan(kho, that_nghiep("2026-11", 5.2))
+    kho.ghi_app(da_dong_y_so=[{"ma": "us_that_nghiep", "ky": "2026-11", "gia_tri": 5.2}])
+    ca_tuan(kho, that_nghiep("2026-11", 5.2))
+    _, kq = ca_tuan(kho, that_nghiep("2026-11", 5.4))
+    ly_do = kq.lan_chay.thieu["us_that_nghiep"]
+    assert "THAY dòng cũ" in ly_do
+    assert '- {ma: us_that_nghiep, ky: "2026-11", gia_tri: 5.4}' in ly_do
+
+
+def test_dong_y_hai_so_cho_mot_ky_thi_noi_giu_dong_nao(kho):
+    muc = {"ma": "brent", "ky": "2026-12-25", "gia_tri": 95.0}
+    kho.ghi_app(da_dong_y_so=[muc, muc | {"gia_tri": 96.0}])
+    kq = kho.lenh("tai")
+    assert kq.ma_thoat == 1 and "hai lần" in kq.chu and "giữ lại dòng mới nhất" in kq.chu
+
+
+def test_dong_y_so_o_dung_ky_dang_can_thi_nhap_lai_duoc_ngay(kho_bls):
+    """Không chạy lại tai: can-nhap vẫn phải cho hỏi lại nguồn vừa đưa số lạ."""
+    kho = kho_bls
+    kho.lenh("tai")
+    kho.nhap([that_nghiep("2026-11", 5.2)])
+    assert "không còn nguồn nào" in kho.lenh("can-nhap").dong("us_that_nghiep")[0]
+    kho.ghi_app(da_dong_y_so=[{"ma": "us_that_nghiep", "ky": "2026-11", "gia_tri": 5.2}])
+    assert "lấy từ finhay" in kho.lenh("can-nhap").dong("us_that_nghiep")[0]
+    kho.nhap([that_nghiep("2026-11", 5.2)])
+    assert not kho.lenh("can-nhap").dong("us_that_nghiep")
+    assert kho.chay("su-kien", "ket-luan").ket_luan == "KHÔNG ĐỔI"
+
+
+# --- can-nhap và nhap ---
+
+
+def brent_nhieu_ngay(ky, gia_tri, cac_so):
+    """Nhập một kỳ, còn công cụ trả nhiều ngày."""
+    return muc_nhap("brent", ky, gia_tri, [GIA_BZ | {"date": k, "price": g} for k, g in cac_so])
+
+
+def test_so_cho_da_bi_vuot_qua_khong_lam_giau_nguon_con_giup_duoc(kho):
+    kho.ghi_mo_ta(
+        mo_ta("brent", quyen={"finhay": "luu"}, buoc_bat_thuong=10, lay_qua={"finhay": LAY_BRENT})
+    )
+    kho.ghi_so(
+        "brent",
+        ("2026-12-04", 77.0, "2026-12-06", "finhay", "nhan"),
+        ("2026-12-11", 95.0, "2026-12-13", "finhay", "cho_xac_nhan"),
+        ("2026-12-17", 78.0, "2026-12-20", "finhay", "nhan"),
+    )
+    kho.lenh("tai")
+    cac_so = [("2026-12-18", 78.5), ("2026-12-24", 79.0)]
+    assert kho.nhap([brent_nhieu_ngay("2026-12-18", 78.5, cac_so)]).ma_thoat == 0
+    assert "lấy từ finhay" in kho.lenh("can-nhap").dong("brent")[0]
+    kho.nhap([brent_nhieu_ngay("2026-12-24", 79.0, cac_so)])
+    assert not kho.lenh("can-nhap").dong("brent")
+
+
+def test_can_nhap_noi_phai_lam_gi_khi_cong_cu_hong(kho):
+    kho.lenh("tai")
+    cuoi = kho.lenh("can-nhap").chu.splitlines()[-1]
+    assert "không gọi được" in cuoi and "không trả số" in cuoi and "để thiếu" in cuoi
+    assert "không thử lại quá một lần" in cuoi and "chạy tiếp su-kien" in cuoi
+
+
+def test_tep_nhap_rong_thi_chi_sang_su_kien(kho):
+    kho.lenh("tai")
+    kq = kho.nhap([])
+    assert kq.ma_thoat == 1 and "nhap.json" in kq.chu and "chạy tiếp su-kien" in kq.chu
+    assert "su-kien" not in kho.du_bao().chu
+
+
+def test_tep_nhap_dung_duong_dan_tuong_doi(kho, monkeypatch):
+    monkeypatch.chdir(kho.goc)
+    (kho.goc / "tam").mkdir()
+    for ten in ("nhap.json", "tam/nhap.json"):
+        (kho.goc / ten).write_text(json.dumps([brent("2026-12-24", 77.5)]), "utf-8")
+    for ten in ("nhap.json", "tam/../nhap.json"):
+        kq = kho.lenh("nhap", ten)
+        assert kq.ma_thoat == 1 and "tam/" in kq.chu and kho.doc("brent") == []
+    assert kho.lenh("nhap", "tam/nhap.json").ma_thoat == 0 and len(kho.doc("brent")) == 1
+
+
+def test_nhap_ky_cu_hon_ky_moi_nhat_cong_cu_tra_ve_thi_tu_choi(kho):
+    """Nguồn này mỗi ngày chỉ ghi được một kỳ, nên kỳ đó phải là kỳ mới nhất."""
+    kho.lenh("tai")
+    cac_so = [("2026-12-24", 77.0), ("2026-12-25", 77.5)]
+    kq = kho.nhap([brent_nhieu_ngay("2026-12-24", 77.0, cac_so)])
+    assert kq.ma_thoat == 1 and kho.doc("brent") == []
+    assert "công cụ đã trả kỳ mới hơn, hãy nhập kỳ mới nhất" in kq.dong("TỪ CHỐI")[0]
+    assert kho.nhap([brent_nhieu_ngay("2026-12-25", 77.5, cac_so)]).ma_thoat == 0
+    assert bo_ba(kho.doc("brent")) == [("2026-12-25", 77.5, "finhay", "nhan")]
+
+
+def test_ky_moi_hon_chua_ket_thuc_thi_khong_tinh(kho):
+    kho.mang.trang.pop(NSO)
+    kho.lenh("tai")
+    cac_thang = [{"period": "2026-11", "value": 3.1}, {"period": "2026-12", "value": 3.2}]
+    tra_ve = {"indicator": "vn-cpi-yoy", "series": cac_thang}
+    assert kho.nhap([muc_nhap("vn_cpi_yoy", "2026-11", 3.1, tra_ve)]).ma_thoat == 0
+    assert len(kho.doc("vn_cpi_yoy")) == 1
+
+
+def test_ky_cu_hon_nhung_xac_nhan_so_dang_cho_thi_van_nhan(kho):
+    kho.ghi_so("usd_vnd", ("2026-12-18", 26000, "2026-12-20", "finhay", "nhan"))
+    kho.ghi_so("usd_vnd", ("2026-12-24", 27000, "2026-12-24", "finhay", "cho_xac_nhan"))
+    cac_ngay = [
+        {"currency_name": "USD", "sell": so, "trading_date": ngay}
+        for so, ngay in ((27010, "24/12/2026"), (27020, "25/12/2026"))
+    ]
+    kho.lenh("tai")
+    kq = kho.nhap([muc_nhap("usd_vnd", "2026-12-24", 27010, cac_ngay, "ssi")])
+    assert kq.ma_thoat == 0 and "usd_vnd" in kho.trang_thai().lay_duoc
+    assert bo_ba(kho.doc("usd_vnd"))[-1] == ("2026-12-24", 27000, "finhay", "nhan")
+
+
+def test_nguon_duoc_luu_lich_su_thi_nhap_ky_nao_cung_duoc(kho):
+    kho.ghi_mo_ta(mo_ta("brent", quyen={"finhay": "luu"}, lay_qua={"finhay": LAY_BRENT}))
+    cac_so = [("2026-12-24", 77.0), ("2026-12-25", 77.5)]
+    assert kho.nhap([brent_nhieu_ngay("2026-12-24", 77.0, cac_so)]).ma_thoat == 0
+
+
+def test_ca_hai_ky_deu_qua_cu_thi_loi_bao_neu_ky_moi_nhat(kho):
+    kho.lenh("tai")
+    kq = kho.nhap([brent_nhieu_ngay("2026-12-10", 77.0, [("2026-12-10", 77), ("2026-12-16", 78)])])
+    assert "finhay mới có kỳ 2026-12-16" in kq.dong("Mục 1")[0] and kho.doc("brent") == []
+    assert "đã hỏi finhay, mới có kỳ 2026-12-16" in kho.lenh("can-nhap").dong("brent")[0]
+
+
+# --- Đầu ra đã đóng từ đầu ---
+
+
+@pytest.mark.parametrize(
+    "rieng_tu, hong, ma_thoat", [(True, False, 0), (True, True, 1), (False, False, 2)]
+)
+def test_dau_ra_da_dong_tu_dau_thi_van_lam_het_viec(
+    kho, tmp_path, monkeypatch, rieng_tu, hong, ma_thoat
+):
+    """Như `python -m macrostudy su-kien >&-`."""
+    ban_sao_chuong_trinh(kho, tmp_path, monkeypatch, rieng_tu)
+    if hong:
+        kho.ghi_su_kien(ten="")
+    chay = [sys.executable, "-m", "macrostudy", "su-kien"]
+    kq = subprocess.run(
+        ["sh", "-c", 'exec "$@" >&-', "sh", *chay], cwd=kho.goc, stderr=subprocess.PIPE
+    )
+    assert (kq.returncode, kq.stderr) == (ma_thoat, b"")
+    if rieng_tu:
+        dang_chay = json.loads((kho.goc / "tam/dang-chay.json").read_text("utf-8"))
+        assert dang_chay["buoc"] == ["su-kien"]
+    else:
+        assert kho.tep_moi() == []

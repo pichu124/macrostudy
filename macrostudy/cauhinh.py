@@ -75,7 +75,11 @@ def _loi_cau_hinh(ch: CauHinh) -> list[str]:
     if loi:
         return loi
     lan = Counter((muc["ma"], muc["ky"]) for muc in ch.da_dong_y_so)
-    loi += [f"da_dong_y_so ghi {ma} kỳ {ky} hai lần" for (ma, ky), n in lan.items() if n > 1]
+    loi += [
+        f"da_dong_y_so ghi {ma} kỳ {ky} hai lần; chỉ giữ lại dòng mới nhất"
+        for (ma, ky), n in lan.items()
+        if n > 1
+    ]
     # Đồng ý bỏ rồi lại dùng: lời đồng ý cũ sẽ che lần bị bỏ sau này.
     vua_bo_vua_dung = [ma for ma in ch.nguon_khai_bao if ma in ch.da_dong_y_bo]
     if vua_bo_vua_dung:

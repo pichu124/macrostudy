@@ -22,8 +22,8 @@ _KIEU = ("muc", "cong_don", "thay_doi")
 _TRANG_THAI = ("nhan", "cho_xac_nhan")
 _QUYEN_MOT_KY = ("chi_trich", "chua_ro")
 _MUC_QUYEN = ("luu", *_QUYEN_MOT_KY, "chi_xem")
-_LAY_QUA_BAT_BUOC = {"cong_cu": str, "tham_so": dict, "truong_ky": str, "truong": str}
-_TRUONG_LAY_QUA = _LAY_QUA_BAT_BUOC | {"loc": dict, "dang_ngay": str, "he_so": float}
+_LAY_QUA_BAT_BUOC = {"cong_cu": str, "tham_so": dict, "truong_ky": str, "truong": str, "loc": dict}
+_TRUONG_LAY_QUA = _LAY_QUA_BAT_BUOC | {"dang_ngay": str, "he_so": float}
 # Trong tham_so: hôm nay, hoặc N ngày trước với N từ 1 đến 366.
 KHUON_HOM_NAY = re.compile(r"\{hom_nay(?:-([1-9][0-9]?|[12][0-9]{2}|3[0-5][0-9]|36[0-6]))?\}")
 
@@ -244,6 +244,12 @@ def _loi_lay_qua(lay_qua: object, quyen: object) -> list[str]:
         truong, loc = cach.get("truong"), cach.get("loc")
         if la_chu(truong) and not all(map(la_chu, truong.split("."))):
             loi.append(f"{cho}: truong là các tên trường nối bằng dấu chấm, như interests.value")
+        # CPI chung và CPI lõi gần nhau tới mức phép kiểm khoảng không thấy khi lấy nhầm.
+        if loc == {}:
+            loi.append(
+                f"{cho}: loc phải có ít nhất một mục, nêu đích danh chỉ báo, mã, tiền tệ hay"
+                " ngân hàng"
+            )
         # Ngày không để trong ngoặc kép thì YAML tự đổi kiểu, và không bao giờ khớp với JSON.
         if isinstance(loc, dict) and not all(
             la_chu(ten) and isinstance(g, str | int | float) for ten, g in loc.items()
@@ -303,13 +309,20 @@ def _doc_hang(hang: list[str], cho: str) -> Diem:
     return d
 
 
-def moi_nhat(ma: str, thu_muc: Path) -> Diem | None:
-    """Dòng `nhan` ghi sau cùng của kỳ lớn nhất."""
-    da_nhan = [d for d in doc(ma, thu_muc) if d.trang_thai == "nhan"]
-    if not da_nhan:
-        return None
-    ky = max(d.ky for d in da_nhan)
-    return [d for d in da_nhan if d.ky == ky][-1]
+def moi_nhat(mo_ta: MoTa, thu_muc: Path) -> Diem | None:
+    return so_hien_hanh(mo_ta, [d for d in doc(mo_ta.ma, thu_muc) if d.trang_thai == "nhan"])
+
+
+def so_hien_hanh(mo_ta: MoTa, da_nhan: list[Diem]) -> Diem | None:
+    """Số được dùng của kỳ lớn nhất: của nguồn ưu tiên nhất, dòng ghi sau cùng."""
+    return max(
+        reversed(da_nhan), key=lambda d: (d.ky, -thu_tu_uu_tien(mo_ta, d.nguon)), default=None
+    )
+
+
+def thu_tu_uu_tien(mo_ta: MoTa, nguon: str) -> int:
+    """0 là ưu tiên nhất. Nguồn đã bị bỏ khỏi `quyen` đứng cuối."""
+    return [*mo_ta.quyen, nguon].index(nguon)
 
 
 def ghi_them(mo_ta: MoTa, diem: Iterable[Diem], thu_muc: Path) -> int:

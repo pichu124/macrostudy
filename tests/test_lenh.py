@@ -72,10 +72,21 @@ def qua(cong_cu, **them):
     return {"cong_cu": cong_cu, "tham_so": {}} | them
 
 
-LAY_BRENT = qua("get_commodity_quote", tham_so={"symbol": "BZ"}, truong_ky="date", truong="price")
-LAY_CPI = qua(
-    "get_macro_indicator", tham_so={"code": "vn-cpi-yoy"}, truong_ky="period", truong="value"
+LAY_BRENT = qua(
+    "get_commodity_quote",
+    tham_so={"symbol": "BZ"},
+    truong_ky="date",
+    truong="price",
+    loc={"symbol": "BZ"},
 )
+LAY_CPI = qua(
+    "get_macro_indicator",
+    tham_so={"code": "vn-cpi-yoy"},
+    truong_ky="period",
+    truong="value",
+    loc={"indicator": "vn-cpi-yoy"},
+)
+TY_GIA_FINHAY = qua("get_forex_quote", truong_ky="date", truong="price", loc={"symbol": "USDVND"})
 TY_GIA_SSI = qua(
     "list_foreign_currency",
     truong_ky="trading_date",
@@ -105,10 +116,7 @@ CAC_MO_TA = [
         thap=15000,
         cao=40000,
         buoc_bat_thuong=500,
-        lay_qua={
-            "finhay": qua("get_forex_quote", truong_ky="date", truong="price"),
-            "ssi": TY_GIA_SSI,
-        },
+        lay_qua={"finhay": TY_GIA_FINHAY, "ssi": TY_GIA_SSI},
     ),
 ]
 APP = {
@@ -376,7 +384,10 @@ def muc_nhap(chuoi, ky, gia_tri, tra_ve, nguon="finhay", **them):
 
 
 def cpi_finhay(ky, gia_tri, trong_bai=None):
-    noi_dung = {"series": [{"period": trong_bai or ky, "value": gia_tri}]}
+    noi_dung = {
+        "indicator": "vn-cpi-yoy",
+        "series": [{"period": trong_bai or ky, "value": gia_tri}],
+    }
     return muc_nhap("vn_cpi_yoy", ky, gia_tri, noi_dung)
 
 
@@ -392,7 +403,7 @@ def ty_gia_ssi(ky, gia_tri, chu_ngay=None):
 
 
 def ty_gia_finhay(ky, gia_tri):
-    return muc_nhap("usd_vnd", ky, gia_tri, {"date": ky, "price": gia_tri})
+    return muc_nhap("usd_vnd", ky, gia_tri, {"symbol": "USDVND", "date": ky, "price": gia_tri})
 
 
 def bo_ba(cac_diem):
@@ -1207,7 +1218,7 @@ def test_chi_nguon_dung_duoc_moi_la_nguon_thu_hai(kho, quyen, mot_nguon):
     kho.ghi_so("us_10y", ("2026-12-18", 77.0, "2026-12-20", "finhay", "nhan"))
     kho.mang.trang.clear()
     kho.lenh("tai")
-    kho.nhap([muc_nhap("us_10y", "2026-12-25", 95.0, {"date": "2026-12-25", "price": 95.0})])
+    kho.nhap([brent("2026-12-25", 95.0) | {"chuoi": "us_10y"}])
     ly_do = kho.trang_thai().thieu["us_10y"]
     assert ("chỉ có một nguồn" in ly_do) is ("da_dong_y_so" in ly_do) is mot_nguon
     assert ly_do.startswith("số bất thường, chờ nguồn thứ hai") is not mot_nguon
@@ -1450,7 +1461,7 @@ def test_phien_lam_theo_loi_in_khi_moi_nguon_deu_tot(kho):
     assert set(so_lan.values()) == {1} and kq.ket_luan == "KHÔNG ĐỔI"
 
 
-CPI_KHAC_CHO = {"date": "2026-11", "gia": 3.1}
+CPI_KHAC_CHO = {"indicator": "vn-cpi-yoy", "date": "2026-11", "gia": 3.1}
 
 
 @pytest.mark.parametrize(
@@ -1548,11 +1559,11 @@ THANG = {"tan_suat": "thang"}
 def nhap_theo_cach(kho, cach, tra_ve, ky, gia_tri, nguon="finhay", **mo_ta_them):
     """Chuỗi `thu` lấy qua `cach`. Trả True khi số được nhận vào kho.
 
-    Hạn công bố rất dài, để kỳ cũ bị từ chối chỉ vì không tìm thấy số chứ không vì quá cũ.
+    Nguồn được lưu cả lịch sử, để kỳ cũ bị từ chối chỉ vì không tìm thấy số.
     """
     kho.ghi_mo_ta(
-        mo_ta("thu", quyen={nguon: "chua_ro"}, thap=-1000, cao=50000, buoc_bat_thuong=1000,
-              tre_cong_bo_ngay=365, lay_qua={nguon: qua("x", **cach)}, **mo_ta_them)
+        mo_ta("thu", quyen={nguon: "luu"}, thap=-1000, cao=50000, buoc_bat_thuong=1000,
+              lay_qua={nguon: qua("x", **cach)}, **mo_ta_them)
     )  # fmt: skip
     kq = kho.nhap([muc_nhap("thu", ky, gia_tri, tra_ve, nguon)])
     da_nhan = bo_ba(kho.doc("thu")) == [(ky, gia_tri, nguon, "nhan")]
@@ -1690,7 +1701,7 @@ def test_nhap_chi_so_ssi_viet_so_dang_chu(kho, ky, gia_tri, nhan):
 
 
 def test_gia_tri_trong_tep_nhap_van_phai_la_so_du_cong_cu_tra_ve_chu(kho):
-    tra_ve = {"date": "2026-12-24", "price": "77.5"}
+    tra_ve = {"symbol": "BZ", "date": "2026-12-24", "price": "77.5"}
     kq = kho.nhap([muc_nhap("brent", "2026-12-24", "77.5", tra_ve)])
     assert kq.ma_thoat == 1 and "gia_tri phải là một con số" in kq.chu and kho.doc("brent") == []
 
@@ -1744,7 +1755,7 @@ def test_hai_nguon_khac_don_vi_xac_nhan_duoc_nhau(kho):
 )
 def test_nhan_he_so_dung_tren_cach_viet_thap_phan(kho, tho, he_so, so):
     kho.ghi_mo_ta(mo_ta("thu", thap=-10, lay_qua={"finhay": LAY_BRENT | {"he_so": he_so}}))
-    tra_ve = {"date": "2026-12-25", "price": tho}
+    tra_ve = {"symbol": "BZ", "date": "2026-12-25", "price": tho}
     assert kho.nhap([muc_nhap("thu", "2026-12-25", float(tho), tra_ve)]).ma_thoat == 0
     assert kho.doc("thu")[0].gia_tri == so
 
@@ -1787,24 +1798,28 @@ def test_so_bat_thuong_co_he_so_thi_dong_y_theo_so_da_quy_doi(kho):
     assert ca_tuan(kho, LS_FINHAY)[1].ket_luan == "KHÔNG ĐỔI"
 
 
+GIA_BZ = {"symbol": "BZ", "date": "2026-12-24", "price": 77.5}
+
+
 @pytest.mark.parametrize(
     "tra_ve",
     [
         # Hai ngày trong một object: chỉ ngày đã khai được tính.
-        {"date": "2026-11-02", "updated_at": "2026-12-24T09:00:00+07:00", "price": 61.2},
+        {"symbol": "BZ", "date": "2026-11-02", "updated_at": "2026-12-24T09:00:00+07:00",
+         "price": 61.2},
         # Số nằm trong phần mang ngày riêng, hay ngày nằm ở tên trường.
-        {"date": "2026-12-24", "price": 77.5, "history": [{"date": "2026-12-23", "price": 61.2}]},
-        {"date": "2026-12-24", "price": 77.5, "history": [{"x": "23 Dec 2026", "price": 61.2}]},
-        {"date": "2026-12-24", "price": 77.5, "history": {"2026-12-23": {"price": 61.2}}},
-        {"date": "2026-12-24", "price": 77.5, "2026-12-23": 61.2},
+        GIA_BZ | {"history": [{"date": "2026-12-23", "price": 61.2}]},
+        GIA_BZ | {"history": [{"x": "23 Dec 2026", "price": 61.2}]},
+        GIA_BZ | {"history": {"2026-12-23": {"price": 61.2}}},
+        GIA_BZ | {"2026-12-23": 61.2},
         # Ngày và số ở hai nhánh khác nhau.
-        {"meta": {"date": "2026-12-24"}, "data": {"price": 61.2}},
-        '{"date": "2026-12-24", "price": NaN, "low": 61.2}',
-        '{"date": "2026-12-24", "price": 1e999, "low": 61.2}',
+        {"symbol": "BZ", "meta": {"date": "2026-12-24"}, "data": {"price": 61.2}},
+        '{"symbol": "BZ", "date": "2026-12-24", "price": NaN, "low": 61.2}',
+        '{"symbol": "BZ", "date": "2026-12-24", "price": 1e999, "low": 61.2}',
         [],
         61.2,
     ],
-)
+)  # fmt: skip
 def test_so_nam_sai_cho_bi_tu_choi(kho, tra_ve):
     kq = kho.nhap([muc_nhap("brent", "2026-12-24", 61.2, tra_ve)])
     assert kq.ma_thoat == 1 and kho.doc("brent") == []
@@ -1830,9 +1845,9 @@ def test_khai_chua_du_de_chon_mot_so_thi_tu_choi(kho):
 def test_ten_truong_nao_cung_khai_duoc(kho):
     """Trường tên giống tháng tư tiếng Anh hay giống ngày vẫn chỉ là chỗ chứa con số."""
     for ten, so in (("apr", 5.5), ("month", 0.2), ("tong", 1234567890)):
-        cach = qua("x", truong_ky="period", truong=f"muc.{ten}")
+        cach = qua("x", truong_ky="period", truong=f"muc.{ten}", loc={"ma": "a"})
         kho.ghi_mo_ta(mo_ta(ten, cao=10**10, lay_qua={"finhay": cach}, **THANG))
-        tra_ve = {"period": "2026-11", "muc": {ten: so}}
+        tra_ve = {"ma": "a", "period": "2026-11", "muc": {ten: so}}
         assert kho.nhap([muc_nhap(ten, "2026-11", so, tra_ve)]).ma_thoat == 0
 
 
@@ -1929,8 +1944,8 @@ def test_loi_la_thi_khong_in_loi_goc(kho, monkeypatch):
 
 def test_khong_luu_va_khong_in_nguyen_van(kho):
     dau = "NGUYEN-VAN-9f3a"
-    dung = muc_nhap("brent", "2026-12-24", 77.5, {"date": "2026-12-24", "price": 77.5, "x": dau})
-    sai = muc_nhap("usd_vnd", "2026-12-24", 1.0, {"date": "2026-12-24", "price": 26000, "x": dau})
+    dung = muc_nhap("brent", "2026-12-24", 77.5, GIA_BZ | {"x": dau})
+    sai = muc_nhap("usd_vnd", "2026-12-24", 1.0, GIA_BZ | {"symbol": "USDVND", "x": dau})
     hong = muc_nhap("vn_cpi_yoy", "2026-11", 1.0, f"{dau} không phải JSON")
     kho.lenh("tai")
     kq = kho.nhap([dung, sai, hong])
@@ -1944,9 +1959,9 @@ def test_khong_luu_va_khong_in_nguyen_van(kho):
 )
 def test_nhap_khong_nhan_so_tam(kho, tan_suat, ky):
     kho.ngay("2026-12-31")
-    cach = qua("x", truong_ky="d", truong="v")
+    cach = qua("x", truong_ky="d", truong="v", loc={"ma": "a"})
     kho.ghi_mo_ta(mo_ta("thu", tre_cong_bo_ngay=0, lay_qua={"finhay": cach}, tan_suat=tan_suat))
-    muc = muc_nhap("thu", ky, 1.5, {"d": ky, "v": 1.5})
+    muc = muc_nhap("thu", ky, 1.5, {"ma": "a", "d": ky, "v": 1.5})
     kq = kho.nhap([muc])
     assert kq.ma_thoat == 1 and kho.doc("thu") == []
     assert f"kỳ {ky} chưa kết thúc, đây là số tạm" in kq.chu
@@ -1999,7 +2014,7 @@ def test_mot_trong_cac_nguon_khac_xac_nhan_la_du(kho):
     kho.mang.trang |= trang_treasury(NHAY) | trang_fed_trai_phieu({"2026-12-24": (4.2, 4.5)})
     kho.lenh("tai")
     assert "us_10y" in kho.trang_thai().thieu
-    kho.nhap([muc_nhap("us_10y", "2026-12-24", 6.0, {"date": "2026-12-24", "price": 6.0})])
+    kho.nhap([brent("2026-12-24", 6.0) | {"chuoi": "us_10y"}])
     assert "us_10y" in kho.trang_thai().lay_duoc
     assert bo_ba(kho.doc("us_10y"))[-1] == ("2026-12-24", 6.0, "treasury", "nhan")
 
@@ -2137,7 +2152,9 @@ def test_nhap_ky_cu_khi_cong_cu_da_co_ky_can_thi_la_nhap_sai(kho):
     """Chỉ khi nguồn chưa có số mới thì mới là lỗi của nguồn, và nhật ký mới được nói vậy."""
     kho.mang.trang.pop(NSO)
     kho.lenh("tai")
-    ca_day = {"series": [{"period": "2026-09", "value": 3.4}, {"period": "2026-11", "value": 3.1}]}
+    ca_day = CHI_BAO | {
+        "series": [{"period": "2026-09", "value": 3.4}, {"period": "2026-11", "value": 3.1}]
+    }
     kq = kho.nhap([muc_nhap("vn_cpi_yoy", "2026-09", 3.4, ca_day)])
     assert kq.ma_thoat == 1 and kho.doc("vn_cpi_yoy") == []
     assert "công cụ đã trả kỳ mới hơn" in kq.dong("TỪ CHỐI")[0]

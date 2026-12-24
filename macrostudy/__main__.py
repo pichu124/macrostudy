@@ -98,7 +98,9 @@ _TEN_GIAI_DOAN = {
 
 
 def main() -> int:
-    sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+    # Đầu ra đã đóng từ đầu thì sys.stdout là None, và print tự bỏ qua.
+    if sys.stdout is not None:
+        sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
     goc = Path(__file__).resolve().parents[1]
     hom_nay = ngay_viet_nam(datetime.now(UTC))
     return chay(sys.argv[1:], MoiTruong(goc, hom_nay, in_ra=_in_ra))

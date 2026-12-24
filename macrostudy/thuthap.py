@@ -23,8 +23,10 @@ from macrostudy.chuoi import (
     la_so,
     moi_nhat,
     ngay_dau,
+    so_hien_hanh,
+    thu_tu_uu_tien,
 )
-from macrostudy.kiemtra import ky_mong_doi, qua_cu, xet
+from macrostudy.kiemtra import khop_nhau, ky_mong_doi, qua_cu, xet
 from macrostudy.nguon import NGUON
 from macrostudy.phien import DangChay, bao_thieu, da_lay, doc_dang_chay, ghi_dang_chay
 from macrostudy.tai import ThieuNguon
@@ -65,7 +67,7 @@ class MoiTruong:
 def ly_do_qua_cu(mt: MoiTruong, mo_ta: MoTa) -> str:
     """Rỗng khi số trong kho còn mới. Tệp số liệu hỏng thì trả lời báo của tệp đó."""
     try:
-        dang_co = moi_nhat(mo_ta.ma, mt.du_lieu)
+        dang_co = moi_nhat(mo_ta, mt.du_lieu)
     except LoiKhuonMau as loi:
         return str(loi)
     if not qua_cu(mo_ta, dang_co, mt.hom_nay):
@@ -91,7 +93,11 @@ def ten_loi(loi: Exception) -> str:
     return f"lỗi ngoài dự tính ({type(loi).__name__})"
 
 
-def doc_danh_sach(tep: Path, moc_cap: Callable[[list], dict] | None = None) -> list:
+def doc_danh_sach(
+    tep: Path,
+    moc_cap: Callable[[list], dict] | None = None,
+    khi_rong: str = "phải là một danh sách có ít nhất một mục",
+) -> list:
     """Danh sách trong một tệp JSON. `moc_cap` là `object_pairs_hook` của `json.loads`."""
     try:
         noi_dung = json.loads(tep.read_bytes().decode("utf-8"), object_pairs_hook=moc_cap)
@@ -101,8 +107,10 @@ def doc_danh_sach(tep: Path, moc_cap: Callable[[list], dict] | None = None) -> l
         raise LoiKhuonMau(f"{tep.name}: {loi}") from loi
     except (ValueError, RecursionError) as loi:
         raise LoiKhuonMau(f"{tep.name}: không phải JSON hợp lệ") from loi
-    if not isinstance(noi_dung, list) or not noi_dung:
-        raise LoiKhuonMau(f"{tep.name}: phải là một danh sách có ít nhất một mục")
+    if not isinstance(noi_dung, list):
+        raise LoiKhuonMau(f"{tep.name}: phải là một danh sách")
+    if not noi_dung:
+        raise LoiKhuonMau(f"{tep.name}: {khi_rong}")
     return noi_dung
 
 
@@ -213,7 +221,7 @@ def _tai_chuoi(
             for d in _con_cho(mo_ta, dong, max([kq.diem.ky, *da_nhan.values()]), dong_y)
             if d.nguon in dang_cho or d.ky > _ky_da_nhan(dong)
         ]
-        ly_do_cho = _ly_do_cho(mo_ta, con_cho[0], dong, dong_y) if con_cho else ""
+        ly_do_cho = _ly_do_cho(mt, mo_ta, con_cho[0], dong, dong_y) if con_cho else ""
         if not con_cho and not ly_do_qua_cu(mt, mo_ta):
             break
 
@@ -233,6 +241,8 @@ def _tai_chuoi(
     except LoiKhuonMau as loi:
         ghi_chu.append(str(loi))
         co_loi = True
+    if ghi_chu:
+        dc.nguon_loi[mo_ta.ma] = "; ".join(ghi_chu)
     ket_noi = _nguon_ket_noi(mo_ta)
     if ket_noi:
         ghi_chu.append(f"chưa nhận số nào qua kết nối {', '.join(ket_noi)}")
@@ -357,7 +367,28 @@ def _xet_va_ghi(mt: MoiTruong, mo_ta: MoTa, cac_diem: list[Diem], dong_y: _DongY
             so_dong += ghi_them(mo_ta, [m], mt.du_lieu)
         except LoiQuyen as loi:
             ghi_chu.append(f"số đang chờ của {m.nguon} đã được xác nhận nhưng không ghi lại: {loi}")
+    for m in moi:
+        if m.trang_thai == "nhan":
+            ghi_chu += _lech_nguon_khac(mo_ta, m, dong)
     return _KetQua(d, trang_thai, ly_do, so_dong, ghi_chu, bi_chan)
+
+
+def _lech_nguon_khac(mo_ta: MoTa, vua_nhan: Diem, dong: list[Diem]) -> list[str]:
+    """Lời nhắc khi nguồn khác có số được nhận cho cùng kỳ mà không khớp. Không giữ số lại:
+    số trước và sau khi được sửa khác nhau là chuyện thường."""
+    cung_ky = [d for d in dong if d.ky == vua_nhan.ky and d.trang_thai == "nhan"]
+    dang_dung = so_hien_hanh(mo_ta, cung_ky)
+    loi_nhac = []
+    for kia in _dong_cuoi(cung_ky, vua_nhan.ky).values():
+        if khop_nhau(vua_nhan, kia):
+            continue
+        # Nguồn ưu tiên đứng sau, để nhập theo thứ tự nào thì lời cũng như nhau.
+        chinh, phu = sorted((vua_nhan, kia), key=lambda d: thu_tu_uu_tien(mo_ta, d.nguon))
+        loi_nhac.append(
+            f"kỳ {kia.ky}: {phu.nguon} ghi {viet_so(phu.gia_tri)} còn {chinh.nguon} ghi"
+            f" {viet_so(chinh.gia_tri)}, dùng số của {dang_dung.nguon}"
+        )
+    return loi_nhac
 
 
 def _so_da_ghi_hom_nay(mo_ta: MoTa, nguon: str, dong: list[Diem], hom_nay: str) -> Diem | None:
@@ -383,7 +414,7 @@ def _xet(mo_ta: MoTa, moi: Diem, dong: list[Diem], dong_y: _DongY) -> tuple[str,
         return (mo_ta.ma, d.ky, d.gia_tri) in dong_y
 
     cac_ky_truoc = [d for d in dong if d.ky < moi.ky and (d.trang_thai == "nhan" or da_dong_y(d))]
-    truoc = max(reversed(cac_ky_truoc), key=lambda d: d.ky, default=None)
+    truoc = so_hien_hanh(mo_ta, cac_ky_truoc)
     nguon_khac = [d for d in _dong_cuoi(dong, moi.ky).values() if d.nguon != moi.nguon]
     for doi_chieu in nguon_khac or [None]:
         trang_thai, ly_do = xet(mo_ta, moi, truoc, doi_chieu)
@@ -393,12 +424,18 @@ def _xet(mo_ta: MoTa, moi: Diem, dong: list[Diem], dong_y: _DongY) -> tuple[str,
 
 
 def _con_cho(mo_ta: MoTa, dong: list[Diem], tu_ky: str, dong_y: _DongY) -> list[Diem]:
-    """Các số từ kỳ `tu_ky` trở đi mà vẫn chưa nguồn nào xác nhận, chủ app cũng chưa đồng ý."""
+    """Các số từ kỳ `tu_ky` trở đi mà vẫn chưa nguồn nào xác nhận, chủ app cũng chưa đồng ý.
+
+    Chủ app đã đồng ý số của một nguồn thì số khác của nguồn kia cho kỳ đó không còn phải chờ.
+    """
     cuoi = {(d.ky, d.nguon): d for d in dong if d.ky >= tu_ky}
+    ky_da_chon = {d.ky for d in cuoi.values() if (mo_ta.ma, d.ky, d.gia_tri) in dong_y}
     return [
         d
         for d in cuoi.values()
-        if d.trang_thai == "cho_xac_nhan" and _xet(mo_ta, d, dong, dong_y)[0] == "cho_xac_nhan"
+        if d.trang_thai == "cho_xac_nhan"
+        and d.ky not in ky_da_chon
+        and _xet(mo_ta, d, dong, dong_y)[0] == "cho_xac_nhan"
     ]
 
 
@@ -406,16 +443,32 @@ def _ky_da_nhan(dong: list[Diem]) -> str:
     return max((d.ky for d in dong if d.trang_thai == "nhan"), default="")
 
 
-def _ly_do_cho(mo_ta: MoTa, d: Diem, dong: list[Diem], dong_y: _DongY) -> str:
+def _ly_do_cho(mt: MoiTruong, mo_ta: MoTa, d: Diem, dong: list[Diem], dong_y: _DongY) -> str:
+    """Vì sao số này còn phải chờ, kèm lối ra khi không trông được vào nguồn khác."""
     ly_do = _xet(mo_ta, d, dong, dong_y)[1]
-    cong_khai = [n for n in _nguon_cong_khai(mo_ta) if _doc_duoc(mo_ta, n)]
-    if {*cong_khai, *_nguon_ket_noi(mo_ta)} - {d.nguon}:
-        return f"{_BAT_THUONG}: {ly_do}"
-    return (
-        f"số bất thường: {ly_do}, nhưng chuỗi này chỉ có một nguồn là {d.nguon}. Nếu giá đã thật sự"
-        f" sang mức mới thì chủ app chép nguyên dòng {dong_de_dong_y(mo_ta.ma, d.ky, d.gia_tri)}"
-        " vào da_dong_y_so trong cauhinh/app.yaml, rồi chạy lại từ bước tai"
+    da_dong_y_so_cu = any((ma, ky) == (mo_ta.ma, d.ky) for ma, ky, _ in dong_y)
+    dong_moi = f"nguyên dòng {dong_de_dong_y(mo_ta.ma, d.ky, d.gia_tri)}"
+    viec = (
+        f"THAY dòng cũ của kỳ {d.ky} bằng {dong_moi} ở"
+        if da_dong_y_so_cu
+        else f"chép {dong_moi} vào"
     )
+    loi_ra = (
+        f"Nếu giá đã thật sự sang mức mới thì chủ app {viec} da_dong_y_so trong cauhinh/app.yaml,"
+        " rồi chạy lại từ bước tai"
+    )
+    cong_khai = [n for n in _nguon_cong_khai(mo_ta) if _doc_duoc(mo_ta, n)]
+    if not {*cong_khai, *_nguon_ket_noi(mo_ta)} - {d.nguon}:
+        return f"số bất thường: {ly_do}, nhưng chuỗi này chỉ có một nguồn là {d.nguon}. {loi_ra}"
+    # Lần đầu thì chưa in, để nguồn thứ hai còn cơ hội kiểm.
+    cho_tu_lan_truoc = any(
+        cu.trang_thai == "cho_xac_nhan"
+        and cu.ky > _ky_da_nhan(dong)
+        and cu.ngay_lay < mt.hom_nay.isoformat()
+        for cu in dong
+    )
+    ly_do = f"{_BAT_THUONG}: {ly_do}"
+    return f"{ly_do}. {loi_ra}" if cho_tu_lan_truoc or da_dong_y_so_cu else ly_do
 
 
 def _ly_do_cho_trong_kho(mt: MoiTruong, mo_ta: MoTa, dong_y: _DongY) -> str:
@@ -424,7 +477,7 @@ def _ly_do_cho_trong_kho(mt: MoiTruong, mo_ta: MoTa, dong_y: _DongY) -> str:
     con_cho = _con_cho(mo_ta, dong, _ky_da_nhan(dong), dong_y)
     if not con_cho:
         return ""
-    return _ly_do_cho(mo_ta, max(con_cho, key=lambda d: d.ky), dong, dong_y)
+    return _ly_do_cho(mt, mo_ta, max(con_cho, key=lambda d: d.ky), dong, dong_y)
 
 
 # --- can-nhap ---
@@ -448,7 +501,8 @@ def chay_can_nhap(mt: MoiTruong, ch: CauHinh) -> int:
             het_duong.append(f"{mo_ta.ma}: phải sửa tệp số liệu trước. {loi}.")
             continue
         ky_can = ky_mong_doi(mo_ta, mt.hom_nay)
-        con_cho = _con_cho(mo_ta, dong, "", ch.so_da_dong_y)
+        # Số chờ mà đã có kỳ mới hơn được nhận thì không còn cản gì.
+        con_cho = _con_cho(mo_ta, dong, _ky_da_nhan(dong), ch.so_da_dong_y)
         vua_dua_so_la = {d.nguon for d in con_cho if d.ngay_lay == dc.ngay}
         het_luot = _nguon_het_luot(mo_ta, dong, bool(con_cho), ky_can, dc)
         cac_nguon = [n for n in _nguon_ket_noi(mo_ta) if n not in {*vua_dua_so_la, *het_luot}]
@@ -475,7 +529,9 @@ def chay_can_nhap(mt: MoiTruong, ch: CauHinh) -> int:
         mt.in_ra(
             "Việc tiếp theo: gọi các công cụ trên, mỗi nguồn một lần, ghi kết quả vào tệp"
             f" tam/nhap.json là một danh sách các mục có {', '.join(_TRUONG_NHAP)}; tra_ve là"
-            " nguyên văn công cụ trả về, để dạng chữ. Rồi chạy nhap tam/nhap.json."
+            " nguyên văn công cụ trả về, để dạng chữ. Rồi chạy nhap tam/nhap.json. Công cụ không"
+            " gọi được hoặc không trả số thì bỏ mục đó, để thiếu, không thử lại quá một lần. Không"
+            " có mục nào để nhập thì chạy tiếp su-kien."
         )
     else:
         mt.in_ra("Không còn chuỗi nào lấy thêm được qua kết nối. Việc tiếp theo: chạy su-kien.")
@@ -504,9 +560,7 @@ def _cho_co_so(cach: dict) -> str:
     chu = f"trường {cach['truong']}, kỳ ở trường {cach['truong_ky']}"
     if "dang_ngay" in cach:
         chu += f" viết kiểu {cach['dang_ngay']}"
-    if cach.get("loc"):
-        chu += f", chỉ lấy ở mục có {_ve_json(cach['loc'])}"
-    return chu
+    return f"{chu}, chỉ lấy ở mục có {_ve_json(cach['loc'])}"
 
 
 def _dien_ngay(chu: str, hom_nay: date) -> str:
@@ -529,7 +583,10 @@ def _ve_json(gia_tri: dict) -> str:
 
 def chay_nhap(mt: MoiTruong, ch: CauHinh, tep: Path) -> int:
     kiem_cho_luu(mt, tep)
-    cac_muc = doc_danh_sach(tep)
+    cac_muc = doc_danh_sach(
+        tep,
+        khi_rong="không có mục nào để nhập. Chuỗi chưa lấy được thì để thiếu, chạy tiếp su-kien",
+    )
     cac_mo_ta = mt.doc_mo_ta()
     dc = doc_dang_chay(mt.dang_chay, mt.hom_nay)
     if "tai" not in dc.buoc:
@@ -666,21 +723,27 @@ def _nhan_muc(
     ma, so = mo_ta.ma, f"{viet_so(moi.gia_tri)}{so_tho} của kỳ {moi.ky} từ {moi.nguon}"
     vua_nhap = f"; số vừa nhập: {so}" if so_tho else ""
     ky_can = ky_mong_doi(mo_ta, mt.hom_nay)
+
+    def bao_dang_cho(*ly_do: str) -> None:
+        # Nguồn công khai hỏng thì phải nói: đáng lẽ nó xác nhận được số đang chờ.
+        bao_thieu(dc, ma, "; ".join(filter(None, [*ly_do, dc.nguon_loi.get(ma)])))
+
     # Nguồn chỉ được ghi một kỳ mỗi ngày: nhận nhầm kỳ cũ là hôm nay không ghi được kỳ đúng nữa.
-    if (
-        mo_ta.quyen[moi.nguon] != "luu"
-        and moi.ky < ky_can
-        and not _xac_nhan_so_dang_cho(mo_ta, moi, doc(ma, mt.du_lieu), dong_y)
+    if mo_ta.quyen[moi.nguon] != "luu" and not _xac_nhan_so_dang_cho(
+        mo_ta, moi, doc(ma, mt.du_lieu), dong_y
     ):
-        if ky_moi_nhat >= ky_can:
+        if moi.ky < ky_moi_nhat and ky_moi_nhat >= ky_can:
             raise LoiKhuonMau(
-                f"{ma}, {so}: số quá cũ, công cụ đã trả kỳ mới hơn, hãy nhập kỳ mới nhất"
+                f"{ma}, {so}: công cụ đã trả kỳ mới hơn, hãy nhập kỳ mới nhất là {ky_moi_nhat}"
             )
-        ly_do = f"số quá cũ: {moi.nguon} mới có kỳ {ky_moi_nhat}, cần kỳ {ky_can}"
-        if ma not in dc.lay_duoc:
-            ly_do_cho = _ly_do_cho_trong_kho(mt, mo_ta, dong_y)
-            bao_thieu(dc, ma, "; ".join(filter(None, [ly_do_cho, ly_do])))
-        return _KHONG_GHI, f"{ma}, {so}: {ly_do}"
+        if moi.ky < ky_can:
+            ly_do = f"số quá cũ: {moi.nguon} mới có kỳ {ky_moi_nhat}, cần kỳ {ky_can}"
+            if ma not in dc.lay_duoc:
+                if ly_do_cho := _ly_do_cho_trong_kho(mt, mo_ta, dong_y):
+                    bao_dang_cho(ly_do_cho, ly_do)
+                else:
+                    bao_thieu(dc, ma, ly_do)
+            return _KHONG_GHI, f"{ma}, {so}: {ly_do}"
     kq = _xet_va_ghi(mt, mo_ta, [moi], dong_y)
     da_co = ma in dc.lay_duoc
     if kq.trang_thai == "chan":
@@ -701,8 +764,8 @@ def _nhan_muc(
     if not con_cho:
         da_lay(dc, ma)
         return ket_qua, loi_bao
-    ly_do = _ly_do_cho(mo_ta, con_cho[0], dong, dong_y)
-    bao_thieu(dc, ma, ly_do + vua_nhap)
+    ly_do = _ly_do_cho(mt, mo_ta, con_cho[0], dong, dong_y)
+    bao_dang_cho(ly_do + vua_nhap)
     return ket_qua, f"{loi_bao}; chuỗi vẫn tính là THIẾU, {ly_do}"
 
 
