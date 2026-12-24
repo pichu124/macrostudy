@@ -18,7 +18,9 @@ class _MayChuGia(HTTPAdapter):
     def send(self, request, timeout=None, **_):
         self.yeu_cau.append(request)
         self.thoi_han.append(timeout)
-        assert self.cho_san, f"gọi mạng ngoài dự tính: {request.url}"
+        if not self.cho_san:
+            # Không dùng assert: `lay` bắt mọi Exception nên sẽ nuốt mất.
+            pytest.fail(f"gọi mạng ngoài dự tính: {request.url}")
         ket_qua = self.cho_san.pop(0)
         if isinstance(ket_qua, Exception):
             raise ket_qua

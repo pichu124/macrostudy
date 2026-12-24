@@ -6,7 +6,7 @@ from datetime import date
 
 from macrostudy import tai
 from macrostudy.chuoi import Diem
-from macrostudy.nguon._chung import lap_diem
+from macrostudy.nguon._chung import KhongDocDuoc, lap_diem
 
 _GOI = (
     "https://www.federalreserve.gov/datadownload/Output.aspx?rel={rel}&series={goi}"
@@ -38,6 +38,8 @@ def _doc(noi_dung: str, ma_cot: str) -> Iterator[tuple[str, float]]:
     dau = [h[0] for h in hang].index(_DAU_BANG)
     cot = hang[dau].index(ma_cot)
     for h in hang[dau + 1 :]:
+        if len(h) != len(hang[dau]):
+            raise KhongDocDuoc("có dòng lệch số ô so với tiêu đề")
         if h[cot].strip() not in ("", "ND"):
             yield date.fromisoformat(h[0]).isoformat(), float(h[cot])
 

@@ -17,14 +17,20 @@ _LOI_KET_NOI = (
 
 
 class ThieuNguon(Exception):
-    def __init__(self, nguon: str, ly_do: str):
+    """`ma_http` là mã của lần trả lời cuối; None khi lỗi không đến từ một mã trả lời."""
+
+    def __init__(self, nguon: str, ly_do: str, ma_http: int | None = None):
         super().__init__(f"{nguon}: {ly_do}")
         self.nguon = nguon
         self.ly_do = ly_do
+        self.ma_http = ma_http
 
 
 def ten_may_chu(url: str) -> str:
-    return urlsplit(url).hostname or url
+    try:
+        return urlsplit(url).hostname or url
+    except ValueError:
+        return url
 
 
 def lay(
@@ -41,7 +47,7 @@ def lay(
     for lan in range(1, thu + 1):
         if lan > 1:
             time.sleep(cho)
-        loi_goc = None
+        ma = loi_goc = None
         try:
             tra_loi = phien.request(
                 "GET" if json_gui is None else "POST",
@@ -53,19 +59,23 @@ def lay(
         except _LOI_KET_NOI as loi:
             ly_do, loi_goc = f"không kết nối được ({type(loi).__name__})", loi
             continue
-        except requests.RequestException as loi:
+        except Exception as loi:
+            # `requests` không bọc hết: địa chỉ chuyển hướng hỏng ra ValueError, UnicodeError.
             raise ThieuNguon(may_chu, f"không tải được ({type(loi).__name__})") from loi
         ma = tra_loi.status_code
         if ma == 429 or ma >= 500:
             ly_do = f"máy chủ trả mã {ma}"
             continue
         if not 200 <= ma < 300:
-            raise ThieuNguon(may_chu, f"máy chủ trả mã {ma}")
-        noi_dung = _doc_chu(tra_loi)
-        if _nfc(dau_hieu) not in _nfc(noi_dung):
-            raise ThieuNguon(may_chu, f"trả mã {ma} nhưng là trang lỗi, dài {len(noi_dung)} ký tự")
-        return noi_dung
-    raise ThieuNguon(may_chu, f"{ly_do}, đã thử {thu} lần") from loi_goc
+            raise ThieuNguon(may_chu, f"máy chủ trả mã {ma}", ma)
+        try:
+            noi_dung = _doc_chu(tra_loi)
+        except Exception as loi:
+            raise ThieuNguon(may_chu, f"không giải mã được ({type(loi).__name__})", ma) from loi
+        if _nfc(dau_hieu) in _nfc(noi_dung):
+            return noi_dung
+        ly_do = f"trả mã {ma} nhưng là trang lỗi, dài {len(noi_dung)} ký tự"
+    raise ThieuNguon(may_chu, f"{ly_do}, đã thử {thu} lần", ma) from loi_goc
 
 
 def _doc_chu(tra_loi: requests.Response) -> str:

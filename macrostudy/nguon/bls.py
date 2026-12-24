@@ -7,7 +7,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from macrostudy import tai
 from macrostudy.chuoi import Diem
-from macrostudy.nguon._chung import lap_diem
+from macrostudy.nguon._chung import KhongDocDuoc, lap_diem
 
 _CHUOI = {
     "us_cpi_yoy": "CUUR0000SA0",
@@ -43,7 +43,7 @@ def _doc(noi_dung: str, ma: str) -> dict[int, Decimal]:
     if tra["status"] != "REQUEST_SUCCEEDED":
         if any("threshold" in loi for loi in tra["message"]):
             raise tai.ThieuNguon(tai.ten_may_chu(URL[ma]), "đã hết lượt tải trong ngày")
-        raise ValueError("BLS không xử lý yêu cầu")
+        raise KhongDocDuoc("BLS không xử lý yêu cầu")
     [chuoi] = [c for c in tra["Results"]["series"] if c["seriesID"] == _CHUOI[ma]]
     goc = {}
     for dong in chuoi["data"]:
@@ -51,7 +51,10 @@ def _doc(noi_dung: str, ma: str) -> dict[int, Decimal]:
         if dong["period"] == "M13" or dong["value"] == "-":
             continue
         ky = datetime.strptime(dong["year"] + dong["period"], "%YM%m")
-        goc[ky.year * 12 + ky.month - 1] = Decimal(dong["value"])
+        thang, so = ky.year * 12 + ky.month - 1, Decimal(dong["value"])
+        if thang in goc and goc[thang] != so:
+            raise KhongDocDuoc(f"kỳ {ky:%Y-%m} có hai số khác nhau")
+        goc[thang] = so
     return goc
 
 

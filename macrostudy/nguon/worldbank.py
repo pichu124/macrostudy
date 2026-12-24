@@ -6,7 +6,7 @@ from datetime import date, datetime
 
 from macrostudy import tai
 from macrostudy.chuoi import Diem
-from macrostudy.nguon._chung import lap_diem
+from macrostudy.nguon._chung import KhongDocDuoc, lap_diem
 
 _CHI_SO = "NY.GDP.MKTP.KD.ZG"
 _NUOC = {"vn_gdp_nam": "VNM", "us_gdp_nam": "USA", "tg_gdp_nam": "WLD"}
@@ -24,7 +24,7 @@ def _doc(noi_dung: str, nuoc: str) -> Iterator[tuple[str, float]]:
     _, cac_nam = json.loads(noi_dung)
     for nam in cac_nam:
         if (nam["countryiso3code"], nam["indicator"]["id"]) != (nuoc, _CHI_SO):
-            raise ValueError("số của nước hoặc chỉ số khác")
+            raise KhongDocDuoc("số của nước hoặc chỉ số khác")
         if nam["value"] is not None:
             yield f"{datetime.strptime(nam['date'], '%Y').year:04}", float(nam["value"])
 
