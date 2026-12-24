@@ -21,6 +21,7 @@ class LanChay:
     so_voi: str | None  # ngày của lần hoàn tất dùng để so
     khoang_trong: list[str]  # các Chủ nhật bị bỏ từ lần đó tới nay
     giai_doan: dict[str, str] = field(default_factory=dict)  # sự kiện -> giai đoạn được phép
+    nhan: dict[str, str] = field(default_factory=dict)  # sự kiện -> điều phải lưu ý, nếu có
 
     def __post_init__(self) -> None:
         _kiem_kieu(self)
@@ -47,6 +48,7 @@ class DangChay:
     da_hoi: dict[str, str] = field(default_factory=dict)  # nguồn đã trả lời -> kỳ mới nhất nó có
     bi_tu_choi: list[str] = field(default_factory=list)  # mỗi lần nhập bị từ chối là một mục
     nguon_loi: dict[str, str] = field(default_factory=dict)  # chuỗi -> vì sao `tai` không lấy được
+    nhan: dict[str, str] = field(default_factory=dict)  # như trong LanChay
 
 
 def ket_luan(lc: LanChay) -> str:
@@ -145,6 +147,11 @@ def giu_giai_doan(
     """Giai đoạn để ghi vào nhật ký. Sự kiện đang vắng mặt giữ giai đoạn cũ, để các tuần sau
     vẫn báo thiếu và khi nó quay lại vẫn có cái mà so."""
     return _vang_mat(truoc or {}, nay, da_dong_y_bo) | nay
+
+
+def giu_nhan(truoc: LanChay | None, dc: DangChay, da_dong_y_bo: list[str]) -> dict[str, str]:
+    """Nhãn để ghi vào nhật ký: giai đoạn cũ được giữ thì đi kèm nhãn cũ."""
+    return _vang_mat(truoc.nhan if truoc else {}, dc.giai_doan, da_dong_y_bo) | dc.nhan
 
 
 def _vang_mat(

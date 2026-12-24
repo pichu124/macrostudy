@@ -172,6 +172,8 @@ def test_ngay_khong_co_that_bi_tu_choi(ngay):
         ("khoang_trong", None),
         ("giai_doan", None),
         ("giai_doan", {"vn-thue-xang": 3}),
+        ("nhan", None),
+        ("nhan", {"vn-thue-xang": None}),
     ],
 )
 def test_truong_sai_kieu_bi_tu_choi_truoc_khi_ghi(truong, gia_tri):
@@ -188,6 +190,7 @@ def test_ghi_roi_doc_lai_y_nguyen(tmp_path):
         thay_doi=[DOI_GIAI_DOAN | {"tu": None, "den": "de_xuat"}],
         khoang_trong=["2026-12-13"],
         giai_doan={"vn-thue-xang": "de_xuat"},
+        nhan={"vn-thue-xang": "chưa có toàn văn"},
     )
     tep = ghi_lan_chay(lc, tmp_path / "lanchay")
     assert tep == tmp_path / "lanchay" / "2026-12-27.json"
@@ -275,6 +278,8 @@ def test_nhat_ky_hong_thi_bao_loi_neu_ten_tep(tmp_path, noi_dung):
         {"thieu": ["brent"]},
         {"thieu": {"brent": None}},
         {"giai_doan": {"vn-thue-xang": 3}},
+        {"nhan": ...},
+        {"nhan": {"vn-thue-xang": 3}},
         {"thay_doi": {}},
         {"thay_doi": ["vn-thue-xang"]},
         {"thay_doi": [{"loai": "so_lieu_moi", "id": "brent"}]},
@@ -485,6 +490,7 @@ def test_chua_co_trang_thai_thi_bat_dau_tu_trong(tmp_path):
 def test_trang_thai_ghi_roi_doc_lai_trong_ngay(tmp_path):
     tep = tmp_path / "tam" / "dang_chay.json"
     dc = DangChay("2026-12-27", ["tai"], ["brent"], {"vn_cpi_yoy": "lỗi"}, {"x": "de_xuat"})
+    dc.nhan["x"] = "chưa có toàn văn"
     ghi_dang_chay(dc, tep)
     assert doc_dang_chay(tep, CHU_NHAT) == dc
     assert os.listdir(tep.parent) == [tep.name]
@@ -513,7 +519,9 @@ def test_trang_thai_ghi_boi_ban_cu_van_doc_duoc(tmp_path):
     assert doc_dang_chay(tep, CHU_NHAT) == DangChay("2026-12-27", ["tai"], ["brent"])
 
 
-@pytest.mark.parametrize("sua", [{"buoc": "tai"}, {"lay_duoc": ...}, {"thieu": []}, {"la": 1}])
+@pytest.mark.parametrize(
+    "sua", [{"buoc": "tai"}, {"lay_duoc": ...}, {"thieu": []}, {"la": 1}, {"nhan": 1}]
+)
 def test_trang_thai_sai_khuon_thi_bao_loi(tmp_path, sua):
     tep = tmp_path / "dang_chay.json"
     ghi_dang_chay(DangChay("2026-12-27"), tep)
