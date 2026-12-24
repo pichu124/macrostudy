@@ -220,6 +220,7 @@ def test_trich_co_tron_con_so_o_dau_hoac_cuoi_thi_khop(trich, van_ban):
 
 DAU_TRANG_MY = "[Federal Register Volume 91, Number 230]\n[Notices]\n[FR Doc. 2026-24545]\n"
 TOM_TAT_MY = "\nSUMMARY: The Trade Representative proposes additional duties.\n"
+MUC_LUC_MY = "[FR Doc. 2026-24545] AGENCY: ACTION: SUMMARY: DATES: AGENCY: X."
 CAU_DAN_EU = "Having regard to the proposal from the\nEuropean Commission,"
 
 
@@ -233,6 +234,7 @@ CAU_DAN_EU = "Having regard to the proposal from the\nEuropean Commission,"
         ),
         (f"{DAU_TRANG_MY}\nACTION: Notice of proposed action.\n{TOM_TAT_MY}", "proposed"),
         (f"{DAU_TRANG_MY}\n**ACTION:** Proposed rule.\n{TOM_TAT_MY}", "proposed"),
+        (f"{DAU_TRANG_MY}\nACTION: Proposed amendment of final rule.\n{TOM_TAT_MY}", "proposed"),
         (f"Proposed Rules\n{DAU_TRANG_MY}\n**ACTION:** Final rule.\n{TOM_TAT_MY}", ""),
         # Có dòng ACTION thì chỉ xét dòng đó, không xét phần tóm tắt hay đầu trang.
         (f"Proposed Rules\n{DAU_TRANG_MY}\nACTION: Final rule.\n{TOM_TAT_MY}", ""),
@@ -249,6 +251,20 @@ CAU_DAN_EU = "Having regard to the proposal from the\nEuropean Commission,"
         # Lưu thành một dòng thì mục ACTION nằm giữa dòng, ngay trước mục SUMMARY.
         (f"[FR Doc. 2026-24545] ACTION: Notice of proposed action. {TOM_TAT_MY}", "proposed"),
         (f"[FR Doc. 2026-24545] ACTION: Final rule. {TOM_TAT_MY}", ""),
+        # Mục ACTION giữa dòng không nói văn bản là gì thì xét tiếp, cuối cùng là phần đầu.
+        (
+            "[FR Doc. 2026-24545] Request for Public Comments on the Proposed Implementation of"
+            " Duties AGENCY: X. ACTION: Notice. SUMMARY: This notice requests public comments.",
+            "proposed",
+        ),
+        (f"{MUC_LUC_MY} ACTION: Proposed rule; request for comments. SUMMARY: x.", "proposed"),
+        (f"{MUC_LUC_MY} We proposed duties. ACTION: Final rule. SUMMARY: x.", ""),
+        # Có nói thì theo mục đó, dù nằm sau 2.000 ký tự hay phần đầu nhắc tới "final rule".
+        (f"{MUC_LUC_MY} {'x ' * 1000}ACTION: Proposed rule. SUMMARY: x.", "proposed"),
+        (
+            f"{MUC_LUC_MY} ACTION: Request for comments. SUMMARY: Amended by a final rule in 1996.",
+            "request for comments",
+        ),
         # Câu dẫn nói ai đề nghị không làm luật thành đề xuất, và cũng không che bản đề xuất.
         (f"{DAU_TRANG_MY} {CAU_DAN_EU} HAS ADOPTED THIS REGULATION", ""),
         (f"{DAU_TRANG_MY} Having regard to the joint proposal of the High Representative", ""),
@@ -258,11 +274,14 @@ CAU_DAN_EU = "Having regard to the proposal from the\nEuropean Commission,"
         (f"{DAU_TRANG_MY} Duties apply at the proposed rate.", "proposed"),
     ],
     ids=[
-        "xin_y_kien", "de_xuat", "chu_dam", "chinh_thuc_chu_dam", "quy_dinh_chinh_thuc",
-        "quy_dinh_tam", "qua_500_ky_tu", "dau_trang", "dong_khac_co_chu_action",
-        "xin_y_kien_dau_trang", "chinh_thuc_dau_trang", "qua_2000_ky_tu", "nhieu_khoang_trang",
-        "tieng_viet", "mot_dong_de_xuat", "mot_dong_chinh_thuc", "luat_eu", "luat_eu_de_nghi_chung",
-        "nghi_dinh_tieng_anh", "ban_de_xuat_eu", "de_xuat_sau_cau_dan", "muc_de_xuat",
+        "xin_y_kien", "de_xuat", "chu_dam", "de_xuat_sua_quy_dinh", "chinh_thuc_chu_dam",
+        "quy_dinh_chinh_thuc", "quy_dinh_tam", "qua_500_ky_tu", "dau_trang",
+        "dong_khac_co_chu_action", "xin_y_kien_dau_trang", "chinh_thuc_dau_trang",
+        "qua_2000_ky_tu", "nhieu_khoang_trang", "tieng_viet", "mot_dong_de_xuat",
+        "mot_dong_chinh_thuc", "mot_dong_notice", "mot_dong_co_muc_luc",
+        "mot_dong_co_muc_luc_chinh_thuc", "mot_dong_sau_2000_ky_tu", "mot_dong_xin_y_kien",
+        "luat_eu", "luat_eu_de_nghi_chung", "nghi_dinh_tieng_anh", "ban_de_xuat_eu",
+        "de_xuat_sau_cau_dan", "muc_de_xuat",
     ],
 )  # fmt: skip
 def test_ghi_lai_chu_cho_thay_van_ban_moi_la_de_xuat(van_ban, du_thao):

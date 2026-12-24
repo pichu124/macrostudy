@@ -121,18 +121,23 @@ def _chu_de_xuat(van_ban: str) -> str:
 
     Không dò chữ "dự thảo": trang của nghị định thật cũng có chữ này ở thực đơn.
     """
-    # Văn bản lưu thành một dòng thì mục ACTION nằm giữa dòng, ngay trước mục SUMMARY.
-    dong = re.search(r"^[^\w\n]*ACTION:", van_ban, re.MULTILINE) or re.search(
-        r"\bACTION:(?=.{0,500}\bSUMMARY:)", van_ban, re.DOTALL
-    )
+    dong = re.search(r"^[^\w\n]*ACTION:", van_ban, re.MULTILINE)
     if dong:
-        dau = _gop(van_ban[dong.start() :]).partition("SUMMARY:")[0][:500].lower()
+        cac_doan = [_gop(van_ban[dong.start() :]).partition("SUMMARY:")[0][:500]]
     else:
-        dau = _CAU_DAN_DE_NGHI.sub("", _gop(van_ban).lower())[:2000]
-    cum = re.search(r"\w*propos\w*", dau)
-    if cum is None and "final rule" not in dau:
-        cum = re.search(r"request for comments?", dau)
-    return cum[0] if cum else ""
+        # Văn bản lưu thành một dòng thì mục ACTION nằm giữa dòng, ngay trước mục SUMMARY. Mục
+        # không nói văn bản là gì ("Notice.", hay tên mục ở mục lục) thì xét tiếp đoạn sau.
+        gop = _gop(van_ban)
+        cac_doan = re.findall(r"\bACTION:(.{0,500}?)\bSUMMARY:", gop)
+        cac_doan.append(_CAU_DAN_DE_NGHI.sub("", gop.lower())[:2000])
+    for doan in map(str.lower, cac_doan):
+        cum = re.search(r"\w*propos\w*", doan)
+        if cum is None and "final rule" in doan:
+            return ""
+        cum = cum or re.search(r"request for comments?", doan)
+        if cum:
+            return cum[0]
+    return ""
 
 
 def con_da_doi_chieu(bc: BangChung) -> bool:
