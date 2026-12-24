@@ -965,16 +965,16 @@ def test_so_la_cua_ket_noi_tuan_truoc_khong_lam_thieu_so_cong_khai(kho):
 @pytest.mark.parametrize("ngay_lay", [CHU_NHAT, "2026-12-26"], ids=["sang_nay", "hom_qua"])
 def test_so_bat_thuong_trong_kho_van_cho_khi_nguon_dau_hong(kho, ngay_lay):
     """Nguồn dự phòng chỉ có kỳ cũ thì chưa xác nhận được gì, dù lần này không ai đưa số lạ."""
-    kho.ghi_so("us_10y", ("2026-12-24", 4.5, ngay_lay, "treasury", "nhan"))
-    kho.ghi_so("us_10y", ("2026-12-25", 6.0, ngay_lay, "treasury", "cho_xac_nhan"))
+    kho.ghi_so("us_10y", ("2026-12-23", 4.5, ngay_lay, "treasury", "nhan"))
+    kho.ghi_so("us_10y", ("2026-12-24", 6.0, ngay_lay, "treasury", "cho_xac_nhan"))
     del kho.mang.trang[treasury.URL["us_10y"].format(nam=2026)]
-    kho.mang.trang |= trang_fed_trai_phieu({"2026-12-24": (4.2, 4.5)})
+    kho.mang.trang |= trang_fed_trai_phieu({"2026-12-23": (4.2, 4.5)})
     kq = kho.chay("tai", "su-kien", "ket-luan")
     ly_do = kq.lan_chay.thieu["us_10y"]
-    assert ly_do.startswith("số bất thường, chờ nguồn thứ hai") and "2026-12-25 là 6" in ly_do
+    assert ly_do.startswith("số bất thường, chờ nguồn thứ hai") and "2026-12-24 là 6" in ly_do
     assert "503" in ly_do and kq.ket_luan == "CHƯA ĐỦ DỮ LIỆU"
     # Nguồn dự phòng có kỳ mới hơn số lạ thì số lạ không còn chặn chuỗi nữa.
-    kho.mang.trang |= trang_fed_trai_phieu({n: (4.2, 4.5) for n in ("2026-12-24", "2026-12-26")})
+    kho.mang.trang |= trang_fed_trai_phieu({n: (4.2, 4.5) for n in ("2026-12-23", "2026-12-25")})
     kho.lenh("tai")
     assert "us_10y" in kho.trang_thai().lay_duoc
 

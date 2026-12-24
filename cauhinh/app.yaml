@@ -28,7 +28,7 @@ da_dong_y_bo: []
 # rebase tạo ra mã mới, nên mã đã ghi ở đây sẽ không còn khớp.
 da_dong_y_sua: []
 
-# Các số bất thường chủ app đã xem và đồng ý nhận. Dùng khi giá đã thật sự sang mức mới mà không
+# Các số bất thường chủ app đã xem và đồng ý nhận. Dùng khi số đã thật sự sang mức mới mà không
 # có nguồn thứ hai để xác nhận. Khi cần, chương trình in sẵn đúng dòng phải chép vào đây.
 # Thêm mục đầu tiên thì bỏ [] đi, rồi mỗi mục một dòng:
 #   - {ma: vi_du, ky: "2026-12-25", gia_tri: 95.0}

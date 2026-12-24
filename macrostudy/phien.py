@@ -47,9 +47,10 @@ class DangChay:
     thieu: dict[str, str] = field(default_factory=dict)
     giai_doan: dict[str, str] = field(default_factory=dict)
     tep_su_kien: dict[str, str] = field(default_factory=dict)  # tệp su-kien đã đọc -> SHA-256
-    # Hai trường dưới ghi mỗi nguồn kết nối dạng "chuỗi/nguồn".
+    # Ba trường dưới ghi mỗi nguồn kết nối dạng "chuỗi/nguồn".
     da_hoi: dict[str, str] = field(default_factory=dict)  # nguồn đã trả lời -> kỳ mới nhất nó có
     bi_tu_choi: list[str] = field(default_factory=list)  # mỗi lần nhập bị từ chối là một mục
+    ly_do_tu_choi: dict[str, str] = field(default_factory=dict)  # nguồn vừa bị từ chối -> vì sao
     nguon_loi: dict[str, str] = field(default_factory=dict)  # chuỗi -> vì sao `tai` không lấy được
     # Ba trường dưới như trong LanChay.
     nhan: dict[str, str] = field(default_factory=dict)

@@ -9,13 +9,17 @@ _LECH_TUONG_DOI = Decimal("0.02")
 _LECH_TUYET_DOI = Decimal("0.05")
 
 
+def hop_ly(mo_ta: MoTa, gia_tri: float) -> bool:
+    return _so(mo_ta.thap) <= _so(gia_tri) <= _so(mo_ta.cao)
+
+
 def xet(mo_ta: MoTa, moi: Diem, truoc: Diem | None, doi_chieu: Diem | None) -> tuple[str, str]:
     """Trả ("nhan" | "cho_xac_nhan" | "chan", lý do)."""
     if not la_so(moi.gia_tri):
         return "chan", f"Giá trị của kỳ {moi.ky} không phải là một con số"
-    so, thap, cao = _so(moi.gia_tri), _so(mo_ta.thap), _so(mo_ta.cao)
-    if not thap <= so <= cao:
-        chu_so, chu_thap, chu_cao = _viet(so, thap, cao)
+    so = _so(moi.gia_tri)
+    if not hop_ly(mo_ta, moi.gia_tri):
+        chu_so, chu_thap, chu_cao = _viet(so, _so(mo_ta.thap), _so(mo_ta.cao))
         khoang = f"từ {chu_thap} đến {chu_cao} (đơn vị: {mo_ta.don_vi})"
         return "chan", f"Kỳ {moi.ky} là {chu_so}, nằm ngoài khoảng hợp lý {khoang}"
     if truoc is None:
