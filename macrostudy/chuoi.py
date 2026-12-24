@@ -57,7 +57,7 @@ class Diem:
     trang_thai: str
 
 
-def _la_so(gia_tri: object) -> bool:
+def la_so(gia_tri: object) -> bool:
     if isinstance(gia_tri, bool) or not isinstance(gia_tri, (int, float)):
         return False
     try:
@@ -161,7 +161,7 @@ def _loi_mo_ta(m: dict) -> list[str]:
         if m[ten] not in cho_phep:
             loi.append(f"{ten} phải là một trong: {', '.join(cho_phep)}")
 
-    khong_phai_so = [t for t in ("thap", "cao", "buoc_bat_thuong") if not _la_so(m[t])]
+    khong_phai_so = [t for t in ("thap", "cao", "buoc_bat_thuong") if not la_so(m[t])]
     loi += [f"{t} phải là một con số" for t in khong_phai_so]
     if not khong_phai_so:
         if m["thap"] >= m["cao"]:
@@ -288,7 +288,7 @@ def ghi_them(mo_ta: MoTa, diem: Iterable[Diem], thu_muc: Path) -> int:
 
 
 def _kiem_diem(d: Diem, dau_ky: date, cho: str) -> None:
-    if not _la_so(d.gia_tri):
+    if not la_so(d.gia_tri):
         raise LoiKhuonMau(f"{cho}: gia_tri phải là một con số hữu hạn")
     ngay_lay = ngay_dau(d.ngay_lay, "ngay")
     if ngay_lay is None:

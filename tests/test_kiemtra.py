@@ -63,6 +63,15 @@ def test_vo_ly_thi_chan_du_nguon_khac_cung_ghi_the(gia_tri):
     assert xet(CPI, diem("2026-11", gia_tri), truoc, doi_chieu)[0] == "chan"
 
 
+@pytest.mark.parametrize("gia_tri", [None, True, "3,14", "3.14", "", [3.14]])
+def test_khong_phai_so_thi_chan_chu_khong_nem_loi(gia_tri):
+    moi = diem("2026-11", gia_tri)
+    for truoc, doi_chieu in ((None, None), (diem("2026-10", 3.0), diem("2026-11", 3.14, "finhay"))):
+        ket_qua, ly_do = xet(CPI, moi, truoc, doi_chieu)
+        assert ket_qua == "chan"
+        assert "kỳ 2026-11 không phải là một con số" in ly_do
+
+
 @pytest.mark.parametrize("gia_tri", [-5, 30])
 def test_dung_bang_can_thi_khong_chan(gia_tri):
     assert xet(CPI, diem("2026-11", gia_tri), None, None)[0] == "nhan"
@@ -113,6 +122,35 @@ def test_hai_nguon_khop_den_dau(a, b, khop):
         assert ket_qua == ("nhan" if khop else "cho_xac_nhan")
 
 
+@pytest.mark.parametrize(
+    ("buoc", "cu", "moi", "so_kia", "ket_qua"),
+    [
+        (250, 26000, 26500, 26000, "cho_xac_nhan"),
+        (250, 26000, 26500, 25990, "cho_xac_nhan"),
+        (250, 26000, 26500, 26490, "nhan"),
+        (250, 26500, 26000, 26500, "cho_xac_nhan"),
+        (250, 26500, 26000, 26510, "cho_xac_nhan"),
+        (250, 26500, 26000, 26010, "nhan"),
+        # Số nhỏ: mức 0,05 rộng hơn cả bước nhảy.
+        (0.02, 0.10, 0.14, 0.10, "cho_xac_nhan"),
+        (0.02, 0.10, 0.14, 0.13, "nhan"),
+        (0.02, 0.14, 0.10, 0.14, "cho_xac_nhan"),
+        (0.02, 0.14, 0.10, 0.11, "nhan"),
+        # Đúng giữa hai số thì không nghiêng về bên nào.
+        (250, 26000, 26500, 26250, "cho_xac_nhan"),
+        (0.02, 0.10, 0.14, 0.12, "cho_xac_nhan"),
+        (0.02, 0.14, 0.10, 0.12, "cho_xac_nhan"),
+    ],
+)
+def test_nguon_hai_con_ghi_so_cu_thi_khong_phai_xac_nhan(buoc, cu, moi, so_kia, ket_qua):
+    MUC = mo_ta(kieu="muc", cao=100000, buoc_bat_thuong=buoc)
+    doi_chieu = diem("2026-11", so_kia, "ssi")
+    nhan_duoc, ly_do = xet(MUC, diem("2026-11", moi, "finhay"), diem("2026-10", cu), doi_chieu)
+    assert nhan_duoc == ket_qua
+    assert ("ssi xác nhận" in ly_do) == (ket_qua == "nhan")
+    assert ("hai nguồn lệch nhau" in ly_do) == (ket_qua == "cho_xac_nhan")
+
+
 def test_hai_nguon_lech_nhau_thi_neu_ca_hai_so():
     truoc, moi = diem("2026-10", 5.09), diem("2026-11", 3.14, "finhay")
     ket_qua, ly_do = xet(CPI, moi, truoc, diem("2026-11", 4.2, "nso"))
@@ -127,6 +165,9 @@ def test_hai_nguon_lech_nhau_thi_neu_ca_hai_so():
         diem("2026-11", 3.14, "finhay"),
         diem("2026-11", math.nan, "nso"),
         diem("2026-11", math.inf, "nso"),
+        diem("2026-11", None, "nso"),
+        diem("2026-11", True, "nso"),
+        diem("2026-11", "3.14", "nso"),
     ],
 )
 def test_doi_chieu_khong_dung_duoc_thi_nhu_chua_co(doi_chieu):
@@ -139,6 +180,68 @@ def test_cong_don_ve_gan_0_dau_nam():
     assert xet(XK, diem("2027-01", 40), diem("2026-12", 470), None)[0] == "nhan"
     assert xet(XK, diem("2026-12", 40), diem("2026-11", 430), None)[0] == "cho_xac_nhan"
     assert xet(XK, diem("2027-01", 1001), diem("2026-12", 470), None)[0] == "chan"
+
+
+@pytest.mark.parametrize(
+    ("moi", "so_kia", "ket_qua", "phai_co"),
+    [
+        # 38 là số riêng của tháng 3, nguồn trả nhầm thay cho số cộng dồn.
+        (38, None, "cho_xac_nhan", "cần nguồn thứ hai xác nhận"),
+        (38, 38, "nhan", "finhay xác nhận, ghi 38"),
+        (38, 113, "cho_xac_nhan", "hai nguồn lệch nhau: nso ghi 38 còn finhay ghi 113"),
+        (74.9, None, "cho_xac_nhan", "cần nguồn thứ hai xác nhận"),
+        (74.9, 74.9, "nhan", "finhay xác nhận, ghi 74,9"),
+        (74.9, 75, "cho_xac_nhan", "hai nguồn lệch nhau: nso ghi 74,9 còn finhay ghi 75"),
+    ],
+)
+def test_cong_don_giam_trong_nam_thi_can_nguon_thu_hai(moi, so_kia, ket_qua, phai_co):
+    XK = mo_ta(kieu="cong_don", buoc_bat_thuong=60)
+    truoc = diem("2026-02", 75)
+    doi_chieu = None if so_kia is None else diem("2026-03", so_kia, "finhay")
+    nhan_duoc, ly_do = xet(XK, diem("2026-03", moi), truoc, doi_chieu)
+    assert nhan_duoc == ket_qua
+    assert "so với 75 của kỳ 2026-02" in ly_do and "không thể giảm" in ly_do
+    assert phai_co in ly_do
+
+
+@pytest.mark.parametrize(
+    ("moi", "ket_qua"), [(75, "nhan"), (135, "nhan"), (135.1, "cho_xac_nhan")]
+)
+def test_cong_don_khong_giam_thi_xet_nhu_thuong(moi, ket_qua):
+    XK = mo_ta(kieu="cong_don", buoc_bat_thuong=60)
+    nhan_duoc, ly_do = xet(XK, diem("2026-03", moi), diem("2026-02", 75), None)
+    assert nhan_duoc == ket_qua
+    assert "mức thường gặp 60" in ly_do and "không thể giảm" not in ly_do
+
+
+# Tháng 2: năm mới có khi thiếu tháng 1, điểm đầu tiên là tháng sau đó.
+@pytest.mark.parametrize("ky", ["2027-01", "2027-02"])
+@pytest.mark.parametrize(
+    ("moi", "so_kia", "ket_qua", "phai_co"),
+    [
+        (40, None, "nhan", "tính lại từ đầu năm"),
+        (40, 470, "nhan", "tính lại từ đầu năm"),
+        (470, None, "cho_xac_nhan", "cần nguồn thứ hai xác nhận"),
+        (510, None, "cho_xac_nhan", "cần nguồn thứ hai xác nhận"),
+        (470, 40, "cho_xac_nhan", "hai nguồn lệch nhau: nso ghi 470 còn finhay ghi 40"),
+        (510, 40, "cho_xac_nhan", "hai nguồn lệch nhau: nso ghi 510 còn finhay ghi 40"),
+        # Ở đây nguồn thứ hai chỉ cần khớp, gần số cũ cũng được.
+        (470, 470, "nhan", "finhay xác nhận, ghi 470"),
+        (475, 470, "nhan", "finhay xác nhận, ghi 470"),
+    ],
+)
+def test_cong_don_sang_nam_moi(ky, moi, so_kia, ket_qua, phai_co):
+    XK = mo_ta(kieu="cong_don", buoc_bat_thuong=60)
+    doi_chieu = None if so_kia is None else diem(ky, so_kia, "finhay")
+    nhan_duoc, ly_do = xet(XK, diem(ky, moi), diem("2026-12", 470), doi_chieu)
+    assert nhan_duoc == ket_qua
+    assert phai_co in ly_do and "từ đầu năm" in ly_do
+
+
+def test_chi_cong_don_moi_co_luat_rieng():
+    MUC = mo_ta(kieu="muc", buoc_bat_thuong=60)
+    assert xet(MUC, diem("2026-03", 74.9), diem("2026-02", 75), None)[0] == "nhan"
+    assert xet(MUC, diem("2027-01", 470), diem("2026-12", 470), None)[0] == "nhan"
 
 
 def test_chuoi_khong_cong_don_van_xet_buoc_nhay_qua_nam():
@@ -174,6 +277,41 @@ def test_so_rat_lon_hay_rat_nho_khong_viet_kieu_mu():
     RONG = mo_ta(thap=0, cao=1e20, buoc_bat_thuong=1e-8)
     _, ly_do = xet(RONG, diem("2026-11", 3e16), diem("2026-10", 1e-7), None)
     assert "là 30000000000000000, " in ly_do and "so với 0,0000001 " in ly_do
+
+
+def test_so_trong_ly_do_lam_tron_4_chu_so():
+    truoc, moi = diem("2026-10", 5.718281828459045), diem("2026-11", 3.141592653589793)
+    assert "là 314,1235, nằm ngoài" in xet(CPI, diem("2026-11", 314.123456), None, None)[1]
+    assert "là 3,1416, nằm trong" in xet(CPI, moi, None, None)[1]
+    assert "là 3,1416, lệch 2,5767 so với 5,7183 của" in xet(CPI, moi, truoc, None)[1]
+    khong_doi = diem("2026-10", moi.gia_tri)
+    assert "là 3,1416, lệch 0 so với 3,1416 của" in xet(CPI, moi, khong_doi, None)[1]
+    ly_do = xet(CPI, moi, truoc, diem("2026-11", 4.123456789, "finhay"))[1]
+    assert "nso ghi 3,1416 còn finhay ghi 4,1235" in ly_do
+    # Hai nguồn chỉ khác số chữ số lẻ thì không cần in đủ.
+    ly_do = xet(CPI, moi, truoc, diem("2026-11", 3.1415927, "finhay"))[1]
+    assert "là 3,1416, " in ly_do and ly_do.endswith("finhay xác nhận, ghi 3,1416")
+
+
+@pytest.mark.parametrize("gia_tri", [-0.0, -0.00001])
+def test_khong_viet_am_0(gia_tri):
+    assert xet(CPI, diem("2026-11", gia_tri), None, None)[1].startswith("Kỳ 2026-11 là 0, ")
+
+
+@pytest.mark.parametrize(
+    ("sua", "moi", "truoc", "so_kia", "phai_co"),
+    [
+        ({"cao": 30}, 30.00001, None, None, "là 30,00001, nằm ngoài khoảng hợp lý"),
+        ({}, 2.50001, 1, None, "lệch 1,50001 so với 1 của kỳ 2026-10, quá mức thường gặp 1,5;"),
+        ({"kieu": "cong_don"}, 74.99999, 75, None, "là 74,99999, giảm 0,00001 so với 75 của"),
+        ({"buoc_bat_thuong": 1e-6}, 5e-6, 1e-6, 1e-6, "nso ghi 0,000005 còn finhay ghi 0,000001"),
+        ({"buoc_bat_thuong": 1e-6}, 5e-6, 1e-6, 4.9e-6, "finhay xác nhận, ghi 0,0000049"),
+    ],
+)
+def test_lam_tron_ma_trong_giong_nhau_thi_in_du(sua, moi, truoc, so_kia, phai_co):
+    truoc = None if truoc is None else diem("2026-10", truoc)
+    doi_chieu = None if so_kia is None else diem("2026-11", so_kia, "finhay")
+    assert phai_co in xet(mo_ta(**sua), diem("2026-11", moi), truoc, doi_chieu)[1]
 
 
 # --- Đến hạn và quá cũ ---
