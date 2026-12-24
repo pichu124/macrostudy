@@ -75,11 +75,29 @@ def _sua_trong_lich_su(goc: Path, duoc_sua: list[str]) -> list[str]:
             ma = muc.decode()
             continue
         _, bot, ten = muc.split(b"\t", 2)
-        if bot == b"0" or ma in duoc_sua:
+        if bot == b"0" or ma in duoc_sua or _chi_nhan_ban_cua_mot_nhanh(goc, ma, ten):
             continue
         viec = "đổi mà git không đếm được dòng" if bot == b"-" else "bớt dòng"
         vi_pham.append(f"{_doc_ten(ten)}: commit {ma} {viec}")
     return list(dict.fromkeys(vi_pham))
+
+
+def _chi_nhan_ban_cua_mot_nhanh(goc: Path, ma: str, ten: bytes) -> bool:
+    """Commit gộp lấy nguyên tệp của một nhánh, còn nhánh kia chưa đổi tệp từ chỗ tách.
+
+    Dòng bị bớt khi đó là do một commit trên nhánh được lấy, và commit ấy đã được xét riêng.
+    """
+    cac_cha = _git(goc, "rev-parse", f"{ma}^@").decode().split()
+    if len(cac_cha) != 2:
+        return False
+    # Bản sao nông có thể không còn chỗ tách nhánh: khi đó vẫn báo commit gộp.
+    cho_tach = _chay_git(goc, "merge-base", *cac_cha).stdout.decode().strip()
+    if not cho_tach:
+        return False
+    gop, mot, hai, goc_chung = (
+        _git(goc, "ls-tree", "-z", commit, os.fsdecode(ten)) for commit in (ma, *cac_cha, cho_tach)
+    )
+    return (gop == hai and mot == goc_chung) or (gop == mot and hai == goc_chung)
 
 
 def _doc_ten(ten: bytes) -> str:

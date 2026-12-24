@@ -217,6 +217,85 @@ def test_bot_dong_o_nhanh_phu_roi_tra_lai_van_dung(kho):
     assert ma in kho.loi()
 
 
+def gop(kho, nhanh, *lenh):
+    kho.git("checkout", "-q", "main")
+    kho.git("merge", "-q", "--no-ff", "--no-edit", *lenh, nhanh)
+    return kho.git("rev-parse", "HEAD")
+
+
+@pytest.mark.parametrize("ten", [CPI, DU_BAO, "dulieu/lãi suất 12 tháng.csv"])
+@pytest.mark.parametrize("noi_dung", ["a\nB\n", "a\n", None])
+def test_dong_y_mot_commit_thi_gop_nhanh_do_khong_bi_bao_lai(kho, ten, noi_dung):
+    kho.viet_va_commit(ten, "a\nb\n")
+    kho.git("branch", "cu")
+    kho.git("checkout", "-q", "-b", "sua")
+    if noi_dung is None:
+        (kho.goc / ten).unlink()
+    else:
+        kho.viet(ten, noi_dung)
+    ma = kho.commit()
+    kho.viet_va_commit("cauhinh/app.yaml", ma)
+    ma_gop = gop(kho, "sua")
+    kho.kiem(ma)
+    loi = kho.loi()
+    assert ma in loi and ma_gop not in loi
+
+    kho.git("checkout", "-q", "cu")
+    kho.viet_va_commit("CLAUDE.md", "x\n")
+    gop(kho, "cu")
+    kho.kiem(ma)
+
+
+def test_commit_gop_bo_du_lieu_cua_nhanh_phu_thi_dung(kho):
+    kho.viet_va_commit(CPI, "a\n")
+    kho.git("checkout", "-q", "-b", "phu")
+    kho.viet_va_commit(CPI, "a\nphu\n")
+    ma = gop(kho, "phu", "-s", "ours")
+    assert ma in kho.loi()
+
+
+def test_commit_gop_tu_bot_dong_thi_dung(kho):
+    kho.viet_va_commit(CPI, "a\nb\n")
+    kho.git("checkout", "-q", "-b", "phu")
+    kho.viet_va_commit("CLAUDE.md", "x\n")
+    gop(kho, "phu", "--no-commit")
+    ma = kho.viet_va_commit(CPI, "a\n")
+    assert ma in kho.loi()
+
+
+def test_commit_gop_ba_nhanh_lam_bot_dong_thi_van_bao(kho):
+    kho.viet_va_commit(CPI, "a\nb\n")
+    kho.git("branch", "phu")
+    kho.git("checkout", "-q", "-b", "sua")
+    ma = kho.viet_va_commit(CPI, "a\n")
+    kho.git("checkout", "-q", "phu")
+    kho.viet_va_commit("CLAUDE.md", "x\n")
+    kho.git("checkout", "-q", "main")
+    kho.viet_va_commit("README.md", "x\n")
+    ma_gop = gop(kho, "sua", "phu")
+    assert ma_gop in kho.loi(ma)
+
+
+def test_ban_sao_nong_khong_thay_cho_tach_nhanh_thi_van_bao_commit_gop(kho, tmp_path):
+    for lan in range(3):
+        kho.viet_va_commit("CLAUDE.md", f"{lan}\n")
+    kho.viet_va_commit(CPI, "a\nb\n")
+    kho.git("checkout", "-q", "-b", "sua")
+    ma = kho.viet_va_commit(CPI, "a\n")
+    kho.viet_va_commit("cauhinh/app.yaml", ma)
+    ma_gop = gop(kho, "sua")
+
+    def sao(sau):
+        dich = tmp_path / f"nong{sau}"
+        kho.git("clone", "-q", "--depth", str(sau), kho.goc.as_uri(), str(dich))
+        assert (dich / ".git" / "shallow").exists()
+        return dich
+
+    with pytest.raises(LoiSuaLichSu, match=ma_gop):
+        kiem_chi_them(sao(2), [ma])
+    kiem_chi_them(sao(4), [ma])
+
+
 def test_nhanh_khac_chua_gop_thi_khong_xet(kho):
     kho.viet_va_commit(CPI, "a\nb\n")
     kho.git("checkout", "-q", "-b", "phu")
