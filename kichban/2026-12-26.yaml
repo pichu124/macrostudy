@@ -1,0 +1,142 @@
+# Xét lần lượt: bien-co-khac, kinh-te-gay, dau-dat-lai, thue-my-siet; không khớp cái nào thì là
+# cang-ma-chiu-duoc. Nhờ vậy đúng một kịch bản xảy ra.
+ngay: "2026-12-26"
+han: "2027-06-30"
+kich_ban:
+  - id: cang-ma-chiu-duoc
+    loai: chinh
+    ten: Căng mà chịu được
+    xac_suat: 40
+    dinh_nghia: >-
+      Không khớp kịch bản nào khác. Nói cách khác, tới 30/6/2027: dầu Brent trên app quý 2 bình quân
+      không quá 100 USD; tổng thuế Mục 301 Mỹ đang thu với hàng Việt Nam không được miễn không quá 20%;
+      thất nghiệp Mỹ tháng 5 dưới 4,8%; VN-Index ngày 30/6 từ 1.180 điểm trở lên.
+    mo_ta: >-
+      Dầu qua Hormuz trở lại dần, giá dầu đi ngang hoặc xuống. Lãi suất Mỹ vẫn cao, có thể thêm một,
+      hai lần tăng. Việt Nam và Mỹ ký được hiệp định, hoặc Mỹ chưa kịp áp mức thuế mới. Kinh tế Việt
+      Nam vẫn tăng, giá nhích lên khi thuế xăng dầu trở lại, lãi suất trong nước giảm chậm.
+    vi_sao_xac_suat: >-
+      Đây là phần còn lại sau khi trừ bốn kịch bản kia. Nó cao nhất nhưng chưa tới một nửa, nghĩa là
+      khả năng có ít nhất một chuyện không hay lớn hơn khả năng mọi thứ trôi qua êm.
+    the: [gia-brent, vn-cpi, us-lai-suat-fed, vn-ls-tien-gui, vn-xuat-khau-my, gia-vang, usd-vnd]
+    dau_hieu:
+      - {id: dau-duoi-90, neu: "Brent ngày 26/2 dưới 90 USD", ngay_kiem: "2027-02-28", chuoi: brent, ky: "2027-02-26", dieu_kien: "<", nguong: 90}
+      - {id: hormuz-mo, neu: "Dầu qua Hormuz trở lại từ 80% mức trước xung đột", ngay_kiem: "2027-03-31"}
+      - {id: hiep-dinh-ky, neu: "Việt Nam và Mỹ ký hiệp định thương mại đối ứng", ngay_kiem: "2027-03-31"}
+      - {id: viec-lam-my-on, neu: "Thất nghiệp Mỹ tháng 3 dưới 4,3%", ngay_kiem: "2027-04-11", chuoi: us_that_nghiep, ky: "2027-03", dieu_kien: "<", nguong: 4.3}
+    bac_bo: Dầu vượt 100 USD và ở đó hơn một tháng, hoặc Mỹ ra quyết định cuối với mức thuế trên 20%, hoặc thất nghiệp Mỹ tăng nhanh.
+    neu_xay_ra:
+      tien_gui: Lãi gửi giảm chậm. Tiền gửi giữ được sức mua khi giá tăng ít hơn lãi.
+      co_phieu: Bớt vài nỗi lo. Nhưng kho chưa có bằng chứng chắc rằng lãi suất kéo được giá cổ phiếu, nên chưa đoán được chiều.
+      vang: Lãi thực ở Mỹ và USD tăng thường đi cùng vàng giảm, nhưng tin thấp. Bớt sợ hãi thì chưa chắc vàng giảm.
+      usd: USD thế giới còn được lãi suất Mỹ đỡ, tin vừa. Nhưng năm 2025 và 2026 tỷ giá trong nước đi ngược USD thế giới, nên chưa chắc nhích lên theo.
+      nha_dat: Người vay vẫn chịu lãi cao, giao dịch có lẽ hồi chậm. Ba luật mới áp dụng từ 1/7/2027 có thể khiến một số người chờ xem, mới là suy luận.
+      kinh_doanh: Chi phí tăng từ đầu năm vì lương tối thiểu, thuế giá trị gia tăng, và có thể cả xăng dầu. Khách còn chi tiêu thì vẫn chuyển được một phần vào giá.
+  - id: dau-dat-lai
+    loai: chinh
+    ten: Dầu đắt trở lại
+    xac_suat: 20
+    dinh_nghia: >-
+      Dầu Brent trên app quý 2/2027 bình quân trên 100 USD, tính trên các ngày có trong kho từ 1/4 tới
+      30/6, mỗi tuần ít nhất một ngày; và chưa rơi vào kịch bản "Kinh tế hoặc chứng khoán gãy".
+    mo_ta: >-
+      Hormuz không mở như mong đợi hoặc bị đánh lại. Xăng dầu trong nước tăng trong vài tuần, kéo giá
+      tiêu dùng lên. Fed có thể tăng lãi suất tiếp vì sợ giá lan rộng. Việt Nam lại phải chọn giữa
+      giảm thuế xăng dầu và giữ ngân sách.
+    vi_sao_xac_suat: >-
+      Trong quá khứ, 26 tới 36% số lần dầu lên tới mức tương đương trên 100 USD sau chừng ấy thời gian
+      [kich-ban/tu_2010_tren_100, kich-ban/dang_bien_dong_tren_100]. Tôi lấy khoảng ba mươi phần trăm
+      cho mọi trường hợp dầu trên 100 USD: dầu đang dao động mạnh và tàu vẫn bị đánh, nhưng giữa tháng
+      12 nguồn cung được cho là sắp vượt nhu cầu [gia-dau-the-gioi/b24]. Khoảng một phần ba trong đó
+      rơi vào hai kịch bản bên dưới.
+    the: [gia-brent, vn-gia-xang, vn-cpi, us-lai-suat-fed, gia-vang]
+    dau_hieu:
+      - {id: dau-tren-100, neu: "Brent ngày 26/2 trên 100 USD", ngay_kiem: "2027-02-28", chuoi: brent, ky: "2027-02-26", dieu_kien: ">", nguong: 100}
+      - {id: dau-van-tren-100, neu: "Brent ngày 19/3 trên 100 USD", ngay_kiem: "2027-03-21", chuoi: brent, ky: "2027-03-19", dieu_kien: ">", nguong: 100}
+      - {id: hormuz-tut, neu: "Dầu qua Hormuz tụt xuống dưới 40% mức trước xung đột", ngay_kiem: "2027-02-28"}
+    bac_bo: Hormuz mở lại thật và Brent ở dưới 85 USD suốt tháng 3 và tháng 4.
+    neu_xay_ra:
+      tien_gui: Giá tăng nhanh ăn vào tiền lãi. Lãi gửi có theo kịp hay không thì chưa đo được.
+      co_phieu: Doanh nghiệp dùng nhiều xăng dầu lãi mỏng đi, vài doanh nghiệp dầu khí được lợi. Chiều chung của thị trường chưa rõ.
+      vang: Lãi suất Mỹ tăng có thể kéo xuống, tin thấp. Lo sợ cũng không chắc kéo vàng lên, vì năm 2026 vàng giảm mạnh trong tháng sau khi chiến sự Trung Đông nổ ra.
+      usd: Việt Nam tốn thêm USD để nhập xăng dầu, và Fed có thể tăng lãi suất. Tỷ giá có thể chịu thêm sức ép.
+      nha_dat: Lãi vay khó giảm, người mua có thể chờ thêm. Chi phí xây dựng cũng dễ tăng.
+      kinh_doanh: Xăng và cước giao hàng có thể tăng trước giá bán, phần chênh ăn vào lãi. Các giá khác tăng theo bao nhiêu thì chưa đo được.
+  - id: thue-my-siet
+    loai: chinh
+    ten: Thuế Mỹ siết hàng Việt Nam
+    xac_suat: 15
+    dinh_nghia: >-
+      Tới 30/6/2027 tổng thuế Mục 301 Mỹ đang thu với hàng Việt Nam không được miễn vượt 20%, trong khi
+      dầu không đắt trở lại và kinh tế không gãy theo hai kịch bản kia.
+    mo_ta: >-
+      Mỹ áp gần đủ mức đề xuất 35% [sk:us-301-nang-luc-du-thua] khi hiệp định chưa ký xong. May mặc,
+      giày dép, thủy sản, đồ gỗ có thể mất đơn hoặc phải chia phần thuế với khách. Nếu máy tính vẫn được miễn thì xuất khẩu
+      chung khó sập.
+    vi_sao_xac_suat: >-
+      Chưa có số quá khứ để đếm, đây là ước đoán. Điều trần từ 25/1/2027 [xuat-khau-my/e14], nên có thể
+      kịp áp thuế trước 30/6, dù chưa ai nêu ngày quyết định. Mỹ đã nêu mức 20% nếu có hiệp định
+      [xuat-khau-my/e13], và hai bên đã ra tuyên bố chung [xuat-khau-my/e15], nên khả năng bị áp trên
+      mức đó thấp hơn một nửa. Tính cả lúc dầu đắt hay kinh tế gãy thì khả năng bị thuế này cao hơn
+      con số đang ghi, chừng một phần tư.
+    the: [vn-xuat-khau-my, vn-det-may, usd-vnd, vn-index-dinh-gia]
+    dau_hieu:
+      - {id: my-giu-de-xuat, neu: "Điều trần xong mà Mỹ không hạ mức đề xuất 35%, hiệp định cũng chưa ký", ngay_kiem: "2027-02-28"}
+      - {id: so-huu-tri-tue, neu: "Mỹ kết luận vụ sở hữu trí tuệ và đề xuất thêm thuế", ngay_kiem: "2027-03-07"}
+      - {id: my-quyet-tren-20, neu: "Mỹ ra quyết định cuối với mức trên 20% cho hàng Việt Nam", ngay_kiem: "2027-03-31"}
+      - {id: nha-may-co-lai, neu: "Chỉ số sản xuất PMI của Việt Nam tháng 3 dưới 50, tức nhà máy co lại", ngay_kiem: "2027-04-04", chuoi: vn_pmi, ky: "2027-03", dieu_kien: "<", nguong: 50}
+    bac_bo: Hiệp định được ký và văn bản của Mỹ ghi mức không quá 20%.
+    neu_xay_ra:
+      tien_gui: Ảnh hưởng gián tiếp, chưa rõ chiều.
+      co_phieu: Doanh nghiệp bán nhiều sang Mỹ chịu trước. Số đo cũ lẫn lộn, dệt may và giày dép không kém nơi khác, gỗ và thủy sản thì kém, nên chưa đoán được mức giảm.
+      vang: Không có mối nối rõ.
+      usd: Bớt USD từ xuất khẩu thì tỷ giá có thể chịu thêm sức ép.
+      nha_dat: Nhà đất quanh khu công nghiệp có thể chịu trước, mới là suy luận.
+      kinh_doanh: Nơi có nhiều công nhân nhà máy xuất khẩu, khách có thể chi tiêu dè dặt hơn. Nơi khác ít bị chạm hơn.
+  - id: kinh-te-gay
+    loai: xau_hiem
+    ten: Kinh tế hoặc chứng khoán gãy
+    xac_suat: 15
+    dinh_nghia: >-
+      Ít nhất một trong hai điều sau, dầu ở giá nào cũng tính: thất nghiệp Mỹ tháng 5/2027 từ 4,8% trở
+      lên; VN-Index ngày 30/6/2027 dưới 1.180 điểm.
+    mo_ta: >-
+      Kinh tế Mỹ suy thoái, hoặc chứng khoán Việt Nam mất khoảng một phần tư giá trị. Tệ nhất là khi
+      dầu cũng rất đắt: giá tăng mà việc làm mất, các ngân hàng trung ương khó giảm lãi suất để cứu.
+    vi_sao_xac_suat: >-
+      Trong quá khứ, 7 tới 12% số lần thất nghiệp Mỹ tăng chừng ấy sau sáu tháng
+      [kich-ban/gay_my_tu_1985, kich-ban/gay_my_tu_1948]. VN-Index giảm chừng ấy trong 0 tới 8% số lần,
+      với số chỉ tới 2017 [kich-ban/gay_vn_tu_2010, kich-ban/gay_vn_tu_2000]. IMF ước khoảng 30% khả
+      năng Mỹ suy thoái nhẹ, nhưng là cho cả năm 2027 [kich-ban/imf_suy_thoai_my]. Tôi lấy cao hơn mức
+      quá khứ một chút vì lãi suất đang cao và việc làm Mỹ tháng 11 đã giảm [us_viec_lam@2026-11].
+    the: [us-lai-suat-fed, suc-manh-usd, vn-index-dinh-gia, vn-no-xau, gia-brent, gia-vang]
+    dau_hieu:
+      - {id: viec-lam-my-mat, neu: "Mỹ mất hơn 100 nghìn việc làm trong tháng 2", ngay_kiem: "2027-03-14", chuoi: us_viec_lam, ky: "2027-02", dieu_kien: "<", nguong: -100}
+      - {id: vnindex-duoi-1300, neu: "VN-Index ngày 19/3 dưới 1.300 điểm", ngay_kiem: "2027-03-21", chuoi: vnindex, ky: "2027-03-19", dieu_kien: "<", nguong: 1300}
+      - {id: that-nghiep-my-len, neu: "Thất nghiệp Mỹ tháng 3 trên 4,4%", ngay_kiem: "2027-04-11", chuoi: us_that_nghiep, ky: "2027-03", dieu_kien: ">", nguong: 4.4}
+    bac_bo: Tới hết tháng 4 thất nghiệp Mỹ chưa vượt 4,3% và VN-Index còn trên 1.400 điểm.
+    neu_xay_ra:
+      tien_gui: Tiền rút được ngay trở nên quý. Nên biết trước tiền của mình nằm ở đâu và rút được lúc nào.
+      co_phieu: Có thể giảm sâu và nhanh. Ai dùng tiền vay để mua cổ phiếu chịu nặng nhất.
+      vang: Không chắc chiều. Trong các đợt hoảng loạn trước đây, vàng lên ngay trong tháng đó chỉ hơn một nửa số lần, gần như tháng thường. Có lúc còn bị bán, như cuối năm 2008.
+      usd: Thường được săn khi thế giới sợ hãi, nhưng nếu Mỹ giảm lãi suất nhanh thì có lực kéo ngược lại.
+      nha_dat: Có thể rất khó bán. Khoản vay lãi thả nổi là chỗ nguy hiểm nhất.
+      kinh_doanh: Khách thường cắt khoản không bắt buộc trước. Nơi có tiền dự phòng vài tháng chi phí dễ đứng vững hơn.
+  - id: bien-co-khac
+    loai: chua_luong
+    ten: Chuyện chưa ai lường
+    xac_suat: 10
+    dinh_nghia: >-
+      Phiên chấm nêu được tên và ngày của một biến cố không có trong bốn kịch bản kia, và ít nhất hai
+      trong ba số sau lệch xa so với 24/12/2026: USD/VND quá 5%, VN-Index quá 25%, lợi suất trái phiếu
+      Mỹ 10 năm quá 1 điểm phần trăm. Kịch bản này được xét trước các kịch bản khác.
+    mo_ta: >-
+      Dịch bệnh, thiên tai lớn, một ngân hàng lớn đổ, chiến sự ở nơi khác, hay thay đổi chính sách đột
+      ngột. Phần này để nhắc rằng danh sách trên không bao giờ đủ.
+    vi_sao_xac_suat: >-
+      Không tính được. Để phần này không nhỏ hơn mức tối thiểu là một luật tự đặt, vì ai viết kịch bản
+      cũng hay quên điều mình chưa nghĩ tới.
+    the: []
+    dau_hieu: []
+    bac_bo: Tới 30/6/2027 không có biến cố nào như vậy.
+    neu_xay_ra: {}

@@ -4,11 +4,11 @@ ten: Thái Lan
 cap_nhat: 2026-12-25
 chi_so:
   - {ten: Tăng trưởng kinh tế, gia_tri: 2.1, don_vi: "% một năm", ky: "cả năm 2026, IMF dự báo tháng 10/2026; năm 2025 là 2,4", ma: [th01]}
-  - {ten: Lạm phát giá tiêu dùng, gia_tri: 2.5, don_vi: "% so với cùng kỳ", ky: "tháng 8/2026, số mới nhất mở được nguồn; tháng 12/2025 là −0,5", ma: [th02, th03]}
-  - {ten: Lãi suất chính sách của ngân hàng trung ương, gia_tri: 1.0, don_vi: "%/năm", ky: "tháng 4/2026, tính từ hai nguồn; quý 3 giữ nguyên, tin ngày 23/12 vẫn giữ thì chưa xác nhận; đầu 2026 là 1,25", ma: [th_lai_suat, th04, th05, th06, th07]}
+  - {ten: Lạm phát giá tiêu dùng, gia_tri: 3.13, don_vi: "% so với cùng kỳ", ky: "tháng 11/2026; tháng 12/2025 là −0,5", ma: [th53, th03]}
+  - {ten: Lãi suất chính sách của ngân hàng trung ương, gia_tri: 1.0, don_vi: "%/năm", ky: "giữ nguyên ngày 23/12/2026; đầu 2026 là 1,25", ma: [th51, th_lai_suat]}
   - {ten: Thất nghiệp, gia_tri: 1.0, don_vi: "%", ky: "cả năm 2026, IMF ước; năm 2025 cũng 1,0", ma: [th01]}
   - {ten: Tỷ giá, gia_tri: 34.22, don_vi: "baht/USD", ky: "18/12/2026; cuối 2025 là 31,49, tức baht mất giá 8,0%", ma: [th08, th_baht_2026]}
-  - {ten: Nợ hộ gia đình, gia_tri: 86.8, don_vi: "% quy mô kinh tế", ky: "cuối tháng 9/2025, số mới nhất mở được nguồn; cuối 2024 là 88,4", ma: [th09]}
+  - {ten: Nợ hộ gia đình, gia_tri: 85.9, don_vi: "% quy mô kinh tế", ky: "quý 1/2026; tháng 9/2025 là 86,8", ma: [th54, th09]}
   - {ten: Khách quốc tế, gia_tri: 28.1, don_vi: "triệu lượt", ky: "11 tháng 2026, giảm 4,48% so với cùng kỳ", ma: [th29]}
 chinh_sach:
   - {ten: Giảm lãi suất, noi_dung: "Từ tháng 10/2024 tới tháng 4/2026 giảm tổng cộng 1,5 điểm phần trăm, rồi giữ nguyên", giai_doan: co_hieu_luc, ngay: "2026-04", ma: [th05, th07]}
@@ -18,8 +18,8 @@ chinh_sach:
   - {ten: Thuế Mỹ 12,5% vì lao động cưỡng bức, noi_dung: "Thu thêm với hàng Thái Lan, trừ danh mục miễn", giai_doan: co_hieu_luc, ngay: "2026-07-24", ma: [th17]}
   - {ten: Thuế Mỹ vì dư thừa công suất, noi_dung: "Tới 18%, đã tính cả 12,5% đang thu, không cộng chồng; tới 25% nếu đàm phán không đạt; điện thoại dự kiến được miễn", giai_doan: de_xuat, ngay: "2026-11-25", ma: [th18, th19, th39]}
 rui_ro_chinh_tri:
-  - {ten: Biên giới với Campuchia, noi_dung: "Súng im từ 27/12/2025, nhưng biên giới vẫn đóng, tranh chấp biển chưa xong, đàm phán tắc", giai_doan: am_i, ma: [th22, th23, th24, th25]}
-  - {ten: Chính phủ có đứng vững không, noi_dung: "Bị đưa ra bỏ phiếu tín nhiệm tháng 12/2026; liên minh cầm quyền có 293/499 ghế. Tin đã qua ngày 11/12 còn chưa xác nhận", giai_doan: am_i, ma: [th26]}
+  - {ten: Biên giới với Campuchia, noi_dung: "Súng im từ 27/12/2025, nhưng biên giới vẫn đóng, tranh chấp biển chưa xong; hai bên vẫn đàm phán", giai_doan: am_i, ma: [th57, th22, th23, th24, th25]}
+  - {ten: Chính phủ có đứng vững không, noi_dung: "Qua cuộc bỏ phiếu tín nhiệm ngày 11/12/2026 với 346/499 phiếu; liên minh cầm quyền có 293 ghế", giai_doan: am_i, ma: [th56, th26]}
   - {ten: Bất ổn miền nam, noi_dung: "Tháng 8/2026 có ít nhất 78 vụ đánh bom, phóng hỏa, phá hoại ở 4 tỉnh giáp Malaysia. Mới có một nguồn mở được", giai_doan: am_i, ma: [th40]}
 moc_sap_toi:
   - {ngay: "2027-01-05", viec: "Hết hạn góp ý về thuế Mỹ vì dư thừa công suất", ma: [th21]}
@@ -43,38 +43,38 @@ xem_lai_truoc: 2027-02-15
 
 **Câu ngắn nhất:** Thái Lan lớn chậm vì dân nợ nhiều và khách du lịch lại giảm. Việt Nam đang đuổi kịp về du lịch; mức thuế Mỹ đang đề xuất cho Việt Nam cao hơn, nhưng chưa chốt.
 
-Trang chính thức của Thái Lan không mở được. Số chỉ thấy qua tìm kiếm ghi "chưa xác nhận".
+Số lấy từ ngân hàng trung ương Thái Lan, IMF và báo The Nation.
 
 ## Đang ở đâu
 
-- **Tăng trưởng yếu.** Năm 2025 là 2,4%; IMF dự báo năm nay và năm sau đều 2,1% [th01]. Quý 3 khá hơn, 2,9%, chưa xác nhận [th52].
-- **Giá cả đã tăng lại.** Tháng 12/2025 giá còn giảm 0,5% [th03]; tháng 8/2026 tăng 2,5% [th02]. Tháng 11 là 3,13%, chưa xác nhận [th53].
+- **Tăng trưởng yếu.** Năm 2025 là 2,4%; IMF dự báo năm nay và năm sau đều 2,1% [th01]. Ngân hàng trung ương Thái lạc quan hơn chút: 2,5% rồi 2,4% [th59]. Quý 3 khá hơn, 2,9% [th52].
+- **Giá cả đã tăng lại.** Tháng 12/2025 giá còn giảm 0,5% [th03]; tháng 8/2026 tăng 2,5% [th02]. Tháng 11 là 3,13% [th53].
 - **Thất nghiệp rất thấp,** khoảng 1% [th01]. Con số này không có nghĩa là dân dư dả.
 - **Đồng baht yếu.** Ngày 18/12, một USD đổi 34,22 baht [th08]. Từ đầu năm baht mất giá 8,0% [th_baht_2026]. IMF nói có nhiều nguyên nhân [th35].
 
 ## Vì sao
 
-**Dân nợ nhiều.** Nợ hộ gia đình bằng 86,8% quy mô kinh tế, tính tới tháng 9/2025 [th09]. Tiền trả nợ nhiều thì tiền mua sắm ít [th10]. Tới giữa 2026 còn 85,2%, chưa xác nhận [th54]. Nợ giảm chưa hẳn là tin tốt: ngân hàng cũng siết cho vay.
+**Dân nợ nhiều.** Nợ hộ gia đình bằng 86,8% quy mô kinh tế, tính tới tháng 9/2025 [th09]. Tiền trả nợ nhiều thì tiền mua sắm ít [th10]. Quý 1/2026 còn 85,9%, thấp nhất sáu năm, nhưng chủ yếu vì ngân hàng siết cho vay [th54].
 
 **Du lịch hụt.** Mười một tháng có 28,1 triệu khách, giảm 4,48% [th29]. Cả năm 2019 là 39,9 triệu [th28].
 
-**Xe hơi đang đổi ngành.** Hàng dư của Trung Quốc ép các nhà máy Thái [th11]. Xe chạy xăng làm ra ít đi, xe điện nhiều lên, chưa xác nhận [th55].
+**Xe hơi đang đổi ngành.** Hàng dư của Trung Quốc ép các nhà máy Thái [th11]. Mười một tháng, xe con chạy xăng làm ra giảm 34%, xe con chạy điện tăng 59% [th55].
 
 **Điểm sáng là điện tử.** Hàng công nghệ cao chiếm khoảng nửa hàng Thái bán sang Mỹ [th12].
 
 ## Chính sách đang làm gì
 
-- **Lãi suất thấp.** Ngân hàng trung ương hạ còn 1,0% hồi tháng 4 [th_lai_suat]. Ngày 23/12 vẫn giữ mức này, chưa xác nhận [th51]. Người đã nợ nhiều thì lãi thấp cũng khó làm họ vay thêm.
+- **Lãi suất thấp.** Ngân hàng trung ương hạ còn 1,0% hồi tháng 4 [th_lai_suat]. Ngày 23/12 vẫn giữ mức này [th51]. Người đã nợ nhiều thì lãi thấp cũng khó làm họ vay thêm.
 - **Trợ cấp.** Báo đưa tin hơn 13 triệu người được nâng từ 300 lên 400 baht mỗi tháng [th15]. Nhà nước không còn nhiều tiền để chi: nợ công 65%, trần là 70% quy mô kinh tế [th14].
 - **Siết thị thực.** Nội các rút thời gian miễn thị thực xuống 30 ngày [th16].
 
 ## Rủi ro chính trị
 
-**Campuchia: súng đã im, đàm phán thì tắc.** Đợt giao tranh cuối 2025 làm ít nhất 101 người chết, rồi ngừng bắn ngày 27/12 [th22]. Tháng 5/2026 Thái Lan hủy thỏa thuận cùng tìm dầu khí ngoài khơi [th24]. Tháng 6 Campuchia đưa tranh chấp biển ra thủ tục hòa giải của Liên Hiệp Quốc [th25]. Ngày 12/12, Thủ tướng Anutin Charnvirakul nói chưa bàn chuyện mở lại cửa khẩu [th57], còn dọa dừng mọi đàm phán [th58]; cả hai tin chưa xác nhận.
+**Campuchia: súng đã im, chưa xong chuyện.** Đợt giao tranh cuối 2025 làm ít nhất 101 người chết, rồi ngừng bắn ngày 27/12 [th22]. Tháng 5/2026 Thái Lan hủy thỏa thuận cùng tìm dầu khí ngoài khơi [th24]. Tháng 6 Campuchia đưa tranh chấp biển ra thủ tục hòa giải của Liên Hiệp Quốc [th25]. Tháng 11, Thủ tướng Anutin Charnvirakul dọa dừng mọi đàm phán khác vì chuyện này [th58]. Ngày 12/12 ông nói hai bên vẫn đàm phán, nhưng cửa khẩu còn đóng tới khi có tiến triển [th57].
 
 **Miền nam: có bạo lực.** Tháng 8, ít nhất 78 vụ đánh bom, phóng hỏa, phá hoại xảy ra ở bốn tỉnh giáp Malaysia [th40].
 
-**Chính phủ: tạm yên.** Đảng của ông Anutin thắng bầu cử hồi tháng 2 [th23]. Liên minh cầm quyền có 293 trên 499 ghế [th26]. Ông Anutin đã qua cuộc bỏ phiếu tín nhiệm ngày 11/12, chưa xác nhận [th56].
+**Chính phủ: tạm yên.** Đảng của ông Anutin thắng bầu cử hồi tháng 2 [th23]. Liên minh cầm quyền có 293 trên 499 ghế [th26]. Ông Anutin đã qua cuộc bỏ phiếu tín nhiệm ngày 11/12 [th56].
 
 ## Chạm tới Việt Nam thế nào
 

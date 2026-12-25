@@ -3,18 +3,18 @@ nuoc: ID
 ten: Indonesia
 cap_nhat: 2026-12-25
 chi_so:
-  - {ten: Tăng trưởng kinh tế, gia_tri: 5.1, don_vi: "%", ky: "cả năm 2026, IMF dự báo tháng 10; số quý 3 ở thân bài, chưa xác nhận", ma: [id01]}
-  - {ten: Lạm phát giá tiêu dùng, gia_tri: 3.3, don_vi: "%", ky: "bình quân 2026, IMF dự báo tháng 10; số tháng 11 ở thân bài, chưa xác nhận", ma: [id01]}
-  - {ten: Lãi suất chính sách cuối 2025 (nay cao hơn), gia_tri: 4.75, don_vi: "%/năm", ky: "cuối 2025, số mới nhất mở được nguồn; nay đã cao hơn, xem thân bài, chưa xác nhận", ma: [id05]}
+  - {ten: Tăng trưởng kinh tế, gia_tri: 5.1, don_vi: "%", ky: "cả năm 2026, IMF dự báo tháng 10; quý 3 là 5,47", ma: [id01, id32]}
+  - {ten: Lạm phát giá tiêu dùng, gia_tri: 3.01, don_vi: "%", ky: "tháng 11/2026 so với cùng kỳ; bình quân 2026 IMF dự báo 3,3", ma: [id31, id01]}
+  - {ten: Lãi suất chính sách, gia_tri: 6.0, don_vi: "%/năm", ky: "tháng 11/2026; cuối 2025 là 4,75. Tin tháng 12 tăng tiếp thì xem thân bài", ma: [id44, id05]}
   - {ten: Thất nghiệp, gia_tri: 4.7, don_vi: "%", ky: "năm 2026, IMF dự báo tháng 10", ma: [id01]}
-  - {ten: Tỷ giá bình quân 2025 (nay rupiah yếu hơn), gia_tri: 16478, don_vi: "rupiah/USD", ky: "bình quân năm 2025, số mới nhất mở được nguồn; nay rupiah yếu hơn nhiều, xem thân bài, chưa xác nhận", ma: [rupiah_2025]}
+  - {ten: Tỷ giá, gia_tri: 18433, don_vi: "rupiah/USD", ky: "14/12/2026; bình quân 2025 là 16.478", ma: [id45, rupiah_2025]}
   - {ten: Cân đối ngân sách, gia_tri: -2.9, don_vi: "% GDP", ky: "năm 2026, IMF dự báo; luật chỉ cho thâm hụt tới 3", ma: [id_ngan_sach_2026, id03]}
 chinh_sach:
   - {ten: Trần thâm hụt ngân sách, noi_dung: "Thâm hụt không quá 3% GDP, nợ công không quá 60% GDP", giai_doan: co_hieu_luc, ngay: "2026-01", ma: [id03]}
   - {ten: Bữa ăn miễn phí, noi_dung: "Chương trình trọng tâm của Tổng thống, nhắm 83 triệu trẻ em và phụ nữ mang thai", giai_doan: co_hieu_luc, ngay: "2026", ma: [id02, id09]}
-  - {ten: Xuất than và dầu cọ qua công ty nhà nước, noi_dung: "Tổng thống tuyên bố hồi tháng 5. Theo tin chưa xác nhận, nghị định đã ký, rồi cuối tháng 12 được nới: doanh nghiệp than vẫn tự bán, hồ sơ qua cổng nhà nước", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-05-20", ma: [id11]}
+  - {ten: Xuất than và dầu cọ phải qua cổng nhà nước, noi_dung: "Từ 1/1/2027, công ty nhà nước kiểm từng tờ khai; doanh nghiệp than vẫn tự bán", giai_doan: da_ban_hanh, ngay: "2026-12-16", ma: [id42, id43, id11]}
   - {ten: Giảm sản lượng than, noi_dung: "Đầu 2026 xem xét cắt xuống khoảng 600 triệu tấn", giai_doan: phat_tin_hieu, ngay: "2026-01", ma: [id12]}
-  - {ten: Hiệp định thương mại đối ứng với Mỹ, noi_dung: "Có văn bản từ tháng 2/2026, hứa hạn ngạch dệt may. Tin đã ký bản sửa ngày 15/12, thuế thêm tối đa 18%, còn chưa xác nhận", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-02-19", ma: [id16]}
+  - {ten: Hiệp định thương mại đối ứng với Mỹ, noi_dung: "Có văn bản từ tháng 2/2026, hứa hạn ngạch dệt may. Indonesia nói đã ký bản sửa, giữ thuế thêm tối đa 18%; phía Mỹ chưa chốt", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12-15", ma: [id37, id46, id16]}
   - {ten: Thuế Mỹ 10% vì lao động cưỡng bức, noi_dung: "Mỹ thu thêm với hàng Indonesia, trừ danh mục miễn", giai_doan: co_hieu_luc, ngay: "2026-07-24", ma: [xuat-khau-my/e45]}
   - {ten: Thuế Mỹ vì dư thừa công suất, noi_dung: "Tối đa 18%, đã tính cả 10% đang thu; có thể tới 25% nếu Mỹ thấy cam kết không đủ", giai_doan: de_xuat, ngay: "2026-11-25", ma: [id18, id19]}
 rui_ro_chinh_tri:
@@ -22,6 +22,7 @@ rui_ro_chinh_tri:
   - {ten: Bạo loạn ở Papua, noi_dung: "62 người chết tính tới 4/12; cảnh sát nói đang dần yên", giai_doan: xay_ra, ma: [id26, id27]}
   - {ten: Bê bối bữa ăn miễn phí, noi_dung: "Cựu lãnh đạo chương trình bị bắt tháng 6 với cáo buộc tham nhũng", giai_doan: xay_ra, ma: [id10]}
 moc_sap_toi:
+  - {ngay: "2027-01-01", viec: "Hồ sơ xuất than, dầu cọ, hợp kim sắt phải qua cổng nhà nước", ma: [id42]}
   - {ngay: "2027-01-05", viec: "Hết hạn góp ý về thuế Mỹ vì dư thừa công suất", ma: [id20]}
   - {ngay: "2027-01-25", viec: "Mỹ bắt đầu điều trần về thuế này", ma: [id41]}
 kenh_viet_nam:
@@ -45,14 +46,14 @@ xem_lai_truoc: 2027-02-10
 
 **Câu ngắn nhất:** Kinh tế Indonesia vẫn tăng đều, nhưng đồng tiền yếu, ngân sách sát trần và chính trường nóng. Với Việt Nam, đáng để ý nhất là than cho nhà máy điện và đơn hàng dệt may.
 
-Trang thống kê và ngân hàng trung ương Indonesia không mở được. Số chỉ thấy qua tìm kiếm ghi "chưa xác nhận".
+Trang thống kê và ngân hàng trung ương Indonesia không mở được, nên nhiều số lấy qua hãng tin Antara. Chỗ chỉ thấy qua tìm kiếm ghi "chưa xác nhận".
 
 ## Đang ở đâu
 
-- **Tăng trưởng đều.** IMF dự báo 5,1% năm 2026 và cả năm 2027 [id01]. Quý 3 là 5,47%, chưa xác nhận [id32].
-- **Giá cả không quá nóng.** IMF dự báo giá tiêu dùng tăng 3,3% năm 2026 [id01]. Tháng 11 là 3,01%, chưa xác nhận [id31].
+- **Tăng trưởng đều.** IMF dự báo 5,1% năm 2026 và cả năm 2027 [id01]. Quý 3 là 5,47% [id32].
+- **Giá cả không quá nóng.** IMF dự báo giá tiêu dùng tăng 3,3% năm 2026 [id01]. Tháng 11 là 3,01% [id31].
 - **Việc làm ổn định.** Thất nghiệp khoảng 4,7% [id01]; tháng 8 là 4,75%, chưa xác nhận [id38].
-- **Đồng rupiah là chỗ yếu.** Năm 2025, bình quân một USD đổi 16.478 rupiah [rupiah_2025]. Đầu tháng 12/2026 phải hơn 18.400, mức yếu kỷ lục, chưa xác nhận [id33].
+- **Đồng rupiah là chỗ yếu.** Năm 2025, bình quân một USD đổi 16.478 rupiah [rupiah_2025]. Đầu tháng 12/2026 phải hơn 18.400, lúc đó là mức yếu kỷ lục [id33]; ngày 14/12 là 18.433 [id45].
 
 ## Vì sao
 
@@ -64,13 +65,13 @@ Trang thống kê và ngân hàng trung ương Indonesia không mở được. S
 
 ## Chính sách đang làm gì
 
-**Nâng lãi suất để giữ tiền.** Cuối 2025 lãi suất chính sách là 4,75% [id05]. Ngày 16/12/2026 nó lên 6,25%, chưa xác nhận [id30].
+**Nâng lãi suất để giữ tiền.** Cuối 2025 lãi suất chính sách là 4,75% [id05], tháng 11/2026 lên 6% [id44]. Ngày 16/12 có thể đã lên 6,25%, chưa xác nhận [id30].
 
-**Bớt chi cho bữa ăn miễn phí.** Đây là lời hứa tranh cử trọng tâm của Tổng thống Prabowo: ít nhất 15 tỷ USD cho 83 triệu người [id09]. Tháng 12, chính phủ cắt thêm khoảng 1,1 tỷ USD, chưa xác nhận [id35].
+**Bớt chi cho bữa ăn miễn phí.** Đây là lời hứa tranh cử trọng tâm của Tổng thống Prabowo: ít nhất 15 tỷ USD cho 83 triệu người [id09]. Tháng 12, chính phủ cắt thêm khoảng 1,1 tỷ USD để thâm hụt không vượt trần [id35].
 
-**Nhà nước muốn nắm việc xuất khẩu, rồi nới.** Tháng 5, ông Prabowo tuyên bố than, dầu cọ và khoáng sản phải bán qua công ty nhà nước [id11]. Cuối tháng 12, quy định được nới: doanh nghiệp than vẫn tự bán, nhưng từ 1/1/2027 hồ sơ phải qua cổng của công ty này, chưa xác nhận [id42].
+**Nhà nước muốn nắm việc xuất khẩu, rồi nới.** Tháng 5, ông Prabowo tuyên bố than, dầu cọ và khoáng sản phải bán qua công ty nhà nước [id11]. Quy định ký giữa tháng 12 nhẹ hơn: doanh nghiệp than vẫn tự bán, nhưng từ 1/1/2027 hồ sơ phải qua cổng của công ty này [id42], và từng tờ khai bị kiểm [id43]. Bộ trưởng nói sẽ xem lại vướng mắc nếu có.
 
-**Hiệp định với Mỹ.** Văn bản có từ tháng 2 [id16]. Indonesia nói đã ký bản sửa ngày 15/12, giữ thuế thêm tối đa 18%, chưa xác nhận [id37]. Nếu Mỹ thấy cam kết chưa đủ, mức xem xét là tới 25% [id19].
+**Hiệp định với Mỹ.** Văn bản có từ tháng 2 [id16]. Indonesia nói đã ký bản sửa ngày 15/12 [id37] và giữ được trần thuế thêm 18% [id46]. Phía Mỹ còn đang lấy ý kiến, chưa chốt. Nếu Mỹ thấy cam kết chưa đủ, mức xem xét là tới 25% [id19].
 
 **Giữ niken để chế biến trong nước.** Indonesia cấm xuất quặng niken từ 2020 và làm ra khoảng 60% niken thế giới năm 2024 [id06]. Nhưng doanh nghiệp Trung Quốc nắm ba phần tư công suất tinh luyện [id07].
 
@@ -100,7 +101,7 @@ Mỹ cần niken và lo nguồn này nằm trong tay Trung Quốc [id07]. Quần
 
 ## Mốc sắp tới
 
-1/1/2027: hồ sơ xuất than phải qua cổng nhà nước, chưa xác nhận [id42].
+1/1/2027: hồ sơ xuất than phải qua cổng nhà nước [id42].
 
 ## Dùng vào việc gì
 
@@ -110,4 +111,4 @@ Mỹ cần niken và lo nguồn này nằm trong tay Trung Quốc [id07]. Quần
 
 ## Còn chưa biết
 
-Văn bản gốc của quy định than mới; phần than Việt Nam mua từ Indonesia; mức thuế Mỹ cuối cùng.
+Cổng hồ sơ mới có chạy trơn không; phần than Việt Nam mua từ Indonesia; mức thuế Mỹ cuối cùng.

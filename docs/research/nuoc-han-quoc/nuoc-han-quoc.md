@@ -4,11 +4,11 @@ ten: Hàn Quốc
 cap_nhat: 2026-12-25
 chi_so:
   - {ten: Tăng trưởng kinh tế, gia_tri: 3.3, don_vi: "% một năm", ky: "cả năm 2026, IMF dự báo tháng 10/2026; năm 2025 là 1,1", ma: [kr01]}
-  - {ten: Lạm phát giá tiêu dùng, gia_tri: 3.1, don_vi: "% so với cùng kỳ", ky: "tháng 8/2026, số mới nhất mở được nguồn; tháng 12/2025 là 2,3", ma: [kr02, kr03]}
-  - {ten: Lãi suất chính sách trước các lần tăng nửa cuối 2026 (nay cao hơn), gia_tri: 2.5, don_vi: "%/năm", ky: "từ tháng 5/2025 tới trước các lần tăng nửa cuối 2026; đây là mức cũ, mức mới ở thân bài, chưa xác nhận", ma: [kr04, kr05]}
+  - {ten: Lạm phát giá tiêu dùng, gia_tri: 2.7, don_vi: "% so với cùng kỳ", ky: "tháng 11/2026; tháng 8 là 3,1", ma: [kr53, kr02]}
+  - {ten: Lãi suất chính sách của ngân hàng trung ương, gia_tri: 3.25, don_vi: "%/năm", ky: "từ 26/11/2026; tới giữa 2026 còn 2,5", ma: [kr51, kr04]}
   - {ten: Thất nghiệp, gia_tri: 2.8, don_vi: "%", ky: "cả năm 2026, IMF ước; năm 2025 cũng 2,8", ma: [kr01]}
   - {ten: Tỷ giá, gia_tri: 1341.06, don_vi: "won/USD", ky: "18/12/2026; cuối 2025 là 1.444,55, tức won lên giá 7,7%", ma: [kr06, kr_won_2026]}
-  - {ten: Phần của chip trong xuất khẩu, gia_tri: 38.1, don_vi: "% tổng xuất khẩu", ky: "tháng 3/2026, tính từ số mở được nguồn; số tháng 11 ở thân bài, chưa xác nhận", ma: [kr_phan_chip_t3, kr09]}
+  - {ten: Phần của chip trong xuất khẩu, gia_tri: 38.1, don_vi: "% tổng xuất khẩu", ky: "tháng 3/2026, tính từ tháng 3; tháng 11 đã hơn nửa, xem thân bài", ma: [kr_phan_chip_t3, kr09]}
   - {ten: Thặng dư với bên ngoài, gia_tri: 18.8, don_vi: "% quy mô kinh tế", ky: "cả năm 2026, IMF dự báo; năm 2025 là 6,5", ma: [kr01]}
 chinh_sach:
   - {ten: Tăng lãi suất, noi_dung: "Ngân hàng trung ương đã tăng lãi suất trong nửa cuối 2026; nguồn mở được không ghi mức", giai_doan: co_hieu_luc, ngay: "2026-09", ma: [kr05]}
@@ -45,26 +45,26 @@ xem_lai_truoc: 2027-02-15
 
 **Câu ngắn nhất:** Hàn Quốc đang lên nhờ chip, và dựa vào chip nhiều quá. Việt Nam được thêm nhà máy, nhưng tốn nhiều tiền hơn cho linh kiện và đón ít khách Hàn hơn.
 
-Trang chính thức của Hàn Quốc không mở được. Số chỉ thấy qua tìm kiếm ghi "chưa xác nhận".
+Trang thống kê Hàn Quốc không mở được, nên vài số lấy qua báo Korea Times. Chỗ chỉ thấy qua tìm kiếm ghi "chưa xác nhận".
 
 ## Đang ở đâu
 
-- **Tăng trưởng bật mạnh.** Năm 2025 chỉ 1,1%; IMF dự báo năm nay 3,3%, năm sau 2,8% [kr01]. Các dự báo mới hơn có thể cao hơn. Quý 3 là 3,5% so với cùng kỳ, chưa xác nhận [kr52].
-- **Giá cả hơi nóng.** Lạm phát 3,1% hồi tháng 8 [kr02]; tháng 11 còn 2,7%, chưa xác nhận [kr53].
-- **Việc làm ổn, trừ người trẻ.** IMF ước thất nghiệp 2,8% [kr01]. Tỷ lệ người trẻ có việc đang giảm, chưa xác nhận [kr57].
+- **Tăng trưởng bật mạnh.** Năm 2025 chỉ 1,1%; IMF dự báo năm nay 3,3%, năm sau 2,8% [kr01]. Ngân hàng trung ương Hàn Quốc lạc quan hơn: 3,9% rồi 4,1% [kr60]. Quý 3 tăng 3,5% so với cùng kỳ [kr52].
+- **Giá cả hơi nóng.** Lạm phát 3,1% hồi tháng 8 [kr02]; tháng 11 còn 2,7%, một phần nhờ nhà nước chặn giá xăng dầu [kr53].
+- **Việc làm ổn, trừ người trẻ.** IMF ước thất nghiệp 2,8% [kr01]. Tháng 11 còn 2%, nhưng số người trẻ có việc tiếp tục giảm [kr57].
 - **Đồng won đảo chiều.** Đầu tháng 7 won rất yếu, từ đó đã lên giá 15,6% [kr_won_tu_thang7]. Ngày 18/12, một USD đổi 1.341 won [kr06].
 
 ## Vì sao
 
-**Chip.** Máy chủ cho trí tuệ nhân tạo cần nhiều chip nhớ, thứ Hàn Quốc làm nhiều nhất. Giá chip tăng 173% trong một năm, tính tới tháng 7 [kr07]. Tháng 3, chip chiếm 38,1% hàng xuất khẩu [kr_phan_chip_t3]; tháng 11 đã hơn nửa, chưa xác nhận [kr54].
+**Chip.** Máy chủ cho trí tuệ nhân tạo cần nhiều chip nhớ, thứ Hàn Quốc làm nhiều nhất. Giá chip tăng 173% trong một năm, tính tới tháng 7 [kr07]. Tháng 3, chip chiếm 38,1% hàng xuất khẩu [kr_phan_chip_t3]; tháng 11 đã hơn nửa [kr54].
 
 **Won mạnh lên cũng nhờ chip.** Các hãng chip đổi USD bán hàng về won [kr08].
 
-**Nhưng người dân chưa thấy khá.** Quý 3, chi tiêu của dân giảm 0,2% so với quý trước, chưa xác nhận [kr52]. Tăng trưởng dồn vào một ngành.
+**Nhưng người dân chưa thấy khá.** Chính ngân hàng trung ương nói chi tiêu của dân chưa hưởng lợi đủ [kr61]. Tăng trưởng dồn vào một ngành.
 
 ## Chính sách đang làm gì
 
-- **Lãi suất tăng.** Ngân hàng trung ương giữ 2,5% từ tháng 5/2025 [kr04], rồi tăng trong nửa cuối năm nay để đỡ đồng won [kr05]; theo báo chí còn để kìm giá. Mức mới là 3,25% từ 26/11, chưa xác nhận [kr51].
+- **Lãi suất tăng.** Ngân hàng trung ương giữ 2,5% từ tháng 5/2025 [kr04], rồi tăng trong nửa cuối năm nay để đỡ đồng won [kr05] và kìm giá. Từ 26/11, mức mới là 3,25% [kr51].
 - **Dồn sức cho chip.** Kế hoạch 800.000 tỷ won của doanh nghiệp gồm bốn nhà máy chip nhớ [kr11]. Nhà nước hứa lập quỹ 5.000 tỷ won cho hãng cung ứng [kr12]. Đây là kế hoạch, chưa phải tiền đã chi.
 - **Thỏa thuận với Mỹ.** Quốc hội Hàn Quốc đã thông qua luật cho gói đầu tư 350 tỷ USD vào Mỹ, chưa xác nhận [kr55].
 
@@ -72,9 +72,9 @@ Trang chính thức của Hàn Quốc không mở được. Số chỉ thấy qu
 
 **Triều Tiên: đang nóng lên.** Ngày 16/12 lại phóng tên lửa [kr18]. Ngày 22/12 báo đã thông qua biện pháp mới để tăng lực lượng hạt nhân [kr19]. Mặt khác, ông Trump nói có thể gặp ông Kim Jong-un năm sau [kr20].
 
-**Mỹ: thỏa thuận rồi vẫn bị ép.** Trong cuộc gặp 18/12, ông Trump dọa rút quân vì Mỹ mua nhiều hơn bán, chưa xác nhận [kr56].
+**Mỹ: thỏa thuận rồi vẫn bị ép.** Trong cuộc gặp 18/12, ông Trump dọa rút quân nếu hai bên không thỏa thuận được về buôn bán và chi phí quân sự [kr56].
 
-**Trong nước: nóng lại.** Ngày 10/12, Quốc hội luận tội Chánh án Tòa án Tối cao; Tòa Hiến pháp đang xét, chưa xác nhận [kr58]. Tỷ lệ ủng hộ Tổng thống Lee Jae Myung còn 31%, thấp nhất từ khi nhậm chức, chưa xác nhận [kr59].
+**Trong nước: nóng lại.** Ngày 10/12, Quốc hội luận tội Chánh án Tòa án Tối cao; Tòa Hiến pháp có 180 ngày để xét [kr58]. Tỷ lệ ủng hộ Tổng thống Lee Jae Myung còn 31%, thấp nhất từ khi nhậm chức [kr59].
 
 Vụ cũ thì dịu dần. Cựu Tổng thống Yoon Suk Yeol đang kháng cáo án chung thân vì vụ thiết quân luật năm 2024. Tòa dự kiến phán quyết ngày 26/1/2027 [kr21].
 

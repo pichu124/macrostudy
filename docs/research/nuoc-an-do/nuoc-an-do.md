@@ -4,8 +4,8 @@ ten: Ấn Độ
 cap_nhat: 2026-12-25
 chi_so:
   - {ten: Tăng trưởng kinh tế, gia_tri: 7.0, don_vi: "%", ky: "năm tài khóa 4/2026–3/2027, IMF dự báo tháng 10; năm trước là 7,8", ma: [in01, in02]}
-  - {ten: Lạm phát giá tiêu dùng, gia_tri: 5.0, don_vi: "%", ky: "năm tài khóa 4/2026–3/2027, IMF dự báo tháng 10; số tháng 11 ở thân bài, chưa xác nhận", ma: [in01]}
-  - {ten: Lãi suất chính sách giữa 2025 (nay cao hơn), gia_tri: 5.5, don_vi: "%/năm", ky: "từ tháng 6/2025, số mới nhất mở được nguồn; nay đã cao hơn, xem thân bài, chưa xác nhận", ma: [in05]}
+  - {ten: Lạm phát giá tiêu dùng, gia_tri: 6.17, don_vi: "%", ky: "tháng 11/2026 so với cùng kỳ, tạm tính; cả năm tài khóa IMF dự báo 5,0", ma: [in31, in01]}
+  - {ten: Lãi suất chính sách, gia_tri: 6.0, don_vi: "%/năm", ky: "tháng 12/2026; giữa 2025 là 5,5", ma: [in30, in05]}
   - {ten: Thất nghiệp, gia_tri: 5.0, don_vi: "%", ky: "năm tài khóa 4/2026–3/2027, IMF dự báo tháng 10", ma: [in01]}
   - {ten: Tỷ giá, gia_tri: 92.31, don_vi: "rupee/USD", ky: "18/12/2026; yếu nhất năm là 96,82 ngày 20/5", ma: [rupee_18_12, rupee_dinh]}
   - {ten: Dầu thô nhập khẩu, gia_tri: 5.2, don_vi: "triệu thùng/ngày", ky: "tháng 7/2026, ước tính", ma: [in06]}
@@ -16,13 +16,15 @@ chinh_sach:
   - {ten: Dự luật Mỹ phạt nước mua dầu Nga, noi_dung: "Thuế thêm 100% với nhóm nước mua nhiều dầu, khí Nga nhất", giai_doan: de_xuat, ngay: "2026-07-16", ma: [in07]}
   - {ten: Thuế xuất khẩu gạo, noi_dung: "Có tin cân nhắc mức 20% để giữ giá gạo trong nước; tin chính phủ bác bỏ còn chưa xác nhận", giai_doan: phat_tin_hieu, ngay: "2026-11", ma: [in22]}
   - {ten: Hiệp định thương mại với Anh, noi_dung: "Dệt may, da giày Ấn Độ vào Anh dễ hơn", giai_doan: co_hieu_luc, ngay: "2026-07-15", ma: [in08]}
-  - {ten: Hiệp định thương mại với EU, noi_dung: "Tháng 7 định ký cuối 2026. Tin đã ký ngày 16/12, chờ phê chuẩn, còn chưa xác nhận", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-07-16", ma: [in09]}
+  - {ten: Hiệp định thương mại với EU, noi_dung: "Đã ký ngày 16/12/2026, chờ phê chuẩn; dệt may Ấn Độ sẽ được thuế bằng 0", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12-16", ma: [in37, in38]}
 rui_ro_chinh_tri:
   - {ten: Biên giới với Trung Quốc, noi_dung: "Tháng 9 hai lãnh đạo gặp nhau, tháng 10 lại có đối đầu tại chỗ. Chưa thấy tin đổ máu", giai_doan: am_i, ma: [in25, in26]}
   - {ten: Căng thẳng với Pakistan, noi_dung: "Từng đánh nhau bốn ngày hồi 5/2025. Tháng 12/2026 còn cáo buộc qua lại, chưa thấy đối thoại chính thức", giai_doan: am_i, ma: [in27, in28]}
 moc_sap_toi:
   - {ngay: "2027-01-05", viec: "Hết hạn góp ý về thuế Mỹ vì dư thừa công suất", ma: [in15]}
   - {ngay: "2027-01-25", viec: "Mỹ bắt đầu điều trần về thuế này", ma: [in41]}
+  - {ngay: "2027-02-05", viec: "Ngân hàng trung ương Ấn Độ họp xong về lãi suất", ma: [in36]}
+  - {ngay: "2027-05", viec: "Dự kiến hiệp định Ấn Độ–EU có hiệu lực, nếu được phê chuẩn", ma: [in37]}
 kenh_viet_nam:
   - {kenh: Điện thoại cạnh tranh, chieu: "-", mo_ta: "Hãng điện thoại chuyển lắp ráp sang Ấn Độ thì Việt Nam mất phần tăng thêm. Chưa đo", chac: thap, the: [vn-dien-tu, vn-fdi], ma: [in18]}
   - {kenh: Linh kiện bán sang Ấn Độ, chieu: "+", mo_ta: "Ấn Độ lắp ráp nhiều thì mua thêm điện thoại, linh kiện, máy tính từ Việt Nam", chac: thap, the: [vn-dien-tu], ma: [in20, in21]}
@@ -45,13 +47,13 @@ xem_lai_truoc: 2027-02-10
 
 **Câu ngắn nhất:** Ấn Độ vẫn thuộc nhóm nước lớn tăng nhanh nhất, nhưng giá cả đang nóng lên. Với Việt Nam, họ vừa giành đơn điện thoại, dệt may, vừa là khách mua ngày càng lớn.
 
-Trang thống kê và ngân hàng trung ương Ấn Độ không mở được. Số chỉ thấy qua tìm kiếm ghi "chưa xác nhận".
+Số chính lấy từ ngân hàng trung ương, Bộ Thống kê Ấn Độ và IMF. Chỗ chỉ thấy qua tìm kiếm ghi "chưa xác nhận".
 
 ## Đang ở đâu
 
-- **Tăng nhanh.** IMF dự báo 7% cho năm tài khóa này, tính từ tháng 4 [in01]. Quý 7–9 tăng 7,9%, chưa xác nhận [in32].
-- **Giá đang nóng.** IMF dự báo 5%, sau khi năm trước chỉ 2% [in01]. Tháng 11 đã là 6,17%, riêng thực phẩm 9,04%, chưa xác nhận [in31].
-- **Thất nghiệp khoảng 5%** [in01].
+- **Tăng nhanh.** IMF dự báo 7% cho năm tài khóa này, tính từ tháng 4 [in01]. Quý 7–9 tăng 7,9% [in32].
+- **Giá đang nóng.** IMF dự báo 5%, sau khi năm trước chỉ 2% [in01]. Tháng 11 đã là 6,17%, riêng thực phẩm 9,04% [in31].
+- **Thất nghiệp 4,7%** hồi tháng 11 [in33].
 - **Rupee yếu nhưng đã hồi.** Ngày 18/12, một USD đổi 92,31 rupee [rupee_18_12]; lúc yếu nhất, ngày 20/5, là 96,82 [rupee_dinh]. So với cuối 2025, USD đắt thêm 2,7% [usd_tang_so_rupee].
 
 ## Vì sao
@@ -64,13 +66,13 @@ Trang thống kê và ngân hàng trung ương Ấn Độ không mở được. 
 
 ## Chính sách đang làm gì
 
-**Nâng lãi suất.** Ngày 4/12/2026, lãi suất chính sách lên 6,0%, chưa xác nhận [in30]. Mức gần nhất mở được nguồn là 5,5% hồi giữa 2025 [in05].
+**Nâng lãi suất.** Đầu tháng 12/2026, lãi suất chính sách tăng nửa điểm lên 6,0% [in30]. Giữa 2025 mới 5,5% [in05].
 
 **Thỏa thuận với Mỹ: gần xong, chưa ký.** Ngày 14/12, hai bên tuyên bố cơ bản kết thúc đàm phán một hiệp định *tạm thời* [in10]; giờ mới làm thủ tục để ký [in11]. Bản tuyên bố không nêu mức thuế. Riêng phía Mỹ nói Ấn Độ hứa mua 500 tỷ USD hàng trong 5 năm [in12].
 
 **Thuế Mỹ hiện nay.** Đang thu thêm 10% [xuat-khau-my/e44]. *Đề xuất* tối đa 25%, đã tính cả khoản đang thu [in13]. Mỹ xem xét mức 17% nếu có hiệp định [in14]; tuyên bố ngày 14/12 không xác nhận mức này.
 
-**Mở cửa với châu Âu.** Hiệp định với Anh đã chạy từ 15/7 [in08]. Hiệp định với EU đã ký ngày 16/12, chưa có hiệu lực vì còn chờ phê chuẩn, chưa xác nhận [in37].
+**Mở cửa với châu Âu.** Hiệp định với Anh đã chạy từ 15/7 [in08]. Hiệp định với EU đã ký ngày 16/12, dự kiến có hiệu lực tháng 5/2027 nếu được phê chuẩn [in37].
 
 ## Rủi ro chính trị
 
@@ -82,7 +84,7 @@ Trang thống kê và ngân hàng trung ương Ấn Độ không mở được. 
 
 - **Điện thoại: vừa mất vừa được, tin thấp.** Ấn Độ đã làm 25% số iPhone, năm 2022 mới 8% [in18]. Nhưng phần làm trong nước chỉ khoảng 18–20% giá trị [in19], nên họ phải mua linh kiện. Điện thoại và linh kiện chính là hàng Việt bán sang nhiều nhất: 2,04 tỷ USD trong 10 tháng [in21].
 - **Buôn bán hai chiều tăng mạnh.** Trong 10 tháng, Việt Nam bán sang 10,35 tỷ USD, mua về 6,75 tỷ [in20].
-- **Dệt may: bất lợi, tin thấp.** Mức thuế Mỹ *đề xuất* cho Việt Nam cao hơn 10 điểm [chenh_de_xuat]. Nếu cả hai có hiệp định, còn chênh ít: 20% [xuat-khau-my/e13] so với 17% [in14]. Ở châu Âu, hiệp định mới có thể thêm lợi thế cho Ấn Độ.
+- **Dệt may: bất lợi, tin thấp.** Mức thuế Mỹ *đề xuất* cho Việt Nam cao hơn 10 điểm [chenh_de_xuat]. Nếu cả hai có hiệp định, còn chênh ít: 20% [xuat-khau-my/e13] so với 17% [in14]. Ấn Độ còn được hứa miễn thuế một phần hàng dùng nguyên liệu Mỹ [in39], và thuế bằng 0 ở châu Âu khi hiệp định mới có hiệu lực [in38].
 - **Gạo: tin vừa về chiều.** Đợt 2023–2024, Ấn Độ ngừng xuất, giá gạo sốt toàn cầu [chi-phi-gia-thuc-pham/p27]. Nay họ *cân nhắc* thuế xuất khẩu 20% [in22]. Báo Ấn Độ nói chính phủ bác tin này, chưa xác nhận [in35]. Kho đầy kỷ lục, 55,3 triệu tấn [in23], nên có thể đỡ sốt hơn lần trước. Tháng 11, gạo Việt đắt hơn gạo Ấn Độ 51 USD một tấn [gao_viet_dat_hon].
 - **Du khách.** 833.100 lượt trong 11 tháng, tăng 27% [in29].
 
