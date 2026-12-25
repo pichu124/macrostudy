@@ -40,7 +40,7 @@ kenh_my:
   - {kenh: Đất hiếm và chip, chieu: "-", mo_ta: "Mỗi bên giữ một thứ bên kia cần; siết lại thì nhà máy cả hai phía thiếu hàng", chac: rat_thap, the: [], ma: [cn29, cn30, cn31]}
 cau_hoi_mo:
   - Giá xuất xưởng tăng lại là do nguyên liệu đắt hay do dân mua nhiều hơn?
-  - Bao nhiêu trong hàng nhập từ Trung Quốc là linh kiện? Thẻ vn-nhap-tu-trung-quoc mới tách được phần nhỏ là hàng tiêu dùng.
+  - Bao nhiêu trong hàng nhập từ Trung Quốc là linh kiện? Thẻ hàng nhập từ Trung Quốc mới tách được phần nhỏ là hàng tiêu dùng.
   - Mức thuế cuối cùng của Mỹ với Trung Quốc và với Việt Nam chênh nhau bao nhiêu?
   - Mục tiêu tăng trưởng 2027 là bao nhiêu?
 xem_lai_truoc: 2027-03-20
@@ -92,7 +92,7 @@ Ngân hàng trung ương giữ lãi suất chính sách 1,4%, tính tới tháng
 - **Linh kiện rẻ: có lợi, tin thấp.** Trong 11 tháng, Việt Nam nhập 240,05 tỷ USD từ Trung Quốc [cn34], bằng 41,9% tổng nhập khẩu [phan_nhap_tu_tq]. IMF thấy lợi này lớn hơn thiệt hại do hàng cạnh tranh [cn20].
 - **Hàng rẻ tràn sang: có thật ở vài ngành.** Việt Nam đã đánh thuế thép cán nóng Trung Quốc [cn43, cn70]. Riêng điện tử, ở nhiều nước, lợi đến ngay còn thiệt dồn 2–3 năm, gần như bù nhau [cn21].
 - **Hàng Việt bán sang.** 90,52 tỷ USD trong 11 tháng [vn_ban_sang_tq]. Dân Trung Quốc mua ít thì phần này có thể hụt; chưa đo.
-- **Đơn hàng và vốn Trung Quốc chuyển sang: tin vừa, nhưng cho 2018–2023. Với tổng vốn nước ngoài: tin thấp**, xem thẻ `vn-fdi`. Việt Nam bán thêm nhiều loại hàng sang Mỹ [cn44]; phần của doanh nghiệp vốn Trung Quốc từ 11% lên 25% [cn37]. Nay mức thuế Mỹ *đề xuất* cho Việt Nam lại cao hơn cho Trung Quốc [cn25, cn40].
+- **Đơn hàng và vốn Trung Quốc chuyển sang: tin vừa, nhưng cho 2018–2023. Với tổng vốn nước ngoài: tin thấp**, xem thẻ vốn đầu tư nước ngoài. Việt Nam bán thêm nhiều loại hàng sang Mỹ [cn44]; phần của doanh nghiệp vốn Trung Quốc từ 11% lên 25% [cn37]. Nay mức thuế Mỹ *đề xuất* cho Việt Nam lại cao hơn cho Trung Quốc [cn25, cn40].
 - **Hàng "trung chuyển".** Mỹ nói tới 21,1% mức tăng xuất khẩu có thể là hàng Trung Quốc đi vòng [cn39]; một nghiên cứu chỉ thấy 8,8% [cn38]. Mỹ *đề xuất* thuế tới 35% với hàng Việt Nam [cn40].
 - **Du khách.** Hơn 4,82 triệu lượt [cn41], khoảng 22,3% tổng khách [phan_khach_tq], nhưng chỉ tăng 0,6% [cn42].
 
@@ -117,4 +117,4 @@ Thuế làm Mỹ mua ít hơn từ Trung Quốc: đợt 2018–2019, thêm kho�
 
 ## Còn chưa biết
 
-Bao nhiêu hàng nhập là linh kiện (thẻ `vn-nhap-tu-trung-quoc` mới tách được một phần); mức thuế Mỹ cuối cùng.
+Bao nhiêu hàng nhập là linh kiện (thẻ hàng nhập từ Trung Quốc mới tách được một phần); mức thuế Mỹ cuối cùng.
