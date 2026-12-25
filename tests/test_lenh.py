@@ -500,7 +500,7 @@ def argv_cua(kho, lenh):
     }.get(lenh, lambda: [lenh])()
 
 
-LENH_GHI = ["an-toan", "tai", "nhap", "doi-chieu", "su-kien", "du-bao", "cham", "ket-luan"]
+LENH_GHI = ["an-toan", "tai", "nhap", "doi-chieu", "su-kien", "kich-ban", "du-bao", "cham", "ket-luan"]
 
 
 @pytest.mark.parametrize("lenh", LENH_GHI)

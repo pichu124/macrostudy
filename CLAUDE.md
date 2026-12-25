@@ -23,8 +23,11 @@ Chạy ở thư mục gốc của repo, dạng `python -m macrostudy <lệnh>`. 
 6. Quét chính sách và chính trị (mục dưới), mỗi bằng chứng chạy `doi-chieu <mã> <tệp chữ>`.
 7. `su-kien`. Sửa bất kỳ tệp nào trong `sukien/` hay `bangchung/` sau đó thì chạy lại.
 8. `du-bao tam/du-bao.json`, chỉ khi có dự báo mới.
-9. `cham`, rồi `ket-luan`.
-10. Commit, đẩy lên, viết lời kết.
+9. `cham`.
+10. Xem lại bức tranh và kịch bản (mục dưới), rồi chạy `kich-ban`.
+11. `ket-luan`.
+12. Viết bản tin `bantin/<ngày hôm nay>.md` (mục dưới), rồi chạy `trang`. Trang dựng không được thì sửa bản tin theo dòng lỗi và chạy lại; vẫn không được thì vẫn commit, báo trong lời kết.
+13. Commit, đẩy lên, cập nhật trang riêng, viết lời kết.
 
 Phiên kiểm tra sáng thứ Hai chỉ chạy `kiem-lan-chay`. Mã thoát 0: báo một câu là đã chạy. Mã thoát 1: hôm Chủ nhật chưa chạy xong, làm lại đủ các bước trên.
 
@@ -42,6 +45,8 @@ Phiên kiểm tra sáng thứ Hai chỉ chạy `kiem-lan-chay`. Mã thoát 0: b�
 | `khai là A, chỉ được tính là B` | Bằng chứng chưa đủ. Tìm văn bản gốc; không có thì sửa `giai_doan` về B. |
 | `Nhắc`, `sự kiện ... tính là THIẾU` | Đọc lý do, sửa ngày, giai đoạn hoặc bằng chứng rồi chạy lại. Đã tới ngày hiệu lực và không bị hoãn thì đổi `da_ban_hanh` thành `co_hieu_luc`. Không sửa được hôm nay thì để thiếu. |
 | `Mốc sắp tới` | Tìm xem có văn bản mới thay thế, kéo dài hay hoãn không. Đưa mốc vào lời kết. |
+| `Dấu hiệu ..., kiểm ngày ...` | In từ 14 ngày trước. Dấu hiệu không tự kiểm được thì tìm tin về đúng dấu hiệu đó, ghi kết quả vào bản tin. Đã xảy ra thì xem lại xác suất. |
+| Lỗi ở `buctranh/` hay `kichban/` | Tệp của hôm nay chưa commit thì sửa. Tệp đã commit thì viết tệp mới mang ngày hôm nay, không sửa tệp cũ. |
 | `KẾT LUẬN ...: KHÔNG ĐỔI` | Đủ nguồn và không sự kiện nào đổi giai đoạn. Vẫn phải đọc các dòng `Lưu ý`. |
 | `LẦN ĐẦU, CHƯA CÓ GÌ ĐỂ SO` | Đủ nguồn, nhưng chưa có lần chạy nào trước đó. Kể tình hình đang có; không được nói là không đổi. |
 | `CÓ THAY ĐỔI`, `CHƯA ĐỦ DỮ LIỆU` | Kể rõ đổi gì, thiếu gì. Thiếu nguồn thì không được nói là không đổi. |
@@ -63,6 +68,14 @@ Mã thoát: 0 là xong, 1 là có mục bị từ chối hoặc có lỗi, 2 là
 - `tam_ngung`, `bi_thay_the`: thêm trường `can_cu_thoi_ap_dung` là mã bằng chứng của văn bản **chấm dứt** luật; không phải chính luật đó, không phải đề xuất.
 - Giai đoạn chính trị: `am_i`, `leo_thang`, `xay_ra`, `ha_nhiet`, `ket_thuc`. Trên `am_i` phải mở được hai nguồn khác nhau cả tên lẫn trang; hai trang của hai cơ quan nhà nước cũng được. Đổi giai đoạn chính trị, tạm ngưng hay bị thay thế cần bằng chứng lấy sau lần chạy trước.
 - Văn bản sửa đổi, lùi ngày hay kéo dài là một sự kiện mới, nối bằng `thay_the_boi` ở sự kiện cũ.
+
+## Bức tranh, kịch bản, bản tin, trang
+
+- **Bức tranh**, `buctranh/<ngày>.md`: năm mục có sẵn, mỗi mục 2 tới 5 câu. Viết tệp mới khi có thay đổi thật, hoặc khi bản gần nhất đã quá 30 ngày; chép từ bản cũ rồi sửa. Câu nào có số thì phải có mã nguồn chứa đúng số đó: `[chuỗi@kỳ]`, `[nhóm/mã]` của `docs/research/`, hay `[sk:<mã sự kiện>]`.
+- **Kịch bản**, `kichban/<ngày>.yaml`: chỉ viết tệp mới khi một dấu hiệu đã xảy ra, hoặc có tin làm đổi hẳn khả năng. Chép cả tệp cũ, đổi `ngay`, thêm `ly_do_doi`. Xác suất đi theo bước 5, tổng 100, mỗi kịch bản đổi tối đa 10 điểm một lần; hơn thế thì ghi mã dấu hiệu đã xảy ra vào `da_xay_ra`. Không đổi định nghĩa giữa chừng. Không chắc thì để nguyên: phần lớn các tuần không cần đổi.
+- Bảng `neu_xay_ra` để suy nghĩ, không phải kế hoạch. Không viết "nên mua", "nên bán". Kế hoạch riêng của chủ app không bao giờ nằm trong repo.
+- **Bản tin**, `bantin/<ngày>.md`: xem bản gần nhất làm mẫu. Dòng đầu là `# ` và một câu nói điều đáng biết nhất tuần này. Rồi `## Đáng để ý`, `## Mới là đề xuất`, `## Chỗ chưa chắc`, và cuối cùng `## Mốc khác`, mỗi dòng dạng `- **3/1/2027:** việc gì`. Ngày hiệu lực, hết hạn của sự kiện thì trang tự lấy, đừng chép vào `Mốc khác`. Bỏ mốc đã qua. Mục nào không có gì thì bỏ mục đó.
+- **Trang riêng**: `trang` ghi `tam/trang.html`. Lời nhắc của phiên có cho mã trang và công cụ `get_artifact`, `publish_files` có sẵn thì gọi `get_artifact` lấy phiên bản đang chạy, rồi đưa tệp đó lên đúng trang ấy dưới tên `index.html`. Không có công cụ, không có mã trang, hoặc bị từ chối: không tạo trang mới, ghi trong lời kết là trang chưa cập nhật. Mã trang và đường dẫn trang không được ghi vào repo.
 
 ## Khuôn tệp (nội dung dưới đây là bịa, chỉ để xem khuôn)
 
@@ -117,11 +130,11 @@ Dự báo, `tam/du-bao.json`. Ghi trước ngày công bố và sau `tai`, `nhap
 
 ## Commit và đẩy
 
-- Xem `git status --short`, chỉ `git add` các thư mục có trong đó thuộc: `dulieu`, `sukien`, `bangchung`, `dubao`, `lanchay`; thêm `cauhinh` chỉ khi chủ app đã đồng ý dòng sửa trong đó. Không đưa vào: `tam/`, văn bản tải về, mã khóa, thông tin riêng của chủ app. Thiếu dữ liệu vẫn commit, để lần sau biết là thiếu.
-- Trước khi commit, đọc `git diff --cached` của `sukien`, `bangchung`, `dubao` để chắc không có thứ luật 1 cấm. Lỡ commit thứ đó mà chưa đẩy: `git reset --soft HEAD~1`, bỏ nó ra, commit lại; đây là ngoại lệ duy nhất của luật 6. Đã đẩy: dừng, báo chủ app ngay.
+- Xem `git status --short`, chỉ `git add` các thư mục có trong đó thuộc: `dulieu`, `sukien`, `bangchung`, `dubao`, `lanchay`, `kichban`, `buctranh`, `bantin`; thêm `cauhinh` chỉ khi chủ app đã đồng ý dòng sửa trong đó. Không đưa vào: `tam/`, văn bản tải về, mã khóa, thông tin riêng của chủ app. Thiếu dữ liệu vẫn commit, để lần sau biết là thiếu.
+- Trước khi commit, đọc `git diff --cached` của `sukien`, `bangchung`, `dubao`, `kichban`, `buctranh`, `bantin` để chắc không có thứ luật 1 cấm. Lỡ commit thứ đó mà chưa đẩy: `git reset --soft HEAD~1`, bỏ nó ra, commit lại; đây là ngoại lệ duy nhất của luật 6. Đã đẩy: dừng, báo chủ app ngay.
 - Lời commit một dòng, ví dụ `Lần chạy 2026-12-27: chưa đủ dữ liệu, thiếu 2 nguồn`. Đẩy lên đúng nhánh phiên được giao, không tạo nhánh khác, không `--force`.
 - GitHub có commit mới hơn thì `git pull --no-rebase`, chạy lại `an-toan` rồi đẩy. Xung đột, hoặc đẩy không được: dừng, báo chủ app là kết quả chưa lên GitHub.
 
 ## Lời kết cho chủ app
 
-Tiếng Việt đời thường, ngắn, từ chuyên môn thì giải thích ngay. Theo thứ tự: kết luận của `ket-luan`; điều gì đã đổi và vì sao đáng để ý; các mốc sắp tới kèm ngày và điều gì áp dụng sau đó; nguồn nào thiếu; việc chủ app cần quyết. Tách điều đã có văn bản với điều mới là đề xuất hay tin báo. Không khuyên mua hay bán bất cứ thứ gì.
+Tiếng Việt đời thường, ngắn, từ chuyên môn thì giải thích ngay. Theo thứ tự: kết luận của `ket-luan`; điều gì đã đổi và vì sao đáng để ý; các mốc sắp tới kèm ngày và điều gì áp dụng sau đó; nguồn nào thiếu; trang riêng đã cập nhật chưa; việc chủ app cần quyết. Tách điều đã có văn bản với điều mới là đề xuất hay tin báo. Không khuyên mua hay bán bất cứ thứ gì.

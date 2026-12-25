@@ -1,0 +1,231 @@
+"""Tên và lời ngắn dùng trên trang đọc. Thêm thẻ, thêm chuỗi số hay nguồn thì thêm ở đây."""
+
+# (nhóm, [(mã thẻ, chỗ trên trang, tên ngắn, câu ngắn nhất)])
+NHOM_THE = [
+    (
+        "Giá cả",
+        [
+            (
+                "gia-brent",
+                "the-dau",
+                "Giá dầu thế giới",
+                "Mất dầu thật, nhiều tuần, thì giá thường tăng. Tin căng thẳng một mình chưa đủ để nói giá sẽ tăng.",
+            ),
+            (
+                "vn-gia-xang",
+                "the-gia-xang",
+                "Giá xăng dầu",
+                "Giá thế giới, tỷ giá và thuế cùng quyết định giá xăng trong nước.",
+            ),
+            (
+                "vn-cpi",
+                "the-cpi",
+                "CPI Việt Nam",
+                "Xăng dầu kéo giá chung lên xuống nhanh, nhưng không phải lý do duy nhất.",
+            ),
+        ],
+    ),
+    (
+        "Tiền và lãi suất",
+        [
+            (
+                "us-lai-suat-fed",
+                "the-fed",
+                "Lãi suất của Fed",
+                "Thất nghiệp Mỹ cao thì Fed thường hạ lãi suất, đi từng bước nhỏ, vài quý mới xong.",
+            ),
+            (
+                "suc-manh-usd",
+                "the-usd",
+                "Sức mạnh đồng USD",
+                "Fed bất ngờ nâng lãi suất thì USD lên ngay trong ngày. Ngày thường mối nối này yếu hơn nhiều.",
+            ),
+            (
+                "usd-vnd",
+                "the-ty-gia",
+                "Tỷ giá USD/VND",
+                "USD thế giới lên thì tỷ giá thường lên theo, nhưng 2025 và 2026 đi ngược.",
+            ),
+            (
+                "vn-ls-tien-gui",
+                "the-lai-gui",
+                "Lãi suất tiền gửi",
+                "Cho vay chạy nhanh hơn tiền gửi thì lãi gửi dễ tăng, nhưng mới thấy ở vài đợt.",
+            ),
+            (
+                "vn-ls-cho-vay",
+                "the-lai-vay",
+                "Lãi suất cho vay",
+                "Lãi gửi tăng thì lãi vay thường tăng theo, phần lớn trong ba tháng.",
+            ),
+        ],
+    ),
+    (
+        "Nhà đất, ngân hàng, chứng khoán",
+        [
+            (
+                "vn-bds-nha-o",
+                "the-nha-o",
+                "Số nhà ở bán được",
+                "Lãi vay tăng thì số nhà bán giảm trước, giá giảm sau và ít hơn, theo số liệu châu Âu.",
+            ),
+            (
+                "vn-no-xau",
+                "the-no-xau",
+                "Nợ xấu ngân hàng",
+                "Cho vay nhà đất nhanh có thể sinh nợ xấu vài năm sau. Số công bố có thể thấp hơn thực.",
+            ),
+            (
+                "vn-index-dinh-gia",
+                "the-vn-index",
+                "Định giá VN-Index",
+                "Lãi suất lên được cho là kéo giá cổ phiếu xuống, nhưng số Việt Nam ủng hộ rất yếu.",
+            ),
+        ],
+    ),
+    (
+        "Buôn bán với Mỹ",
+        [
+            (
+                "vn-xuat-khau-my",
+                "the-xuat-khau",
+                "Xuất khẩu sang Mỹ",
+                "Hàng sang Mỹ tăng chủ yếu nhờ máy tính, là hàng đang được miễn thuế.",
+            )
+        ],
+    ),
+    (
+        "Gia đình và mầm non",
+        [
+            (
+                "vn-chi-tieu-dich-vu",
+                "the-chi-tieu",
+                "Chi tiêu dịch vụ",
+                "Nhà khá hơn thì chi nhiều hơn cho ăn ngoài, học, giải trí. Doanh thu quán tăng có một phần là do giá.",
+            ),
+            (
+                "mam-non-tu",
+                "the-mam-non",
+                "Nhu cầu mầm non tư",
+                "Số trẻ 3–5 tuổi cả nước có thể giảm khoảng 7–10% tới năm học 2028–2029.",
+            ),
+        ],
+    ),
+]
+
+# Tên ngắn từng nguyên nhân của thẻ, theo thứ tự trong quan_he
+TEN_QUAN_HE = {
+    "gia-brent": ["căng thẳng", "mất dầu thật"],
+    "vn-gia-xang": ["giá Brent", "tỷ giá", "thuế"],
+    "us-lai-suat-fed": ["lạm phát", "thất nghiệp"],
+    "usd-vnd": ["USD thế giới", "chênh lãi suất"],
+    "vn-xuat-khau-my": ["thuế", "sức mua", "máy tính"],
+    "mam-non-tu": ["số sinh", "miễn học phí"],
+    "vn-index-dinh-gia": ["lãi suất", "lợi nhuận"],
+}
+
+# (từ thẻ, tới thẻ) -> (chiều, bậc tin về hướng ghi ở thẻ đích)
+MUI_TEN = {
+    ("gia-brent", "vn-gia-xang"): ("+", "vua"),
+    ("vn-gia-xang", "vn-cpi"): ("+", "vua"),
+    ("vn-cpi", "vn-chi-tieu-dich-vu"): ("-", "thap"),
+    ("us-lai-suat-fed", "suc-manh-usd"): ("+", "vua"),
+    ("us-lai-suat-fed", "usd-vnd"): ("+", "rat_thap"),
+    ("suc-manh-usd", "usd-vnd"): ("+", "thap"),
+    ("usd-vnd", "vn-gia-xang"): ("+", "rat_thap"),
+    ("vn-ls-tien-gui", "vn-ls-cho-vay"): ("+", "vua"),
+    ("vn-ls-tien-gui", "vn-index-dinh-gia"): ("-", "rat_thap"),
+    ("vn-ls-tien-gui", "usd-vnd"): ("-", "rat_thap"),
+    ("vn-ls-cho-vay", "vn-bds-nha-o"): ("-", "thap"),
+}
+
+BAC = {"rat_thap": (1, "rất thấp"), "thap": (2, "thấp"), "vua": (3, "vừa"), "cao": (4, "cao")}
+
+HIEN_NAY = {"dung": "đang đúng", "dang_xet": "đang xét", "gay": "đã gãy"}
+
+# Đầu mã kết quả của nhóm gia-xang-cpi -> cách đo, nói bằng lời
+CACH_DO = {
+    "4B2": "Đo nhóm giao thông đi theo giá xăng dầu ra sao, rồi nhân với tỷ trọng của nhóm này trong rổ hàng.",
+    "4V2": "So theo từng tháng phần CPI đã bỏ xăng dầu, để xem giá có lan sang món khác không.",
+    "1A": "Tính theo công thức giá trong luật.",
+    "1B": "So mức giá đổi ở từng kỳ điều hành với mức Brent đổi ở kỳ đó và hai kỳ trước.",
+    "1C": "Tách từng đợt Brent lên hoặc xuống từ 20%, xem giá trong nước đổi bao nhiêu.",
+    "1D": "So theo từng tuần, xem giá trong nước đổi sau bao nhiêu tuần.",
+    "1E": "So theo từng tháng, bằng số của Cục Thống kê.",
+    "2A": "Nhân theo công thức, không phải số đo.",
+    "2B": "So theo từng tháng, tách phần của Brent và phần của tỷ giá.",
+    "3A": "Cộng trừ thuế theo luật, giữ giá thế giới đứng yên.",
+    "3B": "Lấy những lần chỉ có thuế đổi: mức giá đổi thật chia cho mức tính theo luật.",
+    "3C": "Lấy dầu diesel, loại không chịu thuế này, làm mốc so sánh.",
+    "3D": "So mọi kỳ điều hành cùng lúc với Brent và với mức thuế tính sẵn.",
+    "4A": "Nhân mức xăng dầu đổi với tỷ trọng của xăng dầu trong rổ hàng.",
+    "4C": "So CPI từng tháng với mức xăng dầu đổi, sau khi trừ mùa vụ và Tết.",
+    "4D": "So CPI từng tháng với mức xăng dầu đổi, xem kéo dài bao lâu.",
+    "4E": "Chỉ lấy những tháng xăng dầu đổi mạnh.",
+    "4_": "So theo từng tháng như với CPI, nhưng thử với nhóm hàng khác hoặc với câu hỏi đáng lẽ phải ra số không.",
+}
+
+# Giai đoạn -> tên nhóm, theo thứ tự hiện trên trang
+NHOM_SU_KIEN = {
+    "de_xuat": "Mới là đề xuất",
+    "tin_don": "Mới là tin đồn",
+    "phat_tin_hieu": "Mới phát tín hiệu",
+    "thong_nhat_nguyen_tac": "Đã thống nhất nguyên tắc, chưa ký chính thức",
+    "da_ban_hanh": "Đã ký, chưa tới ngày áp dụng",
+    "co_hieu_luc": "Đang áp dụng",
+    "xay_ra": "Chính trị, đang xảy ra",
+    "leo_thang": "Chính trị, đang leo thang",
+    "ha_nhiet": "Chính trị, đang hạ nhiệt",
+    "am_i": "Chính trị, còn âm ỉ",
+    "tam_ngung": "Đang tạm ngưng",
+    "bi_thay_the": "Đã bị thay thế",
+    "het_han": "Đã hết hạn",
+    "ket_thuc": "Chính trị, đã kết thúc",
+}
+
+NHOM_SO_LIEU = {
+    "Việt Nam": [
+        "vn_cpi_yoy",
+        "vn_cpi_mom",
+        "vn_gdp_yoy",
+        "vn_xuat_khau",
+        "vn_ban_le_yoy",
+        "vn_pmi",
+        "vn_ls_tien_gui_12t",
+        "vn_loi_suat_10y",
+        "usd_vnd",
+        "vnindex",
+    ],
+    "Mỹ": [
+        "us_cpi_yoy",
+        "us_cpi_loi_yoy",
+        "us_that_nghiep",
+        "us_viec_lam",
+        "us_ls_fed",
+        "us_2y",
+        "us_10y",
+        "usd_index",
+    ],
+    "Thế giới": ["brent", "vang"],
+}
+
+NGUON = {
+    "finhay": "Finhay",
+    "ssi": "SSI",
+    "treasury": "Bộ Tài chính Mỹ",
+    "fed": "Fed",
+    "bls": "Cục Thống kê Lao động Mỹ",
+    "nso": "Cục Thống kê",
+    "cuc_thong_ke": "Cục Thống kê",
+    "dbnomics": "DBnomics",
+    "bis": "BIS",
+    "vcb": "Vietcombank",
+}
+
+TEN_DAU_HIEU = {
+    "chua_toi": "chưa tới ngày",
+    "tu_xem": "tới ngày, đang chờ người đọc tin",
+    "chua_co_so": "tới ngày mà chưa có số",
+    "co": "đã xảy ra",
+    "khong": "không xảy ra",
+}

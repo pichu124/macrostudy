@@ -1,0 +1,184 @@
+"""Dựng trang từ bản sao nội dung thật của repo: đủ phần, không lộ mã, hỏng thì nói rõ chỗ hỏng."""
+
+import json
+import re
+import shutil
+from datetime import date
+from pathlib import Path
+
+import pytest
+import yaml
+
+from macrostudy.chuoi import LoiKhuonMau
+from macrostudy.trang import dung, viet_ngay, viet_so
+
+REPO = Path(__file__).parent.parent
+NGAY = date(2026, 12, 25)
+CAN = ("docs/research", "sukien", "bangchung", "cauhinh", "dulieu", "dubao", "lanchay", "kichban")
+
+
+@pytest.fixture
+def goc(tmp_path):
+    for ten in (*CAN, "buctranh", "bantin", "trang"):
+        shutil.copytree(REPO / ten, tmp_path / ten)
+    # Chỉ giữ bản viết ngày 25/12/2026, để bản mới hằng tuần không làm đổi kết quả kiểm.
+    for ten in ("kichban", "buctranh", "bantin", "lanchay"):
+        for tep in (tmp_path / ten).iterdir():
+            if tep.stem != "2026-12-25":
+                tep.unlink()
+    return tmp_path
+
+
+def lam(goc, ngay=NGAY):
+    dung(goc, ngay, goc / "tam/trang.html")
+    return (goc / "tam/trang.html").read_text("utf-8")
+
+
+def than(trang):
+    """Phần người đọc thấy: bỏ mã lệnh và khuôn hình."""
+    return re.sub(r"<(script|style)\b.*?</\1>", "", trang, flags=re.S)
+
+
+def nguon(trang):
+    i = re.search(r'"[^"]+/[a-zA-Z0-9_-]+": ?\{"t":', trang).start() - 1
+    return json.JSONDecoder().raw_decode(trang[i:].replace("<\\/", "</"))[0]
+
+
+def viet(goc, ten, chu):
+    (goc / ten).write_text(chu, "utf-8")
+
+
+def sua(goc, ten, cu, moi):
+    chu = (goc / ten).read_text("utf-8")
+    assert cu in chu
+    viet(goc, ten, chu.replace(cu, moi, 1))
+
+
+def test_du_phan_khong_lo_ma_va_noi_nao_cung_toi_duoc(goc):
+    trang = lam(goc)
+    chu = than(trang)
+    assert "{{" not in trang
+    assert not re.search(r"\[(?:sk:|[a-z0-9_-]+[/@])[^\]]*\]", chu)
+    cho = set(re.findall(r'<main id="v-([a-z0-9-]+)"', trang))
+    assert {"hom-nay", "ban-do", "xang-2027", "nghien-cuu", "su-kien"} <= cho
+    assert set(re.findall(r'href="#([a-z0-9-]+)"', chu)) <= cho
+    ds = re.search(r"const (?:V|MOI|CAC)\w*=\[([^\]]+)\]", trang)
+    if ds:
+        assert set(re.findall(r"[\"']([a-z0-9-]+)[\"']", ds[1])) == cho
+
+
+def test_moi_so_nho_deu_co_nguon(goc):
+    trang = lam(goc)
+    ma = {x for ds in re.findall(r'data-n="([^"]+)"', than(trang)) for x in ds.split()}
+    assert ma and ma <= nguon(trang).keys()
+
+
+def test_kich_ban_hien_dung_phan_tram_va_dau_hieu(goc):
+    bo = yaml.safe_load((goc / "kichban/2026-12-25.yaml").read_text("utf-8"))
+    chu = than(lam(goc))
+    for kb in bo["kich_ban"]:
+        assert chu.count(f'<b class="lon">{kb["xac_suat"]}%</b>') >= 2
+        assert f'id="kb-{kb["id"]}"' in chu
+    assert "chưa tới ngày" in chu and "Để suy nghĩ, chưa phải kế hoạch" in chu
+
+
+def test_dau_hieu_da_xay_ra_thi_noi_ra(goc):
+    dong = "2027-02-26,120,2027-02-27,finhay,nhan\n"
+    with (goc / "dulieu/brent.csv").open("a", encoding="utf-8") as f:
+        f.write(dong)
+    chu = than(lam(goc, date(2027, 2, 28)))
+    assert "1 dấu hiệu đã xảy ra" in chu
+    assert "không xảy ra" in chu
+
+
+def test_moc_da_qua_thi_khong_con_o_sap_toi(goc):
+    truoc, sau = (than(lam(goc, d)) for d in (NGAY, date(2027, 1, 4)))
+    assert "<time>3/1/2027</time>" in truoc and "<time>3/1/2027</time>" not in sau
+    assert "<time>5/1/2027</time>" in sau
+
+
+@pytest.mark.parametrize(
+    ("lc", "mong"),
+    [
+        (None, "Chưa có lần chạy hằng tuần nào được ghi"),
+        ({"hoan_tat": False, "thieu": {}, "thay_doi": []}, "chưa chạy xong"),
+        ({"hoan_tat": True, "thieu": {"brent": "x"}, "thay_doi": []}, "thiếu 1 nguồn"),
+        ({"hoan_tat": True, "thieu": {}, "thay_doi": [{}, {}]}, "có 2 thay đổi"),
+        ({"hoan_tat": True, "thieu": {}, "thay_doi": []}, "không có thay đổi"),
+    ],
+)
+def test_dong_trang_thai_theo_nhat_ky(goc, lc, mong):
+    if lc is None:
+        shutil.rmtree(goc / "lanchay")
+    else:
+        (goc / "lanchay/2026-12-20.json").write_text(json.dumps({"ngay": "2026-12-20"} | lc))
+        viet(goc, "lanchay/2026-12-25.json", json.dumps({"ngay": "2026-12-25"} | lc))
+    assert mong in than(lam(goc))
+
+
+def test_lan_chay_dau_thi_khong_noi_la_khong_doi(goc):
+    lc = {"ngay": "2026-12-25", "hoan_tat": True, "thieu": {}, "thay_doi": []}
+    viet(goc, "lanchay/2026-12-25.json", json.dumps(lc))
+    chu = than(lam(goc))
+    assert "lần đầu, chưa có gì để so" in chu and "không có thay đổi" not in chu
+
+
+def test_giai_doan_chuoi_so_va_nguon_la_van_dung_duoc(goc):
+    tep = next((goc / "sukien").glob("*.yaml"))
+    sk = yaml.safe_load(tep.read_text("utf-8")) | {"giai_doan": "la_lam", "ten": "Tên lạ lắm"}
+    viet(goc, f"sukien/{tep.name}", yaml.safe_dump(sk, allow_unicode=True))
+    cu = yaml.safe_load((goc / "cauhinh/chuoi/brent.yaml").read_text("utf-8"))
+    viet(goc, "cauhinh/chuoi/moi.yaml", yaml.safe_dump(cu | {"ma": "moi", "ten": "Chuỗi mới"}))
+    viet(
+        goc,
+        "dulieu/moi.csv",
+        "ky,gia_tri,ngay_lay,nguon,trang_thai\n2026-12-24,5,x,nguon-la,nhan\n",
+    )
+    chu = than(lam(goc))
+    assert "Khác" in chu and "Tên lạ lắm" in chu and "Chuỗi mới" in chu and "nguon-la" in chu
+
+
+def test_chu_co_dau_ngoac_nhon_khong_thanh_the_html(goc):
+    sua(
+        goc, "bantin/2026-12-25.md", "## Đáng để ý\n", "## Đáng để ý\n\n<script>alert(1)</script>\n"
+    )
+    assert "<script>alert(1)" not in lam(goc)
+
+
+@pytest.mark.parametrize(
+    ("ten", "cu", "moi", "loi"),
+    [
+        ("bantin/2026-12-25.md", "[brent@2026-12-24]", "[brent@1999-01-01]", "chưa có số brent"),
+        ("bantin/2026-12-25.md", "[brent@2026-12-24]", "[sk:khong-co]", "không có sự kiện"),
+        ("bantin/2026-12-25.md", "[brent@2026-12-24]", "[a/b]", "không có nguồn"),
+        ("bantin/2026-12-25.md", "- **3/1/2027:**", "- Ngày 3/1:", "phải có dạng"),
+        ("bantin/2026-12-25.md", "# ", "", "dòng đầu"),
+        ("trang/khuon.html", "{{MOC}}", "", "MOC"),
+    ],
+)
+def test_hong_thi_noi_ro_cho_hong(goc, ten, cu, moi, loi):
+    sua(goc, ten, cu, moi)
+    with pytest.raises(LoiKhuonMau, match=loi):
+        lam(goc)
+    assert not (goc / "tam/trang.html").exists()
+
+
+@pytest.mark.parametrize("ten", ["bantin", "buctranh", "kichban"])
+def test_thieu_ban_viet_thi_noi_thieu_gi(goc, ten):
+    shutil.rmtree(goc / ten)
+    with pytest.raises(LoiKhuonMau, match=ten):
+        lam(goc)
+
+
+def test_them_the_ma_quen_bang_ten_thi_bao(goc):
+    tep = next((goc / "docs/research").glob("*/the-*.md"))
+    chu = tep.read_text("utf-8")
+    viet(goc, f"docs/research/{tep.parent.name}/the-moi.md", re.sub(r"(?m)^id: .*", "id: moi", chu))
+    with pytest.raises(LoiKhuonMau, match="moi"):
+        lam(goc)
+
+
+def test_viet_so_va_ngay_kieu_viet_nam():
+    assert viet_so(1571.11) == "1.571,11" and viet_so(-0.5) == "−0,5"
+    assert viet_ngay("2026-12-24") == "24/12/2026"
+    assert (viet_ngay("2026-Q3"), viet_ngay("2026-11")) == ("quý 3/2026", "tháng 11/2026")

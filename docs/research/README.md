@@ -25,6 +25,7 @@ Mỗi thư mục là một nhóm thẻ dùng chung số liệu: `the-*.md` là t
 | `nuoc-trung-quoc` | Trang nước Trung Quốc: đang ở đâu, chính sách, rủi ro chính trị, chạm tới Việt Nam và Mỹ thế nào |
 | `nuoc-khu-vuc-euro` | Trang nước khu vực đồng euro |
 | `nuoc-nhat-ban` | Trang nước Nhật Bản |
+| `kich-ban` | Nguồn và phép đếm riêng cho `kichban/` và `buctranh/`: dự báo của IMF, tần suất dầu lên xuống trong quá khứ |
 
 ## Đọc cho đúng
 

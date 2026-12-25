@@ -133,7 +133,7 @@ Ngoài chuỗi còn hai trạng thái: *tạm ngưng*, và *bị bác, rút ho�
 
 ### 5.1 Bức tranh thế giới
 
-Khoảng nửa trang, luôn ở đầu app: **thế giới, Mỹ, Việt Nam, các nền kinh tế lớn khác, chính trị**. Mỗi phần 2–3 câu: đang ở đâu, đi hướng nào, đổi gì so với tháng trước. Mỗi câu nối tới thẻ hoặc sự kiện. Viết lại hằng tháng, chỉnh hằng tuần khi có thay đổi thật.
+Khoảng nửa trang, luôn ở đầu app: **thế giới, Mỹ, Việt Nam, các nền kinh tế lớn khác, chính trị**. Mỗi phần 2–5 câu: đang ở đâu, đi hướng nào, đổi gì so với tháng trước. Mỗi câu nối tới thẻ hoặc sự kiện. Viết lại hằng tháng, chỉnh hằng tuần khi có thay đổi thật.
 
 ### 5.2 Kịch bản
 
@@ -325,7 +325,7 @@ Quy tắc chỉ viết bằng lời sẽ dần bị bỏ qua, nên chương trì
 | 9 | Số bất thường nhưng có thể thật | Giữ lại, ghi rõ, nhận khi nguồn thứ hai xác nhận |
 | 10 | Số liệu quá cũ | Đánh dấu; thẻ dùng nó không ra dự báo |
 | 11 | Chính sách không vượt giai đoạn mà bằng chứng cho phép | Hạ về giai đoạn được phép |
-| 12 | Kế hoạch đủ phần bắt buộc theo loại | Không hiển thị |
+| 12 | Kế hoạch (nằm ngoài repo, trên trang riêng) đủ phần bắt buộc theo loại | Không hiển thị |
 | 13 | Chỉ kết luận "không đổi" khi đủ nguồn bắt buộc | Chuyển thành "chưa đủ dữ liệu" |
 
 Phép tính do mã lệnh làm. Claude đọc, lập luận và viết, không gõ số từ trí nhớ.

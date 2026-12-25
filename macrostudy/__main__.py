@@ -39,6 +39,16 @@ from macrostudy.dubao import (
     loi_ngay_du_bao,
     moi_truong_mot_lan,
 )
+from macrostudy.kichban import (
+    BoKichBan,
+    Nguon,
+    cac_ban,
+    dau_hieu_toi_han,
+    doc_kich_ban,
+    doi_xac_suat,
+    loi_buc_tranh,
+    loi_kich_ban,
+)
 from macrostudy.kiemtra import ky_mong_doi
 from macrostudy.phien import (
     DangChay,
@@ -90,6 +100,7 @@ from macrostudy.thuthap import (
     ten_loi,
     viet_so,
 )
+from macrostudy.trang import dung as dung_trang
 
 _GIO_VIET_NAM = timezone(timedelta(hours=7))
 _CAC_BUOC = ("tai", "su-kien")
@@ -347,6 +358,80 @@ def _loi_giai_doan(sk: SuKien, giai_doan: str, nhan: str) -> str:
     return f"{sk.id}: khai là {khai}, chỉ được tính là {nay}. Lý do: {nhan}."
 
 
+# --- kich-ban ---
+
+_TEN_DAU_HIEU = {
+    "chua_toi": "chưa tới ngày kiểm",
+    "tu_xem": "tới ngày kiểm, phải tự đọc tin mới biết",
+    "chua_co_so": "tới ngày kiểm mà kho chưa có số của kỳ đó",
+    "co": "ĐÃ XẢY RA",
+    "khong": "không xảy ra",
+}
+
+
+def _kich_ban(mt: MoiTruong, ch: CauHinh) -> int:
+    loi = []
+    cac_buc = cac_ban(mt.goc / "buctranh", ".md", mt.hom_nay)
+    if cac_buc:
+        loi += loi_buc_tranh(cac_buc[-1].read_text("utf-8"), Nguon(mt.goc))
+    else:
+        loi.append("chưa có bức tranh nào ở buctranh/<ngày>.md")
+    cac_bo = [doc_kich_ban(tep) for tep in cac_ban(mt.goc / "kichban", ".yaml", mt.hom_nay)]
+    if not cac_bo:
+        loi.append("chưa có kịch bản nào ở kichban/<ngày>.yaml")
+    else:
+        loi += loi_kich_ban(cac_bo[-1], cac_bo[-2] if len(cac_bo) > 1 else None, mt.goc)
+    for muc in loi:
+        mt.in_ra(f"LỖI, {muc}.")
+    if loi:
+        mt.in_ra("Việc tiếp theo: sửa các lỗi trên rồi chạy lại kich-ban.")
+        return 1
+    bo = cac_bo[-1]
+    mt.in_ra(f"Bức tranh ngày {cac_buc[-1].stem} và kịch bản ngày {bo.ngay} đúng khuôn.")
+    for kb in bo.kich_ban:
+        mt.in_ra(f"  {kb.xac_suat}% {kb.ten}")
+    for kb, dh, ket in dau_hieu_toi_han(bo, mt.du_lieu, mt.hom_nay):
+        mt.in_ra(f"Dấu hiệu {kb.id}/{dh.id}, kiểm ngày {dh.ngay_kiem}: {dh.neu} {_TEN_DAU_HIEU[ket]}.")
+    if bo.han <= mt.hom_nay.isoformat():
+        mt.in_ra("Kịch bản đã hết hạn: ghi kịch bản nào đã xảy ra, rồi viết bộ mới.")
+    return 0
+
+
+def _bo_truoc_va_nay(mt: MoiTruong, truoc: LanChay | None) -> tuple[BoKichBan | None, ...]:
+    """Bộ đang có ở lần chạy trước, và bộ đang có hôm nay."""
+
+    def moi_nhat(toi: date) -> BoKichBan | None:
+        cac_tep = cac_ban(mt.goc / "kichban", ".yaml", toi)
+        return doc_kich_ban(cac_tep[-1]) if cac_tep else None
+
+    return (moi_nhat(date.fromisoformat(truoc.ngay)) if truoc else None), moi_nhat(mt.hom_nay)
+
+
+def _doi_kich_ban(mt: MoiTruong, truoc: LanChay | None) -> tuple[list[dict], dict[str, str], str]:
+    """Trả (thay_doi, mã -> tên, lý do thiếu). Kịch bản hỏng thì không nói được là không đổi."""
+    try:
+        cu, nay = _bo_truoc_va_nay(mt, truoc)
+        if nay is None:
+            return [], {}, ""
+        loi = loi_kich_ban(nay, cu if cu != nay else None, mt.goc)
+    except LoiKhuonMau as sai:
+        loi, cu, nay = [str(sai)], None, None
+    if loi:
+        return [], {}, f"kịch bản chưa dùng được, hãy chạy kich-ban: {loi[0]}"
+    ten = {kb.id: kb.ten for bo in (cu, nay) if bo for kb in bo.kich_ban}
+    doi = [
+        {"loai": "xac_suat_kich_ban", "id": ma, "tu": tu, "den": den}
+        for ma, (tu, den) in doi_xac_suat(cu, nay).items()
+    ]
+    return doi, ten, ""
+
+
+def _trang(mt: MoiTruong) -> int:
+    dich = mt.goc / "tam" / "trang.html"
+    mt.in_ra(f"Đã dựng tam/trang.html: {dung_trang(mt.goc, mt.hom_nay, dich)}.")
+    return 0
+
+
 # --- du-bao, cham ---
 
 
@@ -557,6 +642,10 @@ def _ket_luan(mt: MoiTruong, ch: CauHinh) -> int:
     if "su-kien" in dc.buoc:
         thay_doi, vang_mat = so_giai_doan(truoc_giai_doan, dc.giai_doan, da_dong_y_bo)
         thieu = vang_mat | thieu
+    doi_kb, ten_kb, thieu_kb = _doi_kich_ban(mt, truoc)
+    thay_doi = [*thay_doi, *doi_kb]
+    if thieu_kb:
+        thieu["kich_ban"] = thieu_kb
     thieu |= {f"buoc:{buoc}": ly_do for buoc, ly_do in chua_xong.items()}
 
     lc = LanChay(
@@ -579,6 +668,7 @@ def _ket_luan(mt: MoiTruong, ch: CauHinh) -> int:
     except LoiKhuonMau as loi:
         khong_ghi = str(loi)
     ten = _ten_doi_thuong(mt, ch, cac_mo_ta, lc)
+    ten |= {f"kich_ban:{ma}": ten_doi for ma, ten_doi in ten_kb.items()}
     _in_ket_luan(mt, lc, ten)
     for ma, (tu, den) in doi_moc(truoc, dc).items():
         cho = _kem_ten(ma, ten[f"su_kien:{ma}"])
@@ -641,7 +731,7 @@ def _canh_bao_chua_cham(mt: MoiTruong) -> bool:
 
 def _viec_sau_ket_luan(chua_xong: list[str], con_cho_cham: bool) -> str:
     day_len = (
-        "commit mọi tệp đã đổi (dulieu, sukien, bangchung, dubao, lanchay; cauhinh chỉ khi chủ app"
+        "commit mọi tệp đã đổi (dulieu, sukien, bangchung, dubao, lanchay, kichban, buctranh, bantin; cauhinh chỉ khi chủ app"
         " đã đồng ý) rồi đẩy lên GitHub"
     )
     can_chay = [*chua_xong, *(["cham"] if con_cho_cham else [])]
@@ -682,6 +772,11 @@ def _in_ket_luan(mt: MoiTruong, lc: LanChay, ten: dict[str, str]) -> None:
     if lc.khoang_trong:
         mt.in_ra(f"Các Chủ nhật bị bỏ ở giữa: {', '.join(lc.khoang_trong)}.")
     for doi in lc.thay_doi:
+        if doi["loai"] == "xac_suat_kich_ban":
+            cho = _kem_ten(doi["id"], ten[f"kich_ban:{doi['id']}"])
+            tu, den = (f"{x}%" if x is not None else "không có" for x in (doi["tu"], doi["den"]))
+            mt.in_ra(f"Thay đổi, kịch bản {cho}: từ {tu} sang {den}.")
+            continue
         ma = _kem_ten(doi["id"], ten[f"su_kien:{doi['id']}"])
         den = TEN_GIAI_DOAN[doi["den"]]
         if nhan := lc.nhan.get(doi["id"]):
@@ -740,6 +835,8 @@ _LENH = {
         _doi_chieu, "kiểm đoạn trích có trong văn bản gốc", ("mã bằng chứng", "tệp văn bản")
     ),
     "su-kien": _Lenh(_su_kien, "kiểm sự kiện, bằng chứng và mốc sắp tới"),
+    "kich-ban": _Lenh(_kich_ban, "kiểm bức tranh, kịch bản và dấu hiệu tới ngày xem"),
+    "trang": _Lenh(_trang, "dựng trang đọc tam/trang.html từ những gì có trong repo", chi_doc=True),
     "du-bao": _Lenh(_du_bao, "ghi dự báo mới", ("tệp.json",)),
     "cham": _Lenh(_cham, "chấm dự báo đã tới ngày công bố"),
     "ket-luan": _Lenh(_ket_luan, "ghi nhật ký và in kết luận"),

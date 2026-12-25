@@ -8,7 +8,7 @@ from collections.abc import Collection, Iterable
 from itertools import batched
 from pathlib import Path
 
-_DUOI = {"dulieu/": ".csv", "dubao/": ".jsonl"}
+_DUOI = {"dulieu/": ".csv", "dubao/": ".jsonl", "kichban/": ".yaml"}
 _BI_SUA = "Dữ liệu và dự báo chỉ được thêm, không được sửa. Dừng, không ghi gì."
 _CHUA_KIEM_DUOC = "Chưa kiểm được dữ liệu và dự báo có bị sửa không. Dừng, không ghi gì. Lý do:"
 _GIAY_CHO = 60

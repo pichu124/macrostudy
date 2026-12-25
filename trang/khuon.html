@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Macrostudy</title>
+<meta name="claude:search" content="Trang nghiên cứu kinh tế và chính sách thế giới, Mỹ và Việt Nam, bằng tiếng Việt. Có năm kịch bản kèm phần trăm, bức tranh thế giới, các mốc sắp tới, thư hằng tuần, kho thẻ và bài nghiên cứu, bản đồ các mối nối, sự kiện, số liệu và dự báo chấm đúng sai. Bấm số nhỏ cạnh câu để xem nguồn. Nền trắng hoặc tối, mảng cam đỏ lớn.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Be+Vietnam+Pro:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#16110f,#f6efec);--mut:light-dark(#675c57,#ab9f99);--line:light-dark(#e4dcd8,#382d28);--soft:light-dark(#f5f1ef,#1e1714);--hot:light-dark(#ff4a1c,#ff5a2e);--on:#16110f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.lon{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:14px}h3{font-size:17px;line-height:1.35;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}ul,ol{padding-left:1.2em;margin:0 0 12px;max-width:68ch}li{margin-bottom:7px}
+a{color:inherit;text-underline-offset:3px}small{font-size:.6em;color:var(--mut)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+.soft{background:var(--soft)}.mo{color:var(--mut);font-size:14px}
+nav{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);padding-inline:max(5vw - 12px,4px);background:var(--bg)}
+nav a{flex:none;padding:12px;min-height:44px;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent}nav a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--hot)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.hero{padding-bottom:0}.hero p{margin-top:12px}.hinh{position:relative;max-width:none!important;margin-inline:calc(-1*max(5vw,16px))!important}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font:14px "Be Vietnam Pro",system-ui,sans-serif;fill:var(--ink)}svg .d{fill:var(--on)}svg .m{fill:var(--mut)}svg .b{font-weight:600}
+.chi{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;font-size:14px;line-height:1.35;white-space:nowrap;top:0;left:0}.chi b{display:block}
+.quyet{background:var(--ink);color:var(--bg)}.quyet .hai{max-width:1240px}.quyet .mo{color:inherit;opacity:.75}
+.hai{display:grid;gap:22px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.tinh{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;margin-bottom:18px}.tinh label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+input,select{font:16px "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:6px;min-height:44px;padding:0 12px}input{width:120px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th{font-size:14px;color:var(--mut);font-weight:400;text-align:left}th,td{padding:11px 18px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td .lon{font-size:26px}td:last-child,th:last-child{padding-right:0}
+.y>ul{list-style:none;padding:0;max-width:none;display:grid;gap:20px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.y>ul>li{margin:0;border-top:2px solid var(--ink);padding-top:10px}
+.moc{list-style:none;padding:0;margin:0;max-width:none}.moc li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 28px;padding-block:14px;border-top:1px solid var(--line);margin:0}.moc time{font:700 26px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}.moc p{margin:0}
+.ng{font:600 13px/1 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:99px;min-width:24px;height:22px;padding:0 6px;margin-left:4px;vertical-align:2px;cursor:pointer;position:relative}.ng::after{content:"";position:absolute;inset:-9px -4px}.ng:hover{background:var(--hot);color:var(--on)}.soft .ng{background:var(--bg)}
+.nut{font:600 15px "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}.nut:hover{border-color:var(--ink)}
+.nw{white-space:nowrap}.nhap{padding:8px 14px;border:1.5px solid var(--hot);border-radius:6px;margin-bottom:20px!important}.muc{margin-bottom:28px}@media(min-width:900px){.muc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:0 48px}}.tom{font-size:18px}.tom ol{padding-left:1.1em}.doc table{max-width:900px;margin-bottom:16px}
+.ngan{margin-top:12px;font-size:18px}.day{margin-top:20px}.tom{margin-top:18px}
+.kb{margin-top:26px;padding-block:22px 34px}.kb ol{list-style:none;padding:0;margin:0;max-width:none;display:grid;gap:14px}.kb li{margin:0;display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:2px 14px}.kb li .lon{grid-row:1/3;font-size:46px;text-align:right}.kb li a{font-weight:600;text-decoration:none}.kb li a:hover{text-decoration:underline}.kb li i{height:26px;background:var(--hot);border-radius:0 4px 4px 0}.kb li:nth-child(n+4) i{background:var(--mut)}
+.buc{display:grid;gap:26px 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:20px}.buc section{border-top:2px solid var(--ink);padding-top:12px}.buc h3{font-size:20px}
+article h3 .lon{font-size:34px;margin-right:6px}article[id^=kb-]{border-top:2px solid var(--ink);padding-top:14px}.neu div{display:block}.neu dd{text-align:left}.moc h3 small{font-size:14px;font-weight:400}.moc details{margin:6px 0 0}
+.so-do{position:relative;display:flex;justify-content:space-between;gap:44px;margin-bottom:26px}.so-do>svg{position:absolute;inset:0;height:100%;pointer-events:none}.so-do>div{display:flex;flex-direction:column;justify-content:space-around;gap:34px;flex:1;max-width:170px}.so-do a{position:relative;background:var(--soft);border:1.5px solid var(--ink);border-radius:6px;padding:12px;text-decoration:none;font-weight:600;line-height:1.3}.so-do a:hover{background:var(--hot);color:var(--on)}
+@media(max-width:900px){.so-do{flex-direction:column;gap:48px}.so-do>div{flex-direction:row;max-width:none;gap:12px;justify-content:center}.so-do a{flex:1;max-width:190px;text-align:center;padding:10px 6px;font-size:14px}}
+.day{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:22px}.day span,.day a{padding:9px 14px;border:1.5px solid var(--line);border-radius:6px;text-decoration:none}.day a:hover{border-color:var(--ink)}.day .day-n{display:flex;gap:8px;flex-wrap:wrap;padding:0;border:0}.day [aria-current]{background:var(--hot);color:var(--on);border-color:var(--hot);font-weight:600}
+.qh{display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.qh article{border-top:2px solid var(--ink);padding-top:12px}.so b{display:block;font:700 34px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
+dl{margin:0 0 10px}dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-block:7px}dt{color:var(--mut)}dd{margin:0;text-align:right}
+.bac{display:inline-flex;gap:3px;margin-right:4px}.bac i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--ink)}.bac .co{background:var(--ink)}
+details{margin-bottom:12px}summary{cursor:pointer;min-height:32px;padding-block:4px}details[open] summary{margin-bottom:8px}
+.nhom{margin-bottom:40px}.nhom>div{display:grid;gap:28px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.nhom article{border-top:1px solid var(--line);padding-top:14px}.nhom td:first-child{width:46%}
+.nhom table td:first-child{width:24%}.nhom td:last-child{white-space:nowrap}.ds{list-style:none;padding:0;font-size:18px}.nhom>div .stack td:first-child{width:46%}
+.db{display:grid;gap:30px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}.db p{margin-bottom:4px}
+.tv{position:relative;height:28px;margin:10px 7px 6px}.tv::before{content:"";position:absolute;inset:13px -7px auto;height:2px;background:var(--line)}.tv i{position:absolute;top:14px;transform:translate(-50%,-50%)}.nen{width:3px;height:22px;background:var(--mut)}.cham{width:14px;height:14px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 2px var(--bg)}
+dialog{border:0;border-radius:10px;padding:0;width:min(620px,calc(100vw - 24px));max-height:80vh;background:var(--bg);color:var(--ink);box-shadow:0 12px 60px #0008}dialog::backdrop{background:#0009}
+.hop{padding:18px 20px 22px}.hop header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.hop h2{margin:0;font-size:26px}.hop article{border-top:1px solid var(--line);padding-block:14px}.hop blockquote{margin:0 0 10px;padding:10px 14px;background:var(--soft);border-radius:6px;overflow-wrap:anywhere}.hop p{margin-bottom:8px;overflow-wrap:anywhere}
+[hidden]{display:none!important}html{scroll-padding-top:72px}
+@media(max-width:600px){.moc li{grid-template-columns:1fr}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:14px}.stack td:empty{display:none}}
+</style></head><body>
+<nav aria-label="Các phần"><a href="#hom-nay">Hôm nay</a><a href="#nghien-cuu">Nghiên cứu</a><a href="#ban-do">Bản đồ</a><a href="#su-kien">Sự kiện</a><a href="#so-lieu">Số liệu</a><a href="#du-bao">Dự báo</a></nav>
+
+<main id="v-hom-nay">
+<section class="band hero"><p class="mo">{{NGAY}} · {{TRANG_THAI}}</p>
+<h1>{{TIEU_DE}}</h1>
+<div class="kb"><h2>Chuyện gì có thể xảy ra tới {{KB_HAN}}</h2><ol>{{KB_THANH}}</ol></div></section>
+<section class="band soft"><h2>Bức tranh thế giới</h2><p class="mo">Viết ngày {{NGAY_BUC}}. Bấm số nhỏ cạnh câu để xem nguồn.</p><div class="buc">{{BUC_TRANH}}</div></section>
+<section class="band"><h2>Sắp tới</h2>{{MOC}}</section>
+<section class="band soft" id="kich-ban"><h2>Năm kịch bản, đọc kỹ</h2><p>Phần trăm là ước đoán của app, viết ngày {{KB_NGAY}}, cộng lại đủ 100. Mỗi kịch bản có dấu hiệu và ngày kiểm để biết nó đang tới gần hay lùi xa.{{KB_TOI}}</p><div class="db">{{KB_THAN}}</div></section>
+<section class="band"><h2>Thư ngày {{NGAY_TIN}}</h2><div class="doc">{{BAN_TIN}}</div></section>
+</main>
+
+<main id="v-xang-2027"><section class="band hero"><p class="mo"><a href="#nghien-cuu">Nghiên cứu</a> · tính ngày 25/12/2026, chưa cập nhật sau đó</p>
+<h1>Từ 1/1/2027, xăng có thể đắt thêm {{K1}} tới {{K2}} đồng một lít</h1>
+<p>Ưu đãi thuế xăng dầu chỉ kéo dài đến hết 31/12/2026. Đến 25/12 chưa thấy văn bản thay thế nào được ký. Ba cột bên phải là ba khả năng, tính với giá thế giới đứng yên từ 24/12.</p>
+<div class="hinh"><svg id="gia" role="img" tabindex="0" aria-label="Giá trần xăng 95 trong năm 2026 và ba khả năng từ 1/1/2027. Bảng số nằm ngay bên dưới."></svg><div class="chi" id="chi1" hidden></div></div></section>
+<section class="band"><h2>Bạn tốn thêm bao nhiêu mỗi tháng</h2>
+<div class="tinh"><label for="lit">Số lít mỗi tháng<input id="lit" type="number" inputmode="decimal" min="0" max="100000" value="40"></label><label for="loai">Loại<select id="loai"><option value="e10">Xăng E10</option><option value="diesel">Dầu diesel</option></select></label></div>
+<table class="stack"><thead><tr><th>Từ 1/1/2027</th><th>Thêm mỗi lít</th><th>Bạn tốn thêm mỗi tháng</th><th>CPI thêm</th></tr></thead><tbody id="bang"></tbody></table>
+<p class="mo" style="margin-top:12px">Số do app tính, xem cách tính ở <a href="#the-gia-xang">thẻ giá xăng</a> và <a href="#the-cpi">thẻ CPI</a>. Bộ Tài chính ước khác một chút: phương án 1 xăng tăng 1.900 đồng và CPI 0,25%; phương án 2 là 3.000 đồng và 0,33%. Chưa rõ vì sao số CPI lệch.</p>
+<details><summary>Bảng số của biểu đồ giá xăng</summary><p class="mo">Giá trần xăng 95 Nhà nước công bố: RON95-III đến 3/6/2026, từ 4/6 là E10RON95-III. Phần lớn đọc từ kết quả tìm kiếm; mở 12 thông báo gốc để so thì 33 trên 34 mức khớp từng đồng.</p><table style="max-width:420px"><thead><tr><th>Từ ngày</th><th>Đồng một lít</th></tr></thead><tbody id="bgia"></tbody></table></details></section>
+</main>
+
+<main id="v-bai-viet">{{BAI}}</main>
+
+<main id="v-nghien-cuu"><section class="band"><h1>Kho nghiên cứu: {{SO_THE}} thẻ</h1><p style="margin:14px 0 28px">Mỗi thẻ trả lời một câu: điều gì kéo con số này, chắc tới đâu, khi nào hết đúng. <a href="#ban-do">Xem các thẻ nối với nhau thế nào</a>. Ô vuông là mức tin về hướng, từ rất thấp (1 ô) tới cao (4 ô).</p>{{NGHIEN_CUU}}</section></main>
+<main id="v-ban-do"><section class="band"><h1>Cái gì kéo cái gì</h1><p style="margin:14px 0 28px">Mỗi ô là một thẻ. Mũi tên đi từ thứ kéo tới thứ bị kéo; dấu − là ngược chiều. Nét càng đậm thì hướng càng đáng tin, nét đứt là rất ít bằng chứng. Đi qua nhiều mũi tên thì chỉ chắc bằng mũi tên yếu nhất, và mỗi bước lại bớt chắc đi.</p>{{BAN_DO}}</section></main>
+{{CAC_THE}}
+<main id="v-su-kien"><section class="band"><h1 style="margin-bottom:28px">{{SO_SK}} sự kiện đang theo dõi</h1>{{SU_KIEN}}</section></main>
+<main id="v-so-lieu"><section class="band"><h1 style="margin-bottom:28px">{{SO_CHUOI}} số liệu đang theo dõi</h1>{{SO_LIEU}}</section></main>
+<main id="v-du-bao"><section class="band"><h1>{{SO_DB}} dự báo ghi sẵn để chấm đúng sai</h1><p style="margin:14px 0 28px">Chấm tròn là khả năng app đoán. Vạch đứng là mức nền: chuyện như vậy đã xảy ra bao nhiêu phần trăm số lần trong quá khứ. Nếu về sau app không đoán giỏi hơn mức nền thì lời đoán của app không đáng tin. {{DA_CHAM}}</p><div class="db">{{DU_BAO}}</div></section></main>
+<footer class="band soft"><p class="mo" style="margin:0 auto">Dựng ngày {{NGAY}} từ kho nghiên cứu công khai. Đây là nghiên cứu cá nhân, không phải tư vấn đầu tư.</p></footer>
+<dialog id="hop" aria-labelledby="hopt"><div class="hop"><header><h2 id="hopt">Nguồn</h2><button class="nut" type="button" id="dong">Đóng</button></header><div id="hopn"></div></div></dialog>
+
+<script>
+{
+const D={{DATA}},N={{NGUON}},$=i=>document.getElementById(i);
+const so=(x,n=0)=>x.toLocaleString('vi-VN',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','−'),tron=(x,b)=>Math.round(x/b)*b;
+const ngay=s=>{const[y,m,d]=s.split('-');return d?`${+d}/${+m}/${y}`:`${+m}/${y}`};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+// chuyển phần theo địa chỉ
+const V=['hom-nay','bai-viet','xang-2027','nghien-cuu','ban-do',{{MOI_V}},'su-kien','so-lieu','du-bao'],CON=/^(the|bai|nuoc|xang)-/;
+const mo=cuon=>{const h=V.includes(location.hash.slice(1))?location.hash.slice(1):V[0];V.forEach(v=>$('v-'+v).hidden=v!==h);document.querySelectorAll('nav a').forEach(a=>(a.getAttribute('href')==='#'+h||(CON.test(h)&&a.getAttribute('href')==='#nghien-cuu'))?(a.setAttribute('aria-current','page'),a.scrollIntoView({block:'nearest',inline:'nearest'})):a.removeAttribute('aria-current'));if(cuon)scrollTo(0,0)};
+addEventListener('hashchange',()=>mo(1));mo();
+// nguồn
+document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const o=$('hopn');o.textContent='';
+ for(const i of b.dataset.n.split(' ')){const r=N[i],a=el('article');a.append(el('h3','',r.t));
+  if(r.q){a.append(el('blockquote','',r.q))}
+  if(r.s!=null){a.append(el('p','',r.s));o.append(a);continue}
+  if(r.c){a.append(el('p','',r.e||'Cách tính: '+r.c));if(r.e)a.append(el('p','mo','Tên trong sổ tính: '+r.c));if(r.p)a.append(el('p','','Số liệu: '+r.p));if(r.h)a.append(el('p','','Khoảng không chắc: '+r.h));if(r.g)a.append(el('p','',r.g))}
+  else{const p=el('p','mo',`${r.n} · lấy ngày ${r.d} · ${r.ok?'đã mở và đối chiếu văn bản':'mới đọc bản tóm tắt, chưa xác nhận'}`);a.append(p)}
+  if(r.k)a.append(el('p','mo','Không chứng minh: '+r.k));
+  if(/^https:\/\//.test(r.u||'')){const l=el('a','','Mở trang gốc');l.href=r.u;l.rel='noopener';l.target='_blank';const p=el('p');p.append(l);a.append(p)}
+  o.append(a)}$('hop').showModal();$('hop').scrollTop=0});
+$('dong').onclick=()=>$('hop').close();$('hop').onclick=e=>{if(e.target===$('hop'))$('hop').close()};
+// kịch bản
+document.querySelectorAll('[data-toi]').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.dataset.toi).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+// bản đồ thẻ
+const veBanDo=()=>{const k=document.querySelector('.so-do'),s=k.querySelector('svg'),R=k.getBoundingClientRect();if(R.width<200)return;const doc=getComputedStyle(k).flexDirection==='column',o={};k.querySelectorAll('[data-o]').forEach(a=>o[a.dataset.o]=a.getBoundingClientRect());
+ s.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);let v='';const day={rat_thap:1.5,thap:2,vua:4.5,cao:6};
+ k.querySelectorAll('[data-o]').forEach(a=>{const p=o[a.dataset.o];for(const[b,[c,t]]of Object.entries(JSON.parse(a.dataset.den))){const q=o[b],x1=(doc?p.left+p.width/2:p.right)-R.left,y1=(doc?p.bottom:p.top+p.height/2)-R.top,x2=(doc?q.left+q.width/2:q.left)-R.left,y2=(doc?q.top:q.top+q.height/2)-R.top,g=doc?(y2-y1)/2:(x2-x1)/2,x3=doc?x2:x2-9,y3=doc?y2-9:y2;
+  // mũi tên vượt qua một cột thì đi qua khe giữa hai ô của cột đó; dấu trừ đặt giữa đường
+  let duong=`M${x1} ${y1}`,px=x1,py=y1,tru=[(x1+x2)/2,(y1+y2)/2];const cong=(x,y)=>{const h=(doc?y-py:x-px)/2;duong+=doc?`C${px} ${py+h} ${x} ${y-h} ${x} ${y}`:`C${px+h} ${py} ${x-h} ${y} ${x} ${y}`;px=x;py=y};
+  const cot=[...k.querySelectorAll(':scope>div')],i=cot.indexOf(a.parentNode),j=cot.findIndex(d=>d.querySelector(`[data-o="${b}"]`));
+  for(let n=i+1;n<j;n++){const H=[...cot[n].children].map(e=>e.getBoundingClientRect()),dau=doc?R.left:R.top,muc=doc?(px+x2)/2:(py+y2)/2,bi=H.map(h=>doc?[h.left-dau,h.right-dau]:[h.top-dau,h.bottom-dau]),khe=bi.slice(1).map((h,m)=>(bi[m][1]+h[0])/2);khe.push(bi[0][0]-7,bi[bi.length-1][1]+7);const g0=khe.sort((u,w)=>Math.abs(u-muc)-Math.abs(w-muc))[0],h=H[0];tru=doc?[g0,(h.top+h.bottom)/2-R.top]:[(h.left+h.right)/2-R.left,g0];
+   if(doc){cong(g0,h.top-R.top);duong+=`V${py=h.bottom-R.top}`}else{cong(h.left-R.left,g0);duong+=`H${px=h.right-R.left}`}}
+  cong(x3,y3);
+  v+=`<path d="${duong}" fill="none" stroke="var(--${t==='rat_thap'?'mut':'ink'})" stroke-width="${day[t]}"${t==='rat_thap'?' stroke-dasharray="3 5"':''}/><path d="${doc?`M${x2-7} ${y2-11}h14l-7 11z`:`M${x2-11} ${y2-7}v14l11-7z`}" fill="var(--${t==='rat_thap'?'mut':'ink'})"/>`;
+  if(c==='-'){const[mx,my]=tru;v+=`<circle cx="${mx}" cy="${my}" r="10" fill="var(--bg)" stroke="var(--ink)"/><path d="M${mx-5} ${my}h10" stroke="var(--ink)" stroke-width="2"/>`}}});s.innerHTML=v};
+// tính tiền
+const [P1,P2,HH,MX]=D.pa;
+const TEN=[['Phương án 1, đề xuất','Bộ Tài chính nghiêng về phương án này'],['Phương án 2, đề xuất','Thêm 1.000 đồng thuế môi trường mỗi lít xăng'],['Không có gì được ký','Nhiều nhất khi tính trọn thuế nhập khẩu']];
+const tinh=()=>{const l=Math.max(0,+$('lit').value||0),k=$('loai').value,t=$('bang');t.textContent='';[P1,P2,HH].forEach((p,i)=>{const r=el('tr'),c=el('td');c.append(el('b','',TEN[i][0]),el('div','mo',TEN[i][1]));r.append(c);
+ const o=(x,y)=>{const d=el('td');d.append(el('span','lon',x));if(i===2)d.append(el('div','mo','tới '+y));return d};
+ r.append(o(so(tron(p[k],10))+' đồng',so(tron(MX[k],100))),o(so(tron(p[k]*l,1000))+' đồng',so(tron(MX[k]*l,1000))),o(so(p.cpi,i===2?1:2)+' điểm',so(MX.cpi,1)));t.append(r)})};
+$('lit').oninput=$('loai').onchange=tinh;tinh();
+const hang=(t,...c)=>{const r=el('tr');c.forEach(x=>r.append(el('td','',x)));$(t).append(r)};
+D.gia.forEach(g=>hang('bgia',ngay(g[0]),so(g[1])));D.cpi.forEach(c=>hang('bcpi',ngay(c[0]),so(c[1],2),c[0]in D.xd?so(D.xd[c[0]],2):'không nêu'));
+// vẽ
+const X=(p,...a)=>{let s='';for(const[t,o,x]of a.flat()){s+=`<${t} ${Object.entries(o).map(([k,v])=>`${k}="${v}"`).join(' ')}>${x??''}</${t}>`}p.innerHTML=s};
+const T=s=>{const[y,m,d]=s.split('-');return Date.UTC(y,m-1,d)};
+const chi=(c,w,x,y,a,b)=>{c.hidden=0;c.textContent='';c.append(el('b','',a),...b.map(t=>el('div','',t)));const r=c.offsetWidth;c.style.transform=`translate(${Math.min(Math.max(x-r/2,8),w-r-8)}px,${Math.max(y,0)}px)`};
+let g1;
+const veGia=()=>{const s=$('gia'),W=s.clientWidth;if(W<200)return;const nho=W<620,H=nho?380:460,top=54,day=H,mx=35000,q=W*(nho?.52:.68),x=t=>(T(t)-T('2026-01-01'))/(T('2026-12-31')-T('2026-01-01'))*q,y=v=>day-(v/mx)*(H-top);
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);let d=`M0 ${day}`;D.gia.forEach((g,i)=>{const n=D.gia[i+1];d+=`L${x(g[0])} ${y(g[1])}L${n?x(n[0]):q} ${y(g[1])}`});d+=`L${q} ${day}Z`;
+ const dinh=D.gia.reduce((a,b)=>b[1]>a[1]?b:a),v=(W-q)/3,cr=Math.min(v-(nho?6:14),150),a=[['path',{d,fill:'var(--hot)'}]];
+ for(const m of nho?[4,8]:[2,4,6,8,10,12]){const t=`2026-${String(m).padStart(2,'0')}-01`;a.push(['text',{x:x(t),y:day-14,class:'d','text-anchor':'middle'},(nho?'th ':'tháng ')+m])}
+ const dx=Math.max(x(dinh[0]),nho?70:80);a.push(['text',{x:dx,y:y(dinh[1])-26,'text-anchor':'middle',class:'b'},so(dinh[1])+' đồng'],['text',{x:dx,y:y(dinh[1])-9,'text-anchor':'middle',class:'m'},'cao nhất, '+ngay(dinh[0]).slice(0,-5)]);
+ a.push(['text',{x:q-10,y:y(D.nay)+24,'text-anchor':'end',class:'d b'},so(D.nay)],['text',{x:q-10,y:y(D.nay)+42,'text-anchor':'end',class:'d'},'từ 24/12']);
+ [P1,P2,HH].forEach((p,i)=>{const x0=q+v*i+(v-cr)/2,m=x0+cr/2,y1=y(D.nay),y2=y(D.nay+p.e10);a.push(['rect',{x:x0,y:y1,width:cr,height:day-y1,fill:'var(--line)'}],['path',{d:`M${x0} ${y1-2}V${y2+4}q0-4 4-4H${x0+cr-4}q4 0 4 4V${y1-2}Z`,fill:'var(--ink)'}],['text',{x:m,y:y2-10,'text-anchor':'middle',class:'b'},'+'+so(tron(p.e10,10))]);
+  (nho?[['Phương','án 1'],['Phương','án 2'],['Không','ký gì']]:[['Phương án 1','đề xuất'],['Phương án 2','đề xuất'],['Không ký gì','']])[i].forEach((t,j)=>a.push(['text',{x:m,y:y1+26+j*19,'text-anchor':'middle',class:j&&!nho?'m':''},t]))});
+ a.push(['line',{id:'vach1',y1:top,y2:day,stroke:'var(--ink)','stroke-width':1,visibility:'hidden'}]);X(s,a);
+ g1={W,q,x,y,di(i){const g=D.gia[i],n=D.gia[i+1],X0=x(g[0]),l=$('vach1');l.setAttribute('x1',X0);l.setAttribute('x2',X0);l.setAttribute('visibility','visible');chi($('chi1'),W,X0,y(g[1])-62,so(g[1])+' đồng',[`từ ${ngay(g[0])}`]);this.i=i}}};
+const keo=(s,f,het)=>{s.addEventListener('pointermove',e=>f(e.clientX-s.getBoundingClientRect().left));s.addEventListener('pointerleave',het);s.addEventListener('blur',het)};
+const an1=()=>{$('chi1').hidden=1;$('vach1')?.setAttribute('visibility','hidden')};
+keo($('gia'),px=>{if(px>g1.q)return an1();let i=0;D.gia.forEach((g,j)=>{if(g1.x(g[0])<=px)i=j});g1.di(i)},an1);
+$('gia').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();g1.di(Math.min(D.gia.length-1,Math.max(0,(g1.i??-1)+d)))}});
+let g2;
+const veCpi=()=>{const s=$('cpi'),W=s.clientWidth;if(W<200)return;const nho=W<620,n=D.cpi.length,L=8,b=(W-L*2)/n,x=i=>L+b*(i+.5),H=470,a=[],y=v=>210-(v-2)/4*150,z=v=>380-v/40*110;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ a.push(['text',{x:L,y:18,class:'b'},nho?'Lạm phát, % so với năm trước':'Lạm phát: CPI so với cùng tháng năm trước, %'],['text',{x:L,y:246,class:'b'},nho?'Xăng dầu, % so với năm trước':'Giá xăng dầu so với cùng tháng năm trước, %']);
+ for(const v of[2,4,6])a.push(['line',{x1:L,x2:W-L,y1:y(v),y2:y(v),stroke:'var(--line)'}],['text',{x:W-L,y:y(v)-5,'text-anchor':'end',class:'m'},v]);
+ a.push(['line',{x1:L,x2:W-L,y1:z(0),y2:z(0),stroke:'var(--mut)'}]);
+ const c=Math.min(24,b-4);D.cpi.forEach(([k,v],i)=>{const u=D.xd[k];if(u!=null){const h=z(u),o=z(0);a.push(['path',{d:u>0?`M${x(i)-c/2} ${o}V${h+4}q0-4 4-4h${c-8}q4 0 4 4V${o}Z`:`M${x(i)-c/2} ${o}V${h-4}q0 4 4 4h${c-8}q4 0 4-4V${o}Z`,fill:'var(--hot)'}])}
+  if(!nho||i%2===1)a.push(['text',{x:x(i),y:H-22,'text-anchor':'middle',class:'m'},b<78?+k.slice(5):'tháng '+ +k.slice(5)])});
+ a.push(['text',{x:L,y:H-3,class:'m'},'Tháng 12/2025 tới tháng 11/2026']);
+ for(const k of['2026-02','2026-10','2026-11']){const i=D.cpi.findIndex(q=>q[0]===k),u=D.xd[k];a.push(['text',{x:x(i),y:u>0?z(u)-8:z(u)+19,'text-anchor':'middle',class:'b'},so(u,nho?0:1)])}
+ a.push(['path',{d:'M'+D.cpi.map((q,i)=>`${x(i)} ${y(q[1])}`).join('L'),fill:'none',stroke:'var(--ink)','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}]);
+ for(const k of['2025-12','2026-05','2026-11']){const i=D.cpi.findIndex(q=>q[0]===k),v=D.cpi[i][1];a.push(['circle',{cx:x(i),cy:y(v),r:5,fill:'var(--ink)',stroke:'var(--soft)','stroke-width':2}],['text',{x:Math.min(Math.max(x(i),L+16),W-L-34),y:y(v)+(k==='2026-11'?24:-13),'text-anchor':'middle',class:'b'},so(v,2)])}
+ a.push(['line',{id:'vach2',y1:30,y2:H-40,stroke:'var(--mut)','stroke-width':1,visibility:'hidden'}]);X(s,a);
+ g2={n,L,b,di(i){const[k,v]=D.cpi[i],l=$('vach2');l.setAttribute('x1',x(i));l.setAttribute('x2',x(i));l.setAttribute('visibility','visible');chi($('chi2'),W,x(i),212,'Tháng '+ngay(k),[`Lạm phát ${so(v,2)}%`,k in D.xd?`Xăng dầu ${so(D.xd[k],2)}%`:'Xăng dầu: nguồn không nêu']);this.i=i}}};
+const an2=()=>{$('chi2').hidden=1;$('vach2')?.setAttribute('visibility','hidden')};
+keo($('cpi'),px=>g2.di(Math.min(g2.n-1,Math.max(0,Math.floor((px-g2.L)/g2.b)))),an2);
+$('cpi').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();g2.di(Math.min(g2.n-1,Math.max(0,(g2.i??-1)+d)))}});
+const nhanTen=()=>document.querySelectorAll('.stack').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))});
+nhanTen();const mb=new MutationObserver(nhanTen);mb.observe($('bang'),{childList:true});
+const ro1=new ResizeObserver(veGia),ro2=new ResizeObserver(veCpi);ro3=new ResizeObserver(veBanDo);ro1.observe($('gia'));ro3.observe(document.querySelector('.so-do'));ro2.observe($('cpi'));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

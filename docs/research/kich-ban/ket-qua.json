@@ -1,0 +1,121 @@
+{
+ "so": [
+  {
+   "id": "tat_ca_tren_100",
+   "gia_tri": 28.6,
+   "don_vi": "% số lần",
+   "cach": "tỷ số bình quân ngày thứ 97–188 trên giá hôm đó, so với ngưỡng/87.99; từ 1987",
+   "n": 1793,
+   "ky": "1987-08-13–2026-12-22",
+   "ghi_chu": "giá giao ngay của EIA; các cửa sổ chồng lên nhau nên số lần độc lập ít hơn n nhiều"
+  },
+  {
+   "id": "tat_ca_khong_qua_100",
+   "gia_tri": 71.4,
+   "don_vi": "% số lần",
+   "cach": "tỷ số bình quân ngày thứ 97–188 trên giá hôm đó, so với ngưỡng/87.99; từ 1987",
+   "n": 1793,
+   "ky": "1987-08-13–2026-12-22",
+   "ghi_chu": "giá giao ngay của EIA; các cửa sổ chồng lên nhau nên số lần độc lập ít hơn n nhiều"
+  },
+  {
+   "id": "tat_ca_duoi_75",
+   "gia_tri": 15.8,
+   "don_vi": "% số lần",
+   "cach": "tỷ số bình quân ngày thứ 97–188 trên giá hôm đó, so với ngưỡng/87.99; từ 1987",
+   "n": 1793,
+   "ky": "1987-08-13–2026-12-22",
+   "ghi_chu": "giá giao ngay của EIA; các cửa sổ chồng lên nhau nên số lần độc lập ít hơn n nhiều"
+  },
+  {
+   "id": "tu_2010_tren_100",
+   "gia_tri": 25.8,
+   "don_vi": "% số lần",
+   "cach": "tỷ số bình quân ngày thứ 97–188 trên giá hôm đó, so với ngưỡng/87.99; từ 2010",
+   "n": 832,
+   "ky": "2010-01-07–2026-12-22",
+   "ghi_chu": "giá giao ngay của EIA; các cửa sổ chồng lên nhau nên số lần độc lập ít hơn n nhiều"
+  },
+  {
+   "id": "tu_2010_khong_qua_100",
+   "gia_tri": 74.2,
+   "don_vi": "% số lần",
+   "cach": "tỷ số bình quân ngày thứ 97–188 trên giá hôm đó, so với ngưỡng/87.99; từ 2010",
+   "n": 832,
+   "ky": "2010-01-07–2026-12-22",
+   "ghi_chu": "giá giao ngay của EIA; các cửa sổ chồng lên nhau nên số lần độc lập ít hơn n nhiều"
+  },
+  {
+   "id": "tu_2010_duoi_75",
+   "gia_tri": 15.3,
+   "don_vi": "% số lần",
+   "cach": "tỷ số bình quân ngày thứ 97–188 trên giá hôm đó, so với ngưỡng/87.99; từ 2010",
+   "n": 832,
+   "ky": "2010-01-07–2026-12-22",
+   "ghi_chu": "giá giao ngay của EIA; các cửa sổ chồng lên nhau nên số lần độc lập ít hơn n nhiều"
+  },
+  {
+   "id": "dang_bien_dong_tren_100",
+   "gia_tri": 35.7,
+   "don_vi": "% số lần",
+   "cach": "tỷ số bình quân ngày thứ 97–188 trên giá hôm đó, so với ngưỡng/87.99; chỉ lúc giá dao động mạnh (trên 40% một năm)",
+   "n": 471,
+   "ky": "1988-03-11–2026-12-22",
+   "ghi_chu": "giá giao ngay của EIA; các cửa sổ chồng lên nhau nên số lần độc lập ít hơn n nhiều"
+  },
+  {
+   "id": "dang_bien_dong_khong_qua_100",
+   "gia_tri": 64.3,
+   "don_vi": "% số lần",
+   "cach": "tỷ số bình quân ngày thứ 97–188 trên giá hôm đó, so với ngưỡng/87.99; chỉ lúc giá dao động mạnh (trên 40% một năm)",
+   "n": 471,
+   "ky": "1988-03-11–2026-12-22",
+   "ghi_chu": "giá giao ngay của EIA; các cửa sổ chồng lên nhau nên số lần độc lập ít hơn n nhiều"
+  },
+  {
+   "id": "dang_bien_dong_duoi_75",
+   "gia_tri": 19.1,
+   "don_vi": "% số lần",
+   "cach": "tỷ số bình quân ngày thứ 97–188 trên giá hôm đó, so với ngưỡng/87.99; chỉ lúc giá dao động mạnh (trên 40% một năm)",
+   "n": 471,
+   "ky": "1988-03-11–2026-12-22",
+   "ghi_chu": "giá giao ngay của EIA; các cửa sổ chồng lên nhau nên số lần độc lập ít hơn n nhiều"
+  },
+  {
+   "id": "gay_my_tu_1948",
+   "gia_tri": 12.3,
+   "don_vi": "% số tháng",
+   "cach": "thất nghiệp Mỹ tăng từ 0,8 điểm sau sáu tháng",
+   "n": 919,
+   "ky": "1948-01–2025-01",
+   "ghi_chu": "các cửa sổ chồng lên nhau nên số lần độc lập ít hơn n nhiều"
+  },
+  {
+   "id": "gay_my_tu_1985",
+   "gia_tri": 7.2,
+   "don_vi": "% số tháng",
+   "cach": "thất nghiệp Mỹ tăng từ 0,8 điểm sau sáu tháng",
+   "n": 475,
+   "ky": "1985-01–2025-01",
+   "ghi_chu": "các cửa sổ chồng lên nhau nên số lần độc lập ít hơn n nhiều"
+  },
+  {
+   "id": "gay_vn_tu_2000",
+   "gia_tri": 7.9,
+   "don_vi": "% số tháng",
+   "cach": "VN-Index giảm từ 25% sau sáu tháng",
+   "n": 191,
+   "ky": "2000-12–2017-04",
+   "ghi_chu": "các cửa sổ chồng lên nhau nên số lần độc lập ít hơn n nhiều"
+  },
+  {
+   "id": "gay_vn_tu_2010",
+   "gia_tri": 0.0,
+   "don_vi": "% số tháng",
+   "cach": "VN-Index giảm từ 25% sau sáu tháng",
+   "n": 82,
+   "ky": "2010-01–2017-04",
+   "ghi_chu": "các cửa sổ chồng lên nhau nên số lần độc lập ít hơn n nhiều"
+  }
+ ]
+}

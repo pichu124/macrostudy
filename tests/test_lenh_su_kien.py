@@ -1469,8 +1469,8 @@ def dong_cuoi(kq):
 
 
 DAY_LEN = (
-    "commit mọi tệp đã đổi (dulieu, sukien, bangchung, dubao, lanchay; cauhinh chỉ khi chủ app"
-    " đã đồng ý) rồi đẩy lên GitHub"
+    "commit mọi tệp đã đổi (dulieu, sukien, bangchung, dubao, lanchay, kichban, buctranh, bantin;"
+    " cauhinh chỉ khi chủ app đã đồng ý) rồi đẩy lên GitHub"
 )
 
 
