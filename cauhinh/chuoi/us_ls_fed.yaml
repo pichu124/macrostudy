@@ -15,5 +15,5 @@ cao: 20
 buoc_bat_thuong: 1
 
 # Số của tuần hết thứ Tư ra vào thứ Năm; tuần Giáng sinh lùi sang thứ Hai. Chừa đúng một lần lùi
-# như vậy, trễ hai tuần thì bị báo thiếu.
-tre_cong_bo_ngay: 10
+# như vậy, kể cả khi chạy bù sáng thứ Hai lúc Fed chưa ra số. Trễ hai tuần thì bị báo thiếu.
+tre_cong_bo_ngay: 11

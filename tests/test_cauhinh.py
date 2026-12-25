@@ -18,8 +18,8 @@ from mau_tra_ve import (
 )
 
 from macrostudy.cauhinh import doc_cau_hinh
-from macrostudy.chuoi import KHUON_HOM_NAY, doc_mo_ta
-from macrostudy.kiemtra import hop_ly, ky_mong_doi
+from macrostudy.chuoi import KHUON_HOM_NAY, Diem, doc_mo_ta
+from macrostudy.kiemtra import hop_ly, ky_mong_doi, xet
 from macrostudy.nguon import NGUON
 from macrostudy.trave import cac_so
 
@@ -200,6 +200,43 @@ def test_so_sai_don_vi_bi_chan(ma, so):
     assert not hop_ly(CHUOI[ma], so)
 
 
+# Kỳ trước, kỳ này đi một bước hay gặp, kỳ này nhảy vô lý. Toàn số bịa.
+BUOC = {
+    "vn_cpi_yoy": (3.3, 4.4, 9.9),
+    "vn_cpi_mom": (0.1, 1.1, 3.3),
+    "vn_loi_suat_10y": (3.3, 3.5, 4.4),
+    "vn_xuat_khau": (44, 22, 88),  # tháng Tết tụt; cộng dồn hai tháng
+    "vn_ban_le_yoy": (9, 14, 22),
+    "vn_gdp_yoy": (7.7, 5.5, 1.1),
+    "vn_pmi": (55, 50, 44),
+    "vn_ls_tien_gui_12t": (5.5, 6.6, 8.8),
+    "usd_vnd": (25000, 25500, 27500),
+    "vnindex": (1500, 1400, 1111),
+    "brent": (77, 88, 111),
+    "vang": (4444, 4000, 3333),
+    "us_cpi_yoy": (3.3, 4.4, 5.5),
+    "us_cpi_loi_yoy": (3.3, 3.6, 4.4),
+    "us_that_nghiep": (4.4, 4.6, 5.5),
+    "us_viec_lam": (111, -222, 1111),
+    "us_ls_fed": (4.4, 3.9, 2.2),
+    "us_2y": (4.4, 4.9, 6.6),
+    "us_10y": (4.4, 4.8, 5.5),
+    "usd_index": (111, 114, 122),
+}
+
+
+@pytest.mark.parametrize("ma", CHUOI)
+def test_buoc_thuong_gap_duoc_nhan_con_nhay_vo_ly_thi_cho(ma):
+    truoc, thuong, vo_ly = (Diem("2026-10", so, "2026-12-27", "nso", "nhan") for so in BUOC[ma])
+    assert xet(CHUOI[ma], thuong, truoc, None)[0] == "nhan"
+    assert xet(CHUOI[ma], vo_ly, truoc, None)[0] == "cho_xac_nhan"
+
+
+def test_khong_chuoi_nao_la_so_cong_don():
+    """Khai nhầm là cộng dồn thì mọi lần số giảm trong năm đều bị giữ lại."""
+    assert {ma for ma, mo_ta in CHUOI.items() if mo_ta.kieu == "cong_don"} == set()
+
+
 # --- tre_cong_bo_ngay: chưa ra thì không đòi, ra rồi thì đòi ngay Chủ nhật đó ---
 
 
@@ -234,10 +271,17 @@ def test_chu_nhat_dau_tien_doi_so_cua_ky(cac_ma, ky_truoc, ky, chu_nhat):
         # Thứ Sáu nghỉ lễ thì số thứ Năm vẫn đủ mới; cả thứ Năm lẫn thứ Sáu nghỉ cũng vậy.
         (("usd_vnd", "vnindex", "brent", "vang", "us_2y", "us_10y", "vn_loi_suat_10y",
           "vn_ls_tien_gui_12t"), "2026-12-27", "2026-12-23"),
-        # Số tuần của Fed mang ngày thứ Tư, ra thứ Năm; tuần Giáng sinh lùi sang thứ Hai.
-        (("us_ls_fed",), "2026-12-27", "2026-12-16"),
+        # Số tuần của Fed mang ngày thứ Tư, ra thứ Năm; tuần Giáng sinh lùi sang thứ Hai. Nhận
+        # số của 16/12, không nhận số của 9/12.
+        (("us_ls_fed",), "2026-12-27", "2026-12-15"),
         # Bảng tỷ giá của Fed ra thứ Hai, có số tới thứ Sáu trước đó, hoặc thứ Năm nếu nghỉ lễ.
-        (("usd_index",), "2027-01-03", "2026-12-24"),
+        (("usd_index",), "2027-01-03", "2026-12-23"),
+        # Chạy bù sáng thứ Hai ở Việt Nam thì Fed chưa ra bảng của ngày đó.
+        (("us_ls_fed",), "2026-12-28", "2026-12-16"),
+        (("usd_index",), "2027-01-04", "2026-12-24"),
+        (("usd_index",), "2027-01-11", "2026-12-31"),
+        # Bảng thứ Hai 21/12 có số tới 18/12; chỉ còn số 11/12 của bảng trước thì là thiếu.
+        (("usd_index",), "2026-12-27", "2026-12-16"),
     ],
 )  # fmt: skip
 def test_ky_cu_nhat_con_duoc_nhan(cac_ma, chu_nhat, ky):

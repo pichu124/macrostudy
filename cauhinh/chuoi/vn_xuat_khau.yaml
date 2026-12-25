@@ -9,10 +9,11 @@ quyen:
   finhay: chua_ro
 
 # Phỏng đoán ban đầu: xem khoảng 5 năm gần nhất, lấy rộng hơn hẳn rồi làm tròn. Trần đặt đủ thấp
-# để số cộng dồn từ đầu năm bị chặn. Bước để rộng vì tháng Tết luôn tụt rồi bật lại.
+# để số cộng dồn từ đầu năm bị chặn. Bước để rộng vì tháng Tết luôn tụt rồi bật lại, mà số tiền
+# mỗi năm một lớn.
 thap: 5
 cao: 150
-buoc_bat_thuong: 20
+buoc_bat_thuong: 30
 
 # Cục Thống kê công bố ngày 3 tháng sau; thêm một ngày cho Finhay chép lại.
 tre_cong_bo_ngay: 4

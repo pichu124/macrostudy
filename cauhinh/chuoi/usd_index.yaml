@@ -13,5 +13,6 @@ thap: 70
 cao: 200
 buoc_bat_thuong: 4
 
-# Fed ra bảng này thứ Hai hằng tuần, có số tới thứ Sáu trước đó. Chừa thêm một ngày nghỉ lễ.
-tre_cong_bo_ngay: 9
+# Fed ra bảng này thứ Hai hằng tuần, có số tới thứ Sáu trước đó. Chừa thêm một ngày nghỉ lễ và
+# một ngày cho lần chạy bù sáng thứ Hai, lúc Fed chưa ra bảng mới.
+tre_cong_bo_ngay: 10
