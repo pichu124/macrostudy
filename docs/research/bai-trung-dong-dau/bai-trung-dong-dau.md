@@ -67,7 +67,7 @@ So với 1973: tính cùng số tháng từ lúc bắt đầu, số thùng hụt
 
 ## Dấu hiệu của "Dầu đắt trở lại"
 
-Kho ước kịch bản này 20%: Brent trên app quý 2/2027 bình quân trên 100 USD, mà kinh tế hay chứng khoán chưa gãy. Ngày và ngưỡng dưới đây lấy từ bộ kịch bản ngày 25/12.
+Kho ước kịch bản này 20%: Brent trên app quý 2/2027 bình quân trên 100 USD, mà kinh tế hay chứng khoán chưa gãy. Ngày và ngưỡng dưới đây lấy từ bộ kịch bản ngày 26/12.
 
 - **Nghiêng về dầu đắt:** Brent trên 100 USD vào ngày 26/2/2027, rồi vẫn trên 100 vào ngày 19/3; hoặc tới 28/2 dầu qua Hormuz tụt dưới 40% mức cũ.
 - **Nghiêng về dầu dịu:** Brent dưới 90 USD vào ngày 26/2; hoặc tới 31/3 dầu qua Hormuz trở lại từ 80% mức cũ.

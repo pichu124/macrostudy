@@ -72,7 +72,7 @@ Fed họp 26–27/1 và 16–17/3/2027 [f26]. Điều đáng xem không phải l
 ## Dùng vào việc gì
 
 - **Gia đình:** có khoản thu chi bằng USD thì đừng đoán tỷ giá chỉ từ tin lãi suất.
-- **Kinh doanh nhỏ:** chỉ số USD vừa lên hơn 5% trong ba tháng [5P_usd_15_9_toi_10_12_2026], nhưng USD/VND không đi theo. Tính giá thành hàng nhập thì xem thẻ usd-vnd. Bộ Tài chính Mỹ cho rằng từ 2022 tiền đồng yếu phần lớn vì chênh lệch lãi suất [f48]; thẻ usd-vnd chưa thấy rõ.
+- **Kinh doanh nhỏ:** chỉ số USD vừa lên hơn 5% trong ba tháng [5P_usd_15_9_toi_10_12_2026], nhưng tới tháng 11 USD/VND không đi theo, tháng 12 mới lên lại. Tính giá thành hàng nhập thì xem thẻ usd-vnd. Bộ Tài chính Mỹ cho rằng từ 2022 tiền đồng yếu phần lớn vì chênh lệch lãi suất [f48]; thẻ usd-vnd chưa thấy rõ.
 - **Nhà đầu tư:** khi lợi suất Mỹ tăng, hỏi **vì sao**. Tăng vì Fed bất ngờ siết tiền thì USD thường lên, ngày thường yếu hơn nhiều; tăng vì người ta ngại giữ nợ Mỹ thì USD có thể xuống.
 
 ## Còn chưa biết

@@ -105,7 +105,7 @@ USD: thấp. Lãi suất Mỹ và nâng hạng: rất thấp. Số từng quý g
 
 ## Mốc sắp tới
 
-Ba đợt đưa cổ phiếu vào rổ FTSE còn lại: 20% vào tháng 3/2027, 35% tháng 6 và 35% tháng 9/2027 [n13]. Một công ty quỹ ước 1,5–2 tỉ USD vào trong 12 tháng [n16]; FTSE Russell nói có thể tới 6 tỉ [n13]. Đó là ước tính, chưa trừ phần quỹ khác rút.
+Ba đợt đưa cổ phiếu vào rổ FTSE còn lại: 20% vào tháng 3/2027, 35% tháng 6 và 35% tháng 9/2027 [n13]. Một công ty quỹ ước 1,5–2 tỉ USD vào trong 12 tháng [n16]; FTSE Russell nói có thể tới 6 tỉ [n60]. Đó là ước tính, chưa trừ phần quỹ khác rút.
 
 ## Dùng vào việc gì
 

@@ -656,5 +656,19 @@
   "trang_thai": "da_mo_nguon",
   "khong_chung_minh": "Lợi suất trong một ngày",
   "tep_van_ban": "van-ban/ust10.txt"
+ },
+ {
+  "id": "n60",
+  "khang_dinh": "FTSE Russell ước nâng hạng có thể đưa tới 6 tỉ USD vốn ngoại vào",
+  "trich_nguyen_van": "Theo ước tính của FTSE Russell, sự kiện này có thể giúp Việt Nam thu hút tới 6 tỉ USD vốn đầu tư nước ngoài",
+  "dia_chi": "https://thanhnien.vn/du-bao-viet-nam-dan-dau-tang-truong-khu-vuc-dong-nam-a-185260926182223479.htm",
+  "ngay_lay": "2026-12-25",
+  "nuoc": "Việt Nam",
+  "giai_doan": "2026–2027",
+  "cach_lam": "báo dẫn hãng tin",
+  "nguon_goc": "Reuters",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Ước tính, chưa trừ phần quỹ khác rút",
+  "tep_van_ban": "van-ban/tn_260926.txt"
  }
 ]

@@ -20,7 +20,7 @@ Từ kỳ thuế 2026, học phí mầm non được trừ khỏi phần thu nh�
 
 **Thuế giá trị gia tăng.** Nếu người bán chuyển hết phần thuế sang khách, giá tăng khoảng 1,9% [ho-gia-dinh-mam-non/13_gtgt_8_len_10]. Nhà chi 5 triệu đồng một tháng cho các món này tốn thêm khoảng 93 nghìn [gd_gtgt_5tr]. Rau, thịt, cá chưa chế biến thuộc mức 5% [gd03], không nằm trong nhóm này [gd21]. Dạy học không chịu thuế [gd01], nên học phí không bị cộng; tiền ăn, đồng phục thì chưa kiểm.
 
-**Xăng dầu.** Phần lớn ưu đãi thuế hết hạn 31/12 [gia-xang-cpi/x25]; tới sáng 25/12 chưa thấy văn bản thay thế. Nếu giá thế giới đứng yên, nhà dùng 30 lít E10 một tháng tốn thêm 56 nghìn đồng, chỉ tới hết 31/3 [gia-xang-cpi/x70], theo phương án Bộ Tài chính kiến nghị; 175 nghìn nếu không có gì được ký, 223 nghìn nếu còn thu lại trọn thuế nhập khẩu [gd_xang_30l_phuong_an_1, gd_xang_30l_het_han, gd_xang_30l_het_han_nk_toi_da].
+**Xăng dầu.** Phần lớn ưu đãi thuế hết hạn 31/12 [gia-xang-cpi/x25]; tới sáng 25/12 chưa thấy văn bản thay thế. Nếu giá thế giới đứng yên, nhà dùng 30 lít E10 một tháng tốn thêm 56 nghìn đồng theo phương án Bộ Tài chính kiến nghị, tới hết 31/3 [gia-xang-cpi/x70]; từ 1/4 còn đắt thêm nếu không có văn bản mới. Con số là 175 nghìn nếu không có gì được ký, 223 nghìn nếu còn thu lại trọn thuế nhập khẩu [gd_xang_30l_phuong_an_1, gd_xang_30l_het_han, gd_xang_30l_het_han_nk_toi_da].
 
 **Nhà có cắt chi dịch vụ, học hành không?** Thu nhập khá lên (đã trừ giá tăng) thì người ta thường chi thêm cho các khoản này. Nhưng hướng chỉ ở bậc tin **thấp**, mức độ chưa đo được.
 
@@ -71,7 +71,7 @@ Có văn bản phút chót giữ mức 8%; người bán tự chịu phần thu�
 - **1/1/2027:** thuế 10%, lương tối thiểu.
 - **1/2/2027:** Nghị định 443 [ho-gia-dinh-mam-non/h45], mức đóng quỹ tai nạn mới.
 - **15/2/2027:** nhóm 7 trẻ ngừng; ở TP.HCM nên hỏi ngay.
-- **31/3/2027:** hết hạn thuế tiêu thụ đặc biệt 0% với xăng [gia-xang-cpi/x26].
+- **31/3/2027:** hết hạn thuế tiêu thụ đặc biệt 0% với xăng [gia-xang-cpi/x26]; các ưu đãi xăng dầu còn lại cũng tới ngày này, nếu phương án đề xuất được ký [gia-xang-cpi/x70].
 
 ## Dùng vào việc gì
 

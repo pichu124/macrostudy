@@ -90,7 +90,7 @@ Hàng chịu thuế nhìn chung không thua, trừ gỗ, thủy sản. Điện t
 
 **Mua trước không phải lý do chính.** Đầu 2025 nhiều nước giao hàng sớm [e25], nhưng sau đó hàng Việt Nam không hụt: phần hơn là 17,4% lúc chờ thuế, 16,4% khi đã thu 20% [T1_P1_chiu_thue, T1_P2_chiu_thue].
 
-**Hàng chuyển từ Trung Quốc.** Sau thuế 2018–2019, một phần lớn mức tăng đi qua doanh nghiệp vốn Trung Quốc ở Việt Nam [e21]. Hàng chỉ đi vòng chiếm 8,8% mức tăng, theo một nghiên cứu [e22]; Mỹ nói tới 21,1% [e23].
+**Hàng chuyển từ Trung Quốc.** Sau thuế 2018–2019, một phần đáng kể mức tăng đi qua doanh nghiệp vốn Trung Quốc ở Việt Nam [e21]. Hàng chỉ đi vòng chiếm 8,8% mức tăng, theo một nghiên cứu [e22]; Mỹ nói tới 21,1% [e23].
 
 ## Mức độ, và chắc tới đâu
 

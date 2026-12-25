@@ -558,5 +558,33 @@
   "tep_van_ban": "van-ban/luat33.txt",
   "ngay_lay": "2026-12-25",
   "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "vn42",
+  "khang_dinh": "Hộ kinh doanh thu trên 1 tới 10 tỷ đồng được chọn cách tính thuế",
+  "trich_nguyen_van": "có doanh thu năm trên 1 tỉ đồng đến 10 tỉ đồng được chọn một trong 2 cách tính thuế thu nhập cá nhân",
+  "dia_chi": "https://thanhnien.vn/ho-kinh-doanh-doanh-thu-vuot-3-ti-nam-2026-se-tinh-thue-ra-sao-tu-2027-185261205121004836.htm",
+  "ngay_lay": "2026-12-25",
+  "nuoc": "Việt Nam",
+  "giai_doan": "từ kỳ thuế 2027",
+  "cach_lam": "Báo giải thích luật",
+  "nguon_goc": "Thanh Niên",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Quy định chuyển tiếp vẫn là dự thảo.",
+  "tep_van_ban": "van-ban/tn-hkd.txt"
+ },
+ {
+  "id": "vn43",
+  "khang_dinh": "Cá nhân bán suất ăn cho trường học được miễn thuế",
+  "trich_nguyen_van": "Cá nhân cư trú được miễn thuế thu nhập cá nhân đối với thu nhập từ kinh doanh cung cấp suất ăn cho cơ sở giáo dục",
+  "dia_chi": "https://luatvietnam.vn/dat-dai/luat-so-33-2026-qh16-sua-doi-luat-thue-thu-nhap-doanh-nghiep-luat-thue-thu-nhap-ca-nhan-459435-d1.html",
+  "ngay_lay": "2026-12-25",
+  "nuoc": "Việt Nam",
+  "giai_doan": "da_ban_hanh",
+  "cach_lam": "Toàn văn trên trang luật",
+  "nguon_goc": "Quốc hội",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Có điều kiện kèm theo.",
+  "tep_van_ban": "van-ban/luat33.txt"
  }
 ]

@@ -14,13 +14,13 @@ chi_so:
 chinh_sach:
   - {ten: Mục tiêu 2027, noi_dung: "Tăng trưởng từ 10%, giá tăng khoảng 4,5%, vốn đầu tư 36–38% GDP. Nghị quyết số 47/2026/QH16", giai_doan: da_ban_hanh, ngay: "2026-11-07", ma: [tang-truong-ban-le/t22, vn03, vn04]}
   - {ten: Ngân sách 2027, noi_dung: "Bội chi 739.597 tỷ đồng, 4,5% GDP. Nghị quyết số 48/2026/QH16", giai_doan: da_ban_hanh, ngay: "2026-11", ma: [vn05]}
-  - {ten: Ép giảm lãi suất, noi_dung: "Ngân hàng Nhà nước yêu cầu giảm lãi gửi ít nhất 0,5 điểm và giảm 1,5–2 điểm lãi vay cho sản xuất, lĩnh vực ưu tiên. Là yêu cầu, không phải kết quả", giai_doan: co_hieu_luc, ngay: "2026-10", ma: [lai-suat-viet-nam/l23, lai-suat-viet-nam/l51]}
+  - {ten: Ép giảm lãi suất, noi_dung: "Ngân hàng Nhà nước yêu cầu giảm lãi tiền gửi từ 6 tháng ít nhất 0,5 điểm và giảm 1,5–2 điểm lãi vay cho sản xuất, lĩnh vực ưu tiên. Là yêu cầu, không phải kết quả", giai_doan: co_hieu_luc, ngay: "2026-10", ma: [lai-suat-viet-nam/l23, lai-suat-viet-nam/l51]}
   - {ten: Thuế giá trị gia tăng trở lại 10%, noi_dung: "Mức giảm còn 8% chỉ kéo dài tới 31/12/2026", giai_doan: da_ban_hanh, ngay: "2027-01-01", ma: [tang-truong-ban-le/t52, tang-truong-ban-le/t53]}
   - {ten: Thuế xăng dầu đầu 2027, noi_dung: "Bộ Tài chính đưa hai phương án thay cho ưu đãi hết hạn 31/12/2026. Chưa ký", giai_doan: de_xuat, ngay: "2026-12", ma: [gia-xang-cpi/x25, gia-xang-cpi/x61, gia-xang-cpi/x62]}
   - {ten: Giảm biên chế, noi_dung: "Định hướng giảm khoảng 5–10% cả hệ thống trong 2027–2031", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12", ma: [vn18]}
   - {ten: Hiệp định thương mại với Mỹ, noi_dung: "Hai nước ra tuyên bố chung kết thúc đàm phán. Hiệp định chưa ký", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12-14", ma: [xuat-khau-my/e15]}
 rui_ro_chinh_tri:
-  - {ten: Mỹ đánh thêm thuế, noi_dung: "Đang chịu thêm 12,5%; Mỹ đề xuất tới 35%", giai_doan: leo_thang, ma: [xuat-khau-my/e10, xuat-khau-my/e11, bai-thuong-mai-my-viet/tm01]}
+  - {ten: Mỹ đánh thêm thuế, noi_dung: "Đang chịu thêm 12,5%; Mỹ đề xuất thuế thêm tới 35%, đã tính cả khoản này", giai_doan: leo_thang, ma: [xuat-khau-my/e10, xuat-khau-my/e11, bai-thuong-mai-my-viet/tm01]}
   - {ten: Bộ máy đang sắp xếp, noi_dung: "Cắt biên chế và gộp đơn vị trong lúc cần đẩy nhanh dự án; Chính phủ thừa nhận việc rà soát chưa đạt yêu cầu", giai_doan: am_i, ma: [vn18, vn19]}
   - {ten: Kỷ luật cán bộ và dự án treo, noi_dung: "Vẫn làm mạnh. Phần lớn dự án chậm được báo là đã xử lý", giai_doan: am_i, ma: [vn20, vn21]}
   - {ten: Nhân sự cấp cao, noi_dung: "Nhiệm kỳ 2026–2031 đã bầu xong từ tháng 4, chưa thấy thay đổi mới", giai_doan: am_i, ma: [vn16, vn17]}
@@ -80,7 +80,7 @@ xem_lai_truoc: 2027-03-20
 
 **Ngân sách.** Dự toán chi vượt thu 4,5% GDP [vn05]; năm 2025 quyết toán là 3,1% [vn06]. Năm 2026 thu tốt: 11 tháng đã đạt 105,7% dự toán [vn08].
 
-**Lãi suất.** Ngân hàng Nhà nước yêu cầu giảm lãi gửi ít nhất 0,5 điểm [lai-suat-viet-nam/l23]. Tới cuối tháng 10, lãi gửi giảm 0,5–0,7 điểm, lãi vay mới chỉ giảm 0,2–0,5 [lai-suat-viet-nam/l24].
+**Lãi suất.** Ngân hàng Nhà nước yêu cầu giảm lãi tiền gửi từ 6 tháng ít nhất 0,5 điểm [lai-suat-viet-nam/l23]. Tới cuối tháng 10, lãi gửi giảm 0,5–0,7 điểm, lãi vay mới chỉ giảm 0,2–0,5 [lai-suat-viet-nam/l24].
 
 ## Điều gì áp dụng trong nửa đầu 2027
 
@@ -88,8 +88,8 @@ xem_lai_truoc: 2027-03-20
 |---|---|---|
 | **1/1/2027** | Hàng đang chịu thuế giá trị gia tăng 8% trở lại 10%; hàng vốn chịu mức khác không đổi [tang-truong-ban-le/t53] | Mọi gia đình |
 | | Lương tối thiểu vùng I lên 5,7 triệu đồng một tháng, tăng 7,3% [bai-gia-dinh-mam-non/gd12, bai-gia-dinh-mam-non/gd_luong_vung_1] | Người lương thấp, chủ thuê người |
-| | Hộ kinh doanh thu trên 1 tỷ tới 10 tỷ đồng một năm được chọn cách tính thuế; quy định chuyển tiếp còn là dự thảo [vn22] | Hộ kinh doanh |
-| | Miễn thuế thu nhập cho tiền lãi từ suất ăn bán cho trường học, bệnh viện [vn26] | Bếp ăn, cả doanh nghiệp lẫn cá nhân |
+| | Hộ kinh doanh thu trên 1 tỷ tới 10 tỷ đồng một năm được chọn cách tính thuế [vn42]; quy định chuyển tiếp còn là dự thảo [vn22] | Hộ kinh doanh |
+| | Miễn thuế thu nhập cho tiền lãi từ suất ăn bán cho trường học, bệnh viện [vn26, vn43] | Bếp ăn, cả doanh nghiệp lẫn cá nhân |
 | | Trường tư không vì lợi nhuận được miễn thuế thu nhập doanh nghiệp [vn40] | Trường tư |
 | | Tiền ăn trưa cho trẻ mẫu giáo diện chính sách từ 160.000 lên 360.000 đồng một tháng [bai-gia-dinh-mam-non/gd26] | Gia đình thuộc diện, trường mầm non |
 | | Quy định mới về giao dịch nào phải công chứng [vn38] | Người mua bán, tặng cho nhà đất |
@@ -107,7 +107,7 @@ xem_lai_truoc: 2027-03-20
 
 ## Rủi ro chính trị
 
-**Thuế Mỹ.** Hàng Việt đang chịu thêm 12,5% [xuat-khau-my/e10]. Mỹ *đề xuất* tới 35% [xuat-khau-my/e11], hoặc 20% nếu có hiệp định [xuat-khau-my/e13]. Tuyên bố chung ngày 14/12 chưa phải hiệp định [xuat-khau-my/e15].
+**Thuế Mỹ.** Hàng Việt đang chịu thêm 12,5% [xuat-khau-my/e10]. Mỹ *đề xuất* thuế thêm tới 35%, đã tính cả khoản đang thu, chưa kể thuế nhập khẩu thường [xuat-khau-my/e11], hoặc 20% nếu có hiệp định [xuat-khau-my/e13]. Tuyên bố chung ngày 14/12 chưa phải hiệp định [xuat-khau-my/e15].
 
 **Bộ máy.** Ông Tô Lâm giữ cả chức Tổng Bí thư và Chủ tịch nước [vn16]; ông Lê Minh Hưng là Thủ tướng [vn17]. Định hướng là giảm 5–10% biên chế trong 2027–2031 [vn18]. Chính phủ thừa nhận chất lượng và tiến độ rà soát chưa đạt yêu cầu [vn19]. Giấy tờ có thể chậm trong lúc chuyển; đây là suy luận, chưa đo.
 

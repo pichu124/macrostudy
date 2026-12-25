@@ -66,7 +66,7 @@ Mã d là bằng chứng, còn lại là phép tính.
 
 ## Hiện nay
 
-Lợi suất 10 năm tháng 11/2026 là 4,97% [H_10_nam], hơn một năm trước 0,9 điểm [P_2026_lai]. Quý 3/2026, lượng xây nhà riêng lẻ thấp hơn một năm trước 5,0% [H_xay_rieng_le_yoy], thấp hơn đỉnh đầu 2022 tới 26,5% [H_xay_rieng_le_tu_dinh]. Cuối tháng 11, doanh nghiệp vùng Dallas kể nhà bán chậm hẳn vì lãi vay vượt 7% [d30]; vùng New York kể khóa lãi vay vẫn cản việc dời nhà [d31]. Nhưng phần lớn mức giảm của một năm qua xảy ra trước khi lãi tăng mạnh: chỉ số xây nhà từ 98,7 xuống 93,8 ngay trong quý 1 [S_xay_2025Q3, S_xay_2026Q1], rồi gần như đứng yên. Chưa thể quy cho lãi.
+Lợi suất 10 năm tháng 11/2026 là 4,97% [H_10_nam], hơn một năm trước 0,9 điểm [P_2026_lai]. Quý 3/2026, lượng xây nhà riêng lẻ thấp hơn một năm trước 5,0% [H_xay_rieng_le_yoy], thấp hơn đỉnh đầu 2022 tới 26,5% [H_xay_rieng_le_tu_dinh]. Cuối tháng 11, doanh nghiệp vùng Dallas kể nhà bán chậm hẳn vì lãi vay vượt 7% [d30]; vùng New York kể khóa lãi vay vẫn cản việc dời nhà [d31]. Nhưng phần lớn mức giảm của một năm qua xảy ra trước khi lãi tăng mạnh: chỉ số xây nhà từ 98,7 ở quý 3/2025 xuống 93,8 ở quý 1/2026 [S_xay_2025Q3, S_xay_2026Q1], rồi gần như đứng yên. Chưa thể quy cho lãi.
 
 Số mới hơn, chưa xác nhận (chỉ thấy ở kết quả tìm kiếm), quy ra cả năm: tháng 11 bán 3,49 triệu nhà cũ, thấp nhất từ 7/2010 [d46]; khởi công 786.000 nhà riêng lẻ, thấp nhất từ 5/2020 [d47]. Lãi vay 30 năm giữa tháng 12 là 7,15%, một năm trước 6,21% [d48].
 
@@ -86,7 +86,7 @@ Nhà bán ít không có nghĩa là giá rớt, vì người bán cũng rút lui
 
 Mua nhà xong, gia đình Mỹ chi thêm khoảng 6.700 USD cho nhà cửa, gồm sửa sang và đồ đạc [d41]. Từ 2021, gỗ Việt Nam sang Mỹ có vẻ lên xuống cùng lượng xây nhà ở Mỹ, nhưng chưa chắc [F_go_my_xay_nha].
 
-Nhưng năm 2026, người Mỹ vẫn mua thêm 6,0% nội thất và đồ gia dụng bền trong quý 3 [H_yoy_noi_that], còn gỗ Việt Nam sang Mỹ chín tháng giảm 4,1% [V_go_9t_tang]. Thuế riêng với đồ gỗ (Mục 232) đang là 25% với ghế bọc nệm, tủ bếp, tủ nhà tắm [d43]; món ngoài danh sách chịu 12,5%. Thuế này có thể là một lý do, chưa đo được.
+Nhưng năm 2026, người Mỹ vẫn mua thêm 6,0% nội thất và đồ gia dụng bền trong quý 3 [H_yoy_noi_that], còn gỗ Việt Nam sang Mỹ chín tháng giảm 4,1% [V_go_9t_tang]. Thuế riêng với đồ gỗ (Mục 232) đang là 25% với ghế bọc nệm, tủ bếp, tủ nhà tắm [d43]; đồ gỗ không thuộc mục này chịu 12,5%. Thuế này có thể là một lý do, chưa đo được.
 
 ## Khi nào gãy hoặc sai
 

@@ -50,7 +50,7 @@ xem_lai_truoc: "2027-01-25"
 
 IMF, tức Quỹ Tiền tệ Quốc tế, dự báo Nhật tăng trưởng 0,7% cả năm 2026 lẫn 2027 [jp05]. Năm 2025 là 1,2% [jp_gdp_2025]. Có tin quý 3 thu hẹp 0,8% tính theo năm, chưa xác nhận [jp31].
 
-Giá tiêu dùng tháng 10 cao hơn một năm trước 2,5% [jp_cpi_chung]. Bỏ thực phẩm tươi thì là 2,2% [jp_cpi_loi]. Có tin tháng 11 là 2,6%, chưa xác nhận [jp32]. Thất nghiệp chỉ 2,4% [jp_that_nghiep].
+Giá tiêu dùng tháng 10 cao hơn một năm trước 2,5% [jp_cpi_chung]. Bỏ thực phẩm tươi thì là 2,2% [jp_cpi_loi]. Có tin tháng 11, cũng bỏ thực phẩm tươi, là 2,6%, chưa xác nhận [jp32]. Thất nghiệp chỉ 2,4% [jp_that_nghiep].
 
 Đầu năm thương lượng tăng lương trên 5% [jp11]. Trừ phần giá tăng, lương tháng 10 chỉ hơn năm trước 0,9%, chưa xác nhận [jp33].
 

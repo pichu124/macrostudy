@@ -51,7 +51,7 @@ Giá nhà lên thì ngân hàng dễ cho vay, người vay dám vay. Lúc đó �
 **2025–2026.** Cuối 2025, dư nợ bất động sản là 4,74 triệu tỷ đồng, tăng 36,24% [n01]. Chủ đầu tư vay 2,16 triệu tỷ [n02]; còn lại khoảng 2,58 triệu tỷ là người mua nhà [c-mua-nha-2025]. Năm 2026 nhà nước hãm lại [n03]: mười tháng tăng 9,84%, mức chung 12,27% [n05]. Có vẻ người mua bị hãm nhiều hơn:
 
 - **Chủ đầu tư** vay thêm khoảng 20% tới cuối tháng 8 [c-kd-2026-08]. Hai số gốc cùng tên gọi, chưa chắc cùng phạm vi.
-- **Người mua** chỉ tăng khoảng 1%, chưa xác nhận [n72]; tự trừ thì ra khoảng 2% [c-mua-nha-2026-08].
+- **Người mua** chỉ tăng khoảng 1%, chưa xác nhận [n72]; tự trừ thì ra khoảng 2% [c-mua-nha-2026-08]. Tổng dư nợ tháng 8 và mức tăng mười tháng không khớp hẳn, có thể khác phạm vi, nên số này chỉ để ước chừng.
 - **Nhà ở xã hội, khu công nghiệp** được miễn tính vào mức hãm ở 25 ngân hàng [n73].
 
 ## Vì sao số công bố có thể thấp hơn thực

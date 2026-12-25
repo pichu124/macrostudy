@@ -5,8 +5,8 @@ Chấm ngày 25/12/2026 theo mục 4.3 của bản thiết kế. Mã g… ở `b
 | Thẻ | Quan hệ | Hướng | Mức độ | Hiện nay |
 |---|---|---|---|---|
 | 16 | Nguồn cung bị siết → phần chênh vàng rộng ra | thấp | để trống | đang xét |
-| 16 | Giá thế giới tăng nhanh → phần chênh vàng hẹp lại | thấp | để trống | đúng |
-| 17 | Phần chênh vàng rộng ra → phần chênh USD rộng ra | thấp | rất thấp (0,05–0,13) | đang xét |
+| 16 | Giá thế giới tăng nhanh → phần chênh vàng hẹp lại | rất thấp | để trống | đang xét |
+| 17 | Phần chênh vàng rộng ra → phần chênh USD rộng ra | thấp | để trống | đang xét |
 | 17 | Sức ép tỷ giá ngân hàng → phần chênh USD rộng ra | rất thấp | để trống | đang xét |
 
 ## Thẻ 16, quan hệ 1: nguồn cung
@@ -17,8 +17,8 @@ Chấm ngày 25/12/2026 theo mục 4.3 của bản thiết kế. Mã g… ở `b
 | Trừ | một bậc |
 | Ra bậc | **thấp** |
 
-- Ủng hộ: bán thẳng 6/2024, −16,9 điểm; chỉ 1,1% số tháng khác đổi lớn như vậy; nhẫn chỉ −2,4 (`Q1_ban_thang_2024_3t`, `Q1_ban_thang_2024_3t_nhan`). IMF và thanh tra nói cùng hướng (g18, g09).
-- Ngược: đấu thầu 2013, +6,0 (`Q1_dau_thau_2013_3t`); ngừng đấu thầu cuối 2013, −4,1 (`Q1_ngung_thau_2013_3t`). Nghị định 24 và 232 gần 0. Vì vậy trừ một bậc.
+- Ủng hộ: bán thẳng 6/2024, −16,3 điểm; chỉ 1,1% số tháng khác đổi lớn như vậy; nhẫn chỉ −2,4 (`Q1_ban_thang_2024_3t`, `Q1_ban_thang_2024_3t_nhan`). IMF và thanh tra nói cùng hướng (g18, g09).
+- Ngược: đấu thầu 2013, +5,9 (`Q1_dau_thau_2013_3t`); ngừng đấu thầu cuối 2013, −4,3 (`Q1_ngung_thau_2013_3t`). Nghị định 24 và 232 gần 0. Vì vậy trừ một bậc.
 - Chưa sai theo luật ghi trước, vì đợt 2024 hẹp lại và nhẫn không hẹp bằng.
 - Mức độ trống: chỉ một đợt trúng, giá bán do Nhà nước đặt.
 - Hiện nay: chưa thấy ai được cấp phép nhập (g07) và phần chênh rộng lại từ tháng 8, hợp hướng; nhưng tháng 8 hẹp mà nguồn cung chính thức chưa thấy đổi.
@@ -28,23 +28,23 @@ Chấm ngày 25/12/2026 theo mục 4.3 của bản thiết kế. Mã g… ở `b
 |---|---|
 | Loại bằng chứng | Mô hình thống kê theo tháng, 2011–2026 |
 | Khởi điểm, trần | thấp, trần vừa |
-| Cộng, trừ | không |
-| Ra bậc | **thấp** |
+| Cộng, trừ | trừ một bậc: phép thử với giá tháng sau bị hỏng |
+| Ra bậc | **rất thấp** |
 
 - Cách chính −0,26 [−0,44 đến −0,08] (`2A_chinh`); giá độc lập cho −0,27 (`T_2_gia_doc_lap`).
-- Không nâng: từ 6/2024 tổng hai tháng gần 0 (`2A_6_2024_2026`); phép tháng sau p = 0,0504; nhẫn không rõ (`2D_nhan`); tháng 4–5/2025 đi ngược (g26).
+- Không nâng: từ 6/2024 tổng hai tháng gần 0 (`2A_6_2024_2026`); phép thử với giá tháng sau hỏng: 0,11, sai số 0,01–0,22 không chứa 0 (`2_thu_thang_sau`), vì vậy hạ một bậc; nhẫn không rõ (`2D_nhan`); tháng 4–5/2025 đi ngược (g26).
 - Mức độ trống: không cùng dấu ở ba giai đoạn, luật ghi trước không cho ghi.
-- Hiện nay đúng: 6 trong 6 tháng 7–12/2026 (`T_Q2_so_thang_nguoc_2026`).
+- Hiện nay đang xét: 6 trong 6 tháng 7–12/2026 ngược chiều (`T_Q2_so_thang_nguoc_2026`), nhưng phép đo đã hỏng nên không ghi "đúng".
 
 ## Thẻ 17, quan hệ 1: phần chênh vàng
 | | |
 |---|---|
 | Loại bằng chứng | Mô hình thống kê, 120 tháng; nhận định của Hải quan và một công ty chứng khoán |
 | Khởi điểm, trần | hướng thấp, mức độ thấp; trần vừa |
-| Trừ | mức độ xuống một bậc |
-| Ra bậc | hướng **thấp**, mức độ **rất thấp** |
+| Trừ | bỏ mức độ sau khi soát |
+| Ra bậc | hướng **thấp**, mức độ **để trống** |
 
-- Cách chính 0,10 [0,05 đến 0,15]; dương ở ba giai đoạn; phép tháng sau p = 0,77.
+- Cách chính 0,11 [0,06 đến 0,16]; dương ở ba giai đoạn; phép tháng sau p = 0,77.
 - Không nâng: 21 trong 54 tháng vàng chênh cao mà USD thì không; đợt 6/2024 chỉ qua về hình thức; không có số về lượng USD đi mua vàng; có thể cùng một nỗi lo đẩy cả hai.
 - Mức độ trừ vì giai đoạn cuối sai số chạm 0 (`3A_6_2024_2026`).
 - Hiện nay đang xét: 5 trong 6 tháng cùng chiều nhưng nhiều tháng chỉ một bài; 12/2026 vàng chênh như 11/2025 mà USD chênh 0,2% thay vì 5,8%.

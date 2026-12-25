@@ -89,7 +89,7 @@ Giá cũng đang lên. Quý 3/2026, giá thép xuất khẩu tăng 8,1% so với
 
 **Lượng theo xây dựng.** Quý nào xây dựng tăng nhanh thêm 1 điểm phần trăm thì thép thanh làm ra tăng nhanh thêm khoảng 1,6% [Q1_chinh]; điện thoại [Q_thu_dien_thoai] và giày da [Q_thu_giay_da] không theo rõ. Nhưng **đo với vốn đầu tư công thì không thấy gì** [Q2_von_ngan_sach], dù nhiều người tin là có. Có thể vì tiền giải ngân gồm cả đền bù đất, và tới công trường chậm hơn một quý.
 
-**Thép Trung Quốc.** Thép cán nóng Trung Quốc chịu thuế chính thức từ 6/7/2025 [e45], mức 23,10–27,83% [e46], thời hạn 5 năm [e55]. Phần Trung Quốc trong số tấn thép nhập giảm từ 70% [R_phan_tq_truoc] xuống 57% [R_phan_tq_sau], nhưng từ tháng 5/2026 lại lên khoảng 61% [S_phan_tq_gan_day]. Hòa Phát bán thép cán nóng quý 3/2026 tăng 64% [e33], gồm 24,6% xuất khẩu [e58]; chưa tách được phần nhờ thuế. Thép này làm tôn, ống, máy móc, **không phải** thép cây xây nhà. Thuế tự vệ với thép dài nhập khẩu, gồm thép xây dựng, đã về 0% từ 22/3/2026 [e54]; chưa thấy văn bản gia hạn.
+**Thép Trung Quốc.** Thép cán nóng Trung Quốc chịu thuế chính thức từ 6/7/2025 [e45], phần lớn ở mức 27,83% [e46], thời hạn 5 năm [e55]. Phần Trung Quốc trong số tấn thép nhập giảm từ 70% [R_phan_tq_truoc] xuống 57% [R_phan_tq_sau], nhưng từ tháng 5/2026 lại lên khoảng 61% [S_phan_tq_gan_day]. Hòa Phát bán thép cán nóng quý 3/2026 tăng 64% [e33], gồm 24,6% xuất khẩu [e58]; chưa tách được phần nhờ thuế. Thép này làm tôn, ống, máy móc, **không phải** thép cây xây nhà. Thuế tự vệ với thép dài nhập khẩu, gồm thép xây dựng, đã về 0% từ 22/3/2026 [e54]; chưa thấy văn bản gia hạn.
 
 ## Chắc tới đâu
 

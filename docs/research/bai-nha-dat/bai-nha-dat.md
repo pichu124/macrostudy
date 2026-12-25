@@ -32,7 +32,7 @@
 
 | Khâu | Dấu hiệu | Chắc tới đâu |
 |---|---|---|
-| Lãi gửi tăng → lãi vay tăng | 2026: gửi hơn 1,42 điểm, vay 0,99 [lai-suat-viet-nam/l37] | Hướng: vừa |
+| Lãi gửi tăng → lãi vay tăng | 2026: gửi hơn 1,42 điểm, vay 0,99, theo Thống đốc, không rõ mốc so [lai-suat-viet-nam/l37] | Hướng: vừa |
 | Lãi vay tăng → bán được ít nhà | Châu Âu: thêm 1 điểm, bán ít đi khoảng 11% [no-xau-nha-o/b1-ban-k0] | Hướng: thấp; ở Việt Nam chưa đo được |
 | Hạn mức → bán được ít nhà | Mười tháng, vay nhà đất tăng 9,84%, mức chung 12,27% [no-xau-nha-o/n05] | Lập luận, chưa đo |
 | Nhà ế → công ty chậm trả trái phiếu | 3/2023: nhà đất chiếm 83,6% tiền chậm trả [lien-ngan-hang-trai-phieu/l44] | Rất thấp, một đợt |

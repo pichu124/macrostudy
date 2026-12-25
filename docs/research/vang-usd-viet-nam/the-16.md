@@ -50,7 +50,7 @@ xem_lai_truoc: 2027-02-15
 
 **Cách đổi:** giá thế giới (USD một ounce) × 37,5 ÷ 31,1035 × giá USD ngân hàng bán. Một lượng là 37,5 gam, một ounce là 31,1035 gam. **Chưa cộng** thuế nhập khẩu, phí, công dập.
 
-Ngày 24/12/2026, tiệm bán 134,5 triệu đồng/lượng [g61]; giá thế giới quy đổi khoảng 114,3 triệu [T_quy_doi_24_12] (tỷ giá 26.230 suy ra từ giá ngày 25/12). Phần chênh khoảng 20,2 triệu [T_chenh_24_12_trieu], tức 17,7% [T_chenh_24_12_pct]. Báo ngày 23/12 ghi gần 20 triệu [g02].
+Ngày 24/12/2026, tiệm bán 134,5 triệu đồng/lượng [g61]; giá thế giới quy đổi khoảng 114,3 triệu [T_quy_doi_24_12] (theo giá thế giới buổi sáng, tỷ giá 26.230 suy ra từ giá ngày 25/12). Phần chênh khoảng 20,2 triệu [T_chenh_24_12_trieu], tức 17,7% [T_chenh_24_12_pct]. Báo ngày 23/12 ghi gần 20 triệu [g02].
 
 ## Vì sao
 

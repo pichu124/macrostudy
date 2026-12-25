@@ -68,7 +68,7 @@ Tàu **công-ten-nơ** chở giày dép, bàn ghế, máy móc. Tàu **dầu** c
 
 **Năm 2025: cước tự hạ.** Từ tháng 8/2024 tới tháng 10/2025, cước châu Á vào Đức giảm khoảng 74% [X_a_vao_8_2024_toi_10_2025], dù vẫn gần gấp đôi tháng 10/2023 [X_a_vao_10_2023_toi_10_2025]. Chưa rõ vì tàu mới, ít hàng, hay tàu quay lại Suez. Phép này nghĩ ra sau khi thấy số.
 
-**Hormuz, từ 28/2/2026.** Quý 3/2026, cước chung ở Đức cao hơn ba tháng trước xung đột khoảng 46% [C2_chung_7_9]. Nhưng tuyến châu Mỹ vào Đức cũng tăng 42% [C2_my_vao_7_9]. Dầu đắt và dồn hàng lẫn vào, không thể gán hết cho xung đột. Tháng 9, dầu thô xuất từ vùng Vịnh đã về 88% mức trước xung đột [b28], tháng 11 gần như cũ [b29], mà cước và bảo hiểm vẫn cao [b06].
+**Hormuz, từ 28/2/2026.** Quý 3/2026, cước chung ở Đức cao hơn ba tháng trước xung đột khoảng 46% [C2_chung_7_9]. Tuyến châu Á vào Đức tăng 91% [C2_a_vao_7_9], nhưng tuyến châu Mỹ cũng tăng 42% [C2_my_vao_7_9]. Dầu đắt và dồn hàng lẫn vào, không thể gán hết cho xung đột. Tháng 9, dầu thô xuất từ vùng Vịnh đã về 88% mức trước xung đột [b28], tháng 11 gần như cũ [b29], mà cước và bảo hiểm vẫn cao [b06].
 
 **Nhu cầu.** Từ 2007, khi dân Mỹ mua thêm 1% hàng hóa thì cước cao hơn khoảng 3%, đều so với cùng quý năm trước [C3_cung_quy]. Bỏ các năm Covid, mối liên hệ chỉ còn vừa đủ thấy [C3_bo_2020_22]. Phép thử giả cũng ra khác 0 [C3_gia_quy_sau], nên chưa coi đây là tác động thật. Có lúc ngược hẳn: tháng 4/2026 hàng vào Mỹ giảm 5,5% so với năm trước mà cước vẫn tăng [b15].
 
@@ -109,7 +109,7 @@ Tàu dầu: tháng 11, một lãnh đạo Cục Dự trữ Liên bang Mỹ nói 
 
 ## Mốc sắp tới
 
-- 5/1/2027: hạn gửi ý kiến cho Mỹ. 25/1/2027: Mỹ điều trần đề xuất thuế thêm tới 35% với hàng Việt Nam [b48, b47]. Mới là đề xuất. Hàng có thể dồn trước khi có thuế.
+- 5/1/2027: hạn gửi ý kiến cho Mỹ. 25/1/2027: Mỹ điều trần đề xuất thuế thêm tới 35% với hàng Việt Nam, đã tính cả 12,5% đang thu [b48, b47]. Mới là đề xuất. Hàng có thể dồn trước khi có thuế.
 - Giữa tháng 11, hai hãng tàu Maersk và Hapag-Lloyd báo đưa thêm ba tuyến Á – Âu về lại Suez (chưa xác nhận, mới thấy ở kết quả tìm kiếm) [b27]. Nếu giữ được, cước Á – Âu có thể hạ. Biển Đỏ xấu đi thì họ có thể đổi lại.
 
 ## Dùng vào việc gì

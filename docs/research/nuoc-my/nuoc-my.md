@@ -16,7 +16,7 @@ chinh_sach:
   - {ten: Hướng lãi suất 2027, noi_dung: "Người trong Fed dự báo 4,6% cuối 2027, rồi 4,1% cuối 2028. Là dự báo, không phải cam kết", giai_doan: phat_tin_hieu, ngay: "2026-12-09", ma: [fed-va-usd/f24]}
   - {ten: Ngân sách tạm tới 19/3/2027, noi_dung: "Ông Trump ký ngày 12/12, cấp tiền cho hầu hết cơ quan liên bang", giai_doan: co_hieu_luc, ngay: "2026-12-12", ma: [us07, us06]}
   - {ten: Thuế vì lao động cưỡng bức, noi_dung: "Thêm 12,5% với hàng Việt Nam và Trung Quốc, 10% với vài nước khác, trừ danh mục miễn", giai_doan: co_hieu_luc, ngay: "2026-07-24", ma: [xuat-khau-my/e10, xuat-khau-my/e46, xuat-khau-my/e43]}
-  - {ten: Thuế vì dư thừa công suất, noi_dung: "Tới 35% với hàng Việt Nam; có thể tính mức 20% nếu ký được hiệp định", giai_doan: de_xuat, ngay: "2026-11-25", ma: [xuat-khau-my/e11, xuat-khau-my/e13]}
+  - {ten: Thuế vì dư thừa công suất, noi_dung: "Tới 35% với hàng Việt Nam, đã tính cả 12,5% đang thu; có thể tính mức 20% nếu ký được hiệp định", giai_doan: de_xuat, ngay: "2026-11-25", ma: [xuat-khau-my/e11, xuat-khau-my/e13]}
   - {ten: Thuế đồ gỗ tăng, noi_dung: "Ghế bọc nệm, tủ bếp, tủ nhà tắm: từ 25% lên 30% hoặc 50%. Mức cuối còn tùy đàm phán", giai_doan: da_ban_hanh, ngay: "2027-01-01", ma: [tieu-dung-nha-o-my/d42, tieu-dung-nha-o-my/d43, tieu-dung-nha-o-my/d44]}
   - {ten: Luật bỏ bớt thuế quan, noi_dung: "Đảng Dân chủ dự định trình ở Quốc hội mới. Chưa có dự luật", giai_doan: phat_tin_hieu, ngay: "2026-11", ma: [us04]}
 rui_ro_chinh_tri:
@@ -82,7 +82,7 @@ xem_lai_truoc: 2027-03-20
 
 **Thuế quan đã áp dụng.** Tháng 2, Tòa tối cao nói Tổng thống không được dùng luật khẩn cấp để đặt thuế [xuat-khau-my/e07]. Chính phủ chuyển sang luật thương mại: từ 24/7 hàng Việt Nam chịu thêm 12,5%, trừ danh mục miễn [xuat-khau-my/e10].
 
-**Thuế quan mới đề xuất.** Tới 35% với hàng Việt Nam [xuat-khau-my/e11], hoặc 20% nếu có hiệp định [xuat-khau-my/e13].
+**Thuế quan mới đề xuất.** Tới 35% với hàng Việt Nam, đã tính cả 12,5% đang thu [xuat-khau-my/e11], hoặc 20% nếu có hiệp định [xuat-khau-my/e13].
 
 ## Rủi ro chính trị
 

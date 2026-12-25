@@ -4,10 +4,10 @@ Mã d ở `bang-chung.json`, mã khác ở `ket-qua.json`. Chuyện nước Mỹ
 
 | Thẻ | Quan hệ | Hướng | Mức độ | Hiện nay |
 |---|---|---|---|---|
-| 22 | Thu nhập thật (+) | vừa | để trống | đang xét |
+| 22 | Thu nhập thật (+) | thấp | để trống | đang xét |
 | 22 | Thuế quan đẩy giá (−) | vừa | thấp | đang xét |
 | 22 | Tài sản, tiền để dành (+) | rất thấp | để trống | đang xét |
-| 23 | Lãi suất vay mua nhà (−) | vừa | thấp | đúng |
+| 23 | Lãi suất vay mua nhà (−) | vừa | để trống | đang xét |
 | 23 | Khóa lãi vay (−) | vừa | để trống | đúng |
 
 ## Thẻ 22: thu nhập thật (+)

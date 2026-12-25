@@ -15,7 +15,7 @@ chinh_sach:
   - {ten: Kế hoạch năm năm lần thứ 15 (2026–2030), noi_dung: "Tiếp tục ưu tiên sản xuất và công nghệ cao, hứa tăng phần tiêu dùng của dân. Biết qua báo cáo của Bộ Tài chính Mỹ, chưa mở được toàn văn nên chưa xếp là có hiệu lực", giai_doan: thong_nhat_nguyen_tac, ngay: "2026", ma: [cn15]}
   - {ten: Gia hạn đình chiến thương mại Mỹ–Trung, noi_dung: "Kéo từ 10/1/2027 tới 10/7/2027. Hai bên đã báo, còn chờ thông báo thực hiện", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12-23", ma: [cn22, cn23]}
   - {ten: Thuế Mỹ 12,5% vì lao động cưỡng bức, noi_dung: "Mỹ thu thêm với hàng Trung Quốc, trừ danh mục miễn", giai_doan: co_hieu_luc, ngay: "2026-07-24", ma: [cn24]}
-  - {ten: Thuế Mỹ vì dư thừa công suất, noi_dung: "Tới 20%, đã trừ khoản 12,5%; có thể tới 40% nếu đàm phán hỏng. Một số nhóm hàng chịu mức thấp hơn hoặc được miễn", giai_doan: de_xuat, ngay: "2026-11-25", ma: [cn25, cn26]}
+  - {ten: Thuế Mỹ vì dư thừa công suất, noi_dung: "Tới 20%, đã tính cả 12,5% đang thu, không cộng chồng; có thể tới 40% nếu đàm phán hỏng. Một số nhóm hàng chịu mức thấp hơn hoặc được miễn", giai_doan: de_xuat, ngay: "2026-11-25", ma: [cn25, cn26]}
   - {ten: Nhẹ thuế cho 30 tỷ USD hàng mỗi bên, noi_dung: "Hội đồng thương mại Mỹ–Trung khuyến nghị cho hàng không nhạy cảm", giai_doan: de_xuat, ngay: "2026-09", ma: [cn28]}
 rui_ro_chinh_tri:
   - {ten: Căng thẳng thương mại với Mỹ, noi_dung: "Đang đình chiến, nhưng thuế mới vẫn trên bàn", giai_doan: ha_nhiet, ma: [cn22, cn23, cn26]}
@@ -81,7 +81,7 @@ Ngân hàng trung ương giữ lãi suất chính sách 1,4%, tính tới tháng
 
 **Đình chiến kéo dài.** Hai bên báo gia hạn tới 10/7/2027 việc tạm ngưng *một số* thuế và hạn chế xuất khẩu [cn22, cn23]. Chưa thấy văn bản.
 
-**Thuế.** Mỹ đang thu thêm 12,5% từ tháng 7 [cn24], chưa kể các thuế cũ. Mỹ *đề xuất* mức tới 20%, đã trừ khoản 12,5% [cn25]; hoặc tới 40% nếu thấy đàm phán không giải quyết được [cn26].
+**Thuế.** Mỹ đang thu thêm 12,5% từ tháng 7 [cn24], chưa kể các thuế cũ. Mỹ *đề xuất* mức tới 20%, đã tính cả 12,5% đang thu [cn25]; hoặc tới 40% nếu thấy đàm phán không giải quyết được [cn26].
 
 **Đất hiếm và chip.** Trung Quốc cấp phép xuất đất hiếm, Mỹ siết chip [cn30]. Tháng 11, Mỹ vẫn đòi Trung Quốc làm đủ cam kết [cn29]. Luật siết chip mới đã qua Quốc hội Mỹ, chưa ký [cn31].
 

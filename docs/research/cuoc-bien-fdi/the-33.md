@@ -127,7 +127,7 @@ Không quan hệ nào đủ căn cứ để ghi con số.
 
 ## Mốc sắp tới
 
-- 5/1/2027: hạn gửi ý kiến cho Mỹ. Từ 25/1/2027: Mỹ điều trần **đề xuất** thuế thêm tới 35% với hàng Việt Nam [b48, b47].
+- 5/1/2027: hạn gửi ý kiến cho Mỹ. Từ 25/1/2027: Mỹ điều trần **đề xuất** thuế thêm tới 35% với hàng Việt Nam, đã tính cả 12,5% đang thu [b48, b47].
 - Hiệp định thương mại với Mỹ: mới có tuyên bố chung, chưa ký [b49].
 - Năm 2027–2028: Bộ Công Thương dự tính nhu cầu điện tăng khoảng 10% trong năm 2027, năm sau còn khó hơn [b60].
 - Mục tiêu nhà nước cho 2026–2030 là 30–40 tỷ USD thực hiện mỗi năm [b64]. Đây là mục tiêu, không phải dự báo.

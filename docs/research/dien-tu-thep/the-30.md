@@ -96,7 +96,7 @@ Hai nhóm tăng vì lý do khác nhau. Giá xuất khẩu hàng máy tính, đi�
 
 **Thuế chip của Mỹ (Mục 232, thuế vì lý do an ninh) đang ở giai đoạn một.** Từ tháng 1/2026 Mỹ đánh 25% vào một nhóm hẹp chip cao cấp [e14], miễn khi chip dùng ở Mỹ cho trung tâm dữ liệu, sửa chữa, nghiên cứu, hàng tiêu dùng và vài mục đích khác [e52]. Bộ Thương mại Mỹ phải báo cáo lại trước 1/7/2026 [e53]; chưa thấy kết quả. Giai đoạn hai, đánh rộng hơn, mới là **khuyến nghị** [e16]. Tới 25/12/2026 **chưa thấy** văn bản nào mở rộng. Báo từng đưa tin Mỹ xem xét đánh cả thiết bị có chip, chưa có kế hoạch rõ [e17].
 
-**25/1/2027:** Mỹ điều trần [e19] về đề xuất thuế tới 35% với hàng Việt Nam [e18]. Danh sách đề xuất miễn có điện thoại thông minh [e20] và máy tính xách tay [e21]; danh sách này còn có thể đổi.
+**25/1/2027:** Mỹ điều trần [e19] về đề xuất thuế tới 35% với hàng Việt Nam, đã tính cả 12,5% đang thu [e18]. Danh sách đề xuất miễn có điện thoại thông minh [e20] và máy tính xách tay [e21]; danh sách này còn có thể đổi.
 
 ## Dùng vào việc gì
 

@@ -11,7 +11,7 @@ chi_so:
   - {ten: Phần của chip trong xuất khẩu, gia_tri: 38.1, don_vi: "% tổng xuất khẩu", ky: "tháng 3/2026, tính từ tháng 3; tháng 11 đã hơn nửa, xem thân bài", ma: [kr_phan_chip_t3, kr09]}
   - {ten: Thặng dư với bên ngoài, gia_tri: 18.8, don_vi: "% quy mô kinh tế", ky: "cả năm 2026, IMF dự báo; năm 2025 là 6,5", ma: [kr01]}
 chinh_sach:
-  - {ten: Tăng lãi suất, noi_dung: "Ngân hàng trung ương đã tăng lãi suất trong nửa cuối 2026; nguồn mở được không ghi mức", giai_doan: co_hieu_luc, ngay: "2026-09", ma: [kr05]}
+  - {ten: Tăng lãi suất, noi_dung: "Nửa cuối 2026 tăng từ 2,5% lên 3,25%", giai_doan: co_hieu_luc, ngay: "2026-11-26", ma: [kr51, kr04, kr05]}
   - {ten: Trung tâm chip mới ở tây nam, noi_dung: "Doanh nghiệp dự kiến bỏ 800.000 tỷ won, xây 4 nhà máy chip nhớ. Là kế hoạch, chưa phải tiền đã chi", giai_doan: phat_tin_hieu, ngay: "2026-06-29", ma: [kr11]}
   - {ten: Quỹ cho hãng cung ứng chip, noi_dung: "Sẽ lập quỹ 5.000 tỷ won", giai_doan: phat_tin_hieu, ngay: "2026-08-10", ma: [kr12]}
   - {ten: Thỏa thuận thương mại và đầu tư với Mỹ, noi_dung: "Mỹ nói có tính tới cam kết trong thỏa thuận này khi đề xuất thuế. Chưa mở được toàn văn", giai_doan: thong_nhat_nguyen_tac, ngay: "2025-11-13", ma: [kr16]}

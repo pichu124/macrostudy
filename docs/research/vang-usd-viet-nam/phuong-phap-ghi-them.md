@@ -6,7 +6,7 @@
 1. **Bài lệch phần chênh.** Bản ghi trước nói mở từng bài đọc bằng mắt. Thực tế: 52 bài lệch trên 2 triệu đồng/lượng so với phần chênh báo nêu bị **bỏ luôn**, vì đa số do máy đọc nhầm số báo nêu. Tháng dùng trung vị nên một bài sai ít ảnh hưởng.
 2. **Soi mẫu 26 bài bằng mắt:** khoảng 24 bài đúng; sai còn lại ở bài cũ (2012, 2016).
 3. **Tải thêm bài giá USD** cho tháng có dưới hai bài. Chọn theo tháng thiếu, không theo giá trị. USD tự do chỉ liền mạch từ 1/2018; trước đó thưa. Các tháng 7, 11 và 12/2026 chỉ có **một** bài ghi giá tự do.
-4. **Hai đợt 2024 chồng nhau.** Cửa sổ ba tháng của đợt đấu thầu tháng 4 chứa luôn đợt bán thẳng tháng 6, nên −15,4 (`Q1_dau_thau_2024_3t`) không phải công của đấu thầu. Trong tháng 4–5/2024 báo ghi chênh lệch còn rộng ra (g22).
+4. **Hai đợt 2024 chồng nhau.** Cửa sổ ba tháng của đợt đấu thầu tháng 4 chứa luôn đợt bán thẳng tháng 6, nên −16,0 (`Q1_dau_thau_2024_3t`) không phải công của đấu thầu. Trong tháng 4–5/2024 báo ghi chênh lệch còn rộng ra (g22).
 5. **Giá nhẫn** thiếu trước 2019, nên bỏ các mục nhẫn của đợt 2012, 2013.
 
 ## Phép thêm sau
@@ -22,7 +22,7 @@
 Luật ghi trước cho ghi (sai số không chứa 0, cùng dấu ba giai đoạn). Khoảng 0,05–0,13 là số của **ba giai đoạn khác nhau**, không phải ba cách tính trên cùng dữ liệu. Giai đoạn cuối có sai số vừa chạm 0, nên bậc mức độ chỉ là rất thấp.
 
 ## Phép kiểm suýt hỏng
-Quan hệ giá thế giới: giá tháng SAU cho p = 0,0504 (`2_thu_thang_sau`), ngưỡng hỏng là 0,05. Qua sát nút, nên không nâng bậc.
+Quan hệ giá thế giới: giá tháng SAU cho p = 0,0504 (`2_thu_thang_sau`), ngưỡng hỏng là 0,05. Qua sát nút, nên không nâng bậc. (Số trước khi sửa dữ liệu; tính lại thì hỏng, xem cuối tệp.)
 
 ## Dùng chung nguồn
 Hai thẻ dùng cùng bài báo và cùng giá USD ngân hàng, nên không độc lập. Tỷ giá bù chỗ thiếu lấy từ `kho/tygia`. Gần hết giá lấy từ một tờ báo (Thanh Niên).

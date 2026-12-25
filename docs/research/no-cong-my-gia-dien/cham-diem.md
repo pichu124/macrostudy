@@ -4,10 +4,10 @@ Chấm ngày 25/12/2026. Hướng và mức độ chấm riêng. Mã `y…` ở 
 
 | Thẻ | Quan hệ | Hướng | Mức độ | Hiện nay |
 |---|---|---|---|---|
-| 34 | Nợ công dự kiến tăng → lãi dài hạn (+) | vừa | thấp | đang xét |
-| 34 | Đoán Fed giữ lãi cao hơn → lãi dài hạn (+) | thấp | thấp | đang xét |
-| 35 | Chi phí và lỗ cũ của EVN → giá điện (+) | thấp | trống | đang xét |
-| 35 | Nhà nước giữ hoặc yêu cầu giảm giá → giá điện (−) | vừa | trống | đúng |
+| 34 | Nợ công dự kiến tăng → lãi dài hạn (+) | vừa | trống | đang xét |
+| 34 | Đoán Fed giữ lãi cao hơn → lãi dài hạn (+) | thấp | trống | đang xét |
+| 35 | Chi phí và lỗ cũ của EVN → giá điện (+) | rất thấp | trống | đang xét |
+| 35 | Nhà nước giữ hoặc yêu cầu giảm giá → giá điện (−) | thấp | trống | đúng |
 
 ## Thẻ 34, nợ công
 

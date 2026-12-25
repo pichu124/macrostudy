@@ -642,5 +642,19 @@
   "trang_thai": "da_mo_nguon",
   "khong_chung_minh": "Không cho biết thuế làm giảm nhập bao nhiêu",
   "tep_van_ban": "van-ban/lvn_2310.txt"
+ },
+ {
+  "id": "c47",
+  "khang_dinh": "Miễn thuế nhập khẩu hàng mua qua sàn tối đa 48 triệu đồng một năm",
+  "trich_nguyen_van": "không quá 48.000.000 đồng Việt Nam/năm",
+  "dia_chi": "https://xaydungchinhsach.chinhphu.vn/tu-1-3-2027-mien-thue-voi-hang-nhap-khau-qua-nen-tang-thuong-mai-dien-tu-duoi-1-trieu-dong-119261203101659428.htm",
+  "ngay_lay": "2026-12-25",
+  "nuoc": "Việt Nam",
+  "giai_doan": "từ 1/3/2027",
+  "cach_lam": "văn bản đã ký",
+  "nguon_goc": "Chính phủ",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "được miễn thuế giá trị gia tăng",
+  "tep_van_ban": "van-ban/xd_417.txt"
  }
 ]
