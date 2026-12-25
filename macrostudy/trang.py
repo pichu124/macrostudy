@@ -435,43 +435,46 @@ class _Trang:
         return ra
 
     def _ban_do(self) -> str:
-        """Các ô xếp theo chỗ đứng trong chuỗi; mũi tên do trang tự vẽ từ `data-den`."""
+        """Chọn một thẻ, thấy cái gì kéo nó và nó kéo cái gì; trang tự vẽ từ `data-noi`."""
         co = {(a, b) for a, (_, y, _) in self.the.items() for b in y["noi_toi"]}
         if co != MUI_TEN.keys():
             lech = ", ".join(f"{a} → {b}" for a, b in sorted(co ^ MUI_TEN.keys()))
             raise LoiKhuonMau(f"nối giữa các thẻ khác bảng MUI_TEN ở nhantrang.py: {lech}")
-
-        def dai(ma: str) -> int:
-            return max((dai(a) + 1 for a, b in co if b == ma), default=0)
-
-        def sau(ma: str) -> int:
-            """Thẻ đầu chuỗi đứng sát trước nơi gần nhất nó kéo tới, cho mũi tên ngắn."""
-            return dai(ma) or min(dai(b) for a, b in co if a == ma) - 1
-
-        cot: dict[int, list[str]] = {}
-        le = [ma for ma in THE if not any(ma in cap for cap in co)]
-        for ma in THE:
-            if ma not in le:
-                cot.setdefault(sau(ma), []).append(ma)
-
-        def o(ma: str) -> str:
-            den = json.dumps({THE[b][0]: MUI_TEN[a, b] for a, b in co if a == ma})
-            return f'<a href="#{THE[ma][0]}" data-o="{THE[ma][0]}" data-den="{esc(den)}">{esc(THE[ma][1])}</a>'
-
-        so_do = "".join(f"<div>{''.join(map(o, cot[k]))}</div>" for k in sorted(cot))
-        hang = [
+        so_noi = {ma: sum(ma in cap for cap in co) for ma in THE}
+        dau = max(THE, key=lambda ma: so_noi[ma])
+        chon = "".join(
+            f'<optgroup label="{esc(ten)}">'
+            + "".join(
+                f'<option value="{cho}"{" selected" if ma == dau else ""}>{esc(t)}</option>'
+                for ma, cho, t, _ in ds
+                if so_noi[ma]
+            )
+            + "</optgroup>"
+            for ten, ds in NHOM_THE
+            if any(so_noi[ma] for ma, *_ in ds)
+        )
+        noi = [
             [
-                f"{esc(THE[a][1])} → {esc(THE[b][1])}",
+                THE[a][0],
+                THE[b][0],
                 "cùng chiều" if chieu == "+" else "ngược chiều",
                 _bac(tin),
+                BAC[tin][0],
             ]
             for (a, b), (chieu, tin) in MUI_TEN.items()
         ]
-        rieng = ", ".join(f'<a href="#{THE[ma][0]}">{esc(THE[ma][1])}</a>' for ma in le)
+        hang = [
+            [f"{esc(THE[a][1])} → {esc(THE[b][1])}", chieu, bac]
+            for (a, b), (_, _, chieu, bac, _) in zip(MUI_TEN, noi, strict=True)
+        ]
+        le = [f'<a href="#{THE[ma][0]}">{esc(THE[ma][1])}</a>' for ma in THE if not so_noi[ma]]
+        rieng = f"<p>Chưa nối với thẻ nào: {', '.join(le)}.</p>" if le else ""
         return (
-            f'<div class="so-do"><svg aria-hidden="true"></svg>{so_do}</div>'
-            f'<p class="mo">Đứng riêng, chưa nối với thẻ nào: {rieng}.</p>'
+            f'<div class="tinh"><label>Chọn một thẻ<select id="chon-the">{chon}</select></label></div>'
+            f'<div class="so-do" data-noi="{esc(json.dumps(noi, ensure_ascii=False))}"></div>{rieng}'
+            f"<details><summary>Xem cả {len(noi)} mối nối</summary>"
             f'<div style="max-width:820px">{_bang(["Từ đâu tới đâu", "Chiều", "Tin về hướng"], hang)}</div>'
+            "</details>"
         )
 
     # --- Giá xăng, giá cả ---
