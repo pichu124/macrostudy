@@ -948,6 +948,7 @@ def test_van_ban_khac_nhac_toi_so_hieu_thi_khong_phai_ban_goc(trich):
         "Thực hiện Nghị định số 80/2026/NĐ-CP, từ ngày 01/7/2026 thuế suất là 8%",
         "Đây là điểm mới của Nghị định số 80/2026/NĐ-CP có hiệu lực từ ngày 01/7/2026",
         "Xem chi tiết Nghị định 80/2026/NĐ-CP có hiệu lực kể từ ngày 01/07/2026",
+        "Với Nghị định số 80/2026/NĐ-CP, doanh nghiệp nhỏ được giảm thuế",
         "CHÍNH PHỦ Nghị định số: 80/2026/NĐ-CP",
     ],
 )
@@ -1096,6 +1097,10 @@ def test_van_ban_my(so_hieu, trich, chinh_no):
         ("Nghị định 80/2026/NĐ-CP được áp dụng đến hết ngày 15/12/2026", {}, True),
         ("Nghị định 80/2026/NĐ-CP thôi áp dụng từ ngày 15/12/2026", {}, True),
         ("Nghị định 80/2026/NĐ-CP hết hiệu lực từ tháng 12/2026", {}, True),
+        ("Chính phủ quyết định rút Nghị định số 80/2026/NĐ-CP", {}, True),
+        # Ngày bắt đầu và ngày kết thúc đứng cạnh nhau thì không lấy lẫn.
+        ("Nghị định 80/2026/NĐ-CP có hiệu lực từ ngày ký đến ngày 31/12/2027", {}, False),
+        ("Nghị định 80/2026/NĐ-CP có hiệu lực từ 1/6 đến hết 31/12/2027", {}, False),
         # Một phần, một điều, phụ lục, văn bản khác hay chuyển tiếp: luật vẫn còn.
         ("Khoản 8 Điều 69 của Nghị định này có hiệu lực từ ngày 1/7/2026 đến hết ngày 30/9/2026",
          {}, False),
@@ -1195,6 +1200,8 @@ CO_THE_THOI = "có chữ hay ngày cho thấy luật này có thể đã thôi �
         ("Nghị định số 80/2026/NĐ-CP của Chính phủ quy định thuế ví dụ hết hiệu lực thi hành kể từ"
          " ngày 15/12/2026", True),
         ("Khoản 3 Điều 5 Nghị định số 80/2026/NĐ-CP được bãi bỏ kể từ ngày 01/12/2026", True),
+        ("Thời điểm có hiệu lực của Nghị định số 80/2026/NĐ-CP được dời đến 01/7/2027", True),
+        ("Nghị định số 80/2026/NĐ-CP bị tạm đình chỉ thi hành tới khi có quyết định mới", True),
         ("Tòa cho rằng việc thu thuế theo Nghị định số 80/2026/NĐ-CP là trái luật", True),
         ("Nghị định số 80/2026/NĐ-CP giảm thuế suất cho đến hết ngày 15/12/2026", True),
         ("Nghị định này có hiệu lực thi hành từ ngày 01/7/2027", True),

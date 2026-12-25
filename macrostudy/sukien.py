@@ -127,7 +127,7 @@ _NHAN_DAU_TRANG = re.compile(r"(?:(?:bộ )?luật |nghị quyết )?số ?: ?")
 _DIEU_KHOAN = re.compile(r"(?:,? ?(?:và )?\b(?:điểm|khoản|điều) \w{1,4}\b)+(?: của)? ?$")
 # Trước nữa là đầu câu, hoặc chữ cho thấy văn bản đó đang được nêu ra để dẫn.
 _DAN_VAO = re.compile(
-    r"(?:(?:^|[.;?\"“(\[-]) ?(?:tại|thực hiện|xem chi tiết|tải về)?"
+    r"(?:(?:^|[.;?\"“(\[-]) ?(?:tại|với|thực hiện|xem chi tiết|tải về)?"
     r"|\b(?:ban hành|thông qua|ký|công bố|toàn văn|giới thiệu|có|theo"
     r"|(?:theo|được) quy định tại|bằng|bởi|từ ngày)) ?$"
 )
@@ -147,7 +147,7 @@ _LOAI_QUOC_HOI = re.compile(r"(?<!pháp )luật|nghị quyết")
 # Động từ đứng trước số hiệu: chỉ tính khi giữa hai bên không còn gì ngoài các chữ ở `_CHU_NOI`.
 _THOI_TRUOC = re.compile(
     r"(?<!không )(?<!chưa )\b(?:thay(?: thế)?(?: cho)?|bãi bỏ|h(?:ủy|uỷ)(?: bỏ)?|đình chỉ|ngưng"
-    r"|ngừng|dừng|thu hồi|chấm dứt|hết hiệu lực"
+    r"|ngừng|dừng|thu hồi|rút(?! gọn)|chấm dứt|hết hiệu lực"
     r"|(?:không|thôi)(?: tiếp tục)? (?:áp dụng|thi hành|thực hiện))\b"
 )
 _LUI_TRUOC = re.compile(
@@ -182,7 +182,7 @@ _THOI_SAU = re.compile(
 )
 _LUI_SAU = re.compile(
     rf"{_SAU_SO}(?: (?:đã|sẽ|nay|được|bị|tạm|tạm thời))*"
-    r" (?:chưa (?:có hiệu lực|áp dụng|thi hành|thực hiện)|(?:lùi|hoãn)"
+    r" (?:chưa (?:có hiệu lực|áp dụng|thi hành|thực hiện)|(?:lùi|hoãn|dời)"
     r"(?: (?:việc|ngày|thời điểm|có|hiệu lực|thi hành|áp dụng|thực hiện))*)"
     r"(?= (?:kể|từ|đến|tới|sang|cho)\b|[ ,.;)]*$|[,.;])"
 )
@@ -224,13 +224,13 @@ _ANH_NOI_VE_VAN_BAN_KHAC = re.compile(rf"\b(?:amend\w*|{_BO_ANH}|{_LUI_ANH}){_TO
 # Câu lạ hơn các khuôn ở trên thì không kết luận, chỉ nhắc phiên mở lại văn bản mà đọc.
 _THOI_PHAN_NAO = re.compile(
     r"(?<!ngày )(?:hết|mất|không còn|ngưng|ngừng|chấm dứt) hiệu lực|vô hiệu"
-    r"|là trái (?!phiếu)|(?:bị|được) (?:bãi bỏ|thay thế|h(?:ủy|uỷ) bỏ|đình chỉ)"
+    r"|là trái (?!phiếu)|(?:bị|được)(?: tạm)? (?:bãi bỏ|thay (?:thế|bằng)|h(?:ủy|uỷ) bỏ|đình chỉ)"
     r"|(?:thôi|ngưng|ngừng|dừng|chưa|không)(?: tiếp tục)?"
     r" (?:áp dụng|thi hành|thực hiện)(?! đối với)"
 )
 _CO_THE_THOI = re.compile(
-    rf"{_THOI_PHAN_NAO.pattern}|\b(?:ngưng|ngừng|dừng|hoãn|lùi|thôi|đình chỉ|chấm dứt|bãi bỏ"
-    r"|h[ủu][ỷy]|thay (?:thế|cho)|trái (?:pháp )?luật|(?:hết|không còn) hạn"
+    rf"{_THOI_PHAN_NAO.pattern}|\b(?:ngưng|ngừng|dừng|hoãn|lùi|dời|thôi|đình chỉ|chấm dứt|kết thúc"
+    r"|bãi bỏ|h[ủu][ỷy]|thay (?:thế|cho)|trái (?:pháp )?luật|(?:hết|không còn) hạn"
     r"|(?:kéo dài|điều chỉnh|thay đổi|sửa đổi) (?:ngày|thời điểm))\b"
     r"|\b(?:no longer|set aside|str(?:uck|iking)|stayed|abeyance|unlawful|invalid\w*"
     r"|(?:vacat|enjoin|nullif|annul|paus|expir|rescind|revok|repeal)\w*|withdraws"
