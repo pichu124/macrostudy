@@ -793,6 +793,300 @@ def test_de_xuat_khac_trong_ho_so_khong_can_viec_ghi(khai):
     assert giai_doan_cho_phep(sk, [de_xuat, BAO], HN) == (khai, CHUA_DOI_CHIEU)
 
 
+# --- Đoạn trích có số hiệu mà không phải của chính luật đang có hiệu lực ---
+
+
+def doi_chieu(trich, van_ban=None, **sua):
+    b = replace(TOAN_VAN, doan_trich=trich, **sua)
+    b = xac_nhan_trich(b, van_ban or f"Trang.\n{trich}.\nHết.")
+    assert b.trang_thai == "da_mo_nguon"
+    return b
+
+
+@pytest.mark.parametrize(
+    "trich, van_ban, du_thao",
+    [
+        ("Dự thảo Nghị định số 80/2026/NĐ-CP quy định thuế suất 8%", None, "dự thảo"),
+        ("Dự án Luật số 80/2026/NĐ-CP", None, "dự án luật"),
+        ("Chính phủ sẽ ban hành Nghị định 80/2026/NĐ-CP", None, "sẽ ban hành"),
+        ("Nghị định 80/2026/NĐ-CP chưa được ký", None, "chưa được ký"),
+        ("Nghị định 80/2026/NĐ-CP sẽ được trình Chính phủ ký", None, "sẽ được trình"),
+        ("Nghị định 80/2026/NĐ-CP đang được soạn thảo", None, "đang được soạn thảo"),
+        ("Mỹ công bố đề xuất thuế 80/2026/NĐ-CP", None, "đề xuất"),
+        ("Nghị định 80/2026/NĐ-CP dự kiến có hiệu lực từ 1/7/2026", None, "dự kiến có hiệu lực"),
+        # Đoạn trích bỏ mất chữ đứng ngay trước nó.
+        ("Nghị định 80/2026/NĐ-CP", "Góp ý Dự thảo Nghị định 80/2026/NĐ-CP trước 1/7", "dự thảo"),
+        ("80/2026/NĐ-CP", "Dự thảo Nghị định số: 80/2026/NĐ-CP", "dự thảo"),
+        ("Số: 80/2026/NĐ-CP", "CHÍNH PHỦ\nDỰ THẢO\nSố: 80/2026/NĐ-CP", "dự thảo"),
+        ("Số: 80/2026/NĐ-CP", "Số: 80/2026/NĐ-CP. Kèm Dự thảo Số: 80/2026/NĐ-CP", "dự thảo"),
+    ],
+)
+def test_ban_du_thao_tieng_viet_khong_phai_la_luat(trich, van_ban, du_thao):
+    b = doi_chieu(trich, van_ban)
+    assert b.du_thao == du_thao
+    nhan = f'văn bản có chữ "{du_thao}", mới là đề xuất'
+    for khai in ("da_ban_hanh", "co_hieu_luc", "het_han"):
+        ket_qua = giai_doan_cho_phep(chinh_sach(giai_doan=khai), [b], HN)
+        assert ket_qua == ("thong_nhat_nguyen_tac", nhan)
+
+
+@pytest.mark.parametrize(
+    "trich, van_ban",
+    [
+        ("Số: 80/2026/NĐ-CP", "Trang chủ\nDự thảo\nHỏi đáp\nCHÍNH PHỦ\nSố: 80/2026/NĐ-CP"),
+        ("Nghị định 80/2026/NĐ-CP hỗ trợ dự án nhà ở, dự kiến giảm thu 10 tỷ đồng", None),
+        ("Nghị định 80/2026/NĐ-CP", "Nghị định 80/2026/NĐ-CP. Xem dự thảo tại đây."),
+    ],
+)
+def test_trang_cua_luat_that_co_chu_du_thao_o_cho_khac(trich, van_ban):
+    b = doi_chieu(trich, van_ban)
+    assert giai_doan_cho_phep(chinh_sach(giai_doan="co_hieu_luc"), [b], HN) == ("co_hieu_luc", "")
+
+
+CHI_NHAC = (
+    "đoạn trích chưa cho thấy đây là chính văn bản mang số hiệu đó;"
+    " hãy trích dòng ghi số hiệu ở đầu văn bản"
+)
+
+
+@pytest.mark.parametrize(
+    "trich",
+    [
+        "Nghị định này thay thế Nghị định số 80/2026/NĐ-CP từ 1/7/2026",
+        "Bãi bỏ toàn bộ Nghị định 80/2026/NĐ-CP",
+        "Tạm ngưng hiệu lực thi hành Nghị định số 80/2026/NĐ-CP",
+        "Sửa đổi, bổ sung một số điều của Nghị định số 80/2026/NĐ-CP",
+        "Thông tư này hướng dẫn thi hành Nghị định Thuế ví dụ số 80/2026/NĐ-CP",
+        "Quy định chi tiết Nghị định số: 80/2026/NĐ-CP",
+        "Lùi thời điểm có hiệu lực của Nghị định số 80/2026/NĐ-CP đến 1/7/2027",
+        "This order repeals Decree 80/2026/NĐ-CP",
+        "terminate the action published at 80/2026/NĐ-CP",
+        "Decree 80/2026/NĐ-CP has been suspended",
+        "Chấm dứt hiệu lực Nghị định số 80/2026/NĐ-CP",
+        "Hủy Nghị định số 80/2026/NĐ-CP",
+        "Áp dụng Nghị định số 90/2026/NĐ-CP thay cho Nghị định số 80/2026/NĐ-CP",
+        "Hồ sơ thẩm định Nghị định số 80/2026/NĐ-CP",
+        "Văn bản hết hiệu lực: Nghị định số 80/2026/NĐ-CP",
+        "Bãi bỏ các văn bản sau: a) Nghị định số 80/2026/NĐ-CP",
+        "Bãi bỏ các Nghị định số 79/2026/NĐ-CP, 80/2026/NĐ-CP",
+        "Bãi bỏ các văn bản sau: a) Nghị định số 10/2020/NĐ-CP; b) Nghị định số 80/2026/NĐ-CP",
+        "Bãi bỏ quy định tại Nghị định số 80/2026/NĐ-CP",
+        "Không áp dụng Nghị định số 80/2026/NĐ-CP từ ngày 1/12/2026",
+        "Tờ trình về Nghị định 80/2026/NĐ-CP",
+        "Bộ Tài chính lấy ý kiến về Nghị định 80/2026/NĐ-CP",
+        "Căn cứ Nghị định số 80/2026/NĐ-CP ngày 01 tháng 6 năm 2026 của Chính phủ",
+    ],
+)
+def test_van_ban_khac_nhac_toi_so_hieu_thi_khong_phai_ban_goc(trich):
+    sk = chinh_sach(giai_doan="co_hieu_luc")
+    goc = doi_chieu(trich)
+    assert giai_doan_cho_phep(sk, [goc], HN) == ("thong_nhat_nguyen_tac", CHI_NHAC)
+    hai = [replace(b, doan_trich=trich) for b in (LUAT_1, LUAT_2)]
+    assert giai_doan_cho_phep(sk, hai, HN) == ("de_xuat", CHI_NHAC)
+    # Có chính văn bản đó thì đoạn nhắc tới không cản.
+    assert giai_doan_cho_phep(sk, [goc, TOAN_VAN], HN) == ("co_hieu_luc", "")
+
+
+@pytest.mark.parametrize(
+    "trich",
+    [
+        "Số: 80/2026/NĐ-CP Hà Nội, ngày 01 tháng 6 năm 2026",
+        "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM ------- Số: 80/2026/NĐ-CP",
+        "Số ký hiệu 80/2026/NĐ-CP Ngày ban hành 01-06-2026 Ngày có hiệu lực 01-07-2026",
+        "Số/Ký hiệu: 80/2026/NĐ-CP Ngày ban hành: 01/06/2026",
+        "Số hiệu: 80/2026/NĐ-CP Tình trạng: Còn hiệu lực",
+        "TOÀN VĂN: Nghị định 80/2026/NĐ-CP về thuế ví dụ",
+        "(Chinhphu.vn) - Nghị định số 80/2026/NĐ-CP quy định mức thuế mới từ 1/7/2026",
+        "Chính phủ có Nghị định số 80/2026/NĐ-CP quy định thuế suất 3%",
+        "Nghị định số 80/2026/NĐ-CP ngày 1/6/2026 của Chính phủ quy định chi tiết Luật Thuế ví dụ",
+        "Nghị định 80/2026/NĐ-CP sửa đổi, bổ sung một số điều của Nghị định số 10/2020/NĐ-CP",
+        "Nghị định 80/2026/NĐ-CP hướng dẫn Luật Thuế ví dụ có hiệu lực kể từ ngày ký ban hành",
+        "Nghị định 80/2026/NĐ-CP được ban hành thay thế Nghị định số 10/2020/NĐ-CP",
+        "Nghị định 80/2026/NĐ-CP ngưng hiệu lực thi hành một số điều của Nghị định 10/2020/NĐ-CP",
+        "Nghị định 80/2026/NĐ-CP quy định trường hợp người lao động được tạm dừng đóng quỹ",
+        "Nghị định số 80/2026/NĐ-CP quy định về bồi thường khi có đất bị thu hồi",
+        "Nghị định số 80/2026/NĐ-CP quy định hồ sơ đề xuất dự án và lấy ý kiến người dân",
+        "Nghị định số 80/2026/NĐ-CP gia hạn nộp thuế, tạm hoãn xuất cảnh với người nợ thuế",
+        "Nghị định 80/2026/NĐ-CP có hiệu lực từ 1/7/2026; Bộ Tài chính sẽ ban hành thông tư"
+        " hướng dẫn",
+        "Nghị định 10/2020/NĐ-CP hết hiệu lực kể từ ngày Nghị định 80/2026/NĐ-CP có hiệu lực",
+        "Tại Nghị định số 80/2026/NĐ-CP, Chính phủ giảm thuế",
+        "Theo đó, Nghị định 80/2026/NĐ-CP tăng mức lương tối thiểu",
+        "Mức đóng mới được quy định tại Nghị định số 80/2026/NĐ-CP",
+        "Theo Nghị định 80/2026/NĐ-CP, thuế suất là 8%",
+        "Chính phủ đã ký ban hành Nghị định số 80/2026/NĐ-CP",
+        "Nghị định 80/2026/NĐ-CP có hiệu lực từ 1/7/2026 và thay thế Nghị định 10/2020/NĐ-CP",
+        "Nghị định 80/2026/NĐ-CP có hiệu lực từ 1/7/2026. Nghị định 10/2020/NĐ-CP hết hiệu lực",
+        "Thay thế Nghị định 10/2020/NĐ-CP bằng Nghị định 80/2026/NĐ-CP",
+        "Decree No. 80/2026/NĐ-CP amends Decree No. 10/2020/NĐ-CP",
+    ],
+)
+def test_doan_trich_cua_chinh_van_ban_van_duoc_tinh(trich):
+    sk = chinh_sach(giai_doan="co_hieu_luc")
+    assert giai_doan_cho_phep(sk, [doi_chieu(trich)], HN) == ("co_hieu_luc", "")
+
+
+@pytest.mark.parametrize(
+    "ten, trich, dung_loai",
+    [
+        ("Luật Thuế ví dụ", "Nghị quyết số 80/2026/QH16", False),
+        ("Nghị quyết giảm thuế", "Luật Thuế ví dụ số 80/2026/QH16", False),
+        ("Luật Thuế ví dụ", "Luật Thuế ví dụ số 80/2026/QH16", True),
+        ("Luật Thuế ví dụ", "Số: 80/2026/QH16", True),
+        ("Nghị quyết giảm thuế theo Luật Thuế ví dụ", "Nghị quyết số 80/2026/QH16", True),
+        ("Luật Thuế ví dụ", "QUỐC HỘI ------- Luật số: 80/2026/QH16 LUẬT THUẾ VÍ DỤ", True),
+        ("Luật Thuế ví dụ", "Quốc hội thông qua Luật Thuế ví dụ (Luật số 80/2026/QH16)", True),
+        ("Luật Thuế ví dụ", "Luật Thuế ví dụ (sửa đổi) số 80/2026/QH16 gồm 9 chương", True),
+        ("Nghị quyết giảm thuế", "Quốc hội biểu quyết thông qua Nghị quyết 80/2026/QH16", True),
+        # Tên không nói loại nào thì không so được.
+        ("Giảm thuế theo pháp luật", "Nghị quyết số 80/2026/QH16", True),
+    ],
+)
+def test_luat_va_nghi_quyet_trung_so_hieu(ten, trich, dung_loai):
+    sk = chinh_sach(giai_doan="co_hieu_luc", ten=ten, so_hieu="80/2026/QH16")
+    mong_doi = ("co_hieu_luc", "") if dung_loai else ("thong_nhat_nguyen_tac", CHI_NHAC)
+    assert giai_doan_cho_phep(sk, [doi_chieu(trich)], HN) == mong_doi
+
+
+@pytest.mark.parametrize(
+    "so_hieu, trich, chinh_no",
+    [
+        ("91 FR 12345", '"citation":"91 FR 12345"', True),
+        ("91 FR 12345", "91 FR 12345. We received 35 comments on the interim rule", True),
+        ("91 FR 12345", "The final rule published at 91 FR 12345 is effective July 1, 2026", True),
+        ("91 FR 12345", "Suspension of Duty-Free Treatment for All Countries 91 FR 12345", True),
+        ("Executive Order 14999", "Executive Order 14999 of June 1, 2026 (Example)", True),
+        ("Executive Order 14999", "under Executive Order 14999, as amended, the rate is 10%", True),
+        ("Executive Order 14999", "Amendment to Executive Order 14999", False),
+        ("91 FR 12345", "delay of effective date of the final rule published at 91 FR 12345", False),
+        ("91 FR 12345", "suspension of 91 FR 12345", False),
+        ("Executive Order 14999", "removes the duties imposed by Executive Order 14999", False),
+    ],
+)
+def test_van_ban_my(so_hieu, trich, chinh_no):
+    sk = chinh_sach(giai_doan="co_hieu_luc", so_hieu=so_hieu)
+    mong_doi = ("co_hieu_luc", "") if chinh_no else ("thong_nhat_nguyen_tac", CHI_NHAC)
+    assert giai_doan_cho_phep(sk, [doi_chieu(trich)], HN) == mong_doi
+
+
+@pytest.mark.parametrize(
+    "trich, sua, trai",
+    [
+        # Bị bãi bỏ, thay thế, tạm ngưng: trái khi đã tới ngày, hoặc không rõ ngày nào.
+        ("Bãi bỏ Nghị định số 80/2026/NĐ-CP từ ngày 20/12/2026", {}, True),
+        ("Bãi bỏ Nghị định số 80/2026/NĐ-CP", {}, True),
+        ("Tạm ngưng áp dụng Nghị định 80/2026/NĐ-CP từ ngày 24 tháng 12 năm 2026", {}, True),
+        ("Nghị định 80/2026/NĐ-CP được thay thế từ 2026-12-01", {}, True),
+        ("Decree 80/2026/NĐ-CP is suspended effective December 1, 2026", {}, True),
+        ("Nghị định 80/2026/NĐ-CP tạm ngưng hiệu lực từ ngày 1/12/2026", {}, True),
+        ("Dừng thực hiện Nghị định số 80/2026/NĐ-CP", {}, True),
+        ("Tòa tuyên Nghị định số 80/2026/NĐ-CP vô hiệu", {}, True),
+        ("Bãi bỏ một số văn bản gồm Nghị định số 80/2026/NĐ-CP", {}, True),
+        ("Bãi bỏ một số quy định tại Nghị định số 80/2026/NĐ-CP", {}, False),
+        ("Nghị định 80/2026/NĐ-CP hết hiệu lực vào ngày 31/12/2026", {}, False),
+        ("Bãi bỏ Nghị định số 80/2026/NĐ-CP từ ngày 25/12/2026", {}, False),
+        ("Decree 80/2026/NĐ-CP is suspended effective January 1, 2027", {}, False),
+        ("Bãi bỏ khoản 3 Điều 5 Nghị định số 80/2026/NĐ-CP", {}, False),
+        ("Bãi bỏ Nghị định số 180/2026/NĐ-CP", {}, False),
+        ("Nghị định 90/2026/NĐ-CP có hiệu lực từ 1/12/2026 đến hết 31/12/2028 và thay thế"
+         " Nghị định 80/2026/NĐ-CP", {}, True),
+        ("Nghị định 90/2026/NĐ-CP ngày 1/12/2026 có hiệu lực từ 1/1/2028, thay thế Nghị định"
+         " 80/2026/NĐ-CP", {}, False),
+        ("Bãi bỏ Nghị định số 79/2026/NĐ-CP và Nghị định số 80/2026/NĐ-CP", {}, True),
+        ("Bãi bỏ Nghị định số 79/2026/NĐ-CP, ban hành Nghị định số 80/2026/NĐ-CP", {}, False),
+        ("Sửa đổi một số điều của Nghị định số 80/2026/NĐ-CP", {}, False),
+        # Bị lùi ngày: trái khi ngày mới chưa tới.
+        ("Lùi thời điểm có hiệu lực của Nghị định 80/2026/NĐ-CP đến ngày 01/7/2027", {}, True),
+        ("Lùi hiệu lực Nghị định 80/2026/NĐ-CP từ 1/7/2026 đến 1/7/2027", {}, True),
+        ("Nghị định 80/2026/NĐ-CP lùi ngày có hiệu lực đến ngày 01/7/2027", {}, True),
+        ("Hoãn thi hành Nghị định 80/2026/NĐ-CP", {}, True),
+        ("Nghị định 80/2026/NĐ-CP được hoãn đến ngày 1/7/2027", {}, True),
+        ("Chuyển ngày có hiệu lực của Nghị định 80/2026/NĐ-CP sang 1/7/2027", {}, True),
+        ("The court postponed 80/2026/NĐ-CP until July 1, 2027", {}, True),
+        ("Lùi hiệu lực của Nghị định 80/2026/NĐ-CP đến ngày 01/12/2026", {}, False),
+        # Chính văn bản nói đã hết hạn, hoặc chưa tới ngày.
+        ("Nghị định 80/2026/NĐ-CP có hiệu lực từ 1/7/2026 đến hết ngày 23/12/2026", {}, True),
+        ("Nghị định 80/2026/NĐ-CP có hiệu lực từ 1/7/2026 đến hết ngày 24/12/2026", {}, False),
+        ("Nghị định 80/2026/NĐ-CP có hiệu lực từ 1/7/2026 đến hết ngày 23/12/2026",
+         {"ngay_het_han": "2027-06-30"}, False),
+        ("Nghị định này có hiệu lực từ 1/7/2026 đến hết ngày 23/12/2026", {}, True),
+        ("Nghị định 90/2026/NĐ-CP có hiệu lực từ 1/7/2026 đến hết 23/12/2026", {}, False),
+        ("Nghị định 80/2026/NĐ-CP có hiệu lực thi hành kể từ ngày 01/01/2027", {}, True),
+        ("Nghị định 80/2026/NĐ-CP có hiệu lực từ 1/7/2026, mức mới có hiệu lực từ 1/1/2027",
+         {}, False),
+        ("Số ký hiệu 80/2026/NĐ-CP Ngày có hiệu lực 01-03-2027", {}, True),
+        ("Nghị định số 80/2026/NĐ-CP chưa có hiệu lực", {}, True),
+        ("Nghị định số 80/2026/NĐ-CP có hiệu lực từ ngày 01/7/2027 thay vì 01/7/2026", {}, True),
+        # Mới là đề xuất thì luật đang có vẫn áp dụng.
+        ("Bộ Tài chính đề xuất bãi bỏ Nghị định số 80/2026/NĐ-CP", {}, False),
+        ("Dự thảo Nghị định thay thế Nghị định số 80/2026/NĐ-CP", {}, False),
+        # Cùng chữ ấy nhưng nói về việc khác.
+        ("Hai bên lùi ngày họp tới 01/7/2027", {}, False),
+        ("Thu hồi đất, bồi thường theo Nghị định 80/2026/NĐ-CP", {}, False),
+        ("Thời hạn tạm ngừng kinh doanh theo Nghị định 80/2026/NĐ-CP là một năm", {}, False),
+        ("Giấy phép cấp theo Nghị định 80/2026/NĐ-CP có hiệu lực đến ngày 30/6/2026", {}, False),
+        ("Nghị định số 80/2026/NĐ-CP không áp dụng đối với hộ kinh doanh", {}, False),
+        ("Bãi bỏ Nghị định 10/2020/NĐ-CP từ ngày Nghị định 80/2026/NĐ-CP có hiệu lực", {}, False),
+    ],
+)  # fmt: skip
+def test_ho_so_noi_nguoc_voi_co_hieu_luc_thi_la_thieu(trich, sua, trai):
+    sk = chinh_sach(giai_doan="co_hieu_luc", bang_chung=["ev-001", "ev-002"], **sua)
+    cac_bc = {"ev-001": TOAN_VAN, "ev-002": replace(doi_chieu(trich), id="ev-002")}
+    xet = xet_su_kien(sk, cac_bc, [], HN)
+    if trai:
+        assert xet.giai_doan == "" and "ev-002" in xet.thieu[0]
+    else:
+        assert (xet.giai_doan, xet.thieu) == ("co_hieu_luc", [])
+    # Mới thấy ở bản tóm tắt thì chưa nói được gì, và khai đúng là chưa có hiệu lực thì không trái.
+    cac_bc["ev-002"] = replace(cac_bc["ev-002"], trang_thai="chi_thay_tom_tat")
+    assert xet_su_kien(sk, cac_bc, [], HN).giai_doan == "co_hieu_luc"
+
+
+@pytest.mark.parametrize(
+    "so_hieu, trich",
+    [
+        ("80/2026/NĐ-CP", "Nghị định số 80/2026/NĐ-CP hết hiệu lực từ 1/12/2026"),
+        ("80/2026/NĐ-CP", "Nghị định số 80/2026/NĐ-CP không còn hiệu lực"),
+        ("80/2026/NĐ-CP", "Nghị định số 80/2026/NĐ-CP mất hiệu lực"),
+        ("80/2026/NĐ-CP", "Tình trạng: Hết hiệu lực. Nghị định 80/2026/NĐ-CP bị thay thế"),
+        ("80/2026/NĐ-CP", "Số hiệu: 80/2026/NĐ-CP Tình trạng: Hết hiệu lực toàn bộ"),
+        ("80/2026/NĐ-CP", "Nghị định 80/2026/NĐ-CP ngày 1/6/2026 của Chính phủ đã bị bãi bỏ"),
+        ("80/2026/NĐ-CP", "Nghị định số 80/2026/NĐ-CP được thay thế bởi Nghị định 90/2026/NĐ-CP"),
+        ("91 FR 12345", "91 FR 12345 was vacated by the court"),
+        ("Executive Order 14999", "Executive Order 14999 of June 1, 2026, is hereby revoked"),
+        ("Executive Order 14999", "Executive Order 14999 shall terminate on December 1, 2026"),
+    ],
+)
+def test_chi_co_doan_trich_noi_da_thoi_ap_dung(so_hieu, trich):
+    """Nêu đúng số hiệu của chính luật đó, nhưng chỉ đủ để ghi là hết hạn."""
+    b = doi_chieu(trich)
+    for khai in ("da_ban_hanh", "co_hieu_luc"):
+        sk = chinh_sach(giai_doan=khai, so_hieu=so_hieu)
+        xet = xet_su_kien(sk, {b.id: b}, [], HN)
+        assert xet.giai_doan == "" and b.id in xet.thieu[0]
+    sk = chinh_sach(giai_doan="het_han", so_hieu=so_hieu, ngay_het_han="2026-11-30")
+    assert xet_su_kien(sk, {b.id: b}, [], HN).giai_doan == "het_han"
+
+
+@pytest.mark.parametrize("khai", ["da_ban_hanh", "co_hieu_luc"])
+def test_chua_ghi_ngay_hieu_luc_van_xet_duoc_doan_trich(khai):
+    sk = chinh_sach(giai_doan=khai, ngay_hieu_luc="", bang_chung=["ev-001"])
+    b = doi_chieu("Nghị định 80/2026/NĐ-CP có hiệu lực từ ngày 15/02/2027")
+    xet = xet_su_kien(sk, {"ev-001": b}, [], HN)
+    assert (xet.giai_doan, xet.thieu) == ("da_ban_hanh", [])
+    b = doi_chieu("Bãi bỏ Nghị định 80/2026/NĐ-CP")
+    assert xet_su_kien(sk, {"ev-001": TOAN_VAN, "ev-002": b}, [], HN).giai_doan == "da_ban_hanh"
+    sk = replace(sk, bang_chung=["ev-001", "ev-002"])
+    assert xet_su_kien(sk, {"ev-001": TOAN_VAN, "ev-002": b}, [], HN).thieu
+
+
+def test_khong_bao_trai_khi_su_kien_da_ghi_dung_ngay_moi():
+    lui = replace(doi_chieu("Lùi hiệu lực của Nghị định 80/2026/NĐ-CP đến 1/7/2027"), id="ev-002")
+    sk = chinh_sach(ngay_hieu_luc="2027-07-01", bang_chung=["ev-001", "ev-002"])
+    xet = xet_su_kien(sk, {"ev-001": TOAN_VAN, "ev-002": lui}, [], HN)
+    assert (xet.giai_doan, xet.thieu) == ("da_ban_hanh", [])
+
+
 # --- Giai đoạn chính trị ---
 
 REUTERS = bc("bao", nguon_goc="Reuters")

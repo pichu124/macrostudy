@@ -6,7 +6,7 @@ import re
 import unicodedata
 from collections.abc import Callable
 from dataclasses import MISSING, dataclass, fields, replace
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from itertools import combinations, pairwise
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -77,6 +77,97 @@ _THOI_AP_DUNG = re.compile(
     r"|suspend|terminat|rescind|revok|repeal|withdr|supersed"
 )
 
+_LOAI_VAN_BAN = (
+    r"(?:luật|pháp lệnh|nghị quyết|nghị định|quyết định|thông tư|chỉ thị|công văn|công điện"
+    r"|thông báo|văn bản)"
+)
+# Chữ của bản dự thảo. Chỉ dò trong đoạn trích và ngay trước nó: trang của nghị định thật cũng
+# có chữ "dự thảo" ở thực đơn.
+_DU_THAO = re.compile(
+    rf"dự thảo|dự án {_LOAI_VAN_BAN}|(?<!hồ sơ )(?<!theo )đề xuất|\bdraft\b"
+    r"|đang(?: được)? (?:soạn thảo|xây dựng|hoàn thiện|lấy ý kiến)"
+    r"|dự kiến (?:có hiệu lực|áp dụng)|(?:sẽ|chưa|sớm|dự kiến)(?: được)?(?: ký)?"
+    r" (?:ký|ban hành|thông qua|trình)(?! [\w ]*hướng dẫn)"
+)
+_DU_THAO_NGAY_TRUOC = re.compile(rf"(dự thảo|dự án)(?: {_LOAI_VAN_BAN})?(?: số)? ?:? ?$")
+
+# Đoạn trích nêu số hiệu như số của chính văn bản đó: trước số chỉ có loại, tên văn bản hay nhãn
+# "số ký hiệu", và trước nữa là đầu câu hoặc các chữ dẫn vào như "ban hành", "theo".
+_TEN_TRUOC_SO = re.compile(
+    rf"(?:\b{_LOAI_VAN_BAN}(?:(?!\b{_LOAI_VAN_BAN}\b)[\w ,()-])*|\bsố(?:[ /](?:ký )?hiệu)?):? ?$"
+)
+_NHAN_DAU_TRANG = re.compile(r"(?:luật |nghị quyết )?số ?: ?")
+_DAN_VAO = re.compile(
+    r"(?:(?:^|[.\"“(\[-]|/\d{4},) ?(?:tại)?|\b(?:ban hành|thông qua|ký|công bố|toàn văn:?"
+    r"|giới thiệu|có|theo|theo đó,|(?:theo|được) quy định tại|bằng|từ ngày)) ?$"
+)
+_SO_HIEU_VIET = re.compile(r"\d+\w?/[\w/-]+")
+# Hai loại này của Quốc hội đánh số riêng, nên trùng số hiệu được.
+_LOAI_QUOC_HOI = re.compile(r"(?<!pháp )luật|nghị quyết")
+
+# Đoạn trích nói văn bản có số hiệu đó thôi áp dụng, hoặc bị lùi ngày. Chữ đứng trước số thì phải
+# nói về cả văn bản: "bãi bỏ Điều 5 Nghị định ..." không tính. "Thay thế A bằng B" thì B còn.
+_CA_VAN_BAN = (
+    r"(?: (?:việc|toàn bộ|các|một số|hiệu lực|có|thi hành|thực hiện|áp dụng|thời điểm|thời hạn"
+    r"|của|sau)\b|:)*"
+    rf"(?: {_LOAI_VAN_BAN}\b"
+    r"(?:(?!\b(?:bằng|ban hành|từ ngày|sửa đổi|hướng dẫn|chi tiết)\b)[^.])*)?(?: số)? ?$"
+)
+_TOI_SO_ANH = (
+    r"(?: (?:the|of|to|effective|date|action|final|rule|notice|order|decree|published|at|in|by"
+    r"|under|imposed|additional|duties|tariffs))* \(?$"
+)
+_BO_ANH = r"(?:repeal|supersed|suspen|terminat|resci|revo[ck]|withdr|vacat|enjoin|remov|cancel)\w*"
+_LUI_ANH = r"(?:delay|postpon)\w*"
+_THOI_TRUOC = re.compile(
+    r"\b(?:thay (?:thế|cho)|bãi bỏ|h(?:ủy|uỷ)(?: bỏ)?|đình chỉ|ngưng|ngừng|dừng|thu hồi"
+    rf"|chấm dứt|hết hiệu lực|không áp dụng){_CA_VAN_BAN}|\b{_BO_ANH}{_TOI_SO_ANH}"
+)
+_THOI_SAU = re.compile(
+    r"^(?: ngày [\d/]+)?(?: của \w+ \w+)?(?: đã)? bị\b"
+    r"|^(?:(?!(?<!ngày )có hiệu lực|\d/\d{4}/)[^.;]){0,90}?\b"
+    r"(?:(?:hết|mất|không còn|chấm dứt) hiệu lực|vô hiệu|(?:bị|được) (?:bãi bỏ|thay thế)"
+    r"|(?:không|không còn|ngưng|ngừng|dừng)(?: hiệu lực| áp dụng| thi hành)+(?: kể)? từ)"
+    r"|^ has expired|^(?: of [a-z]+ \d+, \d{4})?(?: \([^)]*\))?,?"
+    rf"(?: which)? (?:is|was|has been|shall|will)(?: hereby)? {_BO_ANH}"
+)
+_LUI_TRUOC = re.compile(
+    rf"\b(?:lùi|hoãn|(?:dời|chuyển) ngày){_CA_VAN_BAN}|\b{_LUI_ANH}{_TOI_SO_ANH}"
+)
+_LUI_SAU = re.compile(
+    r"^[^.;]{0,90}?\b(?:chưa có hiệu lực|(?:lùi|hoãn)(?: việc| ngày| thời điểm| có)*"
+    r" (?:hiệu lực|thi hành|áp dụng)(?![^.;]*\d/\d{4}/))"
+    rf"|^ được (?:lùi|hoãn)|^ (?:is|was|has been) {_LUI_ANH}"
+)
+# Văn bản tiếng Anh thì ngược lại: chỉ loại khi chữ ngay trước số hiệu cho thấy là văn bản khác.
+_ANH_NOI_VE_VAN_BAN_KHAC = re.compile(rf"\b(?:amend\w*|{_BO_ANH}|{_LUI_ANH}){_TOI_SO_ANH}")
+
+_DANG_NGAY = (
+    (r"\d{1,2}/\d{1,2}/\d{4}", "%d/%m/%Y"),
+    (r"\d{1,2}-\d{1,2}-\d{4}", "%d-%m-%Y"),
+    (r"\d{1,2} tháng \d{1,2} năm \d{4}", "%d tháng %m năm %Y"),
+    (r"\d{4}-\d\d-\d\d", "%Y-%m-%d"),
+    (r"[a-z]+ \d{1,2}, \d{4}", "%B %d, %Y"),
+)
+_TU_NGAY = re.compile(r"\b(?:từ|effective)(?: ngày| on)? (?=(.{0,25}))")
+# "Nghị định này có hiệu lực ...", không phải của một điều hay của giấy phép cấp theo nghị định.
+_VAN_BAN_CO_HIEU_LUC = (
+    rf"(?<!\d )(?<!theo )\b{_LOAI_VAN_BAN}(?:(?!\b{_LOAI_VAN_BAN}\b)[^.;])*? có hiệu lực"
+)
+_HIEU_LUC_TU = re.compile(
+    rf"(?:{_VAN_BAN_CO_HIEU_LUC}(?: thi hành)?(?: kể)? từ|\bngày có hiệu lực:?)(?: ngày)?"
+    r" (.{0,25})"
+    r"|\beffective(?: on| as of| from)? (.{0,25})"
+)
+# Ngày hiệu lực ghi ngay sau số hiệu thì chắc chắn là của cả văn bản.
+_HIEU_LUC_TU_SAU_SO = re.compile(
+    r"^(?: ngày [\d/]+)?(?: của \w+ \w+)? có hiệu lực(?: thi hành)?(?: kể)? từ(?: ngày)? (.{0,25})"
+)
+_HIEU_LUC_DEN = re.compile(
+    rf"{_VAN_BAN_CO_HIEU_LUC}[^.;]* đến(?: hết)?(?: ngày)? (.{{0,25}})"
+    r"|\beffective[^.;]* (?:through|until) (.{0,25})"
+)
+
 _DUOI_NHA_NUOC = ("gov", "go", "gouv", "gob")
 _DUOI_KHAC = ("com", "net", "org", "edu", "co", "or", "ac", "ne")
 _MAY_CO_QUAN = re.compile(
@@ -133,22 +224,21 @@ def xac_nhan_trich(bc: BangChung, van_ban: str) -> BangChung:
     """Bản mới của `bc`: `da_mo_nguon` chỉ khi đoạn trích có nguyên văn trong `van_ban`."""
     trich = _gop(bc.doan_trich)
     khuon = _NGOAI_CON_SO + re.escape(trich) + _NGOAI_CON_SO
-    if trich and re.search(khuon, _gop(van_ban)):
+    gop = _gop(van_ban)
+    cho_khop = [k.start() for k in re.finditer(khuon, gop)] if trich else []
+    if cho_khop:
         return replace(
             bc,
             trang_thai="da_mo_nguon",
             ma_van_ban=_sha256(van_ban),
             ma_doan_trich=_sha256(trich),
-            du_thao=_chu_de_xuat(van_ban),
+            du_thao=_chu_de_xuat(van_ban) or _chu_du_thao(trich, gop, cho_khop),
         )
     return replace(bc, trang_thai="chi_thay_tom_tat", ma_van_ban="", ma_doan_trich="", du_thao="")
 
 
 def _chu_de_xuat(van_ban: str) -> str:
-    """Cụm chữ cho thấy văn bản tiếng Anh mới là đề xuất; rỗng khi không thấy.
-
-    Không dò chữ "dự thảo": trang của nghị định thật cũng có chữ này ở thực đơn.
-    """
+    """Cụm chữ cho thấy văn bản tiếng Anh mới là đề xuất; rỗng khi không thấy."""
     gop = _gop(van_ban)
     # Mục không nói văn bản là gì ("Notice.", hay tên mục ở mục lục) thì xét tiếp đoạn sau.
     for muc in re.findall(r"\bACTION:(.{0,500}?)\bSUMMARY:", gop):
@@ -158,6 +248,16 @@ def _chu_de_xuat(van_ban: str) -> str:
         if _QUY_DINH.search(muc) or _ACTION_DA_BAN_HANH.search(muc):
             return ""
     return _cum_de_xuat(_CAU_DAN_DE_NGHI.sub("", gop.lower())[:2000])
+
+
+def _chu_du_thao(trich: str, van_ban: str, cho_khop: list[int]) -> str:
+    """Như `_chu_de_xuat`, cho văn bản tiếng Việt. `cho_khop` là các chỗ có đoạn trích."""
+    if cum := _DU_THAO.search(trich.lower()):
+        return cum[0]
+    for cho in cho_khop:
+        if cum := _DU_THAO_NGAY_TRUOC.search(van_ban[max(0, cho - 60) : cho].lower()):
+            return cum[1]
+    return ""
 
 
 def _cum_de_xuat(doan: str) -> str:
@@ -216,9 +316,10 @@ def giai_doan_cho_phep(sk: SuKien, bc: list[BangChung], hom_nay: date) -> tuple[
     thieu_van_ban = ""
     if khai >= _DA_BAN_HANH:
         so_hieu = _so_hieu(sk)
-        neu_so_hieu = [b for b in da_mo if b.loai != "bao" and _neu_so_hieu(b, so_hieu)]
+        van_ban = [b for b in da_mo if b.loai != "bao"]
+        neu_so_hieu = [b for b in van_ban if _neu_so_hieu(b, sk)]
         khop = [b for b in neu_so_hieu if not b.du_thao]
-        de_xuat = [b.du_thao for b in neu_so_hieu if b.du_thao]
+        de_xuat = [b.du_thao for b in van_ban if b.du_thao and _quanh_so_hieu(b, so_hieu)]
         goc_khop = any(b.loai in _BAN_GOC for b in khop)
         if goc_khop or _co_hai_trang_luat(khop):
             giai_doan, ly_do = _theo_ngay(sk, hom_nay)
@@ -228,6 +329,11 @@ def giai_doan_cho_phep(sk: SuKien, bc: list[BangChung], hom_nay: date) -> tuple[
             thieu_van_ban = "chưa có số hiệu" + ("" if co_ban_goc else "; chưa có toàn văn")
         elif de_xuat:
             thieu_van_ban = _moi_la_de_xuat(de_xuat[0])
+        elif not khop and any(_quanh_so_hieu(b, so_hieu) for b in van_ban):
+            thieu_van_ban = (
+                "đoạn trích chưa cho thấy đây là chính văn bản mang số hiệu đó;"
+                " hãy trích dòng ghi số hiệu ở đầu văn bản"
+            )
         elif co_ban_goc:
             thieu_van_ban = "toàn văn chưa nêu số hiệu"
         elif _co_hai_trang_luat(da_mo):
@@ -309,6 +415,12 @@ def xet_su_kien(
 
     bc = [cac_bc[ma] for ma in dict.fromkeys(sk.bang_chung)]
     giai_doan, nhan = giai_doan_cho_phep(sk, bc, hom_nay)
+    if ma := _noi_khong_hieu_luc(sk, giai_doan, bc, hom_nay):
+        ly_do = (
+            f"{ma} nói luật này không còn, hoặc chưa có, hiệu lực vào hôm nay; hãy sửa giai_doan"
+            " hoặc ngày theo đoạn trích đó, hay bỏ nó khỏi bang_chung nếu nó đã lỗi thời"
+        )
+        return XetSuKien("", "", [ly_do], nhac, _xet_moc_theo(truoc, giai_doan) or giai_doan)
     thieu, nhac_moc = _xet_moc_da_toi(sk, giai_doan, hom_nay)
     nhac += nhac_moc
     if truoc not in ("", giai_doan):
@@ -401,6 +513,56 @@ def nghi_ngay_hieu_luc(sk: SuKien, giai_doan: str, bc: list[BangChung]) -> list[
     return nghi
 
 
+def _noi_khong_hieu_luc(sk: SuKien, giai_doan: str, bc: list[BangChung], hom_nay: date) -> str:
+    """Mã của bằng chứng nói hôm nay luật này không có hiệu lực; rỗng khi không có.
+
+    Luật mới ở mức đã ban hành thì chỉ xét đoạn trích nói nó đã thôi áp dụng.
+    """
+    if giai_doan not in ("da_ban_hanh", "co_hieu_luc"):
+        return ""
+    da_mo = [b for b in bc if b.trang_thai == "da_mo_nguon" and not b.du_thao]
+    hieu_luc = _ngay(sk, "ngay_hieu_luc")
+    da_neu_ngay = hieu_luc is not None and any(_neu_ngay(b, hieu_luc) for b in da_mo)
+    for b in da_mo:
+        quanh, chu = _quanh_so_hieu(b, _so_hieu(sk)), _chuan(b.doan_trich)
+        cuoi = max(_cac_ngay(chu), default=None)
+        if any(_THOI_TRUOC.search(t) or _THOI_SAU.search(s) for t, s in quanh):
+            tu_ngay = max(_ngay_theo(_TU_NGAY, chu), default=cuoi)
+            nguoc = tu_ngay is None or tu_ngay <= hom_nay
+        elif giai_doan == "da_ban_hanh":
+            nguoc = False
+        elif any(_LUI_TRUOC.search(t) or _LUI_SAU.search(s) for t, s in quanh):
+            nguoc = cuoi is None or cuoi > hom_nay
+        else:
+            tu = [] if da_neu_ngay else _ngay_theo(_HIEU_LUC_TU, chu)
+            tu_sau_so = [n for _, s in quanh for n in _ngay_theo(_HIEU_LUC_TU_SAU_SO, s)]
+            chua_toi = any(min(cac_ngay) > hom_nay for cac_ngay in (tu, tu_sau_so) if cac_ngay)
+            den = _ngay_theo(_HIEU_LUC_DEN, chu)
+            da_qua = den and max(den) < hom_nay and not sk.ngay_het_han
+            # "Nghị định này có hiệu lực từ ..." cũng tính, miễn là không nêu số hiệu khác.
+            cua_no = _neu_so_hieu(b, sk) or not re.search(r"\d/\d{4}/|\bfr \d", chu)
+            nguoc = cua_no and (chua_toi or da_qua)
+        if nguoc:
+            return b.id
+    return ""
+
+
+def _ngay_theo(khuon: re.Pattern, chu: str) -> list[date]:
+    """Ngày đầu tiên trong nhóm bắt được ở mỗi chỗ khớp."""
+    return [ngay for k in khuon.finditer(chu) for ngay in _cac_ngay(k[k.lastindex])[:1]]
+
+
+def _cac_ngay(chu: str) -> list[date]:
+    ngay = []
+    for khuon, dang in _DANG_NGAY:
+        for k in re.findall(rf"(?<!\d){khuon}(?!\d)", chu):
+            try:
+                ngay.append(datetime.strptime(k, dang).date())
+            except ValueError:  # ngày không có thật, hay chữ đứng trước không phải tên tháng
+                continue
+    return ngay
+
+
 def _neu_ngay(bc: BangChung, ngay: date) -> bool:
     d, m, y = f"0?{ngay.day}", f"0?{ngay.month}", ngay.year
     cach_viet = f"{d}[/-]{m}[/-]{y}|{ngay}|{d} tháng {m} năm {y}|{ngay:%B} {d}, {y}".lower()
@@ -433,10 +595,30 @@ def _so_hieu(sk: SuKien) -> str:
     return chu if co_that and not _CHUA_BAN_HANH.search(chu) else ""
 
 
-def _neu_so_hieu(bc: BangChung, so_hieu: str) -> bool:
+def _neu_so_hieu(bc: BangChung, sk: SuKien) -> bool:
+    """Đoạn trích nêu số hiệu như số của chính văn bản đó, không phải nhắc tới văn bản khác."""
+    so_hieu = _so_hieu(sk)
+    trong_ten = set(_LOAI_QUOC_HOI.findall(_chuan(sk.ten))) if "/qh" in so_hieu else set()
+    for truoc, _ in _quanh_so_hieu(bc, so_hieu):
+        if _SO_HIEU_VIET.fullmatch(so_hieu):
+            ten = _TEN_TRUOC_SO.search(truoc)
+            dau = truoc[: ten.start()] if ten else truoc
+            la_chinh_no = _DAN_VAO.search(dau) or (ten and _NHAN_DAU_TRANG.fullmatch(ten[0]))
+        else:
+            la_chinh_no = not _ANH_NOI_VE_VAN_BAN_KHAC.search(truoc)
+        loai = _LOAI_QUOC_HOI.findall(truoc)[-1:]
+        if la_chinh_no and (not trong_ten or trong_ten.issuperset(loai)):
+            return True
+    return False
+
+
+def _quanh_so_hieu(bc: BangChung, so_hieu: str) -> list[tuple[str, str]]:
+    """(chữ đứng trước, chữ đứng sau) ở mỗi chỗ đoạn trích nêu số hiệu."""
     # Chặn hai đầu: 80/2026/NĐ-CP không phải là 180/2026/NĐ-CP.
     khuon = rf"(?<![\w/-]){re.escape(so_hieu)}(?![\w/-])"
-    return so_hieu != "" and re.search(khuon, _chuan_so_hieu(bc.doan_trich)) is not None
+    chu = _chuan_so_hieu(bc.doan_trich)
+    cho = re.finditer(khuon, chu) if so_hieu else []
+    return [(chu[: k.start()], chu[k.end() :]) for k in cho]
 
 
 def _chuan_so_hieu(chu: str | None) -> str:
