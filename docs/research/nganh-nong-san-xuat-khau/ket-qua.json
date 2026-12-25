@@ -1,0 +1,47 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "kq_gia_cf",
+   "gia_tri": 4400.0,
+   "don_vi": "USD/tấn",
+   "cach": "7,54 tỷ USD chia 1,7 triệu tấn (ns03), làm tròn trăm; chia cho 1,67 triệu tấn thì ra khoảng 4.500",
+   "ky": "11 tháng 2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": 4400,
+    "cao": 4500,
+    "kieu": "hai số lượng khác nhau"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "kq_con_lai",
+   "gia_tri": 13000,
+   "don_vi": "đồng/kg",
+   "cach": "giá tươi trừ công hái (ns12, ns13): 14.000 − 2.000 tới 15.000 − 1.700; giá trị giữa làm tròn nghìn",
+   "ky": "12/2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": 12000,
+    "cao": 13300,
+    "kieu": "khoảng từ giá thấp nhất và cao nhất trong nguồn"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "kq_nam_truoc",
+   "gia_tri": 23500,
+   "don_vi": "đồng/kg",
+   "cach": "giá tươi năm trước = nay + 10.000 (24.000–25.000), trừ công hái năm trước = 1.700/1,7 và 2.000/2 = 1.000",
+   "ky": "vụ trước, suy ra",
+   "n": 1,
+   "khong_chac": {
+    "thap": 23000,
+    "cao": 24000,
+    "kieu": "khoảng từ giá thấp nhất và cao nhất trong nguồn"
+   },
+   "dung_ket_noi": false
+  }
+ ]
+}
