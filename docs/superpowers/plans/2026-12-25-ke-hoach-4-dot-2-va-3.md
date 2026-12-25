@@ -39,7 +39,7 @@ Chủ app đã bảo làm cả hai đợt. Quy cách viết, chấm bậc và so
 
 ## Cách làm
 
-- [ ] Từng nhóm: viết, soát độc lập, sửa, đưa lên repo và trang riêng
-- [ ] Nối các thẻ mới vào thẻ cũ (`noi_toi`, bản đồ)
-- [ ] Soát chéo toàn kho một lượt: số nào nói hai kiểu, mối nối nào thiếu
+- [x] Từng nhóm: viết, soát độc lập, sửa, đưa lên repo và trang riêng
+- [x] Nối các thẻ mới vào thẻ cũ (`noi_toi`, bản đồ)
+- [x] Soát chéo toàn kho một lượt: số nào nói hai kiểu, mối nối nào thiếu
 - [ ] Xem lại bức tranh và phần "nếu xảy ra" của kịch bản ở lần viết kế tiếp
