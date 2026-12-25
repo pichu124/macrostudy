@@ -1,0 +1,1671 @@
+{
+ "phuong_phap_sha256": "be873abc0f6f669098f44ea338f15d225a58e54879d7cbeff436093c950e65a1",
+ "so": [
+  {
+   "id": "34A_chinh",
+   "gia_tri": 0.779,
+   "don_vi": "điểm lãi 10 năm / 1 điểm lãi 2 năm, trong ngày họp Fed",
+   "cach": "hồi quy, mọi cuộc họp",
+   "ky": "2006–2026",
+   "n": 167,
+   "khong_chac": {
+    "thap": 0.622,
+    "cao": 0.998,
+    "kieu": "95%, rút lại ngẫu nhiên các cuộc họp 10.000 lần"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34A_bo_2009_2015",
+   "gia_tri": 0.598,
+   "don_vi": "điểm lãi 10 năm / 1 điểm lãi 2 năm, trong ngày họp Fed",
+   "cach": "hồi quy, bỏ 2009–2015",
+   "ky": "2006–2026",
+   "n": 111,
+   "khong_chac": {
+    "thap": 0.524,
+    "cao": 0.672,
+    "kieu": "95%, rút lại ngẫu nhiên các cuộc họp 10.000 lần"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34A_tu_2022",
+   "gia_tri": 0.588,
+   "don_vi": "điểm lãi 10 năm / 1 điểm lãi 2 năm, trong ngày họp Fed",
+   "cach": "hồi quy, từ 2022",
+   "ky": "2022–2026",
+   "n": 40,
+   "khong_chac": {
+    "thap": 0.502,
+    "cao": 0.684,
+    "kieu": "95%, rút lại ngẫu nhiên các cuộc họp 10.000 lần"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34A_bo_5_ngay_manh",
+   "gia_tri": 0.704,
+   "don_vi": "điểm lãi 10 năm / 1 điểm lãi 2 năm, trong ngày họp Fed",
+   "cach": "hồi quy, bỏ 5 ngày lãi 2 năm đổi mạnh nhất",
+   "ky": "2006–2026",
+   "n": 162,
+   "khong_chac": {
+    "thap": 0.589,
+    "cao": 0.834,
+    "kieu": "95%, rút lại ngẫu nhiên các cuộc họp 10.000 lần"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34A_gia",
+   "gia_tri": -0.2,
+   "don_vi": "điểm lãi 10 năm hai ngày trước họp / 1 điểm lãi 2 năm ngày họp",
+   "cach": "phép thử giả, phải ra 0",
+   "ky": "2006–2026",
+   "n": 167,
+   "khong_chac": {
+    "thap": -0.37,
+    "cao": -0.024,
+    "kieu": "95%, rút lại ngẫu nhiên các cuộc họp 10.000 lần"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34A_so_cuoc_hop",
+   "gia_tri": 167.0,
+   "don_vi": "cuộc họp",
+   "cach": "đếm",
+   "ky": "2006–2026",
+   "n": 167,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34B_2026-06-17_2n",
+   "gia_tri": 0.15,
+   "don_vi": "điểm",
+   "cach": "cuối ngày họp trừ cuối ngày trước, lãi 2 năm",
+   "ky": "2026-06-17",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34B_2026-06-17_10n",
+   "gia_tri": 0.06,
+   "don_vi": "điểm",
+   "cach": "như trên, lãi 10 năm",
+   "ky": "2026-06-17",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34B_2026-07-29_2n",
+   "gia_tri": -0.04,
+   "don_vi": "điểm",
+   "cach": "cuối ngày họp trừ cuối ngày trước, lãi 2 năm",
+   "ky": "2026-07-29",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34B_2026-07-29_10n",
+   "gia_tri": 0.06,
+   "don_vi": "điểm",
+   "cach": "như trên, lãi 10 năm",
+   "ky": "2026-07-29",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34B_2026-09-16_2n",
+   "gia_tri": 0.07,
+   "don_vi": "điểm",
+   "cach": "cuối ngày họp trừ cuối ngày trước, lãi 2 năm",
+   "ky": "2026-09-16",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34B_2026-09-16_10n",
+   "gia_tri": 0.01,
+   "don_vi": "điểm",
+   "cach": "như trên, lãi 10 năm",
+   "ky": "2026-09-16",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34B_2026-10-28_2n",
+   "gia_tri": -0.03,
+   "don_vi": "điểm",
+   "cach": "cuối ngày họp trừ cuối ngày trước, lãi 2 năm",
+   "ky": "2026-10-28",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34B_2026-10-28_10n",
+   "gia_tri": 0.06,
+   "don_vi": "điểm",
+   "cach": "như trên, lãi 10 năm",
+   "ky": "2026-10-28",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34B_2026-12-09_2n",
+   "gia_tri": -0.05,
+   "don_vi": "điểm",
+   "cach": "cuối ngày họp trừ cuối ngày trước, lãi 2 năm",
+   "ky": "2026-12-09",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34B_2026-12-09_10n",
+   "gia_tri": -0.09,
+   "don_vi": "điểm",
+   "cach": "như trên, lãi 10 năm",
+   "ky": "2026-12-09",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34B_dem_du_lon",
+   "gia_tri": 5.0,
+   "don_vi": "cuộc họp",
+   "cach": "lãi 2 năm đổi từ 0,03 điểm",
+   "ky": "6–12/2026",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34B_dem_cung_chieu",
+   "gia_tri": 3.0,
+   "don_vi": "cuộc họp",
+   "cach": "trong số đó, lãi 10 năm cùng chiều",
+   "ky": "6–12/2026",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34C_2004-2006",
+   "gia_tri": 0.26,
+   "don_vi": "điểm lãi 10 năm (Kim–Wright)",
+   "cach": "cuối ngày trước lần tăng đầu tới cuối ngày lần tăng cuối",
+   "ky": "2004-06-29 tới 2006-06-29",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34C_2004-2006_6thang_truoc",
+   "gia_tri": 0.437,
+   "don_vi": "điểm lãi 10 năm (Kim–Wright)",
+   "cach": "125 ngày giao dịch trước lần tăng đầu",
+   "ky": "2003-12-29 tới 2004-06-29",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34C_2015-2018",
+   "gia_tri": 0.407,
+   "don_vi": "điểm lãi 10 năm (Kim–Wright)",
+   "cach": "cuối ngày trước lần tăng đầu tới cuối ngày lần tăng cuối",
+   "ky": "2015-12-15 tới 2018-12-19",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34C_2015-2018_6thang_truoc",
+   "gia_tri": -0.136,
+   "don_vi": "điểm lãi 10 năm (Kim–Wright)",
+   "cach": "125 ngày giao dịch trước lần tăng đầu",
+   "ky": "2015-06-16 tới 2015-12-15",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34C_2022-2023",
+   "gia_tri": 1.647,
+   "don_vi": "điểm lãi 10 năm (Kim–Wright)",
+   "cach": "cuối ngày trước lần tăng đầu tới cuối ngày lần tăng cuối",
+   "ky": "2022-03-15 tới 2023-07-26",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34C_2022-2023_6thang_truoc",
+   "gia_tri": 0.759,
+   "don_vi": "điểm lãi 10 năm (Kim–Wright)",
+   "cach": "125 ngày giao dịch trước lần tăng đầu",
+   "ky": "2021-09-13 tới 2022-03-15",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34C_2026",
+   "gia_tri": -0.006,
+   "don_vi": "điểm lãi 10 năm (Kim–Wright)",
+   "cach": "cuối ngày trước lần tăng đầu tới cuối ngày lần tăng cuối",
+   "ky": "2026-09-15 tới 2026-12-18",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34C_2026_6thang_truoc",
+   "gia_tri": 0.699,
+   "don_vi": "điểm lãi 10 năm (Kim–Wright)",
+   "cach": "125 ngày giao dịch trước lần tăng đầu",
+   "ky": "2026-03-18 tới 2026-09-15",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_2023_tong",
+   "gia_tri": 1.134,
+   "don_vi": "điểm lãi 10 năm",
+   "cach": "Kim–Wright, hiệu hai ngày",
+   "ky": "2023-07-26 tới 2023-10-19",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_2023_bu",
+   "gia_tri": 0.557,
+   "don_vi": "điểm, phần bù kỳ hạn",
+   "cach": "Kim–Wright, hiệu hai ngày",
+   "ky": "2023-07-26 tới 2023-10-19",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_2023_ky_vong",
+   "gia_tri": 0.577,
+   "don_vi": "điểm, phần kỳ vọng lãi ngắn hạn",
+   "cach": "Kim–Wright, hiệu hai ngày",
+   "ky": "2023-07-26 tới 2023-10-19",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_2023_ty_bu",
+   "gia_tri": 49.0,
+   "don_vi": "% của mức đổi là phần bù",
+   "cach": "chia",
+   "ky": "2023-07-26 tới 2023-10-19",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_ca_nam_2026_tong",
+   "gia_tri": 0.768,
+   "don_vi": "điểm lãi 10 năm",
+   "cach": "Kim–Wright, hiệu hai ngày",
+   "ky": "2025-12-31 tới 2026-12-18",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_ca_nam_2026_bu",
+   "gia_tri": 0.307,
+   "don_vi": "điểm, phần bù kỳ hạn",
+   "cach": "Kim–Wright, hiệu hai ngày",
+   "ky": "2025-12-31 tới 2026-12-18",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_ca_nam_2026_ky_vong",
+   "gia_tri": 0.461,
+   "don_vi": "điểm, phần kỳ vọng lãi ngắn hạn",
+   "cach": "Kim–Wright, hiệu hai ngày",
+   "ky": "2025-12-31 tới 2026-12-18",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_ca_nam_2026_ty_bu",
+   "gia_tri": 40.0,
+   "don_vi": "% của mức đổi là phần bù",
+   "cach": "chia",
+   "ky": "2025-12-31 tới 2026-12-18",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_2026_len_tong",
+   "gia_tri": 1.236,
+   "don_vi": "điểm lãi 10 năm",
+   "cach": "Kim–Wright, hiệu hai ngày",
+   "ky": "2026-02-27 tới 2026-10-05",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_2026_len_bu",
+   "gia_tri": 0.634,
+   "don_vi": "điểm, phần bù kỳ hạn",
+   "cach": "Kim–Wright, hiệu hai ngày",
+   "ky": "2026-02-27 tới 2026-10-05",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_2026_len_ky_vong",
+   "gia_tri": 0.603,
+   "don_vi": "điểm, phần kỳ vọng lãi ngắn hạn",
+   "cach": "Kim–Wright, hiệu hai ngày",
+   "ky": "2026-02-27 tới 2026-10-05",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_2026_len_ty_bu",
+   "gia_tri": 51.0,
+   "don_vi": "% của mức đổi là phần bù",
+   "cach": "chia",
+   "ky": "2026-02-27 tới 2026-10-05",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_2026_xuong_tong",
+   "gia_tri": -0.277,
+   "don_vi": "điểm lãi 10 năm",
+   "cach": "Kim–Wright, hiệu hai ngày",
+   "ky": "2026-10-05 tới 2026-12-18",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_2026_xuong_bu",
+   "gia_tri": -0.219,
+   "don_vi": "điểm, phần bù kỳ hạn",
+   "cach": "Kim–Wright, hiệu hai ngày",
+   "ky": "2026-10-05 tới 2026-12-18",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_2026_xuong_ky_vong",
+   "gia_tri": -0.058,
+   "don_vi": "điểm, phần kỳ vọng lãi ngắn hạn",
+   "cach": "Kim–Wright, hiệu hai ngày",
+   "ky": "2026-10-05 tới 2026-12-18",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_2026_xuong_ty_bu",
+   "gia_tri": 79.0,
+   "don_vi": "% của mức đổi là phần bù",
+   "cach": "chia",
+   "ky": "2026-10-05 tới 2026-12-18",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_4_2025_tong",
+   "gia_tri": 0.416,
+   "don_vi": "điểm lãi 10 năm",
+   "cach": "Kim–Wright, hiệu hai ngày",
+   "ky": "2025-04-03 tới 2025-04-11",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_4_2025_bu",
+   "gia_tri": 0.207,
+   "don_vi": "điểm, phần bù kỳ hạn",
+   "cach": "Kim–Wright, hiệu hai ngày",
+   "ky": "2025-04-03 tới 2025-04-11",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_4_2025_ky_vong",
+   "gia_tri": 0.209,
+   "don_vi": "điểm, phần kỳ vọng lãi ngắn hạn",
+   "cach": "Kim–Wright, hiệu hai ngày",
+   "ky": "2025-04-03 tới 2025-04-11",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_4_2025_ty_bu",
+   "gia_tri": 50.0,
+   "don_vi": "% của mức đổi là phần bù",
+   "cach": "chia",
+   "ky": "2025-04-03 tới 2025-04-11",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_bu_moi_nhat",
+   "gia_tri": 0.88,
+   "don_vi": "điểm, phần bù kỳ hạn 10 năm",
+   "cach": "Kim–Wright",
+   "ky": "2026-12-18",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34D_ky_vong_moi_nhat",
+   "gia_tri": 4.13,
+   "don_vi": "điểm, lãi ngắn hạn bình quân dự kiến 10 năm",
+   "cach": "Kim–Wright",
+   "ky": "2026-12-18",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34E_georgia_10n_thuc",
+   "gia_tri": 2.58,
+   "don_vi": "điểm cơ bản / +1 điểm % nợ/GDP",
+   "cach": "số đã công bố: sự kiện bầu cử Georgia 1/2021, một ngày",
+   "ky": "Bhatt và cộng sự 2026, bảng 1",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi thực 10 năm (p=0,11)"
+  },
+  {
+   "id": "34E_georgia_5n5n_thuc",
+   "gia_tri": 3.96,
+   "don_vi": "điểm cơ bản / +1 điểm % nợ/GDP",
+   "cach": "số đã công bố: như trên",
+   "ky": "Bhatt và cộng sự 2026, bảng 1",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi thực 10 năm, tính từ 5 năm sau (p=0,05)"
+  },
+  {
+   "id": "34E_georgia_hep",
+   "gia_tri": 2.61,
+   "don_vi": "điểm cơ bản / +1 điểm % nợ/GDP",
+   "cach": "số đã công bố: như trên, tới 12:50 ngày 6/1",
+   "ky": "Bhatt và cộng sự 2026, bảng 1",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi thực 10 năm, trong ngày"
+  },
+  {
+   "id": "34E_du_phong_cbo",
+   "gia_tri": 4.0,
+   "don_vi": "điểm cơ bản / +1 điểm % nợ/GDP",
+   "cach": "số đã công bố: hồi quy theo dự phóng nợ của CBO 1985-2025",
+   "ky": "Bhatt và cộng sự 2026, bảng 3",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi 10 năm tính từ 5 năm sau"
+  },
+  {
+   "id": "34E_plante",
+   "gia_tri": 3.0,
+   "don_vi": "điểm cơ bản / +1 điểm % nợ/GDP",
+   "cach": "số đã công bố: hồi quy theo nợ/GDP",
+   "ky": "Plante, Richter, Zubairy 2026, dẫn trong Bhatt và cộng sự",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi 10 năm tính từ 5 năm sau"
+  },
+  {
+   "id": "34E_bi",
+   "gia_tri": 1.5,
+   "don_vi": "điểm cơ bản / +1 điểm % nợ/GDP",
+   "cach": "số đã công bố: thông báo đấu thầu trái phiếu",
+   "ky": "Bi, Phillot, Zubairy 2026, dẫn trong Bhatt và cộng sự",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "phần bù kỳ hạn 10 năm"
+  },
+  {
+   "id": "34E_no_2001",
+   "gia_tri": 53.3,
+   "don_vi": "% GDP, nợ gộp mọi cấp chính quyền",
+   "cach": "IMF WEO 4/2025",
+   "ky": "2001",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34E_lai_2001",
+   "gia_tri": 5.38,
+   "don_vi": "%, lãi 10 năm bình quân năm",
+   "cach": "Kim–Wright",
+   "ky": "2001",
+   "n": 250,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34E_no_2007",
+   "gia_tri": 64.7,
+   "don_vi": "% GDP, nợ gộp mọi cấp chính quyền",
+   "cach": "IMF WEO 4/2025",
+   "ky": "2007",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34E_lai_2007",
+   "gia_tri": 4.72,
+   "don_vi": "%, lãi 10 năm bình quân năm",
+   "cach": "Kim–Wright",
+   "ky": "2007",
+   "n": 250,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34E_no_2020",
+   "gia_tri": 132.0,
+   "don_vi": "% GDP, nợ gộp mọi cấp chính quyền",
+   "cach": "IMF WEO 4/2025",
+   "ky": "2020",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34E_lai_2020",
+   "gia_tri": 0.95,
+   "don_vi": "%, lãi 10 năm bình quân năm",
+   "cach": "Kim–Wright",
+   "ky": "2020",
+   "n": 250,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34E_no_2024",
+   "gia_tri": 120.8,
+   "don_vi": "% GDP, nợ gộp mọi cấp chính quyền",
+   "cach": "IMF WEO 4/2025",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34E_lai_2024",
+   "gia_tri": 4.25,
+   "don_vi": "%, lãi 10 năm bình quân năm",
+   "cach": "Kim–Wright",
+   "ky": "2024",
+   "n": 250,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34E_vi_du_10_thap",
+   "gia_tri": 0.15,
+   "don_vi": "điểm % lãi 10 năm khi nợ/GDP thêm 10 điểm",
+   "cach": "nhân số thấp nhất",
+   "ky": "",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34E_vi_du_10_cao",
+   "gia_tri": 0.4,
+   "don_vi": "điểm % lãi 10 năm khi nợ/GDP thêm 10 điểm",
+   "cach": "nhân số cao nhất",
+   "ky": "",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34F_10n_tu_15_9",
+   "gia_tri": 0.02,
+   "don_vi": "điểm lãi 10 năm (H.15)",
+   "cach": "hiệu hai ngày",
+   "ky": "2026-09-15 tới 2026-12-22",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34F_2n_tu_15_9",
+   "gia_tri": 0.18,
+   "don_vi": "điểm lãi 2 năm (H.15)",
+   "cach": "hiệu hai ngày",
+   "ky": "2026-09-15 tới 2026-12-22",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34F_fed_tu_15_9",
+   "gia_tri": 0.5,
+   "don_vi": "điểm lãi suất Fed",
+   "cach": "cộng hai lần 0,25",
+   "ky": "16/9 và 9/12/2026",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34F_10n_moi_nhat",
+   "gia_tri": 5.02,
+   "don_vi": "% lãi 10 năm",
+   "cach": "H.15",
+   "ky": "2026-12-22",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2011-03-01_pct",
+   "gia_tri": 15.32,
+   "don_vi": "% đổi giá bình quân",
+   "cach": "chia với mức trước",
+   "ky": "2011-03-01",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "so với giá thực hiện 2010"
+  },
+  {
+   "id": "35A_2011-12-20_pct",
+   "gia_tri": 4.99,
+   "don_vi": "% đổi giá bình quân",
+   "cach": "chia với mức trước",
+   "ky": "2011-12-20",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2011-12-20_thang",
+   "gia_tri": 9.7,
+   "don_vi": "tháng từ lần đổi trước",
+   "cach": "phép trừ",
+   "ky": "2011-12-20",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2012-07-01_pct",
+   "gia_tri": 4.98,
+   "don_vi": "% đổi giá bình quân",
+   "cach": "chia với mức trước",
+   "ky": "2012-07-01",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2012-07-01_thang",
+   "gia_tri": 6.4,
+   "don_vi": "tháng từ lần đổi trước",
+   "cach": "phép trừ",
+   "ky": "2012-07-01",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2012-12-22_pct",
+   "gia_tri": 4.97,
+   "don_vi": "% đổi giá bình quân",
+   "cach": "chia với mức trước",
+   "ky": "2012-12-22",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2012-12-22_thang",
+   "gia_tri": 5.7,
+   "don_vi": "tháng từ lần đổi trước",
+   "cach": "phép trừ",
+   "ky": "2012-12-22",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2013-08-01_pct",
+   "gia_tri": 5.0,
+   "don_vi": "% đổi giá bình quân",
+   "cach": "chia với mức trước",
+   "ky": "2013-08-01",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2013-08-01_thang",
+   "gia_tri": 7.3,
+   "don_vi": "tháng từ lần đổi trước",
+   "cach": "phép trừ",
+   "ky": "2013-08-01",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2015-03-16_pct",
+   "gia_tri": 7.5,
+   "don_vi": "% đổi giá bình quân",
+   "cach": "chia với mức trước",
+   "ky": "2015-03-16",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2015-03-16_thang",
+   "gia_tri": 19.4,
+   "don_vi": "tháng từ lần đổi trước",
+   "cach": "phép trừ",
+   "ky": "2015-03-16",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2017-12-01_pct",
+   "gia_tri": 6.08,
+   "don_vi": "% đổi giá bình quân",
+   "cach": "chia với mức trước",
+   "ky": "2017-12-01",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2017-12-01_thang",
+   "gia_tri": 32.6,
+   "don_vi": "tháng từ lần đổi trước",
+   "cach": "phép trừ",
+   "ky": "2017-12-01",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2019-03-20_pct",
+   "gia_tri": 8.36,
+   "don_vi": "% đổi giá bình quân",
+   "cach": "chia với mức trước",
+   "ky": "2019-03-20",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2019-03-20_thang",
+   "gia_tri": 15.6,
+   "don_vi": "tháng từ lần đổi trước",
+   "cach": "phép trừ",
+   "ky": "2019-03-20",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2023-05-04_pct",
+   "gia_tri": 3.0,
+   "don_vi": "% đổi giá bình quân",
+   "cach": "chia với mức trước",
+   "ky": "2023-05-04",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2023-05-04_thang",
+   "gia_tri": 49.5,
+   "don_vi": "tháng từ lần đổi trước",
+   "cach": "phép trừ",
+   "ky": "2023-05-04",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2023-11-09_pct",
+   "gia_tri": 4.5,
+   "don_vi": "% đổi giá bình quân",
+   "cach": "chia với mức trước",
+   "ky": "2023-11-09",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2023-11-09_thang",
+   "gia_tri": 6.2,
+   "don_vi": "tháng từ lần đổi trước",
+   "cach": "phép trừ",
+   "ky": "2023-11-09",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2024-10-11_pct",
+   "gia_tri": 4.8,
+   "don_vi": "% đổi giá bình quân",
+   "cach": "chia với mức trước",
+   "ky": "2024-10-11",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2024-10-11_thang",
+   "gia_tri": 11.1,
+   "don_vi": "tháng từ lần đổi trước",
+   "cach": "phép trừ",
+   "ky": "2024-10-11",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2025-05-10_pct",
+   "gia_tri": 4.8,
+   "don_vi": "% đổi giá bình quân",
+   "cach": "chia với mức trước",
+   "ky": "2025-05-10",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2025-05-10_thang",
+   "gia_tri": 6.9,
+   "don_vi": "tháng từ lần đổi trước",
+   "cach": "phép trừ",
+   "ky": "2025-05-10",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2026-11-01_pct",
+   "gia_tri": -2.0,
+   "don_vi": "% đổi giá bình quân",
+   "cach": "chia với mức trước",
+   "ky": "2026-11-01",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_2026-11-01_thang",
+   "gia_tri": 17.7,
+   "don_vi": "tháng từ lần đổi trước",
+   "cach": "phép trừ",
+   "ky": "2026-11-01",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_so_lan_tang",
+   "gia_tri": 12.0,
+   "don_vi": "lần tăng",
+   "cach": "đếm",
+   "ky": "3/2011–11/2026",
+   "n": 13,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_so_lan_giam",
+   "gia_tri": 1.0,
+   "don_vi": "lần giảm",
+   "cach": "đếm",
+   "ky": "3/2011–11/2026",
+   "n": 13,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35A_tong_2011_2026",
+   "gia_tri": 74.0,
+   "don_vi": "%",
+   "cach": "chia",
+   "ky": "3/2011–11/2026",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2018_chenh",
+   "gia_tri": 3.63,
+   "don_vi": "đồng/kWh, giá bán trừ giá thành",
+   "cach": "phép trừ",
+   "ky": "2018",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2019_chenh",
+   "gia_tri": 2.51,
+   "don_vi": "đồng/kWh, giá bán trừ giá thành",
+   "cach": "phép trừ",
+   "ky": "2019",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2019_gia_thanh_pct",
+   "gia_tri": 7.03,
+   "don_vi": "% giá thành so năm trước",
+   "cach": "chia",
+   "ky": "2019",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2019_gia_24_thang_sau",
+   "gia_tri": 0.0,
+   "don_vi": "% giá niêm yết đổi trong 24 tháng sau cuối năm",
+   "cach": "chia",
+   "ky": "2019–2021",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2019_gia_trong_nam",
+   "gia_tri": 8.36,
+   "don_vi": "% giá niêm yết đổi trong năm",
+   "cach": "chia",
+   "ky": "2019",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2020_chenh",
+   "gia_tri": -6.02,
+   "don_vi": "đồng/kWh, giá bán trừ giá thành",
+   "cach": "phép trừ",
+   "ky": "2020",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2020_gia_thanh_pct",
+   "gia_tri": -1.22,
+   "don_vi": "% giá thành so năm trước",
+   "cach": "chia",
+   "ky": "2020",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2020_gia_24_thang_sau",
+   "gia_tri": 0.0,
+   "don_vi": "% giá niêm yết đổi trong 24 tháng sau cuối năm",
+   "cach": "chia",
+   "ky": "2020–2022",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2020_gia_trong_nam",
+   "gia_tri": 0.0,
+   "don_vi": "% giá niêm yết đổi trong năm",
+   "cach": "chia",
+   "ky": "2020",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2021_chenh",
+   "gia_tri": -4.33,
+   "don_vi": "đồng/kWh, giá bán trừ giá thành",
+   "cach": "phép trừ",
+   "ky": "2021",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2021_gia_thanh_pct",
+   "gia_tri": 1.84,
+   "don_vi": "% giá thành so năm trước",
+   "cach": "chia",
+   "ky": "2021",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2021_gia_24_thang_sau",
+   "gia_tri": 7.64,
+   "don_vi": "% giá niêm yết đổi trong 24 tháng sau cuối năm",
+   "cach": "chia",
+   "ky": "2021–2023",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2021_gia_trong_nam",
+   "gia_tri": 0.0,
+   "don_vi": "% giá niêm yết đổi trong năm",
+   "cach": "chia",
+   "ky": "2021",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2022_chenh",
+   "gia_tri": -149.53,
+   "don_vi": "đồng/kWh, giá bán trừ giá thành",
+   "cach": "phép trừ",
+   "ky": "2022",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2022_gia_thanh_pct",
+   "gia_tri": 9.27,
+   "don_vi": "% giá thành so năm trước",
+   "cach": "chia",
+   "ky": "2022",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2022_gia_24_thang_sau",
+   "gia_tri": 12.8,
+   "don_vi": "% giá niêm yết đổi trong 24 tháng sau cuối năm",
+   "cach": "chia",
+   "ky": "2022–2024",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2022_gia_trong_nam",
+   "gia_tri": 0.0,
+   "don_vi": "% giá niêm yết đổi trong năm",
+   "cach": "chia",
+   "ky": "2022",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2023_chenh",
+   "gia_tri": -135.33,
+   "don_vi": "đồng/kWh, giá bán trừ giá thành",
+   "cach": "phép trừ",
+   "ky": "2023",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2023_gia_thanh_pct",
+   "gia_tri": 2.79,
+   "don_vi": "% giá thành so năm trước",
+   "cach": "chia",
+   "ky": "2023",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2023_gia_24_thang_sau",
+   "gia_tri": 9.83,
+   "don_vi": "% giá niêm yết đổi trong 24 tháng sau cuối năm",
+   "cach": "chia",
+   "ky": "2023–2025",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_2023_gia_trong_nam",
+   "gia_tri": 7.64,
+   "don_vi": "% giá niêm yết đổi trong năm",
+   "cach": "chia",
+   "ky": "2023",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_dem_tang",
+   "gia_tri": 3.0,
+   "don_vi": "năm giá thành tăng từ 2%",
+   "cach": "đếm",
+   "ky": "2019–2023",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_dem_gia_theo",
+   "gia_tri": 2.0,
+   "don_vi": "năm trong số đó giá niêm yết tăng trong 24 tháng sau",
+   "cach": "đếm",
+   "ky": "2019–2023",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_gia_thanh_2018_2023",
+   "gia_tri": 20.9,
+   "don_vi": "%",
+   "cach": "chia",
+   "ky": "2018–2023",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35B_gia_ban_2018_2023",
+   "gia_tri": 12.9,
+   "don_vi": "%",
+   "cach": "chia",
+   "ky": "2018–2023",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35C_9_thang_2024",
+   "gia_tri": 0.33,
+   "don_vi": "điểm % CPI / +10% giá điện sinh hoạt",
+   "cach": "phần góp chia % tăng",
+   "ky": "9 tháng 2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35C_giam2_9_thang_2024",
+   "gia_tri": -0.07,
+   "don_vi": "điểm % CPI khi điện giảm 2%",
+   "cach": "nhân",
+   "ky": "9 tháng 2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35C_ca_nam_2024",
+   "gia_tri": 0.33,
+   "don_vi": "điểm % CPI / +10% giá điện sinh hoạt",
+   "cach": "phần góp chia % tăng",
+   "ky": "cả năm 2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35C_giam2_ca_nam_2024",
+   "gia_tri": -0.07,
+   "don_vi": "điểm % CPI khi điện giảm 2%",
+   "cach": "nhân",
+   "ky": "cả năm 2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35C_11_thang_2025",
+   "gia_tri": 0.48,
+   "don_vi": "điểm % CPI / +10% giá điện sinh hoạt",
+   "cach": "phần góp chia % tăng",
+   "ky": "11 tháng 2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35C_giam2_11_thang_2025",
+   "gia_tri": -0.1,
+   "don_vi": "điểm % CPI khi điện giảm 2%",
+   "cach": "nhân",
+   "ky": "11 tháng 2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_100_cu",
+   "gia_tri": 201700.0,
+   "don_vi": "đồng, chưa thuế",
+   "cach": "cộng theo bậc",
+   "ky": "100 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_100_moi",
+   "gia_tri": 190100.0,
+   "don_vi": "đồng, chưa thuế",
+   "cach": "cộng theo bậc",
+   "ky": "100 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_100_doi",
+   "gia_tri": -11600.0,
+   "don_vi": "đồng",
+   "cach": "phép trừ",
+   "ky": "100 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_100_pct",
+   "gia_tri": -5.8,
+   "don_vi": "%",
+   "cach": "chia",
+   "ky": "100 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_200_cu",
+   "gia_tri": 439700.0,
+   "don_vi": "đồng, chưa thuế",
+   "cach": "cộng theo bậc",
+   "ky": "200 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_200_moi",
+   "gia_tri": 419000.0,
+   "don_vi": "đồng, chưa thuế",
+   "cach": "cộng theo bậc",
+   "ky": "200 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_200_doi",
+   "gia_tri": -20700.0,
+   "don_vi": "đồng",
+   "cach": "phép trừ",
+   "ky": "200 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_200_pct",
+   "gia_tri": -4.7,
+   "don_vi": "%",
+   "cach": "chia",
+   "ky": "200 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_350_cu",
+   "gia_tri": 907000.0,
+   "don_vi": "đồng, chưa thuế",
+   "cach": "cộng theo bậc",
+   "ky": "350 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_350_moi",
+   "gia_tri": 853100.0,
+   "don_vi": "đồng, chưa thuế",
+   "cach": "cộng theo bậc",
+   "ky": "350 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_350_doi",
+   "gia_tri": -53900.0,
+   "don_vi": "đồng",
+   "cach": "phép trừ",
+   "ky": "350 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_350_pct",
+   "gia_tri": -5.9,
+   "don_vi": "%",
+   "cach": "chia",
+   "ky": "350 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_500_cu",
+   "gia_tri": 1420500.0,
+   "don_vi": "đồng, chưa thuế",
+   "cach": "cộng theo bậc",
+   "ky": "500 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_500_moi",
+   "gia_tri": 1343400.0,
+   "don_vi": "đồng, chưa thuế",
+   "cach": "cộng theo bậc",
+   "ky": "500 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_500_doi",
+   "gia_tri": -77100.0,
+   "don_vi": "đồng",
+   "cach": "phép trừ",
+   "ky": "500 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_500_pct",
+   "gia_tri": -5.4,
+   "don_vi": "%",
+   "cach": "chia",
+   "ky": "500 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_800_cu",
+   "gia_tri": 2458500.0,
+   "don_vi": "đồng, chưa thuế",
+   "cach": "cộng theo bậc",
+   "ky": "800 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_800_moi",
+   "gia_tri": 2419000.0,
+   "don_vi": "đồng, chưa thuế",
+   "cach": "cộng theo bậc",
+   "ky": "800 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_800_doi",
+   "gia_tri": -39500.0,
+   "don_vi": "đồng",
+   "cach": "phép trừ",
+   "ky": "800 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_800_pct",
+   "gia_tri": -1.6,
+   "don_vi": "%",
+   "cach": "chia",
+   "ky": "800 kWh/tháng",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_ho_hoa_von",
+   "gia_tri": 903.0,
+   "don_vi": "kWh/tháng, từ mức này biểu mới đắt hơn",
+   "cach": "dò từng kWh",
+   "ky": "biểu mới so biểu cũ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau, xem phuong-phap-ghi-them.md"
+  },
+  {
+   "id": "35D_quan_pct",
+   "gia_tri": -2.0,
+   "don_vi": "%",
+   "cach": "chia",
+   "ky": "biểu mới so biểu cũ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_quan_1000kwh",
+   "gia_tri": -63000.0,
+   "don_vi": "đồng/1.000 kWh, chưa thuế",
+   "cach": "nhân",
+   "ky": "biểu mới so biểu cũ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_mam_non_pct",
+   "gia_tri": -2.0,
+   "don_vi": "%",
+   "cach": "chia",
+   "ky": "biểu mới so biểu cũ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_mam_non_1000kwh",
+   "gia_tri": -42000.0,
+   "don_vi": "đồng/1.000 kWh, chưa thuế",
+   "cach": "nhân",
+   "ky": "biểu mới so biểu cũ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_quan_cao_diem_pct",
+   "gia_tri": -2.0,
+   "don_vi": "%",
+   "cach": "chia",
+   "ky": "biểu mới so biểu cũ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_quan_cao_diem_1000kwh",
+   "gia_tri": -109000.0,
+   "don_vi": "đồng/1.000 kWh, chưa thuế",
+   "cach": "nhân",
+   "ky": "biểu mới so biểu cũ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_quan_cao_so_thuong",
+   "gia_tri": 1.72,
+   "don_vi": "lần, giá cao điểm so giờ bình thường",
+   "cach": "chia",
+   "ky": "biểu mới",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35D_quan_so_mam_non",
+   "gia_tri": 1.52,
+   "don_vi": "lần, giá quán so giá trường mầm non",
+   "cach": "chia",
+   "ky": "biểu mới",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35E_thue",
+   "gia_tri": 1.85,
+   "don_vi": "%",
+   "cach": "1,10/1,08",
+   "ky": "từ 1/1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35E_gop",
+   "gia_tri": -0.19,
+   "don_vi": "%, tiền trả so với trước 1/11/2026",
+   "cach": "0,98 × 1,10/1,08",
+   "ky": "từ 1/1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34S_ngay_thuong",
+   "gia_tri": 0.816,
+   "don_vi": "điểm % lãi 10 năm / +1 điểm % lãi 2 năm",
+   "cach": "ngày Fed không họp, bỏ cả ngày sát trước và sau; thêm sau khi soát",
+   "ky": "2005-12-02 tới 2026-12-22",
+   "n": 4766,
+   "khong_chac": {
+    "thap": 0.775,
+    "cao": 0.858,
+    "kieu": "95%, sai số chịu được phương sai thay đổi"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34S_ngay_thuong_2022",
+   "gia_tri": 0.717,
+   "don_vi": "điểm % lãi 10 năm / +1 điểm % lãi 2 năm",
+   "cach": "ngày Fed không họp, bỏ cả ngày sát trước và sau; thêm sau khi soát",
+   "ky": "2022-01-03 tới 2026-12-22",
+   "n": 1122,
+   "khong_chac": {
+    "thap": 0.653,
+    "cao": 0.78,
+    "kieu": "95%, sai số chịu được phương sai thay đổi"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "34S_georgia_10",
+   "gia_tri": 0.258,
+   "don_vi": "điểm % lãi / nợ dự kiến thêm 10 điểm % GDP",
+   "cach": "lãi 10 năm đã trừ lạm phát, bảng 1 của bài Georgia, nhân 10; thêm sau khi soát",
+   "ky": "1/2021",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35S_ho_200_sau_thue",
+   "gia_tri": -2.943,
+   "don_vi": "%",
+   "cach": "hộ dùng 200 kWh: tiền từ 1/1/2027 (thuế 10%) so với trước 1/11/2026 (thuế 8%); thêm sau khi soát",
+   "ky": "1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "35S_ho_350_sau_thue",
+   "gia_tri": -4.201,
+   "don_vi": "%",
+   "cach": "hộ dùng 350 kWh: tiền từ 1/1/2027 (thuế 10%) so với trước 1/11/2026 (thuế 8%); thêm sau khi soát",
+   "ky": "1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}

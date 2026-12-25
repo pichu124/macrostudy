@@ -1,0 +1,98 @@
+"""Lập bang-chung.json; dừng nếu câu trích không có trong tệp chữ."""
+import json,re,shutil,unicodedata
+from pathlib import Path
+B=Path(__file__).resolve().parent.parent; S=B.parent.parent; K=S/'gop/kho/docs/research'
+nz=lambda t: re.sub(r'\s+',' ',unicodedata.normalize('NFC',t)).strip()
+U={l.split(' ',1)[0]:l.split(' ',1)[1].strip() for l in open(B/'tai/dia-chi.txt') if ' ' in l}
+A=[];LOI=[]
+def t(id,kd,tr,tep,gd,cl,ng,kc,nuoc='Việt Nam',url=None):
+    if len(tr.split())>=40: LOI.append((id,'dài'))
+    if nz(tr) not in nz((B/f'van-ban/{tep}.txt').read_text(errors='replace')): LOI.append((id,tr[:70]))
+    A.append(dict(id=id,khang_dinh=kd,trich_nguyen_van=tr,dia_chi=url or U[tep],ngay_lay='2026-12-25',nuoc=nuoc,giai_doan=gd,cach_lam=cl,nguon_goc=ng,trang_thai='da_mo_nguon',khong_chung_minh=kc,tep_van_ban=f'van-ban/{tep}.txt'))
+def lai(id,nhom,ma):
+    r=[x for x in json.load(open(K/nhom/'bang-chung.json')) if x['id']==ma][0]; ten=Path(r['tep_van_ban']).name
+    c=[K/nhom/r['tep_van_ban']]+[x for x in S.glob(f'kho/*/van-ban/{ten}')]+[S/'the-mau'/r['tep_van_ban']]
+    for p in c:
+        if p.exists() and nz(r['trich_nguyen_van']) in nz(p.read_text(errors='replace')): break
+    else: LOI.append((id,'không thấy tệp',ten)); return
+    n=f'{nhom}_{ten[:-4]}'; shutil.copy(p,B/f'van-ban/{n}.txt')
+    t(id,r['khang_dinh'],r['trich_nguyen_van'],n,r['giai_doan'],r['cach_lam']+f'; lấy từ {nhom}/{ma}',r['nguon_goc'],r['khong_chung_minh'],r['nuoc'],r['dia_chi'])
+F='Fed, bài nghiên cứu của nhân viên'; M='Mỹ'
+BH='Bhatt, Diercks, Eyal, Skaperdas (Fed)'
+t('y01','Nợ dự kiến thêm 1% GDP thì lãi thực dài hạn tăng 3–4 điểm cơ bản','An increase in expected debt of 1 percent of GDP raises longer-term real yields by 3–4 basis points','causal','1/2021','thí nghiệm tự nhiên: bầu cử Thượng viện ở Georgia',BH,'Một sự kiện; không phải ý kiến chính thức của Fed',M)
+t('y02','Phần tăng gồm lãi trung tính 1–2 và phần bù kỳ hạn 2–3 điểm cơ bản','points in the longer-run neutral rate (r∗ ) and of about 2–3 basis points in the 10-year','causal','1/2021','như y01',BH,'Tách bằng mô hình',M)
+t('y03','Bầu cử Georgia gần như tung đồng xu nên kết quả là tin bất ngờ','prediction markets priced the probability of a dual victory as nearly even: a coin flip','causal','1/2021','như y01',BH,'Chỉ nói về cách chọn sự kiện',M)
+t('y04','Ngay trong một ngày lãi 10 năm tăng khoảng 10 điểm cơ bản','Within one day, the 10-year Treasury yield rose discretely by about 10 basis points','causal','6/1/2021','như y01',BH,'Một ngày',M)
+t('y05','Cách khác, dựa trên thông báo đấu thầu trái phiếu: 1,5 điểm cơ bản','finding that a 1 percent increase in the debt-to-GDP ratio raises the 10 year term premium by 1.5 basis points','causal','nhiều năm','dẫn lại Bi, Phillot, Zubairy (2026)','Bi, Phillot, Zubairy','Tôi chỉ thấy qua bài dẫn lại',M)
+t('y06','Cách hồi quy theo dự phóng nợ: khoảng 4 điểm cơ bản','ahead debt-to-GDP raises the 5-year-forward 10-year yield by about 4 basis points','causal','1985–2025','hồi quy',BH,'Cách này không tự tách được nguyên nhân',M)
+t('y07','Bớt trái phiếu dài hạn trong tay dân chúng bằng 1% GDP làm lãi 10 năm giảm khoảng 10 điểm cơ bản','ten-year equivalent to-GDP ratio or the MBS par-to-GDP ratio would reduce the ten- year Treasury yield by about 10 basis points','liwei','1994–2007','mô hình','Li và Wei (Fed)','Đo trái phiếu quy về 10 năm, khác với nợ gộp',M)
+t('y08','Fed mua trái phiếu làm lãi 10 năm thấp hơn khoảng 1 điểm % cuối 2016','the yield on a 10-year Treasury security would be 100 basis points higher absent the Federal Reserve','soma','cuối 2016','mô hình Li và Wei','Bonis, Ihrig, Wei (Fed)','Cùng mô hình với y07, không độc lập',M)
+t('y09','Đợt cuối 2023 lãi tăng chủ yếu do phần bù kỳ hạn: Fed bán bớt, phát hành nhiều, bất định cao','the rise in yields was primarily driven by an increase in term premiums, fueled by the combination of quantitative tightening, greater Treasury issuance, and heightened uncertainty about the economic outlook','tantrum','7–10/2023','so nhiều mô hình và khảo sát','FEDS Note 9/2024','Các mô hình chia phần khác nhau',M)
+t('y10','Lãi 10 năm tách làm hai: Fed dự kiến giữ lãi bao nhiêu, và phần bù kỳ hạn','the expected average federal funds rate and the term premium that compensates investors for bearing interest rate risk','tantrum','2023','định nghĩa','FEDS Note 9/2024','Chỉ là định nghĩa',M)
+t('y11','Mô hình và khảo sát chia hai phần rất khác nhau','the survey-based models attributed relatively more to a rise in expectations','tantrum','7–10/2023','so mô hình','FEDS Note 9/2024','Không nói mô hình nào đúng',M)
+t('y12','Kho bạc Mỹ định giữ nguyên cỡ các đợt bán trái phiếu trong vài quý tới','Treasury anticipates maintaining nominal coupon and FRN auction sizes for the next several quarters','sb0678','4/11/2026','tuyên bố chính thức','Bộ Tài chính Mỹ','Dự định, có thể đổi',M)
+t('y13','Kho bạc Mỹ cũng đang xem xét đổi cỡ đợt bán','Treasury continues to evaluate potential future changes to nominal coupon and FRN auction sizes','sb0678','4/11/2026','tuyên bố chính thức','Bộ Tài chính Mỹ','Chưa quyết',M)
+t('y14','Từ 9/9/2026 Kho bạc Mỹ mua lại trái phiếu dài gấp đôi trở lên','is increasing, by at least double, the size of liquidity support buyback operations for longer-dated nominal coupon securities','sb0607','9/2026','thông báo chính thức','Bộ Tài chính Mỹ','Không nói làm lãi giảm bao nhiêu',M)
+t('y15','Tháng 10/2026 các công ty môi giới trái phiếu nâng dự báo thâm hụt','increasing by $169 billion in aggregate over the FY27-FY28 period','tbacq4','10/2026','khảo sát','Khảo sát công ty môi giới, Bộ Tài chính Mỹ công bố','Dự báo',M)
+t('y16','Chủ tịch Fed 9/12/2026: lãi 10 năm gần như đi ngang từ tháng 9','While 10-year yields are basically flat since then','pc1209','12/2026','phát biểu','Fed, họp báo','Nhận định',M)
+t('y17','Chủ tịch Fed 16/9/2026: một lý do là các bên tranh nhau vay vốn','the competition for capital is real, and I think it partly explains the increase in yields','pc0916','9/2026','phát biểu','Fed, họp báo','Nhận định, không đo',M,'https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20260916.pdf')
+t('y18','Phần bù kỳ hạn là lãi trái phiếu trừ lãi ngắn hạn bình quân dự kiến','the term premium in yields is defined as yield minus the expected average short rate (over the life of the bond)','kw','từ 1990','định nghĩa của mô hình','Fed, mô hình Kim–Wright','Phần bù là số ước, không quan sát được',M,'https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm')
+lai('y20','von-ngoai-co-phieu-my','n48');lai('y21','von-ngoai-co-phieu-my','n52');lai('y22','von-ngoai-co-phieu-my','n01')
+lai('y23','fed-va-usd','f01');lai('y24','fed-va-usd','f24');lai('y25','fed-va-usd','f26');
+t('y28','Fed tăng 0,25 điểm ngày áp dụng 17/9 và 10/12/2026','December 10 25 0 4.00-4.25 September 17 25 0 3.75-4.00','openmkt','2004–2026','bảng số liệu','Fed','Chỉ là lãi ngắn hạn',M)
+# ===== thẻ 35
+CP='Chính phủ';BCT='Bộ Công Thương';EV='EVN';TK='Cục Thống kê'
+t('y40','Từ 1/11/2026 giá bình quân 2.159,9037 đồng, giảm 2%','Giá bán lẻ điện bình quân mới là 2.159,9037 đồng/kWh, chưa bao gồm thuế giá trị gia tăng (VAT), giảm 2%','gd1111','1/11/2026','thông báo giá',EV,'Không nêu chi phí thật giảm bao nhiêu')
+t('y41','Lần giảm này dựa trên kết luận của Phó Thủ tướng','Việc giảm giá điện lần này được thực hiện trên cơ sở Thông báo số 557/TB-VPCP ngày 27/10/2026 của Văn phòng Chính phủ','gd1111','10–11/2026','thông báo giá',CP,'Không loại trừ chi phí cũng đã giảm')
+t('y42','Phương án giảm được đặt cho 1/11/2026 tới 31/3/2027','trong giai đoạn từ ngày 1.11.2026 đến hết ngày 31.3.2027','tn_1027','10/2026','báo đưa kết luận họp','Thanh Niên, dẫn kết luận họp Chính phủ','Thông báo của EVN không ghi ngày kết thúc')
+t('y43','Quy định 2026: tính ra giảm dưới 1% hoặc tăng dưới 2% thì giữ nguyên giá','giảm dưới 1% hoặc tăng dưới 2% so với mức giá hiện hành thì sẽ không thực hiện điều chỉnh','nd278_1phan','từ 9/7/2026','trang luật tóm nội dung; đã đọc bản chụp nghị định gốc trên datafiles.chinhphu.vn và thấy khớp',CP,'Bản gốc là ảnh chụp nên trích từ trang luật')
+t('y44','Giảm từ 1% hoặc tăng 2% tới dưới 5%: EVN trình Bộ rồi quyết','nếu giá bán lẻ điện bình quân tính toán giảm từ 1% trở lên hoặc cần tăng từ 2% đến dưới 5% so với giá hiện hành, EVN phải lập hồ sơ','nd278_1phan','từ 9/7/2026','như y43',CP,'Như y43')
+t('y45','Nghị định 278 có hiệu lực ngày 9/7/2026','Ngày có hiệu lực 09-07-2026','nd278_cp','9/7/2026','trang văn bản Chính phủ',CP,'Chỉ là ngày hiệu lực')
+t('y46','Hai lần đổi giá cách nhau ít nhất 3 tháng','Thời gian điều chỉnh giá bán lẻ điện bình quân tối thiểu là 03 tháng kể từ lần điều chỉnh giá điện gần nhất','nd72_lvn','từ 28/3/2025','văn bản luật',CP,'Không bắt phải đổi')
+t('y47','Luật cho tính chi phí cũ chưa tính vào giá, kể cả chênh lệch tỷ giá','là các khoản chi phí được phép tính nhưng chưa tính vào giá điện, bao gồm cả chênh lệch tỷ giá đánh giá lại chưa được phân bổ','nd72_lvn','từ 28/3/2025','văn bản luật',CP,'Cho phép, không nói bao nhiêu')
+t('y48','EVN xác định lại chi phí trước ngày 25 tháng đầu quý II, III, IV','Trước ngày 25 tháng đầu tiên quý II, quý III và quý IV, Tập đoàn Điện lực Việt Nam xác định sản lượng điện thương phẩm thực tế của quý trước','nd72_lvn','từ 28/3/2025','văn bản luật',CP,'Tính lại không có nghĩa là đổi giá')
+t('y49','Giá thành 2021: 1.859,90; 2022: 2.032,26 đồng, tăng 9,27%','giá thành sản xuất kinh doanh điện năm 2022 là 2.032,26 đ/kWh, tăng 9,27% so với năm 2021','cp2122','2021–2022','kiểm tra chi phí',BCT,'Không tách theo nguyên nhân')
+t('y50','Năm 2022 EVN bán bình quân 1.882,73 đồng','Giá bán điện thương phẩm bình quân thực hiện năm 2022 là 1.882,73 đ/kWh','cp2122','2022','kiểm tra chi phí',BCT,'Số một năm')
+t('y51','Giá thành 2023: 2.088,90 đồng','giá thành sản xuất kinh doanh điện năm 2023 là 2.088,90 đ/kWh, tăng 2,79% so với năm 2022','cpsx2023','2023','kiểm tra chi phí',BCT,'Chưa thấy bản kiểm tra năm 2024, 2025')
+t('y52','Năm 2022 giữ giá dù than, khí tăng mạnh vì Nga – Ukraine','giá điện năm 2022 được giữ nguyên không điều chỉnh tăng trong khi các thông số đầu vào như giá nhiên liệu (giá than nhập khẩu, giá khí) tăng mạnh','tn_5611','2022','báo dẫn cơ quan','Thanh Niên, dẫn EVN và Bộ Công Thương','Lời kể lại')
+t('y53','Phát điện chiếm khoảng 83% giá thành','trong cơ cấu giá thành điện hiện nay thì giá thành của khâu phát điện chiếm tỷ trọng tới 83%','tn_44000','2022–2023','EVN tự tính','EVN, qua Thanh Niên','Tỷ trọng, không phải tác động')
+t('y54','Mức tăng 2023 thấp hơn nhiều so với mức tính theo quy định','mức điều chỉnh này thấp hơn nhiều so với kết quả tính toán giá điện bình quân theo Quyết định số 24/2017','tn_44000','2023','EVN tự giải thích','EVN, qua Thanh Niên','EVN có lợi ích khi nói vậy')
+t('y55','Năm khô 2023: thủy điện giá rẻ giảm từ 38% xuống 30,5%','Các nguồn có giá mua rẻ là thủy điện giảm từ 38% xuống 30,5%','xd3cs','2022–2023','EVN giải thích',EV,'Lời giải thích của bên bán')
+t('y56','Năm 2025 thủy điện kỷ lục 105,7 tỉ kWh','sản lượng khai thác đạt kỷ lục khoảng 105,7 tỉ kWh','tn_0614','2025','báo dẫn EVN','EVN, qua Thanh Niên','Lời của EVN')
+t('y57','Lỗ dồn của EVN hết 2024 là 44.792 tỉ đồng','cập nhật đến hết năm 2024 là lỗ lũy kế đến 44.792 tỉ đồng','tn_5611','hết 2024','báo dẫn Bộ','Thanh Niên, dẫn EVN và Bộ Công Thương','Cách tính lỗ còn tranh cãi')
+t('y58','EVN nói năm 2026 đã bù hết lỗ dồn','năm 2026 hoạt động sản xuất kinh doanh của công ty mẹ và hợp nhất toàn tập đoàn đã có lãi, bù đắp hết lỗ lũy kế từ các năm trước','tn_1221','2026','báo dẫn hội nghị','EVN, qua Thanh Niên','Chưa kiểm toán')
+t('y59','Thủy điện 2026 hụt làm tốn thêm khoảng 18.000 tỉ đồng','hệ thống phải huy động nhiều hơn các nguồn khác với chi phí cao hơn, ước tính khoảng 18.000 tỉ đồng','tn_1221','2026','EVN ước','EVN, qua Thanh Niên','Ước tính của EVN')
+t('y60','Năm 2027 El Nino có thể làm hụt 8–10 tỉ kWh','ước tính sản lượng điện giảm khoảng 8 - 10 tỉ kWh','tn_1221','2027','EVN dự báo','EVN, qua Thanh Niên','Dự báo')
+t('y61','Phó Thủ tướng yêu cầu EVN giảm giá điện','đảm bảo cung ứng điện an toàn, chất lượng cao và giảm giá điện','tn_1221','12/2026','phát biểu',CP+', qua Thanh Niên','Lời yêu cầu, chưa phải quyết định giá')
+t('y62','Lỗ có thể quay lại nếu El Nino kéo dài','thủy điện suy giảm hoặc El Nino kéo dài hơn dự kiến, EVN có thể quay lại tình trạng thua lỗ','tn_1221','2027','EVN dự báo','EVN, qua Thanh Niên','Dự báo')
+t('y63','Năm 2024 điện sinh hoạt tăng 7,68%, góp 0,25 điểm vào CPI','chỉ số giá điện sinh hoạt tăng 7,68% do nhu cầu sử dụng điện tăng cùng với việc EVN điều chỉnh mức bán lẻ giá điện bình quân làm CPI chung tăng 0,25 điểm phần','nso_cpi_2025_01_pdf0','2024','số công bố',TK,'Gồm cả phần dùng nhiều hơn, nhảy bậc',url='https://www.nso.gov.vn/wp-content/uploads/2025/01/Tong-quan-CPI-thang-12-quy-IV-va-nam-2024.pdf')
+t('y64','11 tháng 2025 điện sinh hoạt tăng 7,43%, góp 0,36 điểm','nhu cầu sử dụng điện tăng cùng với EVN điều chỉnh mức giá bán lẻ điện bình quân vào ngày 11/10/2024 và ngày 10/5/2025, tác động làm CPI chung tăng 0,36','nso_cpi_2025_12_pdf0','11 tháng 2025','số công bố',TK,'Như y63',url='https://www.nso.gov.vn/wp-content/uploads/2025/12/Loi-van-CPI-thang-11.2025.pdf')
+t('y65','Tháng 11/2026 điện sinh hoạt giảm 0,12% vì trời mát, dùng ít','Giá điện sinh hoạt giảm 0,12%; nước sinh hoạt giảm 0,36% do thời tiết chuyển mùa đông','nso_cpi_2026_12_docx','11/2026','số công bố',TK,'Chưa phản ánh giá mới nếu còn tính chậm một tháng',url='https://www.nso.gov.vn/wp-content/uploads/2026/12/Tong-quan-CPI-thang-11-va-11-thang-nam-2026.docx')
+t('y66','Số điện trong CPI đi chậm một tháng','Chỉ số giá điện sinh hoạt tháng 9/2026 phản ánh biến động trễ một tháng so với các mặt hàng khác','nso_cpi_2026_10_pdf0','9/2026','ghi chú cách tính',TK,'Chỉ là cách tính',url='https://www.nso.gov.vn/wp-content/uploads/2026/10/Tong-quan-CPI-chi-so-gia-vang-do-la-My-thang-9-QIII-va-9-thang-nam-2026.pdf')
+t('y67','Nhà trẻ, trường mẫu giáo được áp giá của cơ sở giáo dục','a) Nhà trẻ, trường mẫu giáo, trường phổ thông các cấp, trung tâm giáo dục thường xuyên','tt60','từ 12/2025','văn bản luật',BCT,'Không nói riêng trường công hay tư ở điểm này')
+t('y68','Quán ăn, giải khát trả giá kinh doanh','Cửa hàng ăn uống, giải khát, uốn tóc, giặt là, may đo, rửa xe','tt60','từ 12/2025','văn bản luật',BCT,'Không nói về nhà vừa ở vừa bán')
+t('y69','Từ 2.000 kWh một tháng hoặc máy biến áp riêng từ 25 kVA thì phải tính ba giá theo giờ','có sản lượng điện sử dụng trung bình 03 tháng liên tục từ 2.000 kWh/tháng trở lên','tt60','từ 12/2025','văn bản luật',BCT,'Dưới mức này thì tính giá giờ bình thường')
+t('y70','Giá điện mới của trường, quán, hộ gia đình','Bậc 1: Cho kWh đến 100 1.901 Bậc 2: Cho kWh từ 101-200 2.289 Bậc 3: Cho kWh từ 201 -400 2.894','qd2892','từ 1/11/2026','văn bản luật',BCT,'Chưa gồm thuế')
+t('y71','Biểu giá cũ từ 10/5/2025','Bậc 1: Cho kWh từ 0 - 50 1.984 Bậc 2: Cho kWh từ 51 - 100 2.050 Bậc 3: Cho kWh từ 101 - 200 2.380','qd1279','5/2025–10/2026','văn bản luật',BCT,'Chưa gồm thuế')
+t('y72','Giờ cao điểm mới: 17h30–22h30, thứ Hai tới thứ Bảy','Giờ cao điểm là từ 17h30 đến 22h30, từ thứ Hai đến thứ Bảy; Chủ nhật thì không có giờ cao điểm','hb_q3','từ 22/4/2026','trả lời họp báo',BCT,'Công tơ chưa chỉnh thì vẫn theo khung cũ')
+t('y73','Luật sửa Luật Điện lực có hiệu lực 1/6/2027','Luật này có hiệu lực thi hành từ ngày 01 tháng 6 năm 2027, trừ trường hợp quy định tại khoản 2 Điều này','luat44','2027','văn bản luật','Quốc hội','Cần nghị định hướng dẫn')
+t('y74','Luật mới: chi phí chưa tính đủ được phân bổ vào giá điện','bao gồm việc phân bổ các chi phí chưa được tính toán, bù đắp đầy đủ trong giá bán lẻ điện bình quân','luat44','từ 1/6/2027','văn bản luật','Quốc hội','Không nêu số tiền')
+t('y75','Tăng giá điện 4,8% từ 11/10/2024, lần thứ ba kể từ 2023','lên mức 2.103,1159 đồng/kWh (chưa bao gồm VAT), tương đương mức tăng 4,8% từ ngày 11/10','xd3cs','10/2024','thông báo giá',EV,'Bên bán nêu lý do')
+t('y76','Mức 2.204,0655 đồng từ 10/5/2025, tăng 4,8%','từ ngày 10.5.2025, giá bán lẻ điện bình quân hiện ở mức 2.204,0655 đồng/kWh','tn_1027','5/2025','báo đưa','Thanh Niên, dẫn QĐ 599','Qua báo')
+t('y77','Ngày 4/5/2023: 1.920,3732 đồng, tăng 3%','giá bán lẻ điện bình quân là 1.920,3732 đồng/kWh (chưa bao gồm thuế giá trị gia tăng) từ ngày 4 tháng 5 năm 2023','m0405','5/2023','thông báo giá',EV,'Không')
+t('y78','Ngày 9/11/2023: 2.006,79 đồng, tăng 4,5%','điều chỉnh mức giá bán lẻ điện bình quân là 2.006,79 đồng/kWh (chưa bao gồm thuế giá trị gia tăng) từ ngày 9/11/2023','m0911','11/2023','thông báo giá',EV,'Không')
+t('y79','Từ 20/3/2019: 1.864,44 đồng, trước đó 1.720,65','giá bán lẻ điện bình quân năm 2019 là 1.864,44 đồng/kWh (năm 2018 giá bán lẻ điện bình quân là 1.720,65 đồng/kWh)','cp2019','3/2019','thông báo',BCT,'Báo Thanh Niên ngày 20/3/2019 ghi 1.864,04')
+t('y80','Cuối 2017: 1.720,65 đồng','quy định giá bán điện tăng giá điện bán lẻ bình quân lên 1.720,65 đồng/kWh','cv10292','12/2017','công văn dẫn QĐ 4495/QĐ-BCT','Bộ Nông nghiệp','Không nêu ngày áp dụng; báo Thanh Niên 20/3/2019 ghi tháng 12/2017')
+t('y81','Từ 16/3/2015: 1.622,01 đồng','mức giá bán lẻ điện bình quân là 1.622,01 đồng/kWh','moit_2015','3/2015','điểm báo',BCT,'Không')
+t('y82','Từ 1/8/2013: 1.508,85 đồng','Kể từ ngày 01/8/2013: Điều chỉnh giá bán điện lên 1.508,85 đồng/kW','hacin','8/2013','tin của Bộ',BCT,'Trang gõ kW thay vì kWh')
+t('y83','Từ 22/12/2012: 1.437 đồng, trước đó 1.369','giá bán điện bình quân tăng lên là 1.437 đồng/kWh (mức giá cũ là 1.369 đồng/kWh)','moit1437','12/2012','tin của Bộ',BCT,'Không')
+t('y84','Từ 1/7/2012: 1.369 đồng, trước đó 1.304','giá bán điện bình quân là 1.369 đồng/kWh (chưa bao gồm thuế VAT), điều chỉnh tăng 65 đồng/kWh','moit1369','7/2012','tin của Bộ',BCT,'Không')
+t('y85','Từ 20/12/2011: 1.304 đồng','từ ngày 20 tháng 12 năm 2011 là 1.304 đ/Kwh','btc1304','12/2011','quyết định tính thuế','Bộ Tài chính','Dùng để tính thuế')
+t('y86','Từ 3/2011: 1.242 đồng','Giá bán điện bình quân là 1.242 đồng/kWh (chưa bao gồm thuế giá trị gia tăng), tăng 165 đồng/kWh','cv3874','3/2011','công văn dẫn QĐ 269/QĐ-TTg','Tổng cục Thuế','Mức của 2010 suy ra bằng phép trừ')
+t('y87','Bằng chứng ngược: giá thành 2020 giảm 1,22%','Giá thành sản xuất kinh doanh điện năm 2020 theo sản lượng điện thương phẩm là 1.826,22 đ/kWh, giảm 1,22% so với năm 2019','cp2020','2020','kiểm tra chi phí',BCT,'Một năm có giảm tiền điện vì dịch')
+t('y88','Giá thành 2018: 1.727,41 đồng','giá thành sản xuất kinh doanh điện năm 2018 là 1.727,41 đ/kWh, tăng 3,58% so với năm 2017','cp2018','2018','kiểm tra chi phí',BCT,'Không')
+t('y89','2020–2021 Chính phủ làm 5 đợt giảm giá, giảm tiền điện','Chính phủ đã thực hiện 5 đợt giảm giá điện, giảm tiền điện đối với nhiều đối tượng khách hàng','moit_ss','2020–2021','tin của Bộ',BCT,'Giảm trên hóa đơn, không đổi giá bình quân')
+lai('y90','ho-gia-dinh-mam-non','h55')
+t('y91','Hằng năm EVN tính giá trước 25/1','trước ngày 25 tháng 01 năm N','nd72_lvn','từ 28/3/2025','văn bản luật',CP,'Tính lại không có nghĩa là đổi giá')
+if LOI: print('LỖI',*LOI,sep='\n'); raise SystemExit(1)
+json.dump(A,open(B/'bang-chung.json','w'),ensure_ascii=False,indent=1); print(len(A),'bằng chứng')
