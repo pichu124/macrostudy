@@ -1,0 +1,2110 @@
+{
+ "phuong_phap_sha256": "5e98ee57904ecb783c38ea39f1dfb0ac0e2bba18655c9c583194955531a46334",
+ "so": [
+  {
+   "id": "P_2012-03",
+   "gia_tri": 5.763,
+   "don_vi": "%",
+   "cach": "trung vị tháng, giá bán SJC so giá thế giới quy đổi",
+   "ky": "2012-03",
+   "n": 7,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pt_2012-03",
+   "gia_tri": 2.422,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "như trên",
+   "ky": "2012-03",
+   "n": 7,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2013-06",
+   "gia_tri": 15.594,
+   "don_vi": "%",
+   "cach": "trung vị tháng, giá bán SJC so giá thế giới quy đổi",
+   "ky": "2013-06",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pt_2013-06",
+   "gia_tri": 5.495,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "như trên",
+   "ky": "2013-06",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2016-06",
+   "gia_tri": -0.718,
+   "don_vi": "%",
+   "cach": "trung vị tháng, giá bán SJC so giá thế giới quy đổi",
+   "ky": "2016-06",
+   "n": 7,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pt_2016-06",
+   "gia_tri": -0.245,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "như trên",
+   "ky": "2016-06",
+   "n": 7,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2019-06",
+   "gia_tri": -1.283,
+   "don_vi": "%",
+   "cach": "trung vị tháng, giá bán SJC so giá thế giới quy đổi",
+   "ky": "2019-06",
+   "n": 8,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pt_2019-06",
+   "gia_tri": -0.485,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "như trên",
+   "ky": "2019-06",
+   "n": 8,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2022-10",
+   "gia_tri": 38.457,
+   "don_vi": "%",
+   "cach": "trung vị tháng, giá bán SJC so giá thế giới quy đổi",
+   "ky": "2022-10",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pt_2022-10",
+   "gia_tri": 18.582,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "như trên",
+   "ky": "2022-10",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pn_2022-10",
+   "gia_tri": 8.528,
+   "don_vi": "%",
+   "cach": "nhẫn trơn so giá thế giới quy đổi",
+   "ky": "2022-10",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2024-02",
+   "gia_tri": 32.04,
+   "don_vi": "%",
+   "cach": "trung vị tháng, giá bán SJC so giá thế giới quy đổi",
+   "ky": "2024-02",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pt_2024-02",
+   "gia_tri": 19.035,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "như trên",
+   "ky": "2024-02",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pn_2024-02",
+   "gia_tri": 7.933,
+   "don_vi": "%",
+   "cach": "nhẫn trơn so giá thế giới quy đổi",
+   "ky": "2024-02",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2024-05",
+   "gia_tri": 24.064,
+   "don_vi": "%",
+   "cach": "trung vị tháng, giá bán SJC so giá thế giới quy đổi",
+   "ky": "2024-05",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pt_2024-05",
+   "gia_tri": 17.418,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "như trên",
+   "ky": "2024-05",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pn_2024-05",
+   "gia_tri": 5.551,
+   "don_vi": "%",
+   "cach": "nhẫn trơn so giá thế giới quy đổi",
+   "ky": "2024-05",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2024-07",
+   "gia_tri": 4.016,
+   "don_vi": "%",
+   "cach": "trung vị tháng, giá bán SJC so giá thế giới quy đổi",
+   "ky": "2024-07",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pt_2024-07",
+   "gia_tri": 2.972,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "như trên",
+   "ky": "2024-07",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pn_2024-07",
+   "gia_tri": 3.773,
+   "don_vi": "%",
+   "cach": "nhẫn trơn so giá thế giới quy đổi",
+   "ky": "2024-07",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2025-02",
+   "gia_tri": 0.34,
+   "don_vi": "%",
+   "cach": "trung vị tháng, giá bán SJC so giá thế giới quy đổi",
+   "ky": "2025-02",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pt_2025-02",
+   "gia_tri": 0.314,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "như trên",
+   "ky": "2025-02",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pn_2025-02",
+   "gia_tri": -0.301,
+   "don_vi": "%",
+   "cach": "nhẫn trơn so giá thế giới quy đổi",
+   "ky": "2025-02",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2025-05",
+   "gia_tri": 17.763,
+   "don_vi": "%",
+   "cach": "trung vị tháng, giá bán SJC so giá thế giới quy đổi",
+   "ky": "2025-05",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pt_2025-05",
+   "gia_tri": 18.214,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "như trên",
+   "ky": "2025-05",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pn_2025-05",
+   "gia_tri": 13.071,
+   "don_vi": "%",
+   "cach": "nhẫn trơn so giá thế giới quy đổi",
+   "ky": "2025-05",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2025-11",
+   "gia_tri": 15.252,
+   "don_vi": "%",
+   "cach": "trung vị tháng, giá bán SJC so giá thế giới quy đổi",
+   "ky": "2025-11",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pt_2025-11",
+   "gia_tri": 20.049,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "như trên",
+   "ky": "2025-11",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pn_2025-11",
+   "gia_tri": 14.035,
+   "don_vi": "%",
+   "cach": "nhẫn trơn so giá thế giới quy đổi",
+   "ky": "2025-11",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2026-02",
+   "gia_tri": 13.507,
+   "don_vi": "%",
+   "cach": "trung vị tháng, giá bán SJC so giá thế giới quy đổi",
+   "ky": "2026-02",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pt_2026-02",
+   "gia_tri": 21.365,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "như trên",
+   "ky": "2026-02",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pn_2026-02",
+   "gia_tri": 13.19,
+   "don_vi": "%",
+   "cach": "nhẫn trơn so giá thế giới quy đổi",
+   "ky": "2026-02",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2026-08",
+   "gia_tri": 3.252,
+   "don_vi": "%",
+   "cach": "trung vị tháng, giá bán SJC so giá thế giới quy đổi",
+   "ky": "2026-08",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pt_2026-08",
+   "gia_tri": 4.537,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "như trên",
+   "ky": "2026-08",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pn_2026-08",
+   "gia_tri": 3.127,
+   "don_vi": "%",
+   "cach": "nhẫn trơn so giá thế giới quy đổi",
+   "ky": "2026-08",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2026-10",
+   "gia_tri": 9.918,
+   "don_vi": "%",
+   "cach": "trung vị tháng, giá bán SJC so giá thế giới quy đổi",
+   "ky": "2026-10",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pt_2026-10",
+   "gia_tri": 13.021,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "như trên",
+   "ky": "2026-10",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pn_2026-10",
+   "gia_tri": 9.257,
+   "don_vi": "%",
+   "cach": "nhẫn trơn so giá thế giới quy đổi",
+   "ky": "2026-10",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2026-11",
+   "gia_tri": 11.542,
+   "don_vi": "%",
+   "cach": "trung vị tháng, giá bán SJC so giá thế giới quy đổi",
+   "ky": "2026-11",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pt_2026-11",
+   "gia_tri": 14.384,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "như trên",
+   "ky": "2026-11",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pn_2026-11",
+   "gia_tri": 13.191,
+   "don_vi": "%",
+   "cach": "nhẫn trơn so giá thế giới quy đổi",
+   "ky": "2026-11",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2026-12",
+   "gia_tri": 15.269,
+   "don_vi": "%",
+   "cach": "trung vị tháng, giá bán SJC so giá thế giới quy đổi",
+   "ky": "2026-12",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pt_2026-12",
+   "gia_tri": 18.015,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "như trên",
+   "ky": "2026-12",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Pn_2026-12",
+   "gia_tri": 15.099,
+   "don_vi": "%",
+   "cach": "nhẫn trơn so giá thế giới quy đổi",
+   "ky": "2026-12",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "U_2019-06",
+   "gia_tri": -0.213,
+   "don_vi": "%",
+   "cach": "trung vị tháng, USD tự do bán so ngân hàng bán",
+   "ky": "2019-06",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "U_2021-02",
+   "gia_tri": 3.335,
+   "don_vi": "%",
+   "cach": "trung vị tháng, USD tự do bán so ngân hàng bán",
+   "ky": "2021-02",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "U_2022-07",
+   "gia_tri": 3.108,
+   "don_vi": "%",
+   "cach": "trung vị tháng, USD tự do bán so ngân hàng bán",
+   "ky": "2022-07",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "U_2023-05",
+   "gia_tri": -0.74,
+   "don_vi": "%",
+   "cach": "trung vị tháng, USD tự do bán so ngân hàng bán",
+   "ky": "2023-05",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "U_2024-03",
+   "gia_tri": 3.024,
+   "don_vi": "%",
+   "cach": "trung vị tháng, USD tự do bán so ngân hàng bán",
+   "ky": "2024-03",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "U_2024-05",
+   "gia_tri": 1.283,
+   "don_vi": "%",
+   "cach": "trung vị tháng, USD tự do bán so ngân hàng bán",
+   "ky": "2024-05",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "U_2024-08",
+   "gia_tri": 1.394,
+   "don_vi": "%",
+   "cach": "trung vị tháng, USD tự do bán so ngân hàng bán",
+   "ky": "2024-08",
+   "n": 10,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "U_2025-09",
+   "gia_tri": 0.287,
+   "don_vi": "%",
+   "cach": "trung vị tháng, USD tự do bán so ngân hàng bán",
+   "ky": "2025-09",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "U_2025-11",
+   "gia_tri": 5.77,
+   "don_vi": "%",
+   "cach": "trung vị tháng, USD tự do bán so ngân hàng bán",
+   "ky": "2025-11",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "U_2025-12",
+   "gia_tri": 3.549,
+   "don_vi": "%",
+   "cach": "trung vị tháng, USD tự do bán so ngân hàng bán",
+   "ky": "2025-12",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "U_2026-03",
+   "gia_tri": 2.612,
+   "don_vi": "%",
+   "cach": "trung vị tháng, USD tự do bán so ngân hàng bán",
+   "ky": "2026-03",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "U_2026-08",
+   "gia_tri": -0.843,
+   "don_vi": "%",
+   "cach": "trung vị tháng, USD tự do bán so ngân hàng bán",
+   "ky": "2026-08",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "U_2026-10",
+   "gia_tri": -0.153,
+   "don_vi": "%",
+   "cach": "trung vị tháng, USD tự do bán so ngân hàng bán",
+   "ky": "2026-10",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "U_2026-11",
+   "gia_tri": 0.424,
+   "don_vi": "%",
+   "cach": "trung vị tháng, USD tự do bán so ngân hàng bán",
+   "ky": "2026-11",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "U_2026-12",
+   "gia_tri": 0.191,
+   "don_vi": "%",
+   "cach": "trung vị tháng, USD tự do bán so ngân hàng bán",
+   "ky": "2026-12",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_nd24_2012_3t",
+   "gia_tri": -0.373,
+   "don_vi": "điểm %",
+   "cach": "bình quân P 3 tháng sau trừ 3 tháng trước, bỏ tháng xảy ra",
+   "ky": "2012-05",
+   "n": 6,
+   "khong_chac": {
+    "thap": -9.28,
+    "cao": 8.52,
+    "kieu": "khoảng 5–95% của mọi tháng khác"
+   },
+   "dung_ket_noi": false,
+   "cho": "rong",
+   "phan_thang_khac_lon_bang": 0.934
+  },
+  {
+   "id": "Q1_nd24_2012_3t_the_gioi",
+   "gia_tri": -4.587,
+   "don_vi": "%",
+   "cach": "giá thế giới cùng cửa sổ",
+   "ky": "2012-05",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_dau_thau_2013_3t",
+   "gia_tri": 5.889,
+   "don_vi": "điểm %",
+   "cach": "bình quân P 3 tháng sau trừ 3 tháng trước, bỏ tháng xảy ra",
+   "ky": "2013-03",
+   "n": 6,
+   "khong_chac": {
+    "thap": -9.28,
+    "cao": 8.52,
+    "kieu": "khoảng 5–95% của mọi tháng khác"
+   },
+   "dung_ket_noi": false,
+   "cho": "hep",
+   "phan_thang_khac_lon_bang": 0.21
+  },
+  {
+   "id": "Q1_dau_thau_2013_3t_the_gioi",
+   "gia_tri": -13.995,
+   "don_vi": "%",
+   "cach": "giá thế giới cùng cửa sổ",
+   "ky": "2013-03",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_ngung_thau_2013_3t",
+   "gia_tri": -4.331,
+   "don_vi": "điểm %",
+   "cach": "bình quân P 3 tháng sau trừ 3 tháng trước, bỏ tháng xảy ra",
+   "ky": "2013-12",
+   "n": 6,
+   "khong_chac": {
+    "thap": -9.28,
+    "cao": 8.52,
+    "kieu": "khoảng 5–95% của mọi tháng khác"
+   },
+   "dung_ket_noi": false,
+   "cho": "rong",
+   "phan_thang_khac_lon_bang": 0.392
+  },
+  {
+   "id": "Q1_ngung_thau_2013_3t_the_gioi",
+   "gia_tri": -0.373,
+   "don_vi": "%",
+   "cach": "giá thế giới cùng cửa sổ",
+   "ky": "2013-12",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_dau_thau_2024_3t",
+   "gia_tri": -16.044,
+   "don_vi": "điểm %",
+   "cach": "bình quân P 3 tháng sau trừ 3 tháng trước, bỏ tháng xảy ra",
+   "ky": "2024-04",
+   "n": 6,
+   "khong_chac": {
+    "thap": -9.28,
+    "cao": 8.52,
+    "kieu": "khoảng 5–95% của mọi tháng khác"
+   },
+   "dung_ket_noi": false,
+   "cho": "hep",
+   "phan_thang_khac_lon_bang": 0.017
+  },
+  {
+   "id": "Q1_dau_thau_2024_3t_nhan",
+   "gia_tri": -2.124,
+   "don_vi": "điểm %",
+   "cach": "như trên với nhẫn trơn",
+   "ky": "2024-04",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_dau_thau_2024_3t_the_gioi",
+   "gia_tri": 14.065,
+   "don_vi": "%",
+   "cach": "giá thế giới cùng cửa sổ",
+   "ky": "2024-04",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_ban_thang_2024_3t",
+   "gia_tri": -16.328,
+   "don_vi": "điểm %",
+   "cach": "bình quân P 3 tháng sau trừ 3 tháng trước, bỏ tháng xảy ra",
+   "ky": "2024-06",
+   "n": 6,
+   "khong_chac": {
+    "thap": -9.28,
+    "cao": 8.52,
+    "kieu": "khoảng 5–95% của mọi tháng khác"
+   },
+   "dung_ket_noi": false,
+   "cho": "hep",
+   "phan_thang_khac_lon_bang": 0.011
+  },
+  {
+   "id": "Q1_ban_thang_2024_3t_nhan",
+   "gia_tri": -2.4,
+   "don_vi": "điểm %",
+   "cach": "như trên với nhẫn trơn",
+   "ky": "2024-06",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_ban_thang_2024_3t_the_gioi",
+   "gia_tri": 6.985,
+   "don_vi": "%",
+   "cach": "giá thế giới cùng cửa sổ",
+   "ky": "2024-06",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_nd232_2025_3t",
+   "gia_tri": -0.899,
+   "don_vi": "điểm %",
+   "cach": "bình quân P 3 tháng sau trừ 3 tháng trước, bỏ tháng xảy ra",
+   "ky": "2025-10",
+   "n": 6,
+   "khong_chac": {
+    "thap": -9.28,
+    "cao": 8.52,
+    "kieu": "khoảng 5–95% của mọi tháng khác"
+   },
+   "dung_ket_noi": false,
+   "cho": "khong",
+   "phan_thang_khac_lon_bang": 0.818
+  },
+  {
+   "id": "Q1_nd232_2025_3t_nhan",
+   "gia_tri": 0.857,
+   "don_vi": "điểm %",
+   "cach": "như trên với nhẫn trơn",
+   "ky": "2025-10",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_nd232_2025_3t_the_gioi",
+   "gia_tri": 25.849,
+   "don_vi": "%",
+   "cach": "giá thế giới cùng cửa sổ",
+   "ky": "2025-10",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_nd24_2012_6t",
+   "gia_tri": 1.068,
+   "don_vi": "điểm %",
+   "cach": "bình quân P 6 tháng sau trừ 6 tháng trước, bỏ tháng xảy ra",
+   "ky": "2012-05",
+   "n": 12,
+   "khong_chac": {
+    "thap": -12.52,
+    "cao": 9.66,
+    "kieu": "khoảng 5–95% của mọi tháng khác"
+   },
+   "dung_ket_noi": false,
+   "cho": "rong",
+   "phan_thang_khac_lon_bang": 0.863
+  },
+  {
+   "id": "Q1_nd24_2012_6t_the_gioi",
+   "gia_tri": -0.582,
+   "don_vi": "%",
+   "cach": "giá thế giới cùng cửa sổ",
+   "ky": "2012-05",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_dau_thau_2013_6t",
+   "gia_tri": 5.497,
+   "don_vi": "điểm %",
+   "cach": "bình quân P 6 tháng sau trừ 6 tháng trước, bỏ tháng xảy ra",
+   "ky": "2013-03",
+   "n": 12,
+   "khong_chac": {
+    "thap": -12.52,
+    "cao": 9.66,
+    "kieu": "khoảng 5–95% của mọi tháng khác"
+   },
+   "dung_ket_noi": false,
+   "cho": "hep",
+   "phan_thang_khac_lon_bang": 0.371
+  },
+  {
+   "id": "Q1_dau_thau_2013_6t_the_gioi",
+   "gia_tri": -19.04,
+   "don_vi": "%",
+   "cach": "giá thế giới cùng cửa sổ",
+   "ky": "2013-03",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_ngung_thau_2013_6t",
+   "gia_tri": -4.157,
+   "don_vi": "điểm %",
+   "cach": "bình quân P 6 tháng sau trừ 6 tháng trước, bỏ tháng xảy ra",
+   "ky": "2013-12",
+   "n": 12,
+   "khong_chac": {
+    "thap": -12.52,
+    "cao": 9.66,
+    "kieu": "khoảng 5–95% của mọi tháng khác"
+   },
+   "dung_ket_noi": false,
+   "cho": "rong",
+   "phan_thang_khac_lon_bang": 0.537
+  },
+  {
+   "id": "Q1_ngung_thau_2013_6t_the_gioi",
+   "gia_tri": -1.826,
+   "don_vi": "%",
+   "cach": "giá thế giới cùng cửa sổ",
+   "ky": "2013-12",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_dau_thau_2024_6t",
+   "gia_tri": -17.312,
+   "don_vi": "điểm %",
+   "cach": "bình quân P 6 tháng sau trừ 6 tháng trước, bỏ tháng xảy ra",
+   "ky": "2024-04",
+   "n": 12,
+   "khong_chac": {
+    "thap": -12.52,
+    "cao": 9.66,
+    "kieu": "khoảng 5–95% của mọi tháng khác"
+   },
+   "dung_ket_noi": false,
+   "cho": "hep",
+   "phan_thang_khac_lon_bang": 0.017
+  },
+  {
+   "id": "Q1_dau_thau_2024_6t_nhan",
+   "gia_tri": -1.014,
+   "don_vi": "điểm %",
+   "cach": "như trên với nhẫn trơn",
+   "ky": "2024-04",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_dau_thau_2024_6t_the_gioi",
+   "gia_tri": 22.347,
+   "don_vi": "%",
+   "cach": "giá thế giới cùng cửa sổ",
+   "ky": "2024-04",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_ban_thang_2024_6t",
+   "gia_tri": -19.59,
+   "don_vi": "điểm %",
+   "cach": "bình quân P 6 tháng sau trừ 6 tháng trước, bỏ tháng xảy ra",
+   "ky": "2024-06",
+   "n": 12,
+   "khong_chac": {
+    "thap": -12.52,
+    "cao": 9.66,
+    "kieu": "khoảng 5–95% của mọi tháng khác"
+   },
+   "dung_ket_noi": false,
+   "cho": "hep",
+   "phan_thang_khac_lon_bang": 0.006
+  },
+  {
+   "id": "Q1_ban_thang_2024_6t_nhan",
+   "gia_tri": -2.252,
+   "don_vi": "điểm %",
+   "cach": "như trên với nhẫn trơn",
+   "ky": "2024-06",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_ban_thang_2024_6t_the_gioi",
+   "gia_tri": 18.241,
+   "don_vi": "%",
+   "cach": "giá thế giới cùng cửa sổ",
+   "ky": "2024-06",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_nd232_2025_6t",
+   "gia_tri": 0.55,
+   "don_vi": "điểm %",
+   "cach": "bình quân P 6 tháng sau trừ 6 tháng trước, bỏ tháng xảy ra",
+   "ky": "2025-10",
+   "n": 12,
+   "khong_chac": {
+    "thap": -12.52,
+    "cao": 9.66,
+    "kieu": "khoảng 5–95% của mọi tháng khác"
+   },
+   "dung_ket_noi": false,
+   "cho": "khong",
+   "phan_thang_khac_lon_bang": 0.937
+  },
+  {
+   "id": "Q1_nd232_2025_6t_nhan",
+   "gia_tri": 3.256,
+   "don_vi": "điểm %",
+   "cach": "như trên với nhẫn trơn",
+   "ky": "2025-10",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_nd232_2025_6t_the_gioi",
+   "gia_tri": 38.154,
+   "don_vi": "%",
+   "cach": "giá thế giới cùng cửa sổ",
+   "ky": "2025-10",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "2A_chinh",
+   "gia_tri": -0.264,
+   "don_vi": "điểm % phần chênh / +1% giá thế giới",
+   "cach": "ΔP theo %Δ thế giới tháng này + tháng trước, cộng lại",
+   "ky": "2011-08..2026-12",
+   "n": 185,
+   "khong_chac": {
+    "thap": -0.439,
+    "cao": -0.088,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0032,
+   "r2": 0.408
+  },
+  {
+   "id": "2A_ngay",
+   "gia_tri": -0.53,
+   "don_vi": "điểm % phần chênh / +1% giá thế giới",
+   "cach": "riêng tháng này",
+   "ky": "2011-08..2026-12",
+   "n": 185,
+   "khong_chac": {
+    "thap": -0.677,
+    "cao": -0.382,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0,
+   "r2": 0.408
+  },
+  {
+   "id": "2A_thang_truoc",
+   "gia_tri": 0.266,
+   "don_vi": "điểm % phần chênh / +1% giá thế giới",
+   "cach": "riêng tháng trước",
+   "ky": "2011-08..2026-12",
+   "n": 185,
+   "khong_chac": {
+    "thap": 0.165,
+    "cao": 0.368,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0,
+   "r2": 0.408
+  },
+  {
+   "id": "2A_2012_2019",
+   "gia_tri": -0.479,
+   "don_vi": "điểm % phần chênh / +1% giá thế giới",
+   "cach": "cách chính, giai đoạn",
+   "ky": "2012-01..2019-12",
+   "n": 96,
+   "khong_chac": {
+    "thap": -0.702,
+    "cao": -0.256,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0,
+   "r2": 0.6
+  },
+  {
+   "id": "2A_2020_5_2024",
+   "gia_tri": -0.549,
+   "don_vi": "điểm % phần chênh / +1% giá thế giới",
+   "cach": "cách chính, giai đoạn",
+   "ky": "2020-01..2024-05",
+   "n": 53,
+   "khong_chac": {
+    "thap": -0.848,
+    "cao": -0.249,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0003,
+   "r2": 0.673
+  },
+  {
+   "id": "2A_6_2024_2026",
+   "gia_tri": 0.077,
+   "don_vi": "điểm % phần chênh / +1% giá thế giới",
+   "cach": "cách chính, giai đoạn",
+   "ky": "2024-06..2026-12",
+   "n": 31,
+   "khong_chac": {
+    "thap": -0.346,
+    "cao": 0.5,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.7209,
+   "r2": 0.195
+  },
+  {
+   "id": "2B_3thang",
+   "gia_tri": -0.277,
+   "don_vi": "điểm % phần chênh / +1% giá thế giới",
+   "cach": "thay đổi ba tháng",
+   "ky": "2011-09..2026-12",
+   "n": 184,
+   "khong_chac": {
+    "thap": -0.442,
+    "cao": -0.111,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.001,
+   "r2": 0.157
+  },
+  {
+   "id": "2C_tang",
+   "gia_tri": -0.485,
+   "don_vi": "điểm % phần chênh / +1% giá thế giới",
+   "cach": "chỉ tháng thế giới tăng",
+   "ky": "2011-07..2026-12",
+   "n": 186,
+   "khong_chac": {
+    "thap": -0.756,
+    "cao": -0.214,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0005,
+   "r2": 0.321
+  },
+  {
+   "id": "2C_giam",
+   "gia_tri": -0.528,
+   "don_vi": "điểm % phần chênh / +1% giá thế giới",
+   "cach": "chỉ tháng thế giới giảm",
+   "ky": "2011-07..2026-12",
+   "n": 186,
+   "khong_chac": {
+    "thap": -0.821,
+    "cao": -0.235,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0004,
+   "r2": 0.321
+  },
+  {
+   "id": "2D_nhan",
+   "gia_tri": -0.09,
+   "don_vi": "điểm % phần chênh / +1% giá thế giới",
+   "cach": "nhẫn trơn thay cho vàng miếng",
+   "ky": "2019-03..2026-12",
+   "n": 65,
+   "khong_chac": {
+    "thap": -0.296,
+    "cao": 0.116,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.3918,
+   "r2": 0.34
+  },
+  {
+   "id": "2_thu_thang_sau",
+   "gia_tri": 0.111,
+   "don_vi": "điểm % phần chênh / +1% giá thế giới",
+   "cach": "phép phải ra 0: giá thế giới tháng SAU",
+   "ky": "2011-08..2026-11",
+   "n": 184,
+   "khong_chac": {
+    "thap": 0.007,
+    "cao": 0.215,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0373,
+   "r2": 0.42
+  },
+  {
+   "id": "3A_chinh",
+   "gia_tri": 0.107,
+   "don_vi": "điểm % phần chênh USD / +1 điểm % phần chênh vàng",
+   "cach": "ΔU theo ΔP tháng này + tháng trước, cộng lại",
+   "ky": "2011-11..2026-12",
+   "n": 120,
+   "khong_chac": {
+    "thap": 0.057,
+    "cao": 0.157,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0,
+   "r2": 0.233
+  },
+  {
+   "id": "3A_2018_2019",
+   "gia_tri": 0.047,
+   "don_vi": "điểm % phần chênh USD / +1 điểm % phần chênh vàng",
+   "cach": "cách chính, giai đoạn",
+   "ky": "2018-02..2019-12",
+   "n": 23,
+   "khong_chac": {
+    "thap": 0.023,
+    "cao": 0.072,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0002,
+   "r2": 0.232
+  },
+  {
+   "id": "3A_2020_5_2024",
+   "gia_tri": 0.133,
+   "don_vi": "điểm % phần chênh USD / +1 điểm % phần chênh vàng",
+   "cach": "cách chính, giai đoạn",
+   "ky": "2020-01..2024-05",
+   "n": 53,
+   "khong_chac": {
+    "thap": 0.055,
+    "cao": 0.212,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0009,
+   "r2": 0.261
+  },
+  {
+   "id": "3A_6_2024_2026",
+   "gia_tri": 0.06,
+   "don_vi": "điểm % phần chênh USD / +1 điểm % phần chênh vàng",
+   "cach": "cách chính, giai đoạn",
+   "ky": "2024-06..2026-12",
+   "n": 31,
+   "khong_chac": {
+    "thap": -0.005,
+    "cao": 0.125,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0694,
+   "r2": 0.198
+  },
+  {
+   "id": "3B_3thang",
+   "gia_tri": 0.095,
+   "don_vi": "điểm % phần chênh USD / +1 điểm % phần chênh vàng",
+   "cach": "thay đổi ba tháng",
+   "ky": "2011-11..2026-12",
+   "n": 118,
+   "khong_chac": {
+    "thap": 0.052,
+    "cao": 0.138,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0,
+   "r2": 0.199
+  },
+  {
+   "id": "3C_nhan",
+   "gia_tri": 0.206,
+   "don_vi": "điểm % phần chênh USD / +1 điểm % phần chênh vàng",
+   "cach": "nhẫn trơn",
+   "ky": "2019-04..2026-12",
+   "n": 61,
+   "khong_chac": {
+    "thap": 0.09,
+    "cao": 0.322,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0005,
+   "r2": 0.375
+  },
+  {
+   "id": "3D_bo_10_12_2025",
+   "gia_tri": 0.108,
+   "don_vi": "điểm % phần chênh USD / +1 điểm % phần chênh vàng",
+   "cach": "cách chính, bỏ 10/2025–1/2026",
+   "ky": "2011-11..2026-12",
+   "n": 116,
+   "khong_chac": {
+    "thap": 0.058,
+    "cao": 0.159,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0,
+   "r2": 0.283
+  },
+  {
+   "id": "3_thu_thang_sau",
+   "gia_tri": -0.006,
+   "don_vi": "điểm % phần chênh USD / +1 điểm % phần chênh vàng",
+   "cach": "phép phải ra 0: ΔP tháng SAU",
+   "ky": "2011-11..2026-11",
+   "n": 119,
+   "khong_chac": {
+    "thap": -0.043,
+    "cao": 0.031,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.7527,
+   "r2": 0.238
+  },
+  {
+   "id": "3E_tuong_quan_muc",
+   "gia_tri": 0.503,
+   "don_vi": "hệ số từ −1 tới 1",
+   "cach": "hai phần chênh, theo mức, từ 2018",
+   "ky": "2018-01..2026-12",
+   "n": 108,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "so mức, dễ trùng hợp"
+  },
+  {
+   "id": "3F_U_dot_6_2024_3t",
+   "gia_tri": -0.604,
+   "don_vi": "điểm %",
+   "cach": "U 3 tháng sau trừ 3 tháng trước 6/2024",
+   "ky": "2024-06",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "3F_U_dot_6_2024_6t",
+   "gia_tri": -0.638,
+   "don_vi": "điểm %",
+   "cach": "U 6 tháng sau trừ 6 tháng trước 6/2024",
+   "ky": "2024-06",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_sat_tran_ca_mau",
+   "gia_tri": 1.143,
+   "don_vi": "%",
+   "cach": "bình quân U khi giá ngân hàng cách trần dưới 0,5%",
+   "ky": "ca_mau",
+   "n": 29,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_xa_tran_ca_mau",
+   "gia_tri": 0.671,
+   "don_vi": "%",
+   "cach": "bình quân U khi cách trần từ 0,5%",
+   "ky": "ca_mau",
+   "n": 89,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_hieu_ca_mau",
+   "gia_tri": 0.472,
+   "don_vi": "điểm %",
+   "cach": "sát trừ xa",
+   "ky": "ca_mau",
+   "n": 118,
+   "khong_chac": {
+    "thap": -0.029,
+    "cao": 0.974,
+    "kieu": "95%, chưa tính các tháng liền nhau giống nhau"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_hieu_nw_ca_mau",
+   "gia_tri": 0.472,
+   "don_vi": "điểm %",
+   "cach": "sát trừ xa, sai số Newey–West 6 trễ",
+   "ky": "2016-01..2026-12",
+   "n": 118,
+   "khong_chac": {
+    "thap": -0.272,
+    "cao": 1.216,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.2134,
+   "r2": 0.029
+  },
+  {
+   "id": "4A_sat_tran_tu_11_2022",
+   "gia_tri": 1.333,
+   "don_vi": "%",
+   "cach": "bình quân U khi giá ngân hàng cách trần dưới 0,5%",
+   "ky": "tu_11_2022",
+   "n": 23,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_xa_tran_tu_11_2022",
+   "gia_tri": 0.467,
+   "don_vi": "%",
+   "cach": "bình quân U khi cách trần từ 0,5%",
+   "ky": "tu_11_2022",
+   "n": 27,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_hieu_tu_11_2022",
+   "gia_tri": 0.866,
+   "don_vi": "điểm %",
+   "cach": "sát trừ xa",
+   "ky": "tu_11_2022",
+   "n": 50,
+   "khong_chac": {
+    "thap": 0.203,
+    "cao": 1.529,
+    "kieu": "95%, chưa tính các tháng liền nhau giống nhau"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_hieu_nw_tu_11_2022",
+   "gia_tri": 0.866,
+   "don_vi": "điểm %",
+   "cach": "sát trừ xa, sai số Newey–West 6 trễ",
+   "ky": "2022-11..2026-12",
+   "n": 50,
+   "khong_chac": {
+    "thap": -0.029,
+    "cao": 1.761,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.058,
+   "r2": 0.123
+  },
+  {
+   "id": "4B_doi_cach_tran",
+   "gia_tri": -0.119,
+   "don_vi": "điểm % U / cách trần hẹp lại 1 điểm %",
+   "cach": "ΔU theo −Δ khoảng cách",
+   "ky": "2016-02..2026-12",
+   "n": 111,
+   "khong_chac": {
+    "thap": -0.245,
+    "cao": 0.007,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0648,
+   "r2": 0.01
+  },
+  {
+   "id": "4C_doi_gia_3t",
+   "gia_tri": -0.017,
+   "don_vi": "điểm % U / giá ngân hàng tăng 1% trong ba tháng",
+   "cach": "U(3 tháng đổi) theo % đổi giá ngân hàng cùng ba tháng",
+   "ky": "2011-11..2026-12",
+   "n": 118,
+   "khong_chac": {
+    "thap": -0.178,
+    "cao": 0.143,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.8349,
+   "r2": 0.0
+  },
+  {
+   "id": "4D_co_ca_vang_cach_tran",
+   "gia_tri": 0.238,
+   "don_vi": "điểm % U / cách trần hẹp lại 1 điểm %",
+   "cach": "mức U theo −khoảng cách và P",
+   "ky": "2016-01..2026-12",
+   "n": 118,
+   "khong_chac": {
+    "thap": -0.025,
+    "cao": 0.5,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0758,
+   "r2": 0.356
+  },
+  {
+   "id": "4D_co_ca_vang_P",
+   "gia_tri": 0.073,
+   "don_vi": "điểm % U / +1 điểm % P",
+   "cach": "mức U theo −khoảng cách và P",
+   "ky": "2016-01..2026-12",
+   "n": 118,
+   "khong_chac": {
+    "thap": 0.052,
+    "cao": 0.095,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0,
+   "r2": 0.356
+  },
+  {
+   "id": "4_thu_thang_sau",
+   "gia_tri": 0.067,
+   "don_vi": "điểm % U / cách trần hẹp lại 1 điểm %",
+   "cach": "phép phải ra 0: đổi khoảng cách tháng SAU",
+   "ky": "2016-02..2026-11",
+   "n": 109,
+   "khong_chac": {
+    "thap": -0.17,
+    "cao": 0.304,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.5812,
+   "r2": 0.011
+  },
+  {
+   "id": "5A_bao_truoc",
+   "gia_tri": 0.143,
+   "don_vi": "% giá ngân hàng ba tháng tới / +1 điểm % U",
+   "cach": "đổi ba tháng tới theo U",
+   "ky": "2018-01..2026-09",
+   "n": 105,
+   "khong_chac": {
+    "thap": -0.157,
+    "cao": 0.442,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.3504,
+   "r2": 0.016
+  },
+  {
+   "id": "5B_bao_truoc_co_qua_khu",
+   "gia_tri": 0.154,
+   "don_vi": "% giá ngân hàng ba tháng tới / +1 điểm % U",
+   "cach": "thêm % đổi ba tháng qua",
+   "ky": "2018-01..2026-09",
+   "n": 105,
+   "khong_chac": {
+    "thap": -0.177,
+    "cao": 0.485,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.3604,
+   "r2": 0.034
+  },
+  {
+   "id": "5C_sau_U_tren_2",
+   "gia_tri": 0.77,
+   "don_vi": "%",
+   "cach": "bình quân % đổi giá ngân hàng ba tháng sau khi U từ 2% trở lên",
+   "ky": "2018..2026",
+   "n": 20,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5C_sau_U_duoi_2",
+   "gia_tri": 0.3,
+   "don_vi": "%",
+   "cach": "như trên, U dưới 2%",
+   "ky": "2018..2026",
+   "n": 85,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5C_ty_le_tang_tren_2",
+   "gia_tri": 70.0,
+   "don_vi": "% số tháng",
+   "cach": "giá ngân hàng cao hơn sau ba tháng, U từ 2%",
+   "ky": "2018..2026",
+   "n": 20,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5C_ty_le_tang_duoi_2",
+   "gia_tri": 54.118,
+   "don_vi": "% số tháng",
+   "cach": "như trên, U dưới 2%",
+   "ky": "2018..2026",
+   "n": 85,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_lo_ngay_24_12",
+   "gia_tri": 4.0,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "giá tiệm bán trừ giá tiệm mua lại, vàng miếng SJC",
+   "ky": "2026-12-24",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_hoa_von_24_12",
+   "gia_tri": 3.065,
+   "don_vi": "%",
+   "cach": "giá phải tăng bao nhiêu để người mua huề vốn",
+   "ky": "2026-12-24",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_quy_doi_24_12",
+   "gia_tri": 114.258,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "3613 × 37,5/31,1035 × 26.230 (giá Vietcombank bán)",
+   "ky": "2026-12-24",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_chenh_24_12_trieu",
+   "gia_tri": 20.242,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "134,5 trừ giá quy đổi",
+   "ky": "2026-12-24",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_chenh_24_12_pct",
+   "gia_tri": 17.716,
+   "don_vi": "%",
+   "cach": "như trên",
+   "ky": "2026-12-24",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_hoa_von_the_gioi_24_12",
+   "gia_tri": 12.446,
+   "don_vi": "%",
+   "cach": "phần giá tiệm mua lại nằm trên giá thế giới quy đổi, sẽ mất nếu phần chênh về 0",
+   "ky": "2026-12-24",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_U_22_12_vcb",
+   "gia_tri": 0.252,
+   "don_vi": "%",
+   "cach": "USD tự do bán 26.300 so Vietcombank bán 26.234",
+   "ky": "2026-12-22",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_U_22_12_acb",
+   "gia_tri": -0.076,
+   "don_vi": "%",
+   "cach": "so ACB bán 26.320",
+   "ky": "2026-12-22",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_mieng_tru_nhan_truoc_6_2024",
+   "gia_tri": 21.769,
+   "don_vi": "điểm %",
+   "cach": "trung vị phần chênh vàng miếng trừ phần chênh nhẫn",
+   "ky": "2022-01..2024-05",
+   "n": 29,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_mieng_tru_nhan_sau_6_2024",
+   "gia_tri": 0.962,
+   "don_vi": "điểm %",
+   "cach": "trung vị phần chênh vàng miếng trừ phần chênh nhẫn",
+   "ky": "2024-07..2026-12",
+   "n": 30,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_8_12_the_gioi",
+   "gia_tri": -15.455,
+   "don_vi": "%",
+   "cach": "giá thế giới tính bằng USD",
+   "ky": "2026-08..2026-12",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_8_12_trong_nuoc",
+   "gia_tri": -6.045,
+   "don_vi": "%",
+   "cach": "giá SJC (quy đổi × (1+P))",
+   "ky": "2026-08..2026-12",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_7_8_the_gioi",
+   "gia_tri": 8.076,
+   "don_vi": "%",
+   "cach": "giá thế giới",
+   "ky": "2026-07..2026-08",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_7_8_trong_nuoc",
+   "gia_tri": -2.816,
+   "don_vi": "%",
+   "cach": "giá SJC",
+   "ky": "2026-07..2026-08",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_2A_ngay_2012_2019",
+   "gia_tri": -0.604,
+   "don_vi": "điểm % phần chênh / +1% giá thế giới",
+   "cach": "riêng tháng này, theo giai đoạn",
+   "ky": "2012-01..2019-12",
+   "n": 96,
+   "khong_chac": {
+    "thap": -0.787,
+    "cao": -0.421,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0,
+   "r2": 0.6
+  },
+  {
+   "id": "T_2A_ngay_2020_5_2024",
+   "gia_tri": -0.839,
+   "don_vi": "điểm % phần chênh / +1% giá thế giới",
+   "cach": "riêng tháng này, theo giai đoạn",
+   "ky": "2020-01..2024-05",
+   "n": 53,
+   "khong_chac": {
+    "thap": -1.071,
+    "cao": -0.607,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0,
+   "r2": 0.673
+  },
+  {
+   "id": "T_2A_ngay_6_2024_2026",
+   "gia_tri": -0.31,
+   "don_vi": "điểm % phần chênh / +1% giá thế giới",
+   "cach": "riêng tháng này, theo giai đoạn",
+   "ky": "2024-06..2026-12",
+   "n": 31,
+   "khong_chac": {
+    "thap": -0.573,
+    "cao": -0.047,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0208,
+   "r2": 0.195
+  },
+  {
+   "id": "T_2_gia_doc_lap",
+   "gia_tri": -0.273,
+   "don_vi": "điểm % phần chênh / +1% giá thế giới",
+   "cach": "thay giá thế giới trong báo bằng bình quân tháng từ nguồn khác",
+   "ky": "2011-08..2026-11",
+   "n": 184,
+   "khong_chac": {
+    "thap": -0.452,
+    "cao": -0.094,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0028,
+   "r2": 0.278
+  },
+  {
+   "id": "T_2_gia_doc_lap_ngay",
+   "gia_tri": -0.555,
+   "don_vi": "điểm % phần chênh / +1% giá thế giới",
+   "cach": "như trên, riêng tháng này",
+   "ky": "2011-08..2026-11",
+   "n": 184,
+   "khong_chac": {
+    "thap": -0.722,
+    "cao": -0.388,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0,
+   "r2": 0.278
+  },
+  {
+   "id": "T_2_gia_doc_lap_6_2024",
+   "gia_tri": 0.064,
+   "don_vi": "điểm % phần chênh / +1% giá thế giới",
+   "cach": "như trên, từ 6/2024",
+   "ky": "2024-06..2026-11",
+   "n": 30,
+   "khong_chac": {
+    "thap": -0.315,
+    "cao": 0.443,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.7401,
+   "r2": 0.152
+  },
+  {
+   "id": "T_3A_bo_nam_thap",
+   "gia_tri": 0.092,
+   "don_vi": "điểm % phần chênh USD / +1 điểm % phần chênh vàng",
+   "cach": "cách chính bỏ lần lượt từng năm, số thấp nhất (bỏ 2021)",
+   "ky": "2018..2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "đầu dưới khoảng 95% nhỏ nhất: 0.044"
+  },
+  {
+   "id": "T_3A_bo_nam_cao",
+   "gia_tri": 0.122,
+   "don_vi": "điểm % phần chênh USD / +1 điểm % phần chênh vàng",
+   "cach": "như trên, số cao nhất (bỏ 2025)",
+   "ky": "2018..2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_3A_tu_6_2024_bo_10_12_2025",
+   "gia_tri": 0.058,
+   "don_vi": "điểm % phần chênh USD / +1 điểm % phần chênh vàng",
+   "cach": "từ 6/2024, bỏ 10/2025–1/2026",
+   "ky": "2024-06..2026-12",
+   "n": 27,
+   "khong_chac": {
+    "thap": -0.008,
+    "cao": 0.124,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0828,
+   "r2": 0.384
+  },
+  {
+   "id": "T_3A_co_gia_nh",
+   "gia_tri": 0.114,
+   "don_vi": "điểm % phần chênh USD / +1 điểm % phần chênh vàng",
+   "cach": "cách chính, thêm % đổi giá ngân hàng cùng tháng",
+   "ky": "2011-11..2026-12",
+   "n": 120,
+   "khong_chac": {
+    "thap": 0.063,
+    "cao": 0.166,
+    "kieu": "95% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "p": 0.0,
+   "r2": 0.254
+  },
+  {
+   "id": "T_so_thang_vang_10",
+   "gia_tri": 54.0,
+   "don_vi": "tháng",
+   "cach": "số tháng phần chênh vàng từ 10%",
+   "ky": "2018..2026",
+   "n": 108,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_trong_do_U_duoi_1",
+   "gia_tri": 21.0,
+   "don_vi": "tháng",
+   "cach": "trong đó USD tự do cao hơn ngân hàng dưới 1%",
+   "ky": "2018..2026",
+   "n": 54,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_U_khi_vang_cao",
+   "gia_tri": 1.436,
+   "don_vi": "%",
+   "cach": "bình quân U khi phần chênh vàng từ 10%",
+   "ky": "2018..2026",
+   "n": 54,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_U_khi_vang_thap",
+   "gia_tri": 0.2,
+   "don_vi": "%",
+   "cach": "bình quân U khi phần chênh vàng dưới 10%",
+   "ky": "2018..2026",
+   "n": 54,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_U_8_12_2026",
+   "gia_tri": 1.034,
+   "don_vi": "điểm %",
+   "cach": "U tháng 12 trừ tháng 8/2026",
+   "ky": "2026-08..2026-12",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_P_8_12_2026",
+   "gia_tri": 12.017,
+   "don_vi": "điểm %",
+   "cach": "P tháng 12 trừ tháng 8/2026",
+   "ky": "2026-08..2026-12",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_cach_tran_12_2026",
+   "gia_tri": 2.79,
+   "don_vi": "%",
+   "cach": "giá ngân hàng bán thấp hơn giá trần",
+   "ky": "2026-12",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_cach_tran_11_2025",
+   "gia_tri": 0.006,
+   "don_vi": "%",
+   "cach": "như trên",
+   "ky": "2025-11",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_U_cao_nhat",
+   "gia_tri": 5.77,
+   "don_vi": "%",
+   "cach": "tháng cao nhất từ 2018: 2025-11",
+   "ky": "2018..2026",
+   "n": 108,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_Q2_so_thang_nguoc_2026",
+   "gia_tri": 6.0,
+   "don_vi": "tháng",
+   "cach": "trong 6 tháng 7–12/2026, số tháng phần chênh vàng đi ngược giá thế giới",
+   "ky": "2026-07..2026-12",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_Q3_so_thang_cung_2026",
+   "gia_tri": 5.0,
+   "don_vi": "tháng",
+   "cach": "trong 6 tháng 7–12/2026, số tháng phần chênh USD đi cùng phần chênh vàng",
+   "ky": "2026-07..2026-12",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nhiều tháng chỉ có 1–2 bài báo ghi giá USD tự do"
+  },
+  {
+   "id": "T_cach_tran_06_2026",
+   "gia_tri": 0.023,
+   "don_vi": "%",
+   "cach": "giá ngân hàng bán thấp hơn giá trần",
+   "ky": "2026-06",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_U_06_2026",
+   "gia_tri": -0.134,
+   "don_vi": "%",
+   "cach": "trung vị tháng",
+   "ky": "2026-06",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_P_07_2026",
+   "gia_tri": 14.399,
+   "don_vi": "%",
+   "cach": "trung vị tháng",
+   "ky": "2026-07",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_U_ba_thang_sau_6_2024",
+   "gia_tri": 1.321,
+   "don_vi": "%",
+   "cach": "bình quân U 7–9/2024",
+   "ky": "2024-07..2024-09",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_P_2023_thap",
+   "gia_tri": 16.914,
+   "don_vi": "%",
+   "cach": "P thấp nhất trong các tháng 2023",
+   "ky": "2023",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_U_2023_tb",
+   "gia_tri": -0.475,
+   "don_vi": "%",
+   "cach": "bình quân U 1–9/2023",
+   "ky": "2023-01..2023-09",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_vi_du_USD_1000",
+   "gia_tri": 1.722,
+   "don_vi": "triệu đồng",
+   "cach": "chênh cho 1.000 USD ngày 8/11/2025",
+   "ky": "2025-11-08",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_U_8_11_2025",
+   "gia_tri": 6.533,
+   "don_vi": "%",
+   "cach": "28.080 so 26.358",
+   "ky": "2025-11-08",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_P_12_2025",
+   "gia_tri": 14.448,
+   "don_vi": "%",
+   "cach": "trung vị tháng",
+   "ky": "2025-12",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_Pt_12_2025",
+   "gia_tri": 19.707,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "trung vị tháng",
+   "ky": "2025-12",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_neu_hep_nhu_thang_8",
+   "gia_tri": 16.526,
+   "don_vi": "triệu đồng/lượng",
+   "cach": "giá thế giới và tỷ giá đứng yên ngày 24/12, phần chênh về mức tháng 8/2026: giá tiệm bán giảm bấy nhiêu",
+   "ky": "2026-12-24",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T_P_03_2024",
+   "gia_tri": 25.826,
+   "don_vi": "%",
+   "cach": "trung vị tháng",
+   "ky": "2024-03",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_vang_cao_U_tu_1",
+   "gia_tri": 33.0,
+   "don_vi": "tháng",
+   "cach": "vàng chênh từ 10% mà USD tự do chênh từ 1%",
+   "ky": "2018..2026",
+   "n": 54,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_vang_thap_U_tu_1",
+   "gia_tri": 6.0,
+   "don_vi": "tháng",
+   "cach": "vàng chênh dưới 10% mà USD tự do chênh từ 1%",
+   "ky": "2018..2026",
+   "n": 54,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_ban_25_12",
+   "don_vi": "triệu đồng/lượng",
+   "cach": "giá tiệm SJC bán vàng miếng, lấy qua Finhay",
+   "ky": "2026-12-25",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "F_mua_25_12",
+   "don_vi": "triệu đồng/lượng",
+   "cach": "giá tiệm SJC mua lại vàng miếng, lấy qua Finhay",
+   "ky": "2026-12-25",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  }
+ ]
+}

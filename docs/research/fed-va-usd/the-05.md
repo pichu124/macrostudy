@@ -29,7 +29,7 @@ cau_hoi_mo:
   - Vì sao 2015–2021 tính theo tháng lại không thấy quan hệ, trong khi quanh ngày họp Fed vẫn thấy rất rõ?
   - Phần lớn mức USD lên từ giữa tháng 9/2026 không do chênh lệch lãi suất; vậy do đâu?
   - Lo ngại về tính độc lập của Fed làm USD yếu đi bao nhiêu? Chưa có số đo đã mở.
-noi_toi: [usd-vnd, vn-von-ngoai, cny]
+noi_toi: [usd-vnd, vn-von-ngoai, cny, gia-vang]
 xem_lai_truoc: 2027-02-15
 ---
 

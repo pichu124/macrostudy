@@ -1,0 +1,2255 @@
+{
+ "phuong_phap_sha256": "ef9288bf53b51936cbc81afc9b35dccf510c85eb428249e99edef3e1a36362c0",
+ "so": [
+  {
+   "id": "A_r",
+   "gia_tri": -7.911,
+   "don_vi": "% giá vàng / +1 điểm lợi suất thực 10 năm",
+   "cach": "tháng, hai biến cùng lúc, OLS, Newey–West 3",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": {
+    "thap": -11.112,
+    "cao": -4.709,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_d",
+   "gia_tri": -0.828,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "tháng, hai biến cùng lúc, OLS, Newey–West 3",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": {
+    "thap": -1.286,
+    "cao": -0.371,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_r_95_thap",
+   "gia_tri": -11.112,
+   "don_vi": "% giá vàng / +1 điểm lợi suất thực 10 năm",
+   "cach": "đầu dưới khoảng 95% của A",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_r_95_cao",
+   "gia_tri": -4.709,
+   "don_vi": "% giá vàng / +1 điểm lợi suất thực 10 năm",
+   "cach": "đầu trên khoảng 95% của A",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_d_95_thap",
+   "gia_tri": -1.286,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "đầu dưới khoảng 95% của A",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_d_95_cao",
+   "gia_tri": -0.371,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "đầu trên khoảng 95% của A",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_R2",
+   "gia_tri": 28.87,
+   "don_vi": "% biến động",
+   "cach": "A",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_moc",
+   "gia_tri": 0.867,
+   "don_vi": "%/tháng",
+   "cach": "hệ số tự do của A",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": {
+    "thap": 0.434,
+    "cao": 1.301,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_sd_du",
+   "gia_tri": 3.323,
+   "don_vi": "%",
+   "cach": "độ lệch chuẩn phần dư của A",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A2_r",
+   "gia_tri": -8.361,
+   "don_vi": "% giá vàng / +1 điểm lợi suất thực 10 năm",
+   "cach": "Huber, bootstrap khối 6 tháng",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": {
+    "thap": -12.39,
+    "cao": -5.589,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A2_d",
+   "gia_tri": -0.878,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "Huber, bootstrap khối 6 tháng",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": {
+    "thap": -1.282,
+    "cao": -0.437,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A3_r",
+   "gia_tri": -9.666,
+   "don_vi": "% giá vàng / +1 điểm lợi suất thực 10 năm",
+   "cach": "thay đổi 3 tháng không chồng nhau, NW 1",
+   "ky": "2006-05–2026-11",
+   "n": 83,
+   "khong_chac": {
+    "thap": -14.401,
+    "cao": -4.932,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A3_d",
+   "gia_tri": -0.694,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "thay đổi 3 tháng không chồng nhau, NW 1",
+   "ky": "2006-05–2026-11",
+   "n": 83,
+   "khong_chac": {
+    "thap": -1.34,
+    "cao": -0.047,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A4_r",
+   "gia_tri": -9.706,
+   "don_vi": "% giá vàng / +1 điểm lợi suất thực 10 năm",
+   "cach": "một biến đứng một mình",
+   "ky": "2003-02–2026-11",
+   "n": 286,
+   "khong_chac": {
+    "thap": -11.84,
+    "cao": -7.573,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A4_d",
+   "gia_tri": -1.251,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "một biến đứng một mình",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": {
+    "thap": -1.664,
+    "cao": -0.838,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_2006_2021_r",
+   "gia_tri": -10.197,
+   "don_vi": "% giá vàng / +1 điểm lợi suất thực 10 năm",
+   "cach": "như A, 2006_2021",
+   "ky": "2006-02–2021-12",
+   "n": 191,
+   "khong_chac": {
+    "thap": -14.441,
+    "cao": -5.953,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_2006_2021_d",
+   "gia_tri": -0.647,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "như A, 2006_2021",
+   "ky": "2006-02–2021-12",
+   "n": 191,
+   "khong_chac": {
+    "thap": -1.156,
+    "cao": -0.138,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_2006_2021_moc",
+   "gia_tri": 0.507,
+   "don_vi": "%/tháng",
+   "cach": "hệ số tự do: vàng tự lên khi r và USD đứng yên",
+   "ky": "2006-02–2021-12",
+   "n": 191,
+   "khong_chac": {
+    "thap": 0.086,
+    "cao": 0.929,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_2006_2021_R2",
+   "gia_tri": 32.369,
+   "don_vi": "%",
+   "cach": "R2",
+   "ky": "2006-02–2021-12",
+   "n": 191,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_2022_2026_r",
+   "gia_tri": -2.888,
+   "don_vi": "% giá vàng / +1 điểm lợi suất thực 10 năm",
+   "cach": "như A, 2022_2026",
+   "ky": "2022-01–2026-11",
+   "n": 59,
+   "khong_chac": {
+    "thap": -6.99,
+    "cao": 1.213,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_2022_2026_d",
+   "gia_tri": -1.644,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "như A, 2022_2026",
+   "ky": "2022-01–2026-11",
+   "n": 59,
+   "khong_chac": {
+    "thap": -2.512,
+    "cao": -0.775,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_2022_2026_moc",
+   "gia_tri": 1.633,
+   "don_vi": "%/tháng",
+   "cach": "hệ số tự do: vàng tự lên khi r và USD đứng yên",
+   "ky": "2022-01–2026-11",
+   "n": 59,
+   "khong_chac": {
+    "thap": 0.459,
+    "cao": 2.806,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_2022_2026_R2",
+   "gia_tri": 33.133,
+   "don_vi": "%",
+   "cach": "R2",
+   "ky": "2022-01–2026-11",
+   "n": 59,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_2024_2026_r",
+   "gia_tri": -2.289,
+   "don_vi": "% giá vàng / +1 điểm lợi suất thực 10 năm",
+   "cach": "như A, 2024_2026",
+   "ky": "2024-01–2026-11",
+   "n": 35,
+   "khong_chac": {
+    "thap": -14.292,
+    "cao": 9.714,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_2024_2026_d",
+   "gia_tri": -2.08,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "như A, 2024_2026",
+   "ky": "2024-01–2026-11",
+   "n": 35,
+   "khong_chac": {
+    "thap": -3.267,
+    "cao": -0.893,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_2024_2026_moc",
+   "gia_tri": 2.019,
+   "don_vi": "%/tháng",
+   "cach": "hệ số tự do: vàng tự lên khi r và USD đứng yên",
+   "ky": "2024-01–2026-11",
+   "n": 35,
+   "khong_chac": {
+    "thap": 0.361,
+    "cao": 3.677,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_2024_2026_R2",
+   "gia_tri": 25.329,
+   "don_vi": "%",
+   "cach": "R2",
+   "ky": "2024-01–2026-11",
+   "n": 35,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gay_2022_r",
+   "gia_tri": 7.309,
+   "don_vi": "% giá vàng / +1 điểm lợi suất thực 10 năm",
+   "cach": "hệ số tương tác từ 1/2022 (đổi bao nhiêu so với trước)",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": {
+    "thap": 1.435,
+    "cao": 13.182,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.015"
+  },
+  {
+   "id": "gay_2022_d",
+   "gia_tri": -0.997,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "hệ số tương tác từ 1/2022 (đổi bao nhiêu so với trước)",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": {
+    "thap": -1.994,
+    "cao": 0.001,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.050"
+  },
+  {
+   "id": "gay_2022_moc",
+   "gia_tri": 1.125,
+   "don_vi": "%/tháng",
+   "cach": "hệ số tương tác từ 1/2022 (đổi bao nhiêu so với trước)",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": {
+    "thap": -0.108,
+    "cao": 2.358,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.074"
+  },
+  {
+   "id": "ngoai_mau_that",
+   "gia_tri": 113.464,
+   "don_vi": "%",
+   "cach": "giá vàng thật cộng dồn",
+   "ky": "12/2021–11/2026",
+   "n": 59,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "ngoai_mau_doan",
+   "gia_tri": -11.482,
+   "don_vi": "%",
+   "cach": "đoán từ A tới 12/2021, có hệ số tự do",
+   "ky": "12/2021–11/2026",
+   "n": 59,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "ngoai_mau_doan_khong_moc",
+   "gia_tri": -34.383,
+   "don_vi": "%",
+   "cach": "như trên, chỉ phần do r và USD",
+   "ky": "12/2021–11/2026",
+   "n": 59,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "ngoai_mau_r",
+   "gia_tri": 3.76,
+   "don_vi": "điểm",
+   "cach": "thay đổi lợi suất thực",
+   "ky": "12/2021–11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "ngoai_mau_d",
+   "gia_tri": 6.038,
+   "don_vi": "%",
+   "cach": "thay đổi USD rộng",
+   "ky": "12/2021–11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "ngoai_mau_mse",
+   "gia_tri": 12.998,
+   "don_vi": "%",
+   "cach": "sai số bình phương từng tháng giảm bao nhiêu so với đoán bằng trung bình cũ",
+   "ky": "12/2021–11/2026",
+   "n": 59,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "tuong_quan_muc_2006_2021",
+   "gia_tri": -0.927,
+   "don_vi": "tương quan",
+   "cach": "mức giá vàng (log) với mức lợi suất thực",
+   "ky": "2006-01–2021-12",
+   "n": 192,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "hai chuỗi có xu hướng, chỉ để kể"
+  },
+  {
+   "id": "tuong_quan_muc_2022_2026",
+   "gia_tri": 0.548,
+   "don_vi": "tương quan",
+   "cach": "mức giá vàng (log) với mức lợi suất thực",
+   "ky": "2022-01–2026-11",
+   "n": 59,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "hai chuỗi có xu hướng, chỉ để kể"
+  },
+  {
+   "id": "gia_thang_sau_r",
+   "gia_tri": -0.435,
+   "don_vi": "% giá vàng / +1 điểm lợi suất thực 10 năm",
+   "cach": "hệ số của tháng SAU, phải bằng 0",
+   "ky": "2006-02–2026-11",
+   "n": 249,
+   "khong_chac": {
+    "thap": -2.563,
+    "cao": 1.692,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.688"
+  },
+  {
+   "id": "gia_thang_sau_d",
+   "gia_tri": 0.081,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "hệ số của tháng SAU, phải bằng 0",
+   "ky": "2006-02–2026-11",
+   "n": 249,
+   "khong_chac": {
+    "thap": -0.254,
+    "cao": 0.416,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.636"
+  },
+  {
+   "id": "gia_dich_vong_r",
+   "gia_tri": -0.008,
+   "don_vi": "% giá vàng / +1 điểm lợi suất thực 10 năm",
+   "cach": "dịch vòng, trung vị và 95% giữa",
+   "ky": "2006-02–2026-11",
+   "n": 226,
+   "khong_chac": {
+    "thap": -2.858,
+    "cao": 3.24,
+    "kieu": "95% giữa của các lần dịch"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_dich_vong_d",
+   "gia_tri": 0.026,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "dịch vòng, trung vị và 95% giữa",
+   "ky": "2006-02–2026-11",
+   "n": 226,
+   "khong_chac": {
+    "thap": -0.459,
+    "cao": 0.427,
+    "kieu": "95% giữa của các lần dịch"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_mua",
+   "gia_tri": -2.294,
+   "don_vi": "% giá vàng mỗi quý / +100 tấn mua ròng đã báo cáo",
+   "cach": "quý, kèm r và USD, NW 2",
+   "ky": "2010Q1–2025Q2",
+   "n": 61,
+   "khong_chac": {
+    "thap": -3.674,
+    "cao": -0.913,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.001"
+  },
+  {
+   "id": "C_mua_ca_2015",
+   "gia_tri": -1.304,
+   "don_vi": "% giá vàng mỗi quý / +100 tấn mua ròng đã báo cáo",
+   "cach": "như C, không bỏ quý 2/2015",
+   "ky": "2010Q1–2025Q2",
+   "n": 62,
+   "khong_chac": {
+    "thap": -2.202,
+    "cao": -0.405,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.004"
+  },
+  {
+   "id": "C2_mua",
+   "gia_tri": -3.102,
+   "don_vi": "% giá vàng mỗi quý / +100 tấn mua ròng đã báo cáo",
+   "cach": "quý, chỉ lượng mua",
+   "ky": "2010Q1–2025Q2",
+   "n": 61,
+   "khong_chac": {
+    "thap": -5.045,
+    "cao": -1.158,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.002"
+  },
+  {
+   "id": "C3_mua_quy_truoc",
+   "gia_tri": -1.051,
+   "don_vi": "% giá vàng mỗi quý / +100 tấn mua ròng đã báo cáo",
+   "cach": "lượng mua quý trước",
+   "ky": "2010Q1–2025Q2",
+   "n": 61,
+   "khong_chac": {
+    "thap": -3.559,
+    "cao": 1.457,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.411"
+  },
+  {
+   "id": "C_gia_quy_sau",
+   "gia_tri": -0.316,
+   "don_vi": "% giá vàng mỗi quý / +100 tấn mua ròng đã báo cáo",
+   "cach": "lượng mua quý SAU, phải bằng 0",
+   "ky": "2010Q1–2025Q1",
+   "n": 59,
+   "khong_chac": {
+    "thap": -2.453,
+    "cao": 1.821,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.772"
+  },
+  {
+   "id": "C_nguoc",
+   "gia_tri": -1.116,
+   "don_vi": "tấn mua mỗi quý / vàng lên 1% quý trước",
+   "cach": "chiều ngược",
+   "ky": "2010Q1–2025Q2",
+   "n": 61,
+   "khong_chac": {
+    "thap": -3.02,
+    "cao": 0.789,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "mua_2010",
+   "gia_tri": 165.877,
+   "don_vi": "tấn",
+   "cach": "thay đổi kho vàng đã báo cáo, IMF",
+   "ky": "2010",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "mua_2011",
+   "gia_tri": 381.364,
+   "don_vi": "tấn",
+   "cach": "thay đổi kho vàng đã báo cáo, IMF",
+   "ky": "2011",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "mua_2012",
+   "gia_tri": 440.28,
+   "don_vi": "tấn",
+   "cach": "thay đổi kho vàng đã báo cáo, IMF",
+   "ky": "2012",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "mua_2013",
+   "gia_tri": 520.325,
+   "don_vi": "tấn",
+   "cach": "thay đổi kho vàng đã báo cáo, IMF",
+   "ky": "2013",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "mua_2014",
+   "gia_tri": 315.096,
+   "don_vi": "tấn",
+   "cach": "thay đổi kho vàng đã báo cáo, IMF",
+   "ky": "2014",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "mua_2015",
+   "gia_tri": 908.284,
+   "don_vi": "tấn",
+   "cach": "thay đổi kho vàng đã báo cáo, IMF",
+   "ky": "2015",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "mua_2016",
+   "gia_tri": 101.305,
+   "don_vi": "tấn",
+   "cach": "thay đổi kho vàng đã báo cáo, IMF",
+   "ky": "2016",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "mua_2017",
+   "gia_tri": 440.833,
+   "don_vi": "tấn",
+   "cach": "thay đổi kho vàng đã báo cáo, IMF",
+   "ky": "2017",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "mua_2018",
+   "gia_tri": 399.878,
+   "don_vi": "tấn",
+   "cach": "thay đổi kho vàng đã báo cáo, IMF",
+   "ky": "2018",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "mua_2019",
+   "gia_tri": 513.767,
+   "don_vi": "tấn",
+   "cach": "thay đổi kho vàng đã báo cáo, IMF",
+   "ky": "2019",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "mua_2020",
+   "gia_tri": 289.66,
+   "don_vi": "tấn",
+   "cach": "thay đổi kho vàng đã báo cáo, IMF",
+   "ky": "2020",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "mua_2021",
+   "gia_tri": 364.362,
+   "don_vi": "tấn",
+   "cach": "thay đổi kho vàng đã báo cáo, IMF",
+   "ky": "2021",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "mua_2022",
+   "gia_tri": 383.455,
+   "don_vi": "tấn",
+   "cach": "thay đổi kho vàng đã báo cáo, IMF",
+   "ky": "2022",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "mua_2023",
+   "gia_tri": 374.288,
+   "don_vi": "tấn",
+   "cach": "thay đổi kho vàng đã báo cáo, IMF",
+   "ky": "2023",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "mua_2024",
+   "gia_tri": 287.884,
+   "don_vi": "tấn",
+   "cach": "thay đổi kho vàng đã báo cáo, IMF",
+   "ky": "2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "hoang_so_dot",
+   "gia_tri": 9.0,
+   "don_vi": "đợt",
+   "cach": "VIX đóng cửa từ 40, cách nhau 180 ngày",
+   "ky": "1990–2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "hoang_len_thang_do",
+   "gia_tri": 5.0,
+   "don_vi": "đợt",
+   "cach": "vàng lên trong tháng đó",
+   "ky": "9 đợt, VIX từ 40",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "hoang_len_3_thang",
+   "gia_tri": 6.0,
+   "don_vi": "đợt",
+   "cach": "vàng cao hơn sau ba tháng",
+   "ky": "9 đợt, VIX từ 40",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "hoang_1998_08",
+   "gia_tri": -3.072,
+   "don_vi": "%",
+   "cach": "vàng tháng đó so với tháng trước",
+   "ky": "1998-08-31",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "sau 3 tháng 0.3%; S&P -7.1%"
+  },
+  {
+   "id": "hoang_1998_08_3t",
+   "gia_tri": 0.341,
+   "don_vi": "%",
+   "cach": "vàng ba tháng sau so với tháng trước đợt",
+   "ky": "1998-08-31",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "hoang_2001_09",
+   "gia_tri": 4.044,
+   "don_vi": "%",
+   "cach": "vàng tháng đó so với tháng trước",
+   "ky": "2001-09-17",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "sau 3 tháng 1.5%; S&P -11.4%"
+  },
+  {
+   "id": "hoang_2001_09_3t",
+   "gia_tri": 1.471,
+   "don_vi": "%",
+   "cach": "vàng ba tháng sau so với tháng trước đợt",
+   "ky": "2001-09-17",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "hoang_2002_07",
+   "gia_tri": -2.492,
+   "don_vi": "%",
+   "cach": "vàng tháng đó so với tháng trước",
+   "ky": "2002-07-22",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "sau 3 tháng -1.2%; S&P -10.9%"
+  },
+  {
+   "id": "hoang_2002_07_3t",
+   "gia_tri": -1.246,
+   "don_vi": "%",
+   "cach": "vàng ba tháng sau so với tháng trước đợt",
+   "ky": "2002-07-22",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "hoang_2008_09",
+   "gia_tri": -1.073,
+   "don_vi": "%",
+   "cach": "vàng tháng đó so với tháng trước",
+   "ky": "2008-09-29",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "sau 3 tháng -2.7%; S&P -5.0%"
+  },
+  {
+   "id": "hoang_2008_09_3t",
+   "gia_tri": -2.741,
+   "don_vi": "%",
+   "cach": "vàng ba tháng sau so với tháng trước đợt",
+   "ky": "2008-09-29",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "hoang_2010_05",
+   "gia_tri": 4.874,
+   "don_vi": "%",
+   "cach": "vàng tháng đó so với tháng trước",
+   "ky": "2010-05-07",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "sau 3 tháng 5.8%; S&P -6.0%"
+  },
+  {
+   "id": "hoang_2010_05_3t",
+   "gia_tri": 5.831,
+   "don_vi": "%",
+   "cach": "vàng ba tháng sau so với tháng trước đợt",
+   "ky": "2010-05-07",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "hoang_2011_08",
+   "gia_tri": 11.825,
+   "don_vi": "%",
+   "cach": "vàng tháng đó so với tháng trước",
+   "ky": "2011-08-08",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "sau 3 tháng 10.6%; S&P -10.6%"
+  },
+  {
+   "id": "hoang_2011_08_3t",
+   "gia_tri": 10.553,
+   "don_vi": "%",
+   "cach": "vàng ba tháng sau so với tháng trước đợt",
+   "ky": "2011-08-08",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "hoang_2015_08",
+   "gia_tri": -0.887,
+   "don_vi": "%",
+   "cach": "vàng tháng đó so với tháng trước",
+   "ky": "2015-08-24",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "sau 3 tháng -3.7%; S&P -2.6%"
+  },
+  {
+   "id": "hoang_2015_08_3t",
+   "gia_tri": -3.723,
+   "don_vi": "%",
+   "cach": "vàng ba tháng sau so với tháng trước đợt",
+   "ky": "2015-08-24",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "hoang_2020_02",
+   "gia_tri": 2.306,
+   "don_vi": "%",
+   "cach": "vàng tháng đó so với tháng trước",
+   "ky": "2020-02-28",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "sau 3 tháng 9.9%; S&P -0.0%"
+  },
+  {
+   "id": "hoang_2020_02_3t",
+   "gia_tri": 9.93,
+   "don_vi": "%",
+   "cach": "vàng ba tháng sau so với tháng trước đợt",
+   "ky": "2020-02-28",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "hoang_2025_04",
+   "gia_tri": 7.878,
+   "don_vi": "%",
+   "cach": "vàng tháng đó so với tháng trước",
+   "ky": "2025-04-04",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "sau 3 tháng 12.0%; S&P -5.5%"
+  },
+  {
+   "id": "hoang_2025_04_3t",
+   "gia_tri": 11.968,
+   "don_vi": "%",
+   "cach": "vàng ba tháng sau so với tháng trước đợt",
+   "ky": "2025-04-04",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "cp_giam_so_thang",
+   "gia_tri": 25.0,
+   "don_vi": "tháng",
+   "cach": "S&P bình quân tháng giảm từ 5%",
+   "ky": "2/1990–11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "cp_giam_vang_len",
+   "gia_tri": 15.0,
+   "don_vi": "tháng",
+   "cach": "trong đó vàng lên",
+   "ky": "2/1990–11/2026",
+   "n": 25,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "moi_thang_vang_len",
+   "gia_tri": 49.321,
+   "don_vi": "% số tháng",
+   "cach": "mọi tháng",
+   "ky": "2/1990–11/2026",
+   "n": 442,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "cp_giam_vang_tb",
+   "gia_tri": 1.919,
+   "don_vi": "%",
+   "cach": "vàng đổi trung bình trong các tháng đó",
+   "ky": "2/1990–11/2026",
+   "n": 25,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_len_that",
+   "gia_tri": 16.5,
+   "don_vi": "%",
+   "cach": "giá vàng thật",
+   "ky": "2025-12–2026-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_len_r",
+   "gia_tri": -0.074,
+   "don_vi": "điểm",
+   "cach": "lợi suất thực đổi",
+   "ky": "2025-12–2026-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_len_d",
+   "gia_tri": -1.899,
+   "don_vi": "%",
+   "cach": "USD rộng đổi",
+   "ky": "2025-12–2026-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_len_doan_A",
+   "gia_tri": 2.2,
+   "don_vi": "%",
+   "cach": "phần do r và USD, hệ số của A",
+   "ky": "2025-12–2026-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_len_doan_A_r",
+   "gia_tri": 0.59,
+   "don_vi": "%",
+   "cach": "phần do r, A",
+   "ky": "2025-12–2026-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_len_doan_A_d",
+   "gia_tri": 1.601,
+   "don_vi": "%",
+   "cach": "phần do USD, A",
+   "ky": "2025-12–2026-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_len_doan_A2022",
+   "gia_tri": 3.423,
+   "don_vi": "%",
+   "cach": "phần do r và USD, hệ số của A2022",
+   "ky": "2025-12–2026-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_len_doan_A2022_r",
+   "gia_tri": 0.215,
+   "don_vi": "%",
+   "cach": "phần do r, A2022",
+   "ky": "2025-12–2026-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_len_doan_A2022_d",
+   "gia_tri": 3.201,
+   "don_vi": "%",
+   "cach": "phần do USD, A2022",
+   "ky": "2025-12–2026-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_xuong_that",
+   "gia_tri": -23.884,
+   "don_vi": "%",
+   "cach": "giá vàng thật",
+   "ky": "2026-02–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_xuong_r",
+   "gia_tri": 0.942,
+   "don_vi": "điểm",
+   "cach": "lợi suất thực đổi",
+   "ky": "2026-02–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_xuong_d",
+   "gia_tri": 4.148,
+   "don_vi": "%",
+   "cach": "USD rộng đổi",
+   "ky": "2026-02–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_xuong_doan_A",
+   "gia_tri": -10.254,
+   "don_vi": "%",
+   "cach": "phần do r và USD, hệ số của A",
+   "ky": "2026-02–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_xuong_doan_A_r",
+   "gia_tri": -7.182,
+   "don_vi": "%",
+   "cach": "phần do r, A",
+   "ky": "2026-02–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_xuong_doan_A_d",
+   "gia_tri": -3.31,
+   "don_vi": "%",
+   "cach": "phần do USD, A",
+   "ky": "2026-02–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_xuong_doan_A2022",
+   "gia_tri": -8.972,
+   "don_vi": "%",
+   "cach": "phần do r và USD, hệ số của A2022",
+   "ky": "2026-02–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_xuong_doan_A2022_r",
+   "gia_tri": -2.685,
+   "don_vi": "%",
+   "cach": "phần do r, A2022",
+   "ky": "2026-02–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_xuong_doan_A2022_d",
+   "gia_tri": -6.461,
+   "don_vi": "%",
+   "cach": "phần do USD, A2022",
+   "ky": "2026-02–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_9_11_that",
+   "gia_tri": -11.53,
+   "don_vi": "%",
+   "cach": "giá vàng thật",
+   "ky": "2026-09–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_9_11_r",
+   "gia_tri": 0.129,
+   "don_vi": "điểm",
+   "cach": "lợi suất thực đổi",
+   "ky": "2026-09–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_9_11_d",
+   "gia_tri": 3.004,
+   "don_vi": "%",
+   "cach": "USD rộng đổi",
+   "ky": "2026-09–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_9_11_doan_A",
+   "gia_tri": -3.411,
+   "don_vi": "%",
+   "cach": "phần do r và USD, hệ số của A",
+   "ky": "2026-09–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_9_11_doan_A_r",
+   "gia_tri": -1.013,
+   "don_vi": "%",
+   "cach": "phần do r, A",
+   "ky": "2026-09–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_9_11_doan_A_d",
+   "gia_tri": -2.422,
+   "don_vi": "%",
+   "cach": "phần do USD, A",
+   "ky": "2026-09–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_9_11_doan_A2022",
+   "gia_tri": -5.102,
+   "don_vi": "%",
+   "cach": "phần do r và USD, hệ số của A2022",
+   "ky": "2026-09–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_9_11_doan_A2022_r",
+   "gia_tri": -0.371,
+   "don_vi": "%",
+   "cach": "phần do r, A2022",
+   "ky": "2026-09–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "n26_9_11_doan_A2022_d",
+   "gia_tri": -4.748,
+   "don_vi": "%",
+   "cach": "phần do USD, A2022",
+   "ky": "2026-09–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_2025_12",
+   "gia_tri": 4309.0,
+   "don_vi": "USD/ounce",
+   "cach": "bình quân tháng",
+   "ky": "2025-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "r_2025_12",
+   "gia_tri": 1.899,
+   "don_vi": "%",
+   "cach": "lợi suất thực 10 năm bình quân tháng",
+   "ky": "2025-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_2026_01",
+   "gia_tri": 4753.0,
+   "don_vi": "USD/ounce",
+   "cach": "bình quân tháng",
+   "ky": "2026-01",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "r_2026_01",
+   "gia_tri": 1.907,
+   "don_vi": "%",
+   "cach": "lợi suất thực 10 năm bình quân tháng",
+   "ky": "2026-01",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_2026_02",
+   "gia_tri": 5020.0,
+   "don_vi": "USD/ounce",
+   "cach": "bình quân tháng",
+   "ky": "2026-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "r_2026_02",
+   "gia_tri": 1.825,
+   "don_vi": "%",
+   "cach": "lợi suất thực 10 năm bình quân tháng",
+   "ky": "2026-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_2026_07",
+   "gia_tri": 4073.0,
+   "don_vi": "USD/ounce",
+   "cach": "bình quân tháng",
+   "ky": "2026-07",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "r_2026_07",
+   "gia_tri": 2.353,
+   "don_vi": "%",
+   "cach": "lợi suất thực 10 năm bình quân tháng",
+   "ky": "2026-07",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_2026_08",
+   "gia_tri": 4411.0,
+   "don_vi": "USD/ounce",
+   "cach": "bình quân tháng",
+   "ky": "2026-08",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "r_2026_08",
+   "gia_tri": 2.397,
+   "don_vi": "%",
+   "cach": "lợi suất thực 10 năm bình quân tháng",
+   "ky": "2026-08",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_2026_09",
+   "gia_tri": 4319.0,
+   "don_vi": "USD/ounce",
+   "cach": "bình quân tháng",
+   "ky": "2026-09",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "r_2026_09",
+   "gia_tri": 2.638,
+   "don_vi": "%",
+   "cach": "lợi suất thực 10 năm bình quân tháng",
+   "ky": "2026-09",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_2026_11",
+   "gia_tri": 3821.0,
+   "don_vi": "USD/ounce",
+   "cach": "bình quân tháng",
+   "ky": "2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "r_2026_11",
+   "gia_tri": 2.767,
+   "don_vi": "%",
+   "cach": "lợi suất thực 10 năm bình quân tháng",
+   "ky": "2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_doi_chieu_imf_max",
+   "gia_tri": 0.745,
+   "don_vi": "%",
+   "cach": "lệch lớn nhất giữa World Bank và IMF, bình quân tháng",
+   "ky": "1990-01–2025-06",
+   "n": 426,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_doi_chieu_imf_tb",
+   "gia_tri": 0.088,
+   "don_vi": "%",
+   "cach": "lệch trung bình",
+   "ky": "1990-01–2025-06",
+   "n": 426,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_vang_8_2025_3_2026",
+   "gia_tri": 44.181,
+   "don_vi": "%",
+   "cach": "so với mức IMF nêu",
+   "ky": "2025-08–2026-03",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_vang_3_8_2026",
+   "gia_tri": -9.164,
+   "don_vi": "%",
+   "cach": "so với mức IMF nêu",
+   "ky": "2026-03–2026-08",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_huber_2022_r",
+   "gia_tri": -2.513,
+   "don_vi": "% giá vàng / +1 điểm lợi suất thực 10 năm",
+   "cach": "Huber, sai số thường",
+   "ky": "2022-01–2026-11",
+   "n": 59,
+   "khong_chac": {
+    "thap": -7.461,
+    "cao": 2.435,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_mot_bien_2022_r",
+   "gia_tri": -8.569,
+   "don_vi": "% giá vàng / +1 điểm lợi suất thực 10 năm",
+   "cach": "một biến đứng một mình",
+   "ky": "2022-01–2026-11",
+   "n": 59,
+   "khong_chac": {
+    "thap": -11.576,
+    "cao": -5.562,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_huber_2022_d",
+   "gia_tri": -1.695,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "Huber, sai số thường",
+   "ky": "2022-01–2026-11",
+   "n": 59,
+   "khong_chac": {
+    "thap": -2.509,
+    "cao": -0.881,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_mot_bien_2022_d",
+   "gia_tri": -1.914,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "một biến đứng một mình",
+   "ky": "2022-01–2026-11",
+   "n": 59,
+   "khong_chac": {
+    "thap": -2.571,
+    "cao": -1.256,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2022_2023_r",
+   "gia_tri": -3.167,
+   "don_vi": "% giá vàng / +1 điểm lợi suất thực 10 năm",
+   "cach": "như A",
+   "ky": "2022-01–2023-12",
+   "n": 24,
+   "khong_chac": {
+    "thap": -8.374,
+    "cao": 2.041,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2022_2023_d",
+   "gia_tri": -1.265,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "như A",
+   "ky": "2022-01–2023-12",
+   "n": 24,
+   "khong_chac": {
+    "thap": -2.349,
+    "cao": -0.18,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_gay_bo_tung_thang_p_max",
+   "gia_tri": 0.028,
+   "don_vi": "p",
+   "cach": "p lớn nhất của phép thử gãy khi bỏ một tháng (2022-04)",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_gay_so_lan_p_tren_005",
+   "gia_tri": 0.0,
+   "don_vi": "lần",
+   "cach": "số tháng mà bỏ đi thì p vượt 0,05",
+   "ky": "",
+   "n": 250,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_gay_bo_10_11_2008",
+   "gia_tri": 8.969,
+   "don_vi": "% giá vàng / +1 điểm lợi suất thực 10 năm",
+   "cach": "phép thử gãy, bỏ 10 và 11/2008",
+   "ky": "",
+   "n": 248,
+   "khong_chac": {
+    "thap": 3.669,
+    "cao": 14.269,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.001"
+  },
+  {
+   "id": "P_2006_2021_bo_2008_r",
+   "gia_tri": -11.858,
+   "don_vi": "% giá vàng / +1 điểm lợi suất thực 10 năm",
+   "cach": "2006–2021 bỏ 10 và 11/2008",
+   "ky": "",
+   "n": 189,
+   "khong_chac": {
+    "thap": -15.272,
+    "cao": -8.443,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_usd_khac_tru_1_ca",
+   "gia_tri": 0.172,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "hệ số USD cộng 1: khác 0 là hơn phần đổi đơn vị",
+   "ky": "",
+   "n": 250,
+   "khong_chac": {
+    "thap": -0.286,
+    "cao": 0.629,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.462"
+  },
+  {
+   "id": "P_usd_khac_tru_1_2022",
+   "gia_tri": -0.644,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "hệ số USD cộng 1: khác 0 là hơn phần đổi đơn vị",
+   "ky": "",
+   "n": 59,
+   "khong_chac": {
+    "thap": -1.512,
+    "cao": 0.225,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.146"
+  },
+  {
+   "id": "P_12_2021_10_2022_vang",
+   "gia_tri": -7.039,
+   "don_vi": "%",
+   "cach": "giá vàng",
+   "ky": "2021-12–2022-10",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_12_2021_10_2022_r",
+   "gia_tri": 2.583,
+   "don_vi": "điểm",
+   "cach": "lợi suất thực",
+   "ky": "2021-12–2022-10",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_12_2021_10_2022_d",
+   "gia_tri": 10.083,
+   "don_vi": "%",
+   "cach": "USD rộng",
+   "ky": "2021-12–2022-10",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_12_2021_10_2022_sp",
+   "gia_tri": -20.295,
+   "don_vi": "%",
+   "cach": "S&P 500",
+   "ky": "2021-12–2022-10",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_10_2022_2_2026_vang",
+   "gia_tri": 201.683,
+   "don_vi": "%",
+   "cach": "giá vàng",
+   "ky": "2022-10–2026-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_10_2022_2_2026_r",
+   "gia_tri": 0.235,
+   "don_vi": "điểm",
+   "cach": "lợi suất thực",
+   "ky": "2022-10–2026-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_10_2022_2_2026_d",
+   "gia_tri": -7.511,
+   "don_vi": "%",
+   "cach": "USD rộng",
+   "ky": "2022-10–2026-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_10_2022_2_2026_sp",
+   "gia_tri": 85.016,
+   "don_vi": "%",
+   "cach": "S&P 500",
+   "ky": "2022-10–2026-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2013_vang",
+   "gia_tri": -27.478,
+   "don_vi": "%",
+   "cach": "giá vàng",
+   "ky": "2012-12–2013-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2013_r",
+   "gia_tri": 1.496,
+   "don_vi": "điểm",
+   "cach": "lợi suất thực",
+   "ky": "2012-12–2013-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2013_d",
+   "gia_tri": 2.92,
+   "don_vi": "%",
+   "cach": "USD rộng",
+   "ky": "2012-12–2013-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2013_sp",
+   "gia_tri": 27.103,
+   "don_vi": "%",
+   "cach": "S&P 500",
+   "ky": "2012-12–2013-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_12_2018_7_2020_vang",
+   "gia_tri": 47.76,
+   "don_vi": "%",
+   "cach": "giá vàng",
+   "ky": "2018-12–2020-07",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_12_2018_7_2020_r",
+   "gia_tri": -1.849,
+   "don_vi": "điểm",
+   "cach": "lợi suất thực",
+   "ky": "2018-12–2020-07",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_12_2018_7_2020_d",
+   "gia_tri": 2.133,
+   "don_vi": "%",
+   "cach": "USD rộng",
+   "ky": "2018-12–2020-07",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_12_2018_7_2020_sp",
+   "gia_tri": 24.941,
+   "don_vi": "%",
+   "cach": "S&P 500",
+   "ky": "2018-12–2020-07",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_8_2008_vang",
+   "gia_tri": -9.297,
+   "don_vi": "%",
+   "cach": "giá vàng",
+   "ky": "2008-08–2008-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_8_2008_r",
+   "gia_tri": 1.212,
+   "don_vi": "điểm",
+   "cach": "lợi suất thực",
+   "ky": "2008-08–2008-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_8_2008_d",
+   "gia_tri": 13.291,
+   "don_vi": "%",
+   "cach": "USD rộng",
+   "ky": "2008-08–2008-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_8_2008_sp",
+   "gia_tri": -31.092,
+   "don_vi": "%",
+   "cach": "S&P 500",
+   "ky": "2008-08–2008-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_7_2008_vang",
+   "gia_tri": -19.043,
+   "don_vi": "%",
+   "cach": "giá vàng",
+   "ky": "2008-07–2008-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_7_2008_r",
+   "gia_tri": 1.319,
+   "don_vi": "điểm",
+   "cach": "lợi suất thực",
+   "ky": "2008-07–2008-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_7_2008_d",
+   "gia_tri": 16.556,
+   "don_vi": "%",
+   "cach": "USD rộng",
+   "ky": "2008-07–2008-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_7_2008_sp",
+   "gia_tri": -29.769,
+   "don_vi": "%",
+   "cach": "S&P 500",
+   "ky": "2008-07–2008-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2_3_2020_vang",
+   "gia_tri": -0.313,
+   "don_vi": "%",
+   "cach": "giá vàng",
+   "ky": "2020-02–2020-03",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2_3_2020_r",
+   "gia_tri": -0.005,
+   "don_vi": "điểm",
+   "cach": "lợi suất thực",
+   "ky": "2020-02–2020-03",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2_3_2020_d",
+   "gia_tri": 3.695,
+   "don_vi": "%",
+   "cach": "USD rộng",
+   "ky": "2020-02–2020-03",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_2_3_2020_sp",
+   "gia_tri": -19.068,
+   "don_vi": "%",
+   "cach": "S&P 500",
+   "ky": "2020-02–2020-03",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_10_11_2026_vang",
+   "gia_tri": -6.918,
+   "don_vi": "%",
+   "cach": "giá vàng",
+   "ky": "2026-10–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_10_11_2026_r",
+   "gia_tri": -0.016,
+   "don_vi": "điểm",
+   "cach": "lợi suất thực",
+   "ky": "2026-10–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_10_11_2026_d",
+   "gia_tri": 1.085,
+   "don_vi": "%",
+   "cach": "USD rộng",
+   "ky": "2026-10–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_10_11_2026_sp",
+   "gia_tri": -4.355,
+   "don_vi": "%",
+   "cach": "S&P 500",
+   "ky": "2026-10–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_cp_giam_truoc_2022",
+   "gia_tri": 21.0,
+   "don_vi": "tháng",
+   "cach": "S&P giảm từ 5%",
+   "ky": "truoc_2022",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_cp_giam_vang_len_truoc_2022",
+   "gia_tri": 13.0,
+   "don_vi": "tháng",
+   "cach": "trong đó vàng lên",
+   "ky": "truoc_2022",
+   "n": 21,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_cp_giam_tu_2022",
+   "gia_tri": 4.0,
+   "don_vi": "tháng",
+   "cach": "S&P giảm từ 5%",
+   "ky": "tu_2022",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_cp_giam_vang_len_tu_2022",
+   "gia_tri": 2.0,
+   "don_vi": "tháng",
+   "cach": "trong đó vàng lên",
+   "ky": "tu_2022",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_nam_2026_chua_ro",
+   "gia_tri": -16.382,
+   "don_vi": "%",
+   "cach": "phần giảm 2–11/2026 còn lại sau khi trừ r và USD (hệ số 2022–2026)",
+   "ky": "2026-02–2026-11",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "r_moi_nhat",
+   "gia_tri": 2.87,
+   "don_vi": "%",
+   "cach": "lợi suất thực 10 năm, Bộ Tài chính Mỹ",
+   "ky": "2026-12-24",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "usd_moi_nhat",
+   "gia_tri": 125.88,
+   "don_vi": "chỉ số",
+   "cach": "USD rộng, H.10",
+   "ky": "2026-12-18",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "r_12_2021",
+   "gia_tri": -0.993,
+   "don_vi": "%",
+   "cach": "bình quân tháng",
+   "ky": "2021-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_mot_bien_2006_2021_r",
+   "gia_tri": -11.957,
+   "don_vi": "% giá vàng / +1 điểm lợi suất thực 10 năm",
+   "cach": "một biến đứng một mình",
+   "ky": "2006-02–2021-12",
+   "n": 191,
+   "khong_chac": {
+    "thap": -15.447,
+    "cao": -8.466,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_mot_bien_2006_2021_d",
+   "gia_tri": -1.087,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "một biến đứng một mình",
+   "ky": "2006-02–2021-12",
+   "n": 191,
+   "khong_chac": {
+    "thap": -1.549,
+    "cao": -0.626,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_r_d_di_cung_2006_2021",
+   "gia_tri": 0.343,
+   "don_vi": "tương quan",
+   "cach": "Δr với Δ%USD",
+   "ky": "2006_2021",
+   "n": 191,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_r_d_di_cung_2022_2026",
+   "gia_tri": 0.569,
+   "don_vi": "tương quan",
+   "cach": "Δr với Δ%USD",
+   "ky": "2022_2026",
+   "n": 59,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "N_thang_3_r",
+   "gia_tri": 0.36,
+   "don_vi": "điểm",
+   "cach": "lợi suất thực 10 năm, theo ngày",
+   "ky": "2026-02-27–2026-03-26",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "N_thang_3_d",
+   "gia_tri": 2.178,
+   "don_vi": "%",
+   "cach": "USD rộng, theo ngày",
+   "ky": "2026-02-27–2026-03-26",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "N_9_20_11_r",
+   "gia_tri": 0.11,
+   "don_vi": "điểm",
+   "cach": "lợi suất thực 10 năm, theo ngày",
+   "ky": "2026-11-09–2026-11-20",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "N_9_20_11_d",
+   "gia_tri": 1.591,
+   "don_vi": "%",
+   "cach": "USD rộng, theo ngày",
+   "ky": "2026-11-09–2026-11-20",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_dinh_dong",
+   "don_vi": "USD/ounce",
+   "cach": "Finhay XAU",
+   "ky": "2026-01-28",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "F_dinh_trong_ngay",
+   "don_vi": "USD/ounce",
+   "cach": "Finhay XAU",
+   "ky": "2026-01-29",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "F_truoc_chien_su",
+   "don_vi": "USD/ounce",
+   "cach": "Finhay XAU",
+   "ky": "2026-02-27",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "F_26_3",
+   "don_vi": "USD/ounce",
+   "cach": "Finhay XAU",
+   "ky": "2026-03-26",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "F_20_11",
+   "don_vi": "USD/ounce",
+   "cach": "Finhay XAU",
+   "ky": "2026-11-20",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "F_24_12",
+   "don_vi": "USD/ounce",
+   "cach": "Finhay XAU",
+   "ky": "2026-12-24",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "F_30_1",
+   "don_vi": "%",
+   "cach": "một ngày",
+   "ky": "30/1/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "F_thang_3",
+   "don_vi": "%",
+   "cach": "từ trước chiến sự",
+   "ky": "27/2–26/3/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "F_9_20_11",
+   "don_vi": "%",
+   "cach": "",
+   "ky": "9–20/11/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "F_tu_dinh",
+   "don_vi": "%",
+   "cach": "từ đỉnh giá đóng cửa",
+   "ky": "28/1–24/12/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "S_9_11_2008",
+   "gia_tri": -8.313,
+   "don_vi": "%",
+   "cach": "giá vàng, 9 tới 11/2008",
+   "ky": "",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "Thêm sau khi soát"
+  },
+  {
+   "id": "S_9_2008_3_2009",
+   "gia_tri": 11.325,
+   "don_vi": "%",
+   "cach": "giá vàng, 9/2008 tới 3/2009",
+   "ky": "",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "Thêm sau khi soát"
+  },
+  {
+   "id": "S_nen_3_thang",
+   "gia_tri": 55.682,
+   "don_vi": "% số quãng",
+   "cach": "mọi quãng ba tháng, đếm giống các đợt hoảng loạn",
+   "ky": "",
+   "n": 440,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "Thêm sau khi soát"
+  },
+  {
+   "id": "A_2022_2026_d_95_thap",
+   "gia_tri": -2.512,
+   "don_vi": "% giá vàng / +1% USD rộng",
+   "cach": "đầu dưới khoảng 95% của A_2022_2026",
+   "ky": "",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "Thêm sau khi soát"
+  }
+ ]
+}

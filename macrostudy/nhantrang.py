@@ -67,6 +67,29 @@ NHOM_THE = [
         ],
     ),
     (
+        "Vàng và USD tự do",
+        [
+            (
+                "gia-vang",
+                "the-vang",
+                "Giá vàng thế giới",
+                "Lãi thực ở Mỹ hay đồng USD tăng thì vàng thường giảm, nhưng từ 2022 quy luật này yếu đi nhiều.",
+            ),
+            (
+                "vn-gia-vang",
+                "the-vang-trong-nuoc",
+                "Vàng miếng trong nước",
+                "Vàng miếng đang đắt hơn thế giới khoảng 20 triệu đồng một lượng. Phần chênh này có thể hẹp lại rất nhanh.",
+            ),
+            (
+                "usd-tu-do",
+                "the-usd-tu-do",
+                "USD tự do",
+                "Giá USD tự do nay gần bằng ngân hàng. Nó đo nỗi lo lúc này, không báo trước được tỷ giá.",
+            ),
+        ],
+    ),
+    (
         "Nhà đất, ngân hàng, chứng khoán",
         [
             (
@@ -165,6 +188,9 @@ TEN_QUAN_HE = {
     "vn-index-dinh-gia": ["lãi suất", "lợi nhuận"],
     "vn-von-ngoai": ["USD mạnh lên", "lãi suất Mỹ", "nâng hạng"],
     "us-co-phieu": ["lãi suất dài hạn", "lợi nhuận"],
+    "gia-vang": ["lãi thực ở Mỹ", "USD mạnh lên", "ngân hàng trung ương mua"],
+    "vn-gia-vang": ["siết nguồn cung", "giá thế giới"],
+    "usd-tu-do": ["chênh lệch giá vàng", "sức ép tỷ giá"],
     "cny": ["USD mạnh lên", "lãi suất Mỹ", "điều hành"],
     "vn-nhap-tu-trung-quoc": ["xuất khẩu", "giá so với nơi khác", "thuế chống bán phá giá"],
     "us-tieu-dung": ["thu nhập", "thuế quan", "tài sản"],
@@ -181,6 +207,10 @@ MUI_TEN = {
     ("suc-manh-usd", "usd-vnd"): ("+", "thap"),
     ("us-co-phieu", "us-tieu-dung"): ("+", "rat_thap"),
     ("us-tieu-dung", "vn-xuat-khau-my"): ("+", "thap"),
+    ("suc-manh-usd", "gia-vang"): ("-", "thap"),
+    ("gia-vang", "vn-gia-vang"): ("-", "rat_thap"),
+    ("vn-gia-vang", "usd-tu-do"): ("+", "thap"),
+    ("usd-vnd", "usd-tu-do"): ("+", "rat_thap"),
     ("us-lai-suat-fed", "cny"): ("+", "rat_thap"),
     ("suc-manh-usd", "cny"): ("+", "vua"),
     ("us-lai-suat-fed", "vn-von-ngoai"): ("-", "rat_thap"),
