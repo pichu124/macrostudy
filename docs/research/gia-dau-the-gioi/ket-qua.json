@@ -1,0 +1,6271 @@
+{
+ "phuong_phap_sha256": "c9a497c4b827b54183540ffcc10b279c0a5fd3378a87a2ca9eb475a2c57cd1bc",
+ "so": [
+  {
+   "id": "L1_tb_h0",
+   "gia_tri": -0.21,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": -2.93,
+    "cao": 2.33,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.8723; thô=0.03; lúc thường=0.24"
+  },
+  {
+   "id": "L1_tv_h0",
+   "gia_tri": -0.17,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": -2.47,
+    "cao": 2.27,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.8771; thô=0.14; lúc thường=0.30"
+  },
+  {
+   "id": "L1_tb_h5",
+   "gia_tri": 0.56,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": -3.35,
+    "cao": 4.15,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.7587; thô=1.03; lúc thường=0.47"
+  },
+  {
+   "id": "L1_tv_h5",
+   "gia_tri": -1.85,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": -5.26,
+    "cao": 1.65,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.2792; thô=-1.38; lúc thường=0.47"
+  },
+  {
+   "id": "L1_tb_h20",
+   "gia_tri": -1.34,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": -7.9,
+    "cao": 4.23,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.6423; thô=-0.09; lúc thường=1.25"
+  },
+  {
+   "id": "L1_tv_h20",
+   "gia_tri": -3.64,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": -9.11,
+    "cao": 2.49,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.2356; thô=-2.56; lúc thường=1.08"
+  },
+  {
+   "id": "L1_tb_h60",
+   "gia_tri": -4.87,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": -15.65,
+    "cao": 4.36,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.3196; thô=-1.53; lúc thường=3.33"
+  },
+  {
+   "id": "L1_tv_h60",
+   "gia_tri": -1.29,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": -10.38,
+    "cao": 6.59,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.7644; thô=0.34; lúc thường=1.63"
+  },
+  {
+   "id": "L1_tb_h120",
+   "gia_tri": -12.85,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": -25.72,
+    "cao": -1.21,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0393; thô=-7.18; lúc thường=5.67"
+  },
+  {
+   "id": "L1_tv_h120",
+   "gia_tri": -9.73,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": -23.1,
+    "cao": 1.38,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.1338; thô=-7.01; lúc thường=2.72"
+  },
+  {
+   "id": "L0_tb_h0",
+   "gia_tri": 0.34,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 16,
+   "khong_chac": {
+    "thap": -2.57,
+    "cao": 3.02,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.8029; thô=0.58; lúc thường=0.24"
+  },
+  {
+   "id": "L0_tv_h0",
+   "gia_tri": 0.72,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 16,
+   "khong_chac": {
+    "thap": -1.76,
+    "cao": 3.32,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.5588; thô=1.03; lúc thường=0.30"
+  },
+  {
+   "id": "L0_tb_h5",
+   "gia_tri": -1.48,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 16,
+   "khong_chac": {
+    "thap": -5.57,
+    "cao": 2.27,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.4330; thô=-1.01; lúc thường=0.47"
+  },
+  {
+   "id": "L0_tv_h5",
+   "gia_tri": -2.37,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 16,
+   "khong_chac": {
+    "thap": -5.96,
+    "cao": 1.37,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.1971; thô=-1.90; lúc thường=0.47"
+  },
+  {
+   "id": "L0_tb_h20",
+   "gia_tri": -3.53,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 16,
+   "khong_chac": {
+    "thap": -10.48,
+    "cao": 2.46,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.2582; thô=-2.28; lúc thường=1.25"
+  },
+  {
+   "id": "L0_tv_h20",
+   "gia_tri": -1.66,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 16,
+   "khong_chac": {
+    "thap": -7.64,
+    "cao": 4.79,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.6115; thô=-0.58; lúc thường=1.08"
+  },
+  {
+   "id": "L0_tb_h60",
+   "gia_tri": -0.88,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 16,
+   "khong_chac": {
+    "thap": -12.91,
+    "cao": 9.03,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.8571; thô=2.46; lúc thường=3.33"
+  },
+  {
+   "id": "L0_tv_h60",
+   "gia_tri": 6.03,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 16,
+   "khong_chac": {
+    "thap": -3.38,
+    "cao": 14.64,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.1797; thô=7.66; lúc thường=1.63"
+  },
+  {
+   "id": "L0_tb_h120",
+   "gia_tri": 3.22,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 16,
+   "khong_chac": {
+    "thap": -10.67,
+    "cao": 15.83,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.6243; thô=8.90; lúc thường=5.67"
+  },
+  {
+   "id": "L0_tv_h120",
+   "gia_tri": 7.28,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 16,
+   "khong_chac": {
+    "thap": -6.87,
+    "cao": 19.02,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.2937; thô=9.99; lúc thường=2.72"
+  },
+  {
+   "id": "L1gia_lui60_tb_h0",
+   "gia_tri": 0.03,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": -2.69,
+    "cao": 2.56,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.9824; thô=0.27; lúc thường=0.24"
+  },
+  {
+   "id": "L1gia_lui60_tv_h0",
+   "gia_tri": 0.3,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": -2.0,
+    "cao": 2.74,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.7911; thô=0.60; lúc thường=0.30"
+  },
+  {
+   "id": "L1gia_lui60_tb_h5",
+   "gia_tri": 0.34,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": -3.56,
+    "cao": 3.93,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.8539; thô=0.81; lúc thường=0.47"
+  },
+  {
+   "id": "L1gia_lui60_tv_h5",
+   "gia_tri": 1.01,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": -2.41,
+    "cao": 4.51,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.5615; thô=1.48; lúc thường=0.47"
+  },
+  {
+   "id": "L1gia_lui60_tb_h20",
+   "gia_tri": -3.58,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": -10.14,
+    "cao": 1.99,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.2181; thô=-2.33; lúc thường=1.25"
+  },
+  {
+   "id": "L1gia_lui60_tv_h20",
+   "gia_tri": -3.38,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": -8.85,
+    "cao": 2.75,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.2680; thô=-2.30; lúc thường=1.08"
+  },
+  {
+   "id": "L2_tb_h0",
+   "gia_tri": 4.13,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": 0.48,
+    "cao": 7.75,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0309; thô=4.37; lúc thường=0.24"
+  },
+  {
+   "id": "L2_tv_h0",
+   "gia_tri": 3.84,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": 0.43,
+    "cao": 7.35,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0329; thô=4.15; lúc thường=0.30"
+  },
+  {
+   "id": "L2_tb_h5",
+   "gia_tri": 8.83,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": 3.51,
+    "cao": 13.97,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0058; thô=9.30; lúc thường=0.47"
+  },
+  {
+   "id": "L2_tv_h5",
+   "gia_tri": 5.44,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": 0.53,
+    "cao": 10.62,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0368; thô=5.91; lúc thường=0.47"
+  },
+  {
+   "id": "L2_tb_h20",
+   "gia_tri": 8.99,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": -0.1,
+    "cao": 17.27,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0425; thô=10.24; lúc thường=1.25"
+  },
+  {
+   "id": "L2_tv_h20",
+   "gia_tri": 3.05,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": -4.9,
+    "cao": 11.55,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.4925; thô=4.13; lúc thường=1.08"
+  },
+  {
+   "id": "L2_tb_h60",
+   "gia_tri": 1.53,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": -14.93,
+    "cao": 14.8,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.8092; thô=4.86; lúc thường=3.33"
+  },
+  {
+   "id": "L2_tv_h60",
+   "gia_tri": 2.2,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": -11.21,
+    "cao": 14.07,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.7220; thô=3.83; lúc thường=1.63"
+  },
+  {
+   "id": "L2_tb_h120",
+   "gia_tri": -5.59,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": -24.02,
+    "cao": 10.94,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.5116; thô=0.08; lúc thường=5.67"
+  },
+  {
+   "id": "L2_tv_h120",
+   "gia_tri": -6.28,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": -25.41,
+    "cao": 8.77,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.5059; thô=-3.56; lúc thường=2.72"
+  },
+  {
+   "id": "L1L2_tb_h0",
+   "gia_tri": 1.24,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 27,
+   "khong_chac": {
+    "thap": -1.02,
+    "cao": 3.33,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.2387; thô=1.48; lúc thường=0.24"
+  },
+  {
+   "id": "L1L2_tv_h0",
+   "gia_tri": 1.06,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 27,
+   "khong_chac": {
+    "thap": -0.83,
+    "cao": 3.14,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.2861; thô=1.36; lúc thường=0.30"
+  },
+  {
+   "id": "L1L2_tb_h5",
+   "gia_tri": 3.31,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 27,
+   "khong_chac": {
+    "thap": 0.21,
+    "cao": 6.23,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0317; thô=3.78; lúc thường=0.47"
+  },
+  {
+   "id": "L1L2_tv_h5",
+   "gia_tri": 0.58,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 27,
+   "khong_chac": {
+    "thap": -2.3,
+    "cao": 3.42,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.6848; thô=1.05; lúc thường=0.47"
+  },
+  {
+   "id": "L1L2_tb_h20",
+   "gia_tri": 2.1,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 27,
+   "khong_chac": {
+    "thap": -2.98,
+    "cao": 6.76,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.3788; thô=3.35; lúc thường=1.25"
+  },
+  {
+   "id": "L1L2_tv_h20",
+   "gia_tri": -3.0,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 27,
+   "khong_chac": {
+    "thap": -7.65,
+    "cao": 2.28,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.2465; thô=-1.92; lúc thường=1.08"
+  },
+  {
+   "id": "L1L2_tb_h60",
+   "gia_tri": -2.73,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 27,
+   "khong_chac": {
+    "thap": -11.21,
+    "cao": 4.75,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.4867; thô=0.60; lúc thường=3.33"
+  },
+  {
+   "id": "L1L2_tv_h60",
+   "gia_tri": -0.86,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 27,
+   "khong_chac": {
+    "thap": -8.32,
+    "cao": 5.71,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.8137; thô=0.77; lúc thường=1.63"
+  },
+  {
+   "id": "L1L2_tb_h120",
+   "gia_tri": -10.43,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 27,
+   "khong_chac": {
+    "thap": -20.93,
+    "cao": -0.89,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0415; thô=-4.76; lúc thường=5.67"
+  },
+  {
+   "id": "L1L2_tv_h120",
+   "gia_tri": -8.3,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 27,
+   "khong_chac": {
+    "thap": -19.8,
+    "cao": 1.3,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.1291; thô=-5.59; lúc thường=2.72"
+  },
+  {
+   "id": "mat_tb_h20",
+   "gia_tri": 28.79,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 4,
+   "khong_chac": {
+    "thap": 15.28,
+    "cao": 40.9,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0030; thô=30.04; lúc thường=1.25"
+  },
+  {
+   "id": "mat_tv_h20",
+   "gia_tri": 33.33,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 4,
+   "khong_chac": {
+    "thap": 21.5,
+    "cao": 44.72,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0002; thô=34.41; lúc thường=1.08"
+  },
+  {
+   "id": "mat_tb_h60",
+   "gia_tri": 20.71,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 4,
+   "khong_chac": {
+    "thap": -4.73,
+    "cao": 40.66,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0610; thô=24.04; lúc thường=3.33"
+  },
+  {
+   "id": "mat_tv_h60",
+   "gia_tri": 16.9,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 4,
+   "khong_chac": {
+    "thap": -3.17,
+    "cao": 33.61,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0661; thô=18.53; lúc thường=1.63"
+  },
+  {
+   "id": "mat_tb_h120",
+   "gia_tri": 2.72,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 4,
+   "khong_chac": {
+    "thap": -27.32,
+    "cao": 27.9,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.8277; thô=8.40; lúc thường=5.67"
+  },
+  {
+   "id": "mat_tv_h120",
+   "gia_tri": 2.65,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 4,
+   "khong_chac": {
+    "thap": -26.77,
+    "cao": 24.22,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.8323; thô=5.37; lúc thường=2.72"
+  },
+  {
+   "id": "khong_mat_tb_h20",
+   "gia_tri": -2.69,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 21,
+   "khong_chac": {
+    "thap": -8.7,
+    "cao": 2.59,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.3228; thô=-1.44; lúc thường=1.25"
+  },
+  {
+   "id": "khong_mat_tv_h20",
+   "gia_tri": -4.28,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 21,
+   "khong_chac": {
+    "thap": -9.65,
+    "cao": 1.39,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.1437; thô=-3.20; lúc thường=1.08"
+  },
+  {
+   "id": "khong_mat_tb_h60",
+   "gia_tri": -7.0,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 21,
+   "khong_chac": {
+    "thap": -17.29,
+    "cao": 1.48,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.1305; thô=-3.66; lúc thường=3.33"
+  },
+  {
+   "id": "khong_mat_tv_h60",
+   "gia_tri": -1.72,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 21,
+   "khong_chac": {
+    "thap": -10.22,
+    "cao": 5.64,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.6826; thô=-0.09; lúc thường=1.63"
+  },
+  {
+   "id": "khong_mat_tb_h120",
+   "gia_tri": -12.26,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 21,
+   "khong_chac": {
+    "thap": -24.07,
+    "cao": -1.35,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0343; thô=-6.58; lúc thường=5.67"
+  },
+  {
+   "id": "khong_mat_tv_h120",
+   "gia_tri": -8.58,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 21,
+   "khong_chac": {
+    "thap": -20.84,
+    "cao": 1.96,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.1632; thô=-5.86; lúc thường=2.72"
+  },
+  {
+   "id": "mat_ca_kho_tb_h20",
+   "gia_tri": 18.87,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": 7.9,
+    "cao": 28.46,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0053; thô=20.12; lúc thường=1.25"
+  },
+  {
+   "id": "mat_ca_kho_tv_h20",
+   "gia_tri": 20.05,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": 10.71,
+    "cao": 29.6,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0005; thô=21.13; lúc thường=1.08"
+  },
+  {
+   "id": "mat_ca_kho_tb_h60",
+   "gia_tri": 12.18,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": -8.21,
+    "cao": 28.05,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.1419; thô=15.52; lúc thường=3.33"
+  },
+  {
+   "id": "mat_ca_kho_tv_h60",
+   "gia_tri": 11.94,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": -3.73,
+    "cao": 25.6,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.1105; thô=13.57; lúc thường=1.63"
+  },
+  {
+   "id": "mat_ca_kho_tb_h120",
+   "gia_tri": -4.05,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": -28.37,
+    "cao": 16.29,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.7107; thô=1.63; lúc thường=5.67"
+  },
+  {
+   "id": "mat_ca_kho_tv_h120",
+   "gia_tri": 1.02,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": -21.88,
+    "cao": 19.05,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.9255; thô=3.74; lúc thường=2.72"
+  },
+  {
+   "id": "mat_bo2026_tb_h20",
+   "gia_tri": 15.64,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 3,
+   "khong_chac": {
+    "thap": -0.02,
+    "cao": 29.26,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0385; thô=16.89; lúc thường=1.25"
+  },
+  {
+   "id": "mat_bo2026_tv_h20",
+   "gia_tri": 11.05,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 3,
+   "khong_chac": {
+    "thap": -3.37,
+    "cao": 25.3,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.1195; thô=12.13; lúc thường=1.08"
+  },
+  {
+   "id": "mat_bo2026_tb_h60",
+   "gia_tri": 19.0,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 3,
+   "khong_chac": {
+    "thap": -9.94,
+    "cao": 40.43,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.1036; thô=22.33; lúc thường=3.33"
+  },
+  {
+   "id": "mat_bo2026_tv_h60",
+   "gia_tri": 6.26,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 3,
+   "khong_chac": {
+    "thap": -17.8,
+    "cao": 25.97,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.5331; thô=7.88; lúc thường=1.63"
+  },
+  {
+   "id": "mat_bo2026_tb_h120",
+   "gia_tri": -6.08,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 3,
+   "khong_chac": {
+    "thap": -41.21,
+    "cao": 21.6,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.6675; thô=-0.40; lúc thường=5.67"
+  },
+  {
+   "id": "mat_bo2026_tv_h120",
+   "gia_tri": 1.65,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 3,
+   "khong_chac": {
+    "thap": -34.36,
+    "cao": 27.91,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.9242; thô=4.37; lúc thường=2.72"
+  },
+  {
+   "id": "mat_chi_L1_tb_h20",
+   "gia_tri": 18.01,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 2,
+   "khong_chac": {
+    "thap": -0.38,
+    "cao": 34.35,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0441; thô=19.26; lúc thường=1.25"
+  },
+  {
+   "id": "mat_chi_L1_tv_h20",
+   "gia_tri": 18.18,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 2,
+   "khong_chac": {
+    "thap": -0.38,
+    "cao": 34.35,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0435; thô=19.26; lúc thường=1.08"
+  },
+  {
+   "id": "mat_chi_L1_tb_h60",
+   "gia_tri": 26.22,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 2,
+   "khong_chac": {
+    "thap": -8.17,
+    "cao": 53.54,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0729; thô=29.55; lúc thường=3.33"
+  },
+  {
+   "id": "mat_chi_L1_tv_h60",
+   "gia_tri": 27.93,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 2,
+   "khong_chac": {
+    "thap": -8.17,
+    "cao": 53.54,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0610; thô=29.55; lúc thường=1.63"
+  },
+  {
+   "id": "C_h0",
+   "gia_tri": -0.55,
+   "don_vi": "% L1 trừ L0",
+   "cach": "trung bình căng thẳng vùng dầu trừ trung bình căng thẳng nơi khác",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 34,
+   "khong_chac": {
+    "thap": -6.15,
+    "cao": 4.8,
+    "kieu": "rút lại 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_h5",
+   "gia_tri": 2.04,
+   "don_vi": "% L1 trừ L0",
+   "cach": "trung bình căng thẳng vùng dầu trừ trung bình căng thẳng nơi khác",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 34,
+   "khong_chac": {
+    "thap": -3.77,
+    "cao": 8.4,
+    "kieu": "rút lại 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_h20",
+   "gia_tri": 2.18,
+   "don_vi": "% L1 trừ L0",
+   "cach": "trung bình căng thẳng vùng dầu trừ trung bình căng thẳng nơi khác",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 34,
+   "khong_chac": {
+    "thap": -7.36,
+    "cao": 12.5,
+    "kieu": "rút lại 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_h60",
+   "gia_tri": -3.99,
+   "don_vi": "% L1 trừ L0",
+   "cach": "trung bình căng thẳng vùng dầu trừ trung bình căng thẳng nơi khác",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 34,
+   "khong_chac": {
+    "thap": -20.91,
+    "cao": 12.43,
+    "kieu": "rút lại 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_h120",
+   "gia_tri": -16.07,
+   "don_vi": "% L1 trừ L0",
+   "cach": "trung bình căng thẳng vùng dầu trừ trung bình căng thẳng nơi khác",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 34,
+   "khong_chac": {
+    "thap": -33.39,
+    "cao": 1.91,
+    "kieu": "rút lại 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "mat_tru_khong_h20",
+   "gia_tri": 31.48,
+   "don_vi": "%",
+   "cach": "nhóm mất nguồn cung thật trừ nhóm không mất",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 25,
+   "khong_chac": {
+    "thap": -2.97,
+    "cao": 65.69,
+    "kieu": "rút lại 95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p hoán vị=0.0113"
+  },
+  {
+   "id": "mat_tru_khong_h60",
+   "gia_tri": 27.71,
+   "don_vi": "%",
+   "cach": "nhóm mất nguồn cung thật trừ nhóm không mất",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 25,
+   "khong_chac": {
+    "thap": -1.93,
+    "cao": 61.73,
+    "kieu": "rút lại 95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p hoán vị=0.0639"
+  },
+  {
+   "id": "L1_bo_mot_thap",
+   "gia_tri": -4.69,
+   "don_vi": "% so với lúc thường",
+   "cach": "cách A, h=20, bỏ một đợt",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "bỏ 1990-08-08"
+  },
+  {
+   "id": "L1_bo_mot_cao",
+   "gia_tri": 0.39,
+   "don_vi": "% so với lúc thường",
+   "cach": "cách A, h=20, bỏ một đợt",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "bỏ 1991-01-18"
+  },
+  {
+   "id": "L1_so_dot_tang_h5",
+   "gia_tri": 7.0,
+   "don_vi": "đợt",
+   "cach": "đếm L1 có giá cao hơn giá gốc",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "lúc thường 53% cửa sổ tăng"
+  },
+  {
+   "id": "L1_so_dot_tang_h20",
+   "gia_tri": 7.0,
+   "don_vi": "đợt",
+   "cach": "đếm L1 có giá cao hơn giá gốc",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "lúc thường 54% cửa sổ tăng"
+  },
+  {
+   "id": "L1_so_dot_tang_h60",
+   "gia_tri": 9.0,
+   "don_vi": "đợt",
+   "cach": "đếm L1 có giá cao hơn giá gốc",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "lúc thường 54% cửa sổ tăng"
+  },
+  {
+   "id": "dot_L1_19871010_dinh",
+   "gia_tri": 1.86,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "1987-10-10",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19871010_h0",
+   "gia_tri": -1.22,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "1987-10-10",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19871010_h5",
+   "gia_tri": 1.7,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "1987-10-10",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19871010_h20",
+   "gia_tri": -6.82,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "1987-10-10",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19871010_h60",
+   "gia_tri": -4.69,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "1987-10-10",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19871010_h120",
+   "gia_tri": -17.47,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "1987-10-10",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19871010_nua",
+   "gia_tri": 2.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "1987-10-10",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19900808_dinh",
+   "gia_tri": 62.32,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "1990-08-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19900808_h0",
+   "gia_tri": 26.19,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "1990-08-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19900808_h5",
+   "gia_tri": 33.12,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "1990-08-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19900808_h20",
+   "gia_tri": 56.7,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "1990-08-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19900808_h60",
+   "gia_tri": 72.1,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "1990-08-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19900808_h120",
+   "gia_tri": 4.37,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "1990-08-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19900808_nua",
+   "gia_tri": 93.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "1990-08-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19910118_dinh",
+   "gia_tri": -14.97,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "1991-01-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19910118_h0",
+   "gia_tri": -26.68,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "1991-01-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19910118_h5",
+   "gia_tri": -20.15,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "1991-01-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19910118_h20",
+   "gia_tri": -29.56,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "1991-01-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19910118_h60",
+   "gia_tri": -22.34,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "1991-01-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19910118_h120",
+   "gia_tri": -26.95,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "1991-01-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19910118_nua",
+   "gia_tri": 0.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "1991-01-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19910820_dinh",
+   "gia_tri": 7.59,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "1991-08-20",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19910820_h0",
+   "gia_tri": 7.59,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "1991-08-20",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19910820_h5",
+   "gia_tri": 2.72,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "1991-08-20",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19910820_h20",
+   "gia_tri": 4.1,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "1991-08-20",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19910820_h60",
+   "gia_tri": 8.72,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "1991-08-20",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19910820_h120",
+   "gia_tri": -4.97,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "1991-08-20",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19910820_nua",
+   "gia_tri": 1.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "1991-08-20",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19930114_dinh",
+   "gia_tri": 6.37,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "1993-01-14",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19930114_h0",
+   "gia_tri": -3.3,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "1993-01-14",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19930114_h5",
+   "gia_tri": -3.98,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "1993-01-14",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19930114_h20",
+   "gia_tri": 5.12,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "1993-01-14",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19930114_h60",
+   "gia_tri": 6.94,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "1993-01-14",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19930114_h120",
+   "gia_tri": -5.86,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "1993-01-14",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19930114_nua",
+   "gia_tri": 6.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "1993-01-14",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19930628_dinh",
+   "gia_tri": 1.75,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "1993-06-28",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19930628_h0",
+   "gia_tri": 0.29,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "1993-06-28",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19930628_h5",
+   "gia_tri": -1.75,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "1993-06-28",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19930628_h20",
+   "gia_tri": -1.92,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "1993-06-28",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19930628_h60",
+   "gia_tri": -5.41,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "1993-06-28",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19930628_h120",
+   "gia_tri": -13.97,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "1993-06-28",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19930628_nua",
+   "gia_tri": 2.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "1993-06-28",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19960904_dinh",
+   "gia_tri": 16.78,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "1996-09-04",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19960904_h0",
+   "gia_tri": 7.35,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "1996-09-04",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19960904_h5",
+   "gia_tri": 12.67,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "1996-09-04",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19960904_h20",
+   "gia_tri": 11.85,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "1996-09-04",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19960904_h60",
+   "gia_tri": 11.56,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "1996-09-04",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19960904_h120",
+   "gia_tri": -4.16,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "1996-09-04",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19960904_nua",
+   "gia_tri": 24.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "1996-09-04",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19980224_dinh",
+   "gia_tri": 7.63,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "1998-02-24",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19980224_h0",
+   "gia_tri": -3.11,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "1998-02-24",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19980224_h5",
+   "gia_tri": -2.37,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "1998-02-24",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19980224_h20",
+   "gia_tri": 3.85,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "1998-02-24",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19980224_h60",
+   "gia_tri": 6.15,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "1998-02-24",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19980224_h120",
+   "gia_tri": -11.63,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "1998-02-24",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19980224_nua",
+   "gia_tri": 6.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "1998-02-24",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19981218_dinh",
+   "gia_tri": 30.35,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "1998-12-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19981218_h0",
+   "gia_tri": 3.89,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "1998-12-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19981218_h5",
+   "gia_tri": 10.48,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "1998-12-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19981218_h20",
+   "gia_tri": 17.17,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "1998-12-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19981218_h60",
+   "gia_tri": 44.17,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "1998-12-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19981218_h120",
+   "gia_tri": 75.92,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "1998-12-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_19981218_nua",
+   "gia_tri": 16.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "1998-12-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20020927_dinh",
+   "gia_tri": 2.83,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2002-09-27",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20020927_h0",
+   "gia_tri": 1.36,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2002-09-27",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20020927_h5",
+   "gia_tri": -1.01,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2002-09-27",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20020927_h20",
+   "gia_tri": -9.26,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2002-09-27",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20020927_h60",
+   "gia_tri": 3.43,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2002-09-27",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20020927_h120",
+   "gia_tri": -0.73,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2002-09-27",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20020927_nua",
+   "gia_tri": 2.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2002-09-27",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20030321_dinh",
+   "gia_tri": -10.9,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2003-03-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20030321_h0",
+   "gia_tri": -18.71,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2003-03-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20030321_h5",
+   "gia_tri": -12.13,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2003-03-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20030321_h20",
+   "gia_tri": -18.17,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2003-03-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20030321_h60",
+   "gia_tri": -12.99,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2003-03-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20030321_h120",
+   "gia_tri": -11.94,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2003-03-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20030321_nua",
+   "gia_tri": 0.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2003-03-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20040323_dinh",
+   "gia_tri": -0.03,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2004-03-23",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20040323_h0",
+   "gia_tri": -0.92,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2004-03-23",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20040323_h5",
+   "gia_tri": -4.84,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2004-03-23",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20040323_h20",
+   "gia_tri": -3.34,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2004-03-23",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20040323_h60",
+   "gia_tri": -0.17,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2004-03-23",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20040323_h120",
+   "gia_tri": 15.75,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2004-03-23",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20040323_nua",
+   "gia_tri": 0.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2004-03-23",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20080812_dinh",
+   "gia_tri": 0.64,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2008-08-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20080812_h0",
+   "gia_tri": -6.45,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2008-08-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20080812_h5",
+   "gia_tri": -6.42,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2008-08-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20080812_h20",
+   "gia_tri": -17.6,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2008-08-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20080812_h60",
+   "gia_tri": -47.56,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2008-08-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20080812_h120",
+   "gia_tri": -62.96,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2008-08-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20080812_nua",
+   "gia_tri": 1.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2008-08-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20130829_dinh",
+   "gia_tri": 6.01,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2013-08-29",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20130829_h0",
+   "gia_tri": 5.79,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2013-08-29",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20130829_h5",
+   "gia_tri": 6.01,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2013-08-29",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20130829_h20",
+   "gia_tri": -0.96,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2013-08-29",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20130829_h60",
+   "gia_tri": 0.77,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2013-08-29",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20130829_h120",
+   "gia_tri": -0.99,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2013-08-29",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20130829_nua",
+   "gia_tri": 2.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2013-08-29",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20140304_dinh",
+   "gia_tri": -0.02,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2014-03-04",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20140304_h0",
+   "gia_tri": -0.02,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2014-03-04",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20140304_h5",
+   "gia_tri": -0.77,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2014-03-04",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20140304_h20",
+   "gia_tri": -3.2,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2014-03-04",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20140304_h60",
+   "gia_tri": -0.09,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2014-03-04",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20140304_h120",
+   "gia_tri": -8.16,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2014-03-04",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20140304_nua",
+   "gia_tri": 0.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2014-03-04",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20140901_dinh",
+   "gia_tri": 0.72,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2014-09-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20140901_h0",
+   "gia_tri": -0.28,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2014-09-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20140901_h5",
+   "gia_tri": -2.4,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2014-09-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20140901_h20",
+   "gia_tri": -5.79,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2014-09-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20140901_h60",
+   "gia_tri": -22.76,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2014-09-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20140901_h120",
+   "gia_tri": -40.51,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2014-09-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20140901_nua",
+   "gia_tri": 1.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2014-09-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20180412_dinh",
+   "gia_tri": 16.62,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2018-04-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20180412_h0",
+   "gia_tri": 7.36,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2018-04-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20180412_h5",
+   "gia_tri": 12.49,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2018-04-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20180412_h20",
+   "gia_tri": 16.61,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2018-04-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20180412_h60",
+   "gia_tri": 12.68,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2018-04-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20180412_h120",
+   "gia_tri": 24.32,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2018-04-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20180412_nua",
+   "gia_tri": 26.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2018-04-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20200107_dinh",
+   "gia_tri": 1.43,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2020-01-07",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20200107_h0",
+   "gia_tri": 1.43,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2020-01-07",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20200107_h5",
+   "gia_tri": -4.9,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2020-01-07",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20200107_h20",
+   "gia_tri": -20.47,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2020-01-07",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20200107_h60",
+   "gia_tri": -78.09,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2020-01-07",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20200107_h120",
+   "gia_tri": -39.24,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2020-01-07",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L1_20200107_nua",
+   "gia_tri": 1.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2020-01-07",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19891221_dinh",
+   "gia_tri": 17.53,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "1989-12-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19891221_h0",
+   "gia_tri": 2.29,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "1989-12-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19891221_h5",
+   "gia_tri": 7.72,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "1989-12-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19891221_h20",
+   "gia_tri": 2.79,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "1989-12-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19891221_h60",
+   "gia_tri": -9.81,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "1989-12-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19891221_h120",
+   "gia_tri": -23.02,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "1989-12-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19891221_nua",
+   "gia_tri": 1.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "1989-12-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19910809_dinh",
+   "gia_tri": 8.14,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "1991-08-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19910809_h0",
+   "gia_tri": 0.93,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "1991-08-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19910809_h5",
+   "gia_tri": -0.26,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "1991-08-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19910809_h20",
+   "gia_tri": 3.76,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "1991-08-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19910809_h60",
+   "gia_tri": 16.13,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "1991-08-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19910809_h120",
+   "gia_tri": -5.0,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "1991-08-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19910809_nua",
+   "gia_tri": 1.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "1991-08-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19940208_dinh",
+   "gia_tri": -5.99,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "1994-02-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19940208_h0",
+   "gia_tri": -5.99,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "1994-02-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19940208_h5",
+   "gia_tri": -12.64,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "1994-02-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19940208_h20",
+   "gia_tri": -12.51,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "1994-02-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19940208_h60",
+   "gia_tri": 8.12,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "1994-02-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19940208_h120",
+   "gia_tri": 26.61,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "1994-02-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19940208_nua",
+   "gia_tri": 0.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "1994-02-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19990325_dinh",
+   "gia_tri": 22.02,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "1999-03-25",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19990325_h0",
+   "gia_tri": 1.12,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "1999-03-25",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19990325_h5",
+   "gia_tri": 9.36,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "1999-03-25",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19990325_h20",
+   "gia_tri": 17.08,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "1999-03-25",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19990325_h60",
+   "gia_tri": 20.15,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "1999-03-25",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19990325_h120",
+   "gia_tri": 71.76,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "1999-03-25",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19990325_nua",
+   "gia_tri": 13.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "1999-03-25",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19991228_dinh",
+   "gia_tri": 3.89,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "1999-12-28",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19991228_h0",
+   "gia_tri": -2.25,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "1999-12-28",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19991228_h5",
+   "gia_tri": -10.95,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "1999-12-28",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19991228_h20",
+   "gia_tri": 1.41,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "1999-12-28",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19991228_h60",
+   "gia_tri": -1.83,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "1999-12-28",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19991228_h120",
+   "gia_tri": 16.74,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "1999-12-28",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_19991228_nua",
+   "gia_tri": 3.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "1999-12-28",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20010912_dinh",
+   "gia_tri": 11.23,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2001-09-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20010912_h0",
+   "gia_tri": 7.5,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2001-09-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20010912_h5",
+   "gia_tri": -3.16,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2001-09-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20010912_h20",
+   "gia_tri": -19.98,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2001-09-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20010912_h60",
+   "gia_tri": -26.65,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2001-09-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20010912_h120",
+   "gia_tri": -17.81,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2001-09-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20010912_nua",
+   "gia_tri": 2.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2001-09-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20011009_dinh",
+   "gia_tri": 0.42,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2001-10-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20011009_h0",
+   "gia_tri": -3.01,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2001-10-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20011009_h5",
+   "gia_tri": -3.85,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2001-10-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20011009_h20",
+   "gia_tri": -12.45,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2001-10-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20011009_h60",
+   "gia_tri": -0.42,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2001-10-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20011009_h120",
+   "gia_tri": 19.02,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2001-10-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20011009_nua",
+   "gia_tri": 1.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2001-10-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20040803_dinh",
+   "gia_tri": 13.39,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2004-08-03",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20040803_h0",
+   "gia_tri": 4.32,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2004-08-03",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20040803_h5",
+   "gia_tri": 6.01,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2004-08-03",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20040803_h20",
+   "gia_tri": -0.72,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2004-08-03",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20040803_h60",
+   "gia_tri": 29.81,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2004-08-03",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20040803_h120",
+   "gia_tri": 12.65,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2004-08-03",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20040803_nua",
+   "gia_tri": 3.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2004-08-03",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20050708_dinh",
+   "gia_tri": 7.66,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2005-07-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20050708_h0",
+   "gia_tri": 4.59,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2005-07-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20050708_h5",
+   "gia_tri": 1.01,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2005-07-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20050708_h20",
+   "gia_tri": 7.66,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2005-07-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20050708_h60",
+   "gia_tri": 9.38,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2005-07-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20050708_h120",
+   "gia_tri": -0.23,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2005-07-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20050708_nua",
+   "gia_tri": 44.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2005-07-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20060811_dinh",
+   "gia_tri": -1.75,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2006-08-11",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20060811_h0",
+   "gia_tri": -1.75,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2006-08-11",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20060811_h5",
+   "gia_tri": -6.83,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2006-08-11",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20060811_h20",
+   "gia_tri": -15.98,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2006-08-11",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20060811_h60",
+   "gia_tri": -26.11,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2006-08-11",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20060811_h120",
+   "gia_tri": -25.86,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2006-08-11",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20060811_nua",
+   "gia_tri": 0.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2006-08-11",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20070501_dinh",
+   "gia_tri": 5.92,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2007-05-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20070501_h0",
+   "gia_tri": -0.79,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2007-05-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20070501_h5",
+   "gia_tri": -6.46,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2007-05-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20070501_h20",
+   "gia_tri": -0.44,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2007-05-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20070501_h60",
+   "gia_tri": 13.75,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2007-05-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20070501_h120",
+   "gia_tri": 24.01,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2007-05-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20070501_nua",
+   "gia_tri": 2.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2007-05-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20091229_dinh",
+   "gia_tri": 10.76,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2009-12-29",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20091229_h0",
+   "gia_tri": 5.38,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2009-12-29",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20091229_h5",
+   "gia_tri": 10.17,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2009-12-29",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20091229_h20",
+   "gia_tri": -2.87,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2009-12-29",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20091229_h60",
+   "gia_tri": 7.2,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2009-12-29",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20091229_h120",
+   "gia_tri": 7.34,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2009-12-29",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20091229_nua",
+   "gia_tri": 7.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2009-12-29",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20110503_dinh",
+   "gia_tri": 0.3,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2011-05-03",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20110503_h0",
+   "gia_tri": 0.3,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2011-05-03",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20110503_h5",
+   "gia_tri": -4.71,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2011-05-03",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20110503_h20",
+   "gia_tri": -6.06,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2011-05-03",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20110503_h60",
+   "gia_tri": -4.43,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2011-05-03",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20110503_h120",
+   "gia_tri": -9.68,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2011-05-03",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20110503_nua",
+   "gia_tri": 1.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2011-05-03",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20151117_dinh",
+   "gia_tri": -4.44,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2015-11-17",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20151117_h0",
+   "gia_tri": -11.11,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2015-11-17",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20151117_h5",
+   "gia_tri": -4.44,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2015-11-17",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20151117_h20",
+   "gia_tri": -18.91,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2015-11-17",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20151117_h60",
+   "gia_tri": -35.08,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2015-11-17",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20151117_h120",
+   "gia_tri": -4.41,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2015-11-17",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20151117_nua",
+   "gia_tri": 0.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2015-11-17",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20160716_dinh",
+   "gia_tri": 7.43,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2016-07-16",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20160716_h0",
+   "gia_tri": 2.97,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2016-07-16",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20160716_h5",
+   "gia_tri": -0.64,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2016-07-16",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20160716_h20",
+   "gia_tri": 7.43,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2016-07-16",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20160716_h60",
+   "gia_tri": 17.03,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2016-07-16",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20160716_h120",
+   "gia_tri": 23.91,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2016-07-16",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20160716_nua",
+   "gia_tri": 13.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2016-07-16",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20170822_dinh",
+   "gia_tri": 13.75,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2017-08-22",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20170822_h0",
+   "gia_tri": 4.79,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2017-08-22",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20170822_h5",
+   "gia_tri": 3.49,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2017-08-22",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20170822_h20",
+   "gia_tri": 13.39,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2017-08-22",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20170822_h60",
+   "gia_tri": 22.06,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2017-08-22",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20170822_h120",
+   "gia_tri": 26.33,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2017-08-22",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L0_20170822_nua",
+   "gia_tri": null,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2017-08-22",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "chưa mất nửa sau 250 phiên"
+  },
+  {
+   "id": "dot_L2_20110221_dinh",
+   "gia_tri": 13.35,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2011-02-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20110221_h0",
+   "gia_tri": 3.59,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2011-02-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20110221_h5",
+   "gia_tri": 9.91,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2011-02-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20110221_h20",
+   "gia_tri": 12.13,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2011-02-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20110221_h60",
+   "gia_tri": 7.88,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2011-02-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20110221_h120",
+   "gia_tri": 6.37,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2011-02-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20110221_nua",
+   "gia_tri": 51.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2011-02-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20190916_dinh",
+   "gia_tri": 6.92,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2019-09-16",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20190916_h0",
+   "gia_tri": 6.92,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2019-09-16",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20190916_h5",
+   "gia_tri": 1.05,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2019-09-16",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20190916_h20",
+   "gia_tri": -8.1,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2019-09-16",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20190916_h60",
+   "gia_tri": 3.83,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2019-09-16",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20190916_h120",
+   "gia_tri": -17.92,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2019-09-16",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20190916_nua",
+   "gia_tri": 1.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2019-09-16",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20220224_dinh",
+   "gia_tri": 39.78,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2022-02-24",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20220224_h0",
+   "gia_tri": 6.31,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2022-02-24",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20220224_h5",
+   "gia_tri": 21.07,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2022-02-24",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20220224_h20",
+   "gia_tri": 30.12,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2022-02-24",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20220224_h60",
+   "gia_tri": 19.26,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2022-02-24",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20220224_h120",
+   "gia_tri": 3.12,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2022-02-24",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20220224_nua",
+   "gia_tri": 4.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2022-02-24",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20231009_dinh",
+   "gia_tri": 3.42,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2023-10-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20231009_h0",
+   "gia_tri": 0.18,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2023-10-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20231009_h5",
+   "gia_tri": -0.24,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2023-10-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20231009_h20",
+   "gia_tri": -4.28,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2023-10-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20231009_h60",
+   "gia_tri": -15.38,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2023-10-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20231009_h120",
+   "gia_tri": -6.87,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2023-10-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20231009_nua",
+   "gia_tri": 1.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2023-10-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20231218_dinh",
+   "gia_tri": 7.06,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2023-12-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20231218_h0",
+   "gia_tri": 4.15,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2023-12-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20231218_h5",
+   "gia_tri": 5.91,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2023-12-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20231218_h20",
+   "gia_tri": 4.13,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2023-12-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20231218_h60",
+   "gia_tri": 10.83,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2023-12-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20231218_h120",
+   "gia_tri": 5.81,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2023-12-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20231218_nua",
+   "gia_tri": 6.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2023-12-18",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20240415_dinh",
+   "gia_tri": -0.48,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2024-04-15",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20240415_h0",
+   "gia_tri": -0.97,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2024-04-15",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20240415_h5",
+   "gia_tri": -4.83,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2024-04-15",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20240415_h20",
+   "gia_tri": -11.7,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2024-04-15",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20240415_h60",
+   "gia_tri": -5.65,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2024-04-15",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20240415_h120",
+   "gia_tri": -15.44,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2024-04-15",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20240415_nua",
+   "gia_tri": 0.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2024-04-15",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20241001_dinh",
+   "gia_tri": 8.57,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2024-10-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20241001_h0",
+   "gia_tri": 0.01,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2024-10-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20241001_h5",
+   "gia_tri": 3.85,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2024-10-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20241001_h20",
+   "gia_tri": -5.58,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2024-10-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20241001_h60",
+   "gia_tri": -2.38,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2024-10-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20241001_h120",
+   "gia_tri": -3.56,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2024-10-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20241001_nua",
+   "gia_tri": 1.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2024-10-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20250613_dinh",
+   "gia_tri": 18.16,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2025-06-13",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20250613_h0",
+   "gia_tri": 11.73,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2025-06-13",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20250613_h5",
+   "gia_tri": 15.75,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2025-06-13",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20250613_h20",
+   "gia_tri": 5.94,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2025-06-13",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20250613_h60",
+   "gia_tri": -3.79,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2025-06-13",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20250613_h120",
+   "gia_tri": -5.59,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2025-06-13",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20250613_nua",
+   "gia_tri": 3.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2025-06-13",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20260302_dinh",
+   "gia_tri": 69.51,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh trong 20 phiên",
+   "ky": "2026-03-02",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20260302_h0",
+   "gia_tri": 7.43,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 0",
+   "ky": "2026-03-02",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20260302_h5",
+   "gia_tri": 31.22,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 5",
+   "ky": "2026-03-02",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20260302_h20",
+   "gia_tri": 69.51,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 20",
+   "ky": "2026-03-02",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20260302_h60",
+   "gia_tri": 29.18,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 60",
+   "ky": "2026-03-02",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20260302_h120",
+   "gia_tri": 34.8,
+   "don_vi": "% so với giá gốc",
+   "cach": "thay đổi tới phiên 120",
+   "ky": "2026-03-02",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dot_L2_20260302_nua",
+   "gia_tri": 39.0,
+   "don_vi": "phiên",
+   "cach": "từ đỉnh tới khi mất nửa phần tăng",
+   "ky": "2026-03-02",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nua_L1",
+   "gia_tri": 25.0,
+   "don_vi": "phiên",
+   "cach": "trung vị số phiên từ đỉnh tới khi mất nửa phần tăng, đợt có đỉnh từ 10%; 251 là chưa mất",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 4,
+   "khong_chac": {
+    "thap": 16.0,
+    "cao": 93.0,
+    "kieu": "nhỏ nhất và lớn nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nua_L1L2",
+   "gia_tri": 25.0,
+   "don_vi": "phiên",
+   "cach": "trung vị số phiên từ đỉnh tới khi mất nửa phần tăng, đợt có đỉnh từ 10%; 251 là chưa mất",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 8,
+   "khong_chac": {
+    "thap": 3.0,
+    "cao": 93.0,
+    "kieu": "nhỏ nhất và lớn nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nua_khong_mat",
+   "gia_tri": 20.0,
+   "don_vi": "phiên",
+   "cach": "trung vị số phiên từ đỉnh tới khi mất nửa phần tăng, đợt có đỉnh từ 10%; 251 là chưa mất",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 4,
+   "khong_chac": {
+    "thap": 3.0,
+    "cao": 26.0,
+    "kieu": "nhỏ nhất và lớn nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nua_mat",
+   "gia_tri": 51.0,
+   "don_vi": "phiên",
+   "cach": "trung vị số phiên từ đỉnh tới khi mất nửa phần tăng, đợt có đỉnh từ 10%; 251 là chưa mất",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 3,
+   "khong_chac": {
+    "thap": 39.0,
+    "cao": 93.0,
+    "kieu": "nhỏ nhất và lớn nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nua_khong_su_kien",
+   "gia_tri": 10.0,
+   "don_vi": "phiên",
+   "cach": "như trên, các lần vọt từ 10% không gần sự kiện nào",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 150,
+   "khong_chac": {
+    "thap": 5.0,
+    "cao": 43.25,
+    "kieu": "nửa giữa"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "truoc_L1",
+   "gia_tri": -5.31,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình thay đổi từ 60 tới 5 phiên TRƯỚC đợt",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": -16.16,
+    "cao": 3.46,
+    "kieu": "khoảng 95%, rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm; thô=-2.46; p=0.2612"
+  },
+  {
+   "id": "truoc_L2",
+   "gia_tri": 3.69,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình thay đổi từ 60 tới 5 phiên TRƯỚC đợt",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": -11.68,
+    "cao": 16.03,
+    "kieu": "khoảng 95%, rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm; thô=6.54; p=0.5422"
+  },
+  {
+   "id": "truoc_mat",
+   "gia_tri": 9.92,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình thay đổi từ 60 tới 5 phiên TRƯỚC đợt",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 4,
+   "khong_chac": {
+    "thap": -12.72,
+    "cao": 27.67,
+    "kieu": "khoảng 95%, rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm; thô=12.77; p=0.2578"
+  },
+  {
+   "id": "truoc_L0",
+   "gia_tri": 6.12,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình thay đổi từ 60 tới 5 phiên TRƯỚC đợt",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 16,
+   "khong_chac": {
+    "thap": -5.04,
+    "cao": 15.03,
+    "kieu": "khoảng 95%, rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm; thô=8.97; p=0.2099"
+  },
+  {
+   "id": "L1_bo_cau_tb_h20",
+   "gia_tri": 1.56,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 15,
+   "khong_chac": {
+    "thap": -5.58,
+    "cao": 7.88,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.6171; thô=2.81; lúc thường=1.25"
+  },
+  {
+   "id": "L1_bo_cau_tv_h20",
+   "gia_tri": -2.04,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 15,
+   "khong_chac": {
+    "thap": -8.22,
+    "cao": 4.77,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.5646; thô=-0.96; lúc thường=1.08"
+  },
+  {
+   "id": "L1_bo_cau_tb_h60",
+   "gia_tri": 4.72,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 15,
+   "khong_chac": {
+    "thap": -7.36,
+    "cao": 14.73,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.3685; thô=8.05; lúc thường=3.33"
+  },
+  {
+   "id": "L1_bo_cau_tv_h60",
+   "gia_tri": 1.8,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 15,
+   "khong_chac": {
+    "thap": -8.62,
+    "cao": 10.75,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.7223; thô=3.43; lúc thường=1.63"
+  },
+  {
+   "id": "truoc_2003",
+   "gia_tri": 1.78,
+   "don_vi": "% ",
+   "cach": "từ 60 tới 5 phiên trước 21/3/2003",
+   "ky": "2003",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm"
+  },
+  {
+   "id": "truoc_1991",
+   "gia_tri": -13.46,
+   "don_vi": "%",
+   "cach": "từ 60 tới 5 phiên trước 18/1/1991",
+   "ky": "1990-1991",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm"
+  },
+  {
+   "id": "dem_dot",
+   "gia_tri": 27.0,
+   "don_vi": "đợt",
+   "cach": "tổng L1 và L2",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 27,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dem_vot10",
+   "gia_tri": 8.0,
+   "don_vi": "đợt",
+   "cach": "có đỉnh trong 20 phiên từ 10% trở lên",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 27,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dem_nua60",
+   "gia_tri": 7.0,
+   "don_vi": "đợt",
+   "cach": "trong số vọt từ 10%, mất nửa phần tăng trong 60 phiên",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 8,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "L2_bo2026_h20",
+   "gia_tri": 1.58,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình L2 bỏ 2026, h=20",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 8,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "L1_t95_h20",
+   "gia_tri": -1.34,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt, sai số tính theo độ rải của chính các đợt",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 18,
+   "khong_chac": {
+    "thap": -10.77,
+    "cao": 8.08,
+    "kieu": "khoảng 95% t"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "mat_t95_h20",
+   "gia_tri": 28.79,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt, sai số tính theo độ rải của chính các đợt",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 4,
+   "khong_chac": {
+    "thap": -35.6,
+    "cao": 93.18,
+    "kieu": "khoảng 95% t"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "khong_mat_t95_h20",
+   "gia_tri": -2.69,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt, sai số tính theo độ rải của chính các đợt",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 21,
+   "khong_chac": {
+    "thap": -7.18,
+    "cao": 1.8,
+    "kieu": "khoảng 95% t"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "L1_them_afghanistan_tb_h20",
+   "gia_tri": -1.99,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 19,
+   "khong_chac": {
+    "thap": -8.17,
+    "cao": 3.58,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.4913; thô=-0.74; lúc thường=1.25"
+  },
+  {
+   "id": "L1_them_afghanistan_tv_h20",
+   "gia_tri": -4.28,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 19,
+   "khong_chac": {
+    "thap": -9.93,
+    "cao": 1.96,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.1659; thô=-3.20; lúc thường=1.08"
+  },
+  {
+   "id": "L1_them_afghanistan_pakistan_tb_h20",
+   "gia_tri": -2.26,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung bình các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 20,
+   "khong_chac": {
+    "thap": -8.37,
+    "cao": 3.19,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.4124; thô=-1.01; lúc thường=1.25"
+  },
+  {
+   "id": "L1_them_afghanistan_pakistan_tv_h20",
+   "gia_tri": -4.35,
+   "don_vi": "% so với lúc thường",
+   "cach": "trung vị các đợt trừ mọi cửa sổ cùng độ dài",
+   "ky": "EIA Brent ngày, 20/5/1987-22/12/2026",
+   "n": 20,
+   "khong_chac": {
+    "thap": -9.66,
+    "cao": 1.47,
+    "kieu": "khoảng 95% từ 10.000 lần rút ngày ngẫu nhiên"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.1328; thô=-3.27; lúc thường=1.08"
+  },
+  {
+   "id": "nam_2026",
+   "gia_tri": 96.07,
+   "don_vi": "USD/thùng",
+   "cach": "bình quân giá giao ngay 1/1-22/12/2026",
+   "ky": "2026",
+   "n": 248,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "chenh_2026-10",
+   "don_vi": "USD/thùng",
+   "cach": "bình quân giá giao ngay EIA trừ giá Finhay BZ cùng ngày",
+   "ky": "2026-10",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "chenh_2026-11",
+   "don_vi": "USD/thùng",
+   "cach": "bình quân giá giao ngay EIA trừ giá Finhay BZ cùng ngày",
+   "ky": "2026-11",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "chenh_2026-12",
+   "don_vi": "USD/thùng",
+   "cach": "bình quân giá giao ngay EIA trừ giá Finhay BZ cùng ngày",
+   "ky": "2026-12",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "thang_2025-12",
+   "gia_tri": 62.54,
+   "don_vi": "USD/thùng",
+   "cach": "bình quân tháng",
+   "ky": "2025-12",
+   "n": 21,
+   "khong_chac": {
+    "thap": 59.93,
+    "cao": 64.42,
+    "kieu": "thấp nhất, cao nhất trong tháng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "thang_2026-01",
+   "gia_tri": 66.6,
+   "don_vi": "USD/thùng",
+   "cach": "bình quân tháng",
+   "ky": "2026-01",
+   "n": 21,
+   "khong_chac": {
+    "thap": 61.08,
+    "cao": 72.25,
+    "kieu": "thấp nhất, cao nhất trong tháng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "thang_2026-02",
+   "gia_tri": 70.89,
+   "don_vi": "USD/thùng",
+   "cach": "bình quân tháng",
+   "ky": "2026-02",
+   "n": 20,
+   "khong_chac": {
+    "thap": 67.72,
+    "cao": 73.17,
+    "kieu": "thấp nhất, cao nhất trong tháng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "thang_2026-03",
+   "gia_tri": 103.13,
+   "don_vi": "USD/thùng",
+   "cach": "bình quân tháng",
+   "ky": "2026-03",
+   "n": 22,
+   "khong_chac": {
+    "thap": 77.24,
+    "cao": 126.69,
+    "kieu": "thấp nhất, cao nhất trong tháng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "thang_2026-04",
+   "gia_tri": 117.29,
+   "don_vi": "USD/thùng",
+   "cach": "bình quân tháng",
+   "ky": "2026-04",
+   "n": 20,
+   "khong_chac": {
+    "thap": 98.63,
+    "cao": 138.21,
+    "kieu": "thấp nhất, cao nhất trong tháng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "thang_2026-05",
+   "gia_tri": 107.14,
+   "don_vi": "USD/thùng",
+   "cach": "bình quân tháng",
+   "ky": "2026-05",
+   "n": 19,
+   "khong_chac": {
+    "thap": 92.88,
+    "cao": 118.26,
+    "kieu": "thấp nhất, cao nhất trong tháng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "thang_2026-06",
+   "gia_tri": 85.4,
+   "don_vi": "USD/thùng",
+   "cach": "bình quân tháng",
+   "ky": "2026-06",
+   "n": 22,
+   "khong_chac": {
+    "thap": 70.16,
+    "cao": 101.69,
+    "kieu": "thấp nhất, cao nhất trong tháng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "thang_2026-07",
+   "gia_tri": 83.76,
+   "don_vi": "USD/thùng",
+   "cach": "bình quân tháng",
+   "ky": "2026-07",
+   "n": 23,
+   "khong_chac": {
+    "thap": 68.53,
+    "cao": 105.32,
+    "kieu": "thấp nhất, cao nhất trong tháng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "thang_2026-08",
+   "gia_tri": 91.08,
+   "don_vi": "USD/thùng",
+   "cach": "bình quân tháng",
+   "ky": "2026-08",
+   "n": 20,
+   "khong_chac": {
+    "thap": 86.47,
+    "cao": 96.92,
+    "kieu": "thấp nhất, cao nhất trong tháng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "thang_2026-09",
+   "gia_tri": 114.16,
+   "don_vi": "USD/thùng",
+   "cach": "bình quân tháng",
+   "ky": "2026-09",
+   "n": 22,
+   "khong_chac": {
+    "thap": 96.02,
+    "cao": 130.8,
+    "kieu": "thấp nhất, cao nhất trong tháng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "thang_2026-10",
+   "gia_tri": 123.93,
+   "don_vi": "USD/thùng",
+   "cach": "bình quân tháng",
+   "ky": "2026-10",
+   "n": 22,
+   "khong_chac": {
+    "thap": 114.82,
+    "cao": 135.51,
+    "kieu": "thấp nhất, cao nhất trong tháng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "thang_2026-11",
+   "gia_tri": 95.66,
+   "don_vi": "USD/thùng",
+   "cach": "bình quân tháng",
+   "ky": "2026-11",
+   "n": 21,
+   "khong_chac": {
+    "thap": 90.16,
+    "cao": 107.39,
+    "kieu": "thấp nhất, cao nhất trong tháng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "thang_2026-12",
+   "gia_tri": 92.81,
+   "don_vi": "USD/thùng",
+   "cach": "bình quân tháng",
+   "ky": "2026-12",
+   "n": 16,
+   "khong_chac": {
+    "thap": 83.33,
+    "cao": 101.81,
+    "kieu": "thấp nhất, cao nhất trong tháng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "g26",
+   "gia_tri": 70.89,
+   "don_vi": "USD/thùng",
+   "cach": "bình quân 20 phiên trước 28/2/2026",
+   "ky": "2026",
+   "n": 20,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "g26_dinh",
+   "gia_tri": 138.21,
+   "don_vi": "USD/thùng",
+   "cach": "giá đóng cao nhất",
+   "ky": "2026-04-07",
+   "n": 207,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "g26_day_sau",
+   "gia_tri": 68.53,
+   "don_vi": "USD/thùng",
+   "cach": "giá đóng thấp nhất sau đỉnh",
+   "ky": "2026-07-02",
+   "n": 183,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "g26_dinh_pct",
+   "gia_tri": 94.97,
+   "don_vi": "% trên giá gốc",
+   "cach": "đỉnh",
+   "ky": "2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "g26_day_pct",
+   "gia_tri": -3.33,
+   "don_vi": "% trên giá gốc",
+   "cach": "đáy sau đỉnh",
+   "ky": "2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "g26_cuoi",
+   "gia_tri": 93.05,
+   "don_vi": "USD/thùng",
+   "cach": "giá đóng mới nhất",
+   "ky": "2026-12-22",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "g26_cuoi_pct",
+   "gia_tri": 31.27,
+   "don_vi": "% trên giá gốc",
+   "cach": "giá mới nhất",
+   "ky": "2026-12-22",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "g26_phien_cao20",
+   "gia_tri": 85.02,
+   "don_vi": "% số phiên",
+   "cach": "phiên cao hơn giá gốc từ 20%",
+   "ky": "2/3-22/12/2026",
+   "n": 207,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "g26_he_thap",
+   "gia_tri": 68.53,
+   "don_vi": "USD/thùng",
+   "cach": "giá đóng thấp nhất",
+   "ky": "2026-07-02",
+   "n": 58,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "g26_he_cao",
+   "gia_tri": 105.32,
+   "don_vi": "USD/thùng",
+   "cach": "giá đóng cao nhất",
+   "ky": "2026-07-23",
+   "n": 58,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "g26_thu_thap",
+   "gia_tri": 83.33,
+   "don_vi": "USD/thùng",
+   "cach": "giá đóng thấp nhất",
+   "ky": "2026-12-15",
+   "n": 81,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "g26_thu_cao",
+   "gia_tri": 135.51,
+   "don_vi": "USD/thùng",
+   "cach": "giá đóng cao nhất",
+   "ky": "2026-10-02",
+   "n": 81,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "dung_ket_noi": false
+  }
+ ]
+}

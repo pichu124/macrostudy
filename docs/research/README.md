@@ -10,3 +10,4 @@ Mỗi thư mục là một nhóm thẻ dùng chung số liệu: `the-*.md` là t
 | Nhóm | Có gì |
 |---|---|
 | `gia-xang-cpi` | Thẻ 2 giá xăng dầu Việt Nam, thẻ 3 CPI Việt Nam, bài "Vì sao giá cả Việt Nam năm 2026 lên rồi xuống" |
+| `gia-dau-the-gioi` | Thẻ 1 giá dầu Brent |
