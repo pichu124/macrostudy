@@ -9,6 +9,8 @@ from macrostudy.phien import LanChay
 
 _BAY_NGAY = timedelta(days=7)
 _HAI_TUAN = timedelta(days=14)
+# Quốc hội họp hai kỳ mỗi năm, nên danh sách thưa nhất cũng có văn bản trong khoảng này.
+_BAN_CU = timedelta(days=300)
 _BO = ("script", "style")
 # `(?>…)*+` không thử lại các chú thích đã qua; thử lại thì số cách tăng gấp đôi sau mỗi chú thích.
 _LA_HTML = re.compile(
@@ -39,24 +41,31 @@ def can_lui_toi(ma: str, cac_lan: list[LanChay], hom_nay: date) -> date:
     return hom_nay - _HAI_TUAN
 
 
-def ngay_cu_nhat(noi_dung: str, trang: dict[str, str], hom_nay: date) -> date | None:
-    """Ngày của văn bản cũ nhất trong danh sách; None khi không đọc được ngày nào."""
+def khoang_ngay(noi_dung: str, trang: dict[str, str], hom_nay: date) -> tuple[date, date] | None:
+    """Ngày của văn bản cũ nhất và mới nhất trong danh sách; None khi không đọc được ngày nào."""
     doc_duoc = (
         _doc_ngay(chu, trang["dang_ngay"]) for chu in re.findall(trang["mau_ngay"], noi_dung)
     )
     # Ngày ở xa sau hôm nay là gõ nhầm, không phải ngày của văn bản.
     cac_ngay = [ngay for ngay in doc_duoc if ngay and ngay <= hom_nay + _BAY_NGAY]
-    return min(cac_ngay, default=None)
+    return (min(cac_ngay), max(cac_ngay)) if cac_ngay else None
+
+
+def la_ban_cu(moi_nhat: date, hom_nay: date) -> bool:
+    return hom_nay - moi_nhat > _BAN_CU
 
 
 def ly_do_chua_du(noi_dung: str, trang: dict[str, str], can_toi: date, hom_nay: date) -> str:
-    """Rỗng khi văn bản cũ nhất trong danh sách không mới hơn ngày `can_toi`."""
-    cu_nhat = ngay_cu_nhat(noi_dung, trang, hom_nay)
-    if cu_nhat is None:
+    """Rỗng khi danh sách còn mới và văn bản cũ nhất không mới hơn ngày `can_toi`."""
+    khoang = khoang_ngay(noi_dung, trang, hom_nay)
+    if khoang is None:
         return (
             "không đọc được ngày nào, trang đã đổi khuôn; phải sửa mau_ngay, dang_ngay của trang"
             " này trong cauhinh/app.yaml"
         )
+    cu_nhat, moi_nhat = khoang
+    if la_ban_cu(moi_nhat, hom_nay):
+        return f"văn bản mới nhất là ngày {moi_nhat}, trang trả về một bản cũ"
     if cu_nhat <= can_toi:
         return ""
     return (

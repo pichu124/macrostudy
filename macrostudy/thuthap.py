@@ -27,7 +27,7 @@ from macrostudy.chuoi import (
     so_hien_hanh,
     thu_tu_uu_tien,
 )
-from macrostudy.kiemtra import hop_ly, khop_nhau, ky_mong_doi, qua_cu, xet
+from macrostudy.kiemtra import hop_ly, khop_nhau, ky_mong_doi, lech_don_vi, qua_cu, xet
 from macrostudy.nguon import NGUON
 from macrostudy.phien import (
     DangChay,
@@ -38,7 +38,7 @@ from macrostudy.phien import (
     doc_dang_chay,
     ghi_dang_chay,
 )
-from macrostudy.quet import can_lui_toi, de_doc, ly_do_chua_du, ngay_cu_nhat
+from macrostudy.quet import can_lui_toi, de_doc, khoang_ngay, la_ban_cu, ly_do_chua_du
 from macrostudy.tai import ThieuNguon
 from macrostudy.trave import cac_so
 
@@ -366,7 +366,8 @@ def _tai_trang_quet(
         return not thieu_nguon
     tep.parent.mkdir(parents=True, exist_ok=True)
     tep.write_bytes(chu.encode("utf-8"))
-    if ngay_cu_nhat(noi_dung, trang, mt.hom_nay):
+    khoang = khoang_ngay(noi_dung, trang, mt.hom_nay)
+    if khoang and not la_ban_cu(khoang[1], mt.hom_nay):
         dc.trang_da_mo.append(ma)
     can_toi = can_lui_toi(ma, cac_lan, mt.hom_nay)
     ly_do = ly_do_chua_du(noi_dung, trang, can_toi, mt.hom_nay)
@@ -481,6 +482,8 @@ def _dong_cuoi(dong: list[Diem], ky: str) -> dict[str, Diem]:
 def _xet(mo_ta: MoTa, moi: Diem, dong: list[Diem], dong_y: _DongY) -> tuple[str, str]:
     """`kiemtra.xet`, so với kỳ được nhận gần nhất TRƯỚC kỳ này và mọi nguồn khác có cùng kỳ.
 
+    So với số đã nhận của chính kỳ này khi chưa có kỳ trước, hoặc khi hai số lệch đơn vị. Nguồn
+    đang ghi sai đơn vị ở kỳ trước thì số kỳ này của nó phải chờ.
     Số bất thường mà chủ app đã đồng ý thì tính là được nhận, cả khi nó là kỳ trước để so.
     """
 
@@ -489,12 +492,56 @@ def _xet(mo_ta: MoTa, moi: Diem, dong: list[Diem], dong_y: _DongY) -> tuple[str,
 
     cac_ky_truoc = [d for d in dong if d.ky < moi.ky and (d.trang_thai == "nhan" or da_dong_y(d))]
     truoc = so_hien_hanh(mo_ta, cac_ky_truoc)
+    da_co = _so_da_nhan(mo_ta, dong, moi.ky)
+    if da_co and (truoc is None or lech_don_vi(moi, da_co)):
+        truoc = da_co
+    ky_truoc_co = truoc and truoc.ky < moi.ky
+    cua_nguon = _dong_cuoi(dong, truoc.ky).get(moi.nguon) if ky_truoc_co else None
+    doi_don_vi = _ly_do_doi_don_vi(cua_nguon, truoc) if cua_nguon else ""
     nguon_khac = [d for d in _dong_cuoi(dong, moi.ky).values() if d.nguon != moi.nguon]
     for doi_chieu in nguon_khac or [None]:
         trang_thai, ly_do = xet(mo_ta, moi, truoc, doi_chieu)
+        if trang_thai == "nhan" and doi_don_vi:
+            trang_thai, ly_do = "cho_xac_nhan", doi_don_vi
         if trang_thai != "cho_xac_nhan":
             return trang_thai, ly_do
     return ("nhan", _DA_DONG_Y) if da_dong_y(moi) else (trang_thai, ly_do)
+
+
+def _so_da_nhan(mo_ta: MoTa, dong: list[Diem], ky: str) -> Diem | None:
+    return so_hien_hanh(mo_ta, [d for d in dong if d.ky == ky and d.trang_thai == "nhan"])
+
+
+def _ly_do_doi_don_vi(cua_nguon: Diem, da_nhan: Diem) -> str:
+    """Rỗng khi số của nguồn cho một kỳ đã có không lệch đơn vị so với số trong kho."""
+    if not lech_don_vi(cua_nguon, da_nhan):
+        return ""
+    lech = "lệch đúng 10, 100 hay 1000 lần, có thể sai đơn vị"
+    return f"{_hai_so(cua_nguon, da_nhan)}, {lech}"
+
+
+def _hai_so(cua_nguon: Diem, da_nhan: Diem) -> str:
+    return (
+        f"{cua_nguon.nguon} ghi kỳ {da_nhan.ky} là {viet_so(cua_nguon.gia_tri)} còn kho có"
+        f" {viet_so(da_nhan.gia_tri)}"
+    )
+
+
+def _ly_do_lech_kho(mo_ta: MoTa, ky_truoc: tuple[Diem, ...], dong: list[Diem]) -> str:
+    """So câu trả lời với kho ở kỳ gần nhất mà cả hai cùng có; rỗng khi không thấy gì lạ.
+
+    Giá đã chốt của một ngày thì không đổi nữa. Số theo tháng, quý hay được sửa lại nên chỉ xét
+    đơn vị.
+    """
+    cap = ((d, _so_da_nhan(mo_ta, dong, d.ky)) for d in ky_truoc)
+    d, da_nhan = next((c for c in cap if c[1]), (None, None))
+    if da_nhan is None:
+        return ""
+    if ly_do := _ly_do_doi_don_vi(d, da_nhan):
+        return ly_do
+    if mo_ta.tan_suat == "ngay" and not khop_nhau(d, da_nhan):
+        return f"{_hai_so(d, da_nhan)}, có thể là số của năm khác hay mã khác"
+    return ""
 
 
 def _con_cho(mo_ta: MoTa, dong: list[Diem], tu_ky: str, dong_y: _DongY) -> list[Diem]:
@@ -822,6 +869,7 @@ class _MucNhap:
     so_tho: str  # lời nhắc số thô; rỗng khi không phải nhân
     cac_ky: frozenset[str]  # các kỳ có số hợp lý trong câu trả lời, kể cả của hôm nay
     bo_qua: str  # lời nhắc về kỳ mới hơn mà số vô lý; thường rỗng
+    ky_truoc: tuple[Diem, ...]  # số của các kỳ trước trong câu trả lời, mới đứng trước
 
     @property
     def ky_moi_nhat(self) -> str:
@@ -869,7 +917,12 @@ def _doc_muc(
     bo_qua = "; ".join(
         f"bỏ qua kỳ {k} vì số {vo_ly[k]} nằm ngoài khoảng hợp lý" for k in sorted(vo_ly) if k > ky
     )
-    return _MucNhap(mo_ta, Diem(ky, so, nay, nguon, "nhan"), so_tho, cac_ky, bo_qua)
+    ky_truoc = tuple(
+        Diem(k, _nhan_he_so(*cac_so_tho, he_so), nay, nguon, "nhan")
+        for k, cac_so_tho in sorted(so_cua.items(), reverse=True)
+        if k < ky and len(cac_so_tho) == 1
+    )
+    return _MucNhap(mo_ta, Diem(ky, so, nay, nguon, "nhan"), so_tho, cac_ky, bo_qua, ky_truoc)
 
 
 def _kiem_mot_so(cho: str, ky: str, cac_so_tho: set[float], cach: dict) -> None:
@@ -949,6 +1002,10 @@ def _nhan_muc(mt: MoiTruong, muc: _MucNhap, dc: DangChay, dong_y: _DongY) -> tup
             ly_do_cho = _ly_do_cho_trong_kho(mt, mo_ta, dong_y)
             _bao_thieu_so(dc, ma, ly_do_cho, ly_do, nguon_loi if ly_do_cho else "")
         return _KHONG_GHI, f"{ma}, {so}: {ly_do}"
+    ly_do = _ly_do_lech_kho(mo_ta, muc.ky_truoc, doc(ma, mt.du_lieu))
+    if ly_do and (ma, moi.ky, moi.gia_tri) not in dong_y:
+        viec = _viec_dong_y(mo_ta, moi, dong_y)
+        return _TU_CHOI, f"{ma}, {so}: {ly_do}. Nếu chính kho mới sai thì {viec}"
     kq = _xet_va_ghi(mt, mo_ta, [moi], dong_y)
     if kq.trang_thai == "chan":
         return _TU_CHOI, f"{ma}, {so}: {_VO_LY}. {kq.ly_do}{_chi_sang_ky_hop_ly(mt, muc)}"

@@ -151,6 +151,14 @@ def test_nguon_hai_con_ghi_so_cu_thi_khong_phai_xac_nhan(buoc, cu, moi, so_kia, 
     assert ("hai nguồn lệch nhau" in ly_do) == (ket_qua == "cho_xac_nhan")
 
 
+@pytest.mark.parametrize("moi, ket_qua", [(32, "cho_xac_nhan"), (0.032, "cho_xac_nhan"), (3.3, "nhan")])
+def test_lech_dung_muoi_lan_trong_cung_ky_thi_nguon_hai_khong_xac_nhan_duoc(moi, ket_qua):
+    """Hai nguồn cùng sai đơn vị là chuyện thường, nên việc này phải để chủ app quyết."""
+    MUC = mo_ta(kieu="muc", cao=100, buoc_bat_thuong=50)
+    nguon_hai = diem("2026-11", moi, "finhay")
+    assert xet(MUC, diem("2026-11", moi), diem("2026-11", 3.2), nguon_hai)[0] == ket_qua
+
+
 def test_hai_nguon_lech_nhau_thi_neu_ca_hai_so():
     truoc, moi = diem("2026-10", 5.09), diem("2026-11", 3.14, "finhay")
     ket_qua, ly_do = xet(CPI, moi, truoc, diem("2026-11", 4.2, "nso"))

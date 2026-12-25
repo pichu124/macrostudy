@@ -114,6 +114,8 @@ def test_mau_ngay_trong_app_yaml_doc_dung_khuon_trang(ten, trang_gia, cac_ngay):
     can_toi, hom_nay = date(2026, 12, 13), date(2026, 12, 27)
     assert ly_do_chua_du(du, trang, can_toi, hom_nay) == ""
     assert "chỉ lùi tới ngày 2026-12-14" in ly_do_chua_du(chua_du, trang, can_toi, hom_nay)
+    nam_sau = date(2027, 12, 12)  # vẫn trả đúng trang cũ
+    assert "mới nhất là ngày 2026-12-" in ly_do_chua_du(du, trang, can_toi, nam_sau)
 
 
 @pytest.mark.parametrize(

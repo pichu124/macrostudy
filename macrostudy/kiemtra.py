@@ -14,7 +14,10 @@ def hop_ly(mo_ta: MoTa, gia_tri: float) -> bool:
 
 
 def xet(mo_ta: MoTa, moi: Diem, truoc: Diem | None, doi_chieu: Diem | None) -> tuple[str, str]:
-    """Trả ("nhan" | "cho_xac_nhan" | "chan", lý do)."""
+    """Trả ("nhan" | "cho_xac_nhan" | "chan", lý do).
+
+    `truoc` là số của kỳ trước, hoặc số đã nhận của chính kỳ này.
+    """
     if not la_so(moi.gia_tri):
         return "chan", f"Giá trị của kỳ {moi.ky} không phải là một con số"
     so = _so(moi.gia_tri)
@@ -31,6 +34,10 @@ def xet(mo_ta: MoTa, moi: Diem, truoc: Diem | None, doi_chieu: Diem | None) -> t
     chu_so, chu_truoc, chu_lech, chu_buoc = _viet(so, so_truoc, lech, buoc)
     ky_nay, ky_truoc = f"Kỳ {moi.ky} là {chu_so}", f"{chu_truoc} của kỳ {truoc.ky}"
     thay_doi = f"{ky_nay}, lệch {chu_lech} so với {ky_truoc}"
+    if truoc.ky == moi.ky and lech_don_vi(moi, truoc):
+        # Hai nguồn hay cùng chép một bảng, nên nguồn thứ hai ghi giống cũng chưa đủ để nhận.
+        ly_do = f"{thay_doi} đã ghi, đúng 10, 100 hay 1000 lần, có thể sai đơn vị"
+        return "cho_xac_nhan", ly_do
     cong_don = mo_ta.kieu == "cong_don"
     sang_nam = cong_don and truoc.ky[:4] != moi.ky[:4]
     if sang_nam:
@@ -65,6 +72,12 @@ def xet(mo_ta: MoTa, moi: Diem, truoc: Diem | None, doi_chieu: Diem | None) -> t
 def khop_nhau(a: Diem, b: Diem) -> bool:
     """Hai nguồn ghi gần như cùng một số, theo đúng mức khớp mà `xet` dùng."""
     return _khop(_so(a.gia_tri), _so(b.gia_tri))
+
+
+def lech_don_vi(a: Diem, b: Diem) -> bool:
+    """Số này đúng bằng 10, 100 hay 1000 lần số kia."""
+    nho, lon = sorted((abs(_so(a.gia_tri)), abs(_so(b.gia_tri))))
+    return nho > 0 and lon in (nho * 10, nho * 100, nho * 1000)
 
 
 def ky_mong_doi(mo_ta: MoTa, hom_nay: date) -> str:

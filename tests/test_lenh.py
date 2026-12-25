@@ -52,7 +52,10 @@ DOC_TIN_ROI_SU_KIEN = (
     " rồi chạy su-kien"
 )
 # Tin cũ nhất đủ xa để lần chạy nào trong kiểm thử cũng coi là lùi đủ.
-TIN_CU = "<item><pubDate>Wed, 01 Jan 2020 14:00:00 GMT</pubDate></item>"
+TIN_CU = "".join(
+    f"<item><pubDate>{ngay} 14:00:00 GMT</pubDate></item>"
+    for ngay in ("Mon, 14 Dec 2026", "Wed, 01 Jan 2020")
+)
 FED_TRAI_PHIEU, FED_USD = fed.URL["us_10y"], fed.URL["usd_index"]
 
 
@@ -1020,6 +1023,54 @@ def test_so_sua_lai_trong_cung_ky_khong_so_voi_chinh_ky_do(kho):
     assert bo_ba(kho.doc("us_10y"))[-1] == ("2026-12-24", 4.9, "treasury", "nhan")
 
 
+def test_ca_lich_su_doi_don_vi_thi_khong_duoc_nhan(kho):
+    """Ngày đầu tiên trong kho không có ngày trước để so, và không được kéo các ngày sau theo."""
+    kho.da_chay("2026-12-20")
+    kho.ngay(CHU_NHAT)
+    ngay = ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-24"]
+    assert kho.doc("us_10y")[0].ky == ngay[0]
+    kho.mang.trang |= trang_treasury({n: (0.42, 0.45) for n in ngay})
+    del kho.mang.trang[FED_TRAI_PHIEU]
+    kq = kho.chay("tai", "su-kien", "ket-luan")
+    assert {d.gia_tri for d in kho.doc("us_10y") if d.trang_thai == "nhan"} == {4.5}
+    assert "số bất thường" in kq.lan_chay.thieu["us_10y"] and kq.ket_luan == "CHƯA ĐỦ DỮ LIỆU"
+
+
+@pytest.mark.parametrize("so", ["0,31", "31,00"])
+@pytest.mark.parametrize("buoc, co_ky_truoc", [(1.0, False), (30, True)])
+def test_so_cua_ky_da_co_lech_dung_muoi_lan_thi_khong_duoc_nhan(kho, so, buoc, co_ky_truoc):
+    """Kho chưa có kỳ trước, hay bước bất thường rộng hơn chính con số, thì so với kỳ trước không
+    thấy được sai đơn vị."""
+    kho.ghi_mo_ta(next(m for m in CAC_MO_TA if m["ma"] == "vn_cpi_yoy")
+                  | {"buoc_bat_thuong": buoc, "cao": 50})  # fmt: skip
+    if co_ky_truoc:
+        kho.ghi_so("vn_cpi_yoy", ("2026-10", 3.2, "2026-11-08", "nso", "nhan"))
+    kho.da_chay("2026-12-20")
+    kho.ngay(CHU_NHAT)
+    kho.mang.trang |= trang_cpi(so)
+    kq = kho.chay("tai", "su-kien", "ket-luan")
+    assert kho.doc("vn_cpi_yoy")[-1].trang_thai == "cho_xac_nhan"
+    assert "vn_cpi_yoy" in kq.lan_chay.thieu and kq.ket_luan == "CHƯA ĐỦ DỮ LIỆU"
+    kho.mang.trang |= trang_cpi("3,00")  # sửa số bình thường thì vẫn nhận
+    assert kho.chay("tai", "su-kien", "ket-luan").ket_luan == "KHÔNG ĐỔI"
+
+
+def test_nguon_doi_don_vi_thi_ky_moi_cua_no_cung_khong_duoc_nhan(kho):
+    """Bước bất thường rộng hơn chính con số, nên chỉ các kỳ cũ cho thấy nguồn đã đổi đơn vị."""
+    kho.ghi_mo_ta(mo_ta("us_10y", quyen={"treasury": "luu"}, cao=50, buoc_bat_thuong=30))
+    dung = {"2026-12-17": (4.2, 4.5), "2026-12-18": (4.2, 4.5)}
+    kho.mang.trang |= trang_treasury(dung)
+    kho.da_chay("2026-12-20")
+    kho.ngay(CHU_NHAT)
+    dung |= {"2026-12-24": (4.2, 4.7)}
+    kho.mang.trang |= trang_treasury({n: (a / 10, b / 10) for n, (a, b) in dung.items()})
+    kq = kho.chay("tai", "su-kien", "ket-luan")
+    assert kho.doc("us_10y")[-1].trang_thai == "cho_xac_nhan"
+    assert "đơn vị" in kq.lan_chay.thieu["us_10y"] and kq.ket_luan == "CHƯA ĐỦ DỮ LIỆU"
+    kho.mang.trang |= trang_treasury(dung)
+    assert kho.chay("tai", "su-kien", "ket-luan").ket_luan == "KHÔNG ĐỔI"
+
+
 def test_nguon_quay_lai_so_cu_thi_kho_cung_quay_lai(kho):
     for so in (4.5, 4.6, 4.5):
         kho.mang.trang |= trang_treasury({"2026-12-24": (4.2, so)})
@@ -1049,6 +1100,16 @@ def test_trang_quet_loi_thi_khong_ra_khong_doi(kho):
     assert kq.ket_luan == "CHƯA ĐỦ DỮ LIỆU"
     # Bản tải lần trước mà còn đó thì phiên sẽ đọc nhầm là của hôm nay.
     assert not (kho.goc / "tam/quet/fed_fomc.txt").exists()
+
+
+def test_trang_quet_la_ban_cu_nam_ngoai_thi_khong_ra_khong_doi(kho):
+    """Bản cũ thì lùi đủ xa, nhưng không có gì của tuần này; tuần sau phải lùi tới lần mở thật."""
+    kho.da_chay("2026-12-20")
+    kho.ngay(CHU_NHAT)
+    kho.mang.trang[TIN_FED] = f"<rss>{TIN_CU.replace('2026', '2025')}</rss>"
+    kq = kho.chay("tai", "su-kien", "ket-luan")
+    assert "bản cũ" in kq.lan_chay.thieu["quet:fed_fomc"] and kq.ket_luan == "CHƯA ĐỦ DỮ LIỆU"
+    assert kq.lan_chay.trang_da_mo == []
 
 
 def test_trang_quet_nem_loi_la_khong_lam_hong_trang_khac(kho):
@@ -1119,17 +1180,17 @@ def test_ky_truoc_da_duoc_sua_so_thi_so_voi_so_sua_sau_cung(kho):
 
 
 def test_so_da_nhan_thi_khong_xet_lai_khi_ky_cu_duoc_sua(kho):
-    kho.mang.trang |= trang_treasury({"2026-12-23": (4.2, 4.5), "2026-12-24": (4.2, 4.6)})
+    kho.mang.trang |= trang_treasury({"2026-12-23": (4.2, 4.5), "2026-12-24": (4.2, 4.4)})
     kho.lenh("tai")
-    # So với 5,4 thì 4,6 là bất thường, nhưng nó đã được nhận từ trước.
-    kho.mang.trang |= trang_treasury({"2026-12-23": (4.2, 5.4), "2026-12-24": (4.2, 4.6)})
+    # So với 5,0 thì 4,4 là bất thường, nhưng nó đã được nhận từ trước.
+    kho.mang.trang |= trang_treasury({"2026-12-23": (4.2, 5.0), "2026-12-24": (4.2, 4.4)})
     kho.ghi_mo_ta(mo_ta("us_10y", quyen={"treasury": "luu"}, cao=20, buoc_bat_thuong=0.5))
     kho.lenh("tai")
     assert "us_10y" in kho.trang_thai().lay_duoc
     assert bo_ba(kho.doc("us_10y")) == [
         ("2026-12-23", 4.5, "treasury", "nhan"),
-        ("2026-12-24", 4.6, "treasury", "nhan"),
-        ("2026-12-23", 5.4, "treasury", "nhan"),
+        ("2026-12-24", 4.4, "treasury", "nhan"),
+        ("2026-12-23", 5.0, "treasury", "nhan"),
     ]
 
 
@@ -1631,6 +1692,25 @@ def test_nhap_chi_bao_dung_so_cua_dung_thang(kho, ky, gia_tri, nhan):
     assert nhap_theo_cach(kho, CACH_CHI_BAO, CHI_BAO, ky, gia_tri, **THANG) is nhan
 
 
+@pytest.mark.parametrize("so_cu, nhan", [(11.1, False), (1110, False), (112, True), (60, True)])
+def test_nhap_cau_tra_loi_sai_don_vi_o_ky_da_co_thi_tu_choi(kho, so_cu, nhan):
+    kho.ghi_mo_ta(
+        mo_ta("thu", quyen={"nso": "luu", "finhay": "chua_ro"}, thap=-1000, cao=5000,
+              buoc_bat_thuong=1000, lay_qua={"finhay": qua("x", **CACH_CHI_BAO)}, **THANG)
+    )  # fmt: skip
+    kho.ghi_so("thu", ("2026-10", 111, "2026-11-08", "nso", "nhan"))
+    cac_thang = [{"period": "2026-10", "value": so_cu}, {"period": "2026-11", "value": 15.7}]
+    muc = muc_nhap("thu", "2026-11", 15.7, CHI_BAO | {"series": cac_thang})
+    kq = kho.nhap([muc])
+    assert (len(kho.doc("thu")) == 2) is nhan
+    if not nhan:
+        assert "TỪ CHỐI" in kq.chu and "đơn vị" in kq.chu
+        dong_y = '{ma: thu, ky: "2026-11", gia_tri: 15.7}'
+        assert dong_y in kq.chu
+        kho.ghi_app(da_dong_y_so=[yaml.safe_load(dong_y)])
+        assert kho.nhap([muc]).ma_thoat == 0 and len(kho.doc("thu")) == 2
+
+
 def test_nhap_chi_bao_cua_ma_khac(kho):
     khac = CHI_BAO | {"indicator": "vn-cpi-mom"}
     assert not nhap_theo_cach(kho, CACH_CHI_BAO, khac, "2026-11", 1.23, **THANG)
@@ -1722,6 +1802,22 @@ def test_nhap_ngoai_te_ssi_ngay_viet_ngay_truoc(kho, ky, gia_tri, nhan):
 )
 def test_nhap_gia_dong_cua_tu_lich_su(kho, ky, gia_tri, nhan):
     assert nhap_theo_cach(kho, CACH_LICH_SU_GIA, LICH_SU_GIA, ky, gia_tri) is nhan
+
+
+@pytest.mark.parametrize(
+    "so_da_co, nhan", [(76.2, True), (75.9, True), (60.0, False), (7.62, False), (762, False)]
+)
+def test_gia_hom_truoc_trong_cau_tra_loi_phai_khop_voi_kho(kho, so_da_co, nhan):
+    """Giá đã chốt thì không đổi nữa: lệch là nguồn trả số của năm khác hay của mã khác."""
+    cach = {"finhay": qua("x", **CACH_LICH_SU_GIA)}
+    kho.ghi_mo_ta(mo_ta("thu", quyen={"finhay": "chua_ro"}, cao=1000, buoc_bat_thuong=900,
+                        lay_qua=cach))  # fmt: skip
+    kho.ghi_so("thu", ("2026-12-17", so_da_co, "2026-12-18", "finhay", "nhan"))
+    kho.ngay("2026-12-20")
+    kq = kho.nhap([muc_nhap("thu", "2026-12-18", 77.5, LICH_SU_GIA)])
+    assert (len(kho.doc("thu")) == 2) is nhan
+    if not nhan:
+        assert "TỪ CHỐI" in kq.chu and "kỳ 2026-12-17" in kq.chu and "da_dong_y_so" in kq.chu
 
 
 def test_nhap_gia_lich_su_cua_ma_khac(kho):
