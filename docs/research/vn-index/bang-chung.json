@@ -642,5 +642,19 @@
   "trang_thai": "chi_thay_tom_tat",
   "khong_chung_minh": "Chưa mở được bài.",
   "tep_van_ban": ""
+ },
+ {
+  "id": "i33a",
+  "khang_dinh": "Bốn đợt đưa cổ phiếu vào rổ: 10% tháng 9/2026, 20% tháng 3/2027, 35% tháng 6 và 35% tháng 9/2027",
+  "trich_nguyen_van": "bắt đầu với tỷ trọng phân bổ 10% vào tháng 9, tiếp tục tăng thêm 20% vào tháng 3.2027, rồi tăng thêm 35% vào tháng 6 và 35% vào tháng 9.2027",
+  "dia_chi": "https://thanhnien.vn/du-bao-viet-nam-dan-dau-tang-truong-khu-vuc-dong-nam-a-185260926182223479.htm",
+  "ngay_lay": "2026-12-25",
+  "nuoc": "Việt Nam",
+  "giai_doan": "2026–2027",
+  "cach_lam": "báo dẫn hãng tin; lấy từ von-ngoai-co-phieu-my/n13",
+  "nguon_goc": "Reuters",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Lịch có thể đổi",
+  "tep_van_ban": "van-ban/tn_260926.txt"
  }
 ]

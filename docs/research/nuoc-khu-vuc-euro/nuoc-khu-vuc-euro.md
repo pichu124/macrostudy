@@ -34,7 +34,7 @@ moc_sap_toi:
   - {ngay: "2027-04", viec: "Bầu cử tổng thống Pháp, vòng một", ma: [eu22]}
 kenh_viet_nam:
   - {kenh: "Sức mua của châu Âu", chieu: "+", mo_ta: "Châu Âu mua ít đi thì đơn hàng dệt may, giày, điện tử của Việt Nam dễ giảm; năm 2026 số tổng vẫn tăng, tức đi ngược", chac: rat_thap, the: [], ma: [eu38, eu37, eu30, eu53]}
-  - {kenh: "Thép", chieu: "-", mo_ta: "EU cắt lượng thép được miễn thuế và tăng thuế phần vượt", chac: thap, the: [], ma: [eu50]}
+  - {kenh: "Thép", chieu: "-", mo_ta: "EU cắt lượng thép được miễn thuế và tăng thuế phần vượt", chac: thap, the: [vn-thep], ma: [eu50]}
   - {kenh: "Khí đốt", chieu: "+", mo_ta: "Châu Âu mua thêm khí hóa lỏng có thể đẩy giá thế giới lên; đây là suy luận", chac: rat_thap, the: [], ma: [eu15]}
   - {kenh: "EVFTA", chieu: "+", mo_ta: "Thuế nhập thấp hơn có thể giúp hàng Việt Nam, nhưng nhiều lô hàng chưa dùng ưu đãi", chac: rat_thap, the: [], ma: [eu31]}
   - {kenh: "CBAM", chieu: "-", mo_ta: "Thêm chi phí cho thép, nhôm, xi măng, phân bón; dệt may, giày, đồ gỗ không nằm trong nhóm này", chac: thap, the: [], ma: [eu32, eu33]}

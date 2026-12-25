@@ -94,7 +94,7 @@ Không tìm thấy số dư riêng của quỹ hưu, cũng không thấy dự b�
 ## Mốc sắp tới
 
 - **1/1/2027:** tuổi nghỉ là 61 tuổi 9 tháng với nam, 57 tuổi 4 tháng với nữ [h14]. Đích là 62 vào 2028 và 60 vào 2035 [h13].
-- **1/3/2027:** luật sửa Luật Bảo hiểm xã hội, đã thông qua, bắt đầu có hiệu lực [h19]. Ai còn thiếu tối đa 6 tháng để đủ điều kiện hưởng lương hưu thì được đóng một lần [h84].
+- **1/3/2027:** luật sửa Luật Bảo hiểm xã hội (53/2026/QH16), đã thông qua, bắt đầu có hiệu lực [h19]. Ai còn thiếu tối đa 6 tháng để đủ điều kiện hưởng lương hưu thì được đóng một lần [h84].
 - Luật Dân số đã có hiệu lực từ 1/7/2026 [h20]; chưa có số để biết có thêm trẻ sinh ra không.
 
 ## Dùng vào việc gì

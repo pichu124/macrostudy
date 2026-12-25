@@ -52,5 +52,7 @@ Vài con số nhìn như khác nhau nhưng cùng đúng:
 
 - Lãi tiền gửi 6,6–8,1% là khoảng bình quân 6–12 tháng của nhiều ngân hàng; số trong `dulieu/` là một kỳ hạn, một ngân hàng.
 - Chỉ số USD năm 2025 giảm 7,4% nếu so hai ngày cuối năm, 5,8% nếu so bình quân hai tháng 12.
+- Lãi Mỹ 10 năm từ cuối tháng 2 tới 5/10/2026 tăng 1,34 điểm theo giá thị trường (bài Fed), 1,24 theo mô hình Kim-Wright (thẻ 34).
+- Thẻ 5 dùng 166 cuộc họp Fed, thẻ 34 dùng 167, vì ngày họp 21/3/2018 thiếu số USD.
 - Lạm phát lõi của Mỹ có hai thước: PCE là thước Fed nhắm tới, CPI ra sớm hơn và cho số khác.
 - Vay của chủ đầu tư nhà đất: thẻ 11 nói mức tăng tám tháng đầu 2026, thẻ 12 nói riêng tháng 8.

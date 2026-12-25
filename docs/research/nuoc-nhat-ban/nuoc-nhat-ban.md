@@ -32,7 +32,7 @@ kenh_viet_nam:
   - {kenh: Cạnh tranh ở thị trường Mỹ, chieu: "hai chiều", mo_ta: "Thuế Mỹ với hàng Nhật thấp hơn hay cao hơn hàng Việt Nam thì đổi sức cạnh tranh; mức sau 2026 chưa quyết", chac: rat_thap, the: [vn-xuat-khau-my], ma: [jp14, jp15]}
   - {kenh: Yên tăng vọt làm vốn rút khỏi tài sản rủi ro, chieu: "-", mo_ta: "Ngày 5/8/2024 chứng khoán Nhật và Việt Nam cùng giảm mạnh. Đây chỉ là hai con số đi cùng nhau", chac: rat_thap, the: [vn-index-dinh-gia, usd-vnd], ma: [jp29, jp44, jp45]}
 kenh_my:
-  - {kenh: Trái phiếu chính phủ Mỹ, chieu: "+", mo_ta: "Lợi suất ở Nhật lên có thể kéo lợi suất nước khác lên theo, trong đó có Mỹ, vì người Nhật giữ nhiều trái phiếu nước ngoài", chac: thap, the: [us-lai-suat-fed, suc-manh-usd], ma: [jp21, jp22]}
+  - {kenh: Trái phiếu chính phủ Mỹ, chieu: "+", mo_ta: "Lợi suất ở Nhật lên có thể kéo lợi suất nước khác lên theo, trong đó có Mỹ, vì người Nhật giữ nhiều trái phiếu nước ngoài", chac: thap, the: [us-ls-dai-han, us-lai-suat-fed, suc-manh-usd], ma: [jp21, jp22]}
   - {kenh: Tỷ giá, chieu: "-", mo_ta: "Hai nước cùng mua yên hồi tháng 7 góp phần làm USD yếu đi; tới 18/12 yên đã mất lại khoảng hai phần ba mức tăng", chac: thap, the: [suc-manh-usd], ma: [jp02, jp_yen_mat_lai]}
   - {kenh: Thương mại và đầu tư, chieu: "hai chiều", mo_ta: "Mỹ thu thuế hàng Nhật; Nhật hứa đầu tư tới 550 tỉ USD vào Mỹ", chac: rat_thap, the: [], ma: [jp13, jp14]}
 cau_hoi_mo:

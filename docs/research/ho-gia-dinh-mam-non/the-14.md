@@ -77,7 +77,7 @@ Ngân hàng Thế giới cũng ra giảm, 6,7% [14_doi_3_5_2028_nhtg]. Nhưng s�
 
 ## Miễn học phí: luật nói gì
 
-Trẻ trường công được miễn học phí từ năm học 2025–2026 [h29]. Trẻ trường tư được hỗ trợ, mức do tỉnh quyết [h30], trần 540.000 đồng/tháng cho riêng năm học đó [h31]; từ 2026–2027 trần học phí tăng không quá 7,5% mỗi năm [h60]. TP.HCM hỗ trợ 180.000 đồng, bằng học phí trường công [h33], nên ở đó khoảng cách học phí gần như không đổi. Nghị định 66/2026 đã sửa một điểm của Nghị định 238, về ai quyết định mức học phí [h58]; bản sửa rộng hơn vẫn là dự thảo, đang thẩm định hồi 5/11/2026 [h59].
+Trẻ trường công được miễn học phí từ năm học 2025–2026 [h29]. Trẻ trường tư được hỗ trợ, mức do tỉnh quyết [h30], trần 540.000 đồng/tháng cho riêng năm học đó [h31]; từ 2026–2027 mức trần học phí của Nghị định 238 tăng không quá 7,5% mỗi năm [h60]; học phí thực thu của trường tư theo hướng dẫn khác, xem thẻ `mam-non-chi-phi`. TP.HCM hỗ trợ 180.000 đồng, bằng học phí trường công [h33], nên ở đó khoảng cách học phí gần như không đổi. Nghị định 66/2026 đã sửa một điểm của Nghị định 238, về ai quyết định mức học phí [h58]; bản sửa rộng hơn vẫn là dự thảo, đang thẩm định hồi 5/11/2026 [h59].
 
 **Phổ cập 3–5 tuổi.** Nghị quyết 218/2025/QH15, đã có hiệu lực, đặt mục tiêu mọi tỉnh đạt chuẩn tới 2030 [h52]. Nơi nào còn dưới 90% trẻ tới lớp, mức chuẩn của xã [h53], có thể kéo thêm trẻ, bù một phần số sinh giảm.
 

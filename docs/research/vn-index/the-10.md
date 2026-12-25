@@ -96,7 +96,7 @@ Gãy khi lãi suất tăng vì kinh tế nóng, lợi nhuận tăng theo. Sai n�
 
 **Vài nhóm kéo P/E chung.** SSI tính P/E dự phóng tháng 8/2026 là 12,2; bỏ nhóm Vingroup thì 9,5 [i23]. Đây là cách tính, không phải nhận xét rẻ, đắt.
 
-**Khối ngoại và nâng hạng.** FTSE đưa Việt Nam vào nhóm mới nổi thứ cấp từ 21/9/2026 [i32]. Theo Finhay, từ cuối tháng 9 tới 24/12 chỉ số giảm 11% [10K_sau_30_9]. Khối ngoại bán nhiều hơn mua trên 70.000 tỉ đồng tới giữa tháng 11/2024 [i31]; 2025 và 2026 còn lớn hơn, chưa xác nhận [i95, i94].
+**Khối ngoại và nâng hạng.** FTSE đưa Việt Nam vào nhóm mới nổi thứ cấp từ 21/9/2026 [i32]. Theo Finhay, từ cuối tháng 9 tới 24/12 chỉ số giảm 11% [10K_sau_30_9]. Khối ngoại bán nhiều hơn mua trên 70.000 tỉ đồng tới giữa tháng 11/2024 [i31]; 2026 lớn hơn, xem thẻ `vn-von-ngoai`; 2025 chưa xác nhận [i95].
 
 ## Tháng 12/2026 đang ở đâu
 
@@ -107,7 +107,7 @@ Theo Finhay, ngày 24/12 VN-Index đóng cửa 1.571, giảm 12% từ đầu nă
 ## Mốc sắp tới
 
 - **Đầu 2027:** lợi nhuận quý 4.
-- **Tháng 3/2027:** đợt FTSE kế tiếp, chưa xác nhận [i93]; xong vào 9/2027 [i33].
+- **Tháng 3/2027:** đợt FTSE kế tiếp, thêm 20% [i33a]; xong vào 9/2027 [i33].
 
 ## Dùng vào việc gì
 

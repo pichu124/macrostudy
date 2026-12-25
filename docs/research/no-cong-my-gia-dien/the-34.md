@@ -79,7 +79,7 @@ Từ giữa tháng 9/2026 Fed tăng hai lần, cộng 0,5 điểm [34F_fed_tu_15
 
 Có lẽ thị trường đã tính trước. Sáu tháng trước lần tăng đầu, lãi 10 năm đã lên khoảng 0,70 điểm [34C_2026_6thang_truoc]. Không phải lần nào cũng thế. Trước lần tăng đầu 2015, lãi 10 năm giảm 0,14 [34C_2015-2018_6thang_truoc]. Đợt 2022–2023 nó tăng 0,76 trước [34C_2022-2023_6thang_truoc], rồi thêm 1,65 trong lúc Fed tăng [34C_2022-2023]. Đợt 2004–2006 chỉ thêm 0,26 [34C_2004-2006].
 
-**Năm 2026 tăng vì đâu?** Từ cuối tháng 2 tới 5/10 lãi 10 năm tăng 1,24 điểm, chia gần đôi: 0,60 do đoán Fed giữ lãi cao hơn, 0,63 do phần bù [34D_2026_len_tong, 34D_2026_len_ky_vong, 34D_2026_len_bu]. Từ đó tới 18/12 giảm 0,28, phần lớn do phần bù giảm [34D_2026_xuong_tong, 34D_2026_xuong_bu]. Chủ tịch Fed nêu thêm lý do các bên tranh nhau vay vốn [y17]. Một bài của Fed thấy kỳ vọng vào trí tuệ nhân tạo không giải thích được mức tăng này [y20].
+**Năm 2026 tăng vì đâu?** Theo mô hình của Fed, từ cuối tháng 2 tới 5/10 lãi 10 năm tăng 1,24 điểm (lãi trên thị trường tăng hơn một chút), chia gần đôi: 0,60 do đoán Fed giữ lãi cao hơn, 0,63 do phần bù [34D_2026_len_tong, 34D_2026_len_ky_vong, 34D_2026_len_bu]. Từ đó tới 18/12 giảm 0,28, phần lớn do phần bù giảm [34D_2026_xuong_tong, 34D_2026_xuong_bu]. Chủ tịch Fed nêu thêm lý do các bên tranh nhau vay vốn [y17]. Một bài của Fed thấy kỳ vọng vào trí tuệ nhân tạo không giải thích được mức tăng này [y20].
 
 ## Chắc tới đâu
 

@@ -98,7 +98,7 @@ Thẻ gãy khi ngân hàng quá thừa hoặc quá thiếu tiền: bơm hút th�
 ## Mốc sắp tới
 
 - **4–10/2/2027:** nghỉ Tết [l26]. Vài tuần trước đó là lúc dễ căng.
-- **Đã áp dụng từ 1/12/2026:** ngân hàng được cho vay tới 95% tiền gửi [l27]. Chưa có số về tác động.
+- **Thông tư 50 có hiệu lực từ 1/12/2026**, cho ngân hàng cho vay tới 95% tiền gửi [l27]. Nhưng chỉ ngân hàng đã theo chuẩn thanh khoản mới mới được dùng mức này [l27a], chậm nhất 1/10/2028 [l27b]. Chưa có số về tác động.
 - **Trong năm 2027:** Ngân hàng Nhà nước cam kết bắt đầu công bố lượng ngoại tệ mua ròng [l28].
 
 ## Dùng vào việc gì
