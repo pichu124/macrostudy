@@ -1,0 +1,18 @@
+ma: us_2y
+ten: Lợi suất trái phiếu chính phủ Mỹ 2 năm
+don_vi: "%/năm"
+tan_suat: ngay
+kieu: muc
+# Fed chép lại số của Bộ Tài chính Mỹ, nên chỉ giúp khi trang kia hỏng hay chép sai, không phải
+# một phép đo thứ hai.
+quyen:
+  treasury: luu
+  fed: luu
+
+# Phỏng đoán ban đầu: xem khoảng 5 năm gần nhất, lấy rộng hơn hẳn rồi làm tròn.
+thap: -1
+cao: 20
+buoc_bat_thuong: 1
+
+# Có mỗi ngày làm việc, ra ngay tối hôm đó. Chừa cho một, hai ngày nghỉ lễ.
+tre_cong_bo_ngay: 3

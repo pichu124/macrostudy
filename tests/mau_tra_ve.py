@@ -43,11 +43,11 @@ NGOAI_TE_SSI = {
     "data": {
         "rates": [
             {"currency_code": "VND", "currency_name": ten, "buy": mua, "sell": ban,
-             "trading_date": ngay}
-            for ten, mua, ban, ngay in [
-                ("VCB_VND-USD", 11000.0, 11111.0, "24/12/2026"),
-                ("VCB_VND-EUR", 22000.0, 22222.0, "24/12/2026"),
-                ("VCB_VND-USD", 10900.0, 10999.0, "23/12/2026"),
+             "transfer": chuyen_khoan, "trading_date": ngay}
+            for ten, mua, chuyen_khoan, ban, ngay in [
+                ("VCB_VND-USD", 11000.0, 11055.0, 11111.0, "24/12/2026"),
+                ("VCB_VND-EUR", 22000.0, 22055.0, 22222.0, "24/12/2026"),
+                ("VCB_VND-USD", 10900.0, 10955.0, 10999.0, "23/12/2026"),
             ]
         ]
     }
@@ -80,6 +80,35 @@ LICH_SU_GIA = {
         {"t": 1797526800, "o": 76.1, "h": 78.0, "l": 75.5, "c": 77.5, "v": 123, "date": "2026-12-18"},
     ],
 }  # fmt: skip
+# Có tháng công cụ chỉ trả giá đóng cửa. Vàng và tỷ giá không có khối lượng `v`.
+LICH_SU_CHI_GIA_DONG_CUA = {
+    "symbol": "BZ",
+    "resolution": "1D",
+    "series": [
+        {"t": 1797440400, "c": 76.2, "date": "2026-12-17"},
+        {"t": 1797526800, "o": 76.1, "h": 78.0, "l": 75.5, "c": 77.5, "date": "2026-12-18"},
+    ],
+}  # fmt: skip
+# Chỉ số có thêm điểm tham chiếu và mức thay đổi của phiên.
+LICH_SU_CHI_SO = {
+    "symbol": "VNINDEX",
+    "resolution": "1D",
+    "series": [
+        {"t": 1797440400, "o": 1111.1, "h": 1211.1, "l": 1101.1, "c": 1200, "v": 45,
+         "reference": 1111, "change": 89, "change_percent": 8.01, "date": "2026-12-17"},
+        {"t": 1797526800, "o": 1201.1, "h": 1233.3, "l": 1199.9, "c": 1222.22, "v": 123,
+         "reference": 1200, "change": 22.22, "change_percent": 1.85, "date": "2026-12-18"},
+    ],
+}  # fmt: skip
+# Trái phiếu chính phủ có `yield` (lợi suất, %) thay cho giá.
+LICH_SU_LOI_SUAT = {
+    "symbol": "VN10Y",
+    "resolution": "1D",
+    "series": [
+        {"t": 1797440400, "yield": 7.65, "date": "2026-12-17"},
+        {"t": 1797526800, "yield": 7.77, "date": "2026-12-18"},
+    ],
+}
 # Mọi con số đều viết dạng chữ.
 CHI_SO_SSI = {
     "status": "ok",

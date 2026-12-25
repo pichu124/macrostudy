@@ -1,0 +1,25 @@
+ma: vn_ban_le_yoy
+ten: Bán lẻ và dịch vụ tiêu dùng Việt Nam so với cùng tháng năm trước
+don_vi: "%"
+tan_suat: thang
+kieu: thay_doi
+# Chỉ có một nguồn: chương trình chưa biết đọc bảng bán lẻ của Cục Thống kê.
+quyen:
+  finhay: chua_ro
+
+# Phỏng đoán ban đầu: xem khoảng 5 năm gần nhất, lấy rộng hơn hẳn rồi làm tròn. Đợt phong tỏa
+# 2021 từng làm số này đổi rất mạnh, nên khoảng để rất rộng; bước thì tính theo lúc bình thường.
+thap: -50
+cao: 80
+buoc_bat_thuong: 8
+
+# Cục Thống kê công bố ngày 3 tháng sau; thêm một ngày cho Finhay chép lại.
+tre_cong_bo_ngay: 4
+
+lay_qua:
+  finhay:
+    cong_cu: get_macro_indicator
+    tham_so: {indicator: vn-retail-sales-yoy, limit: 6}
+    truong_ky: period
+    truong: value
+    loc: {indicator: vn-retail-sales-yoy}

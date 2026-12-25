@@ -1,0 +1,24 @@
+ma: vn_loi_suat_10y
+ten: Lợi suất trái phiếu chính phủ Việt Nam 10 năm
+don_vi: "%/năm"
+tan_suat: ngay
+kieu: muc
+quyen:
+  finhay: chua_ro
+
+# Phỏng đoán ban đầu: Finhay chỉ có khoảng hai năm lịch sử, lại là giai đoạn êm; lấy rộng hơn hẳn
+# rồi làm tròn.
+thap: 0.5
+cao: 12
+buoc_bat_thuong: 0.5
+
+# Có mỗi ngày làm việc. Chừa cho một, hai ngày nghỉ lễ; Tết thì có thể bị báo thiếu.
+tre_cong_bo_ngay: 3
+
+lay_qua:
+  finhay:
+    cong_cu: get_bond_history
+    tham_so: {symbol: VN10Y, from: "{hom_nay-14}", to: "{hom_nay}"}
+    truong_ky: date
+    truong: yield
+    loc: {symbol: VN10Y}

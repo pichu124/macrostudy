@@ -1,0 +1,32 @@
+ma: vnindex
+ten: Chỉ số chứng khoán VN-Index, lúc đóng cửa
+don_vi: điểm
+tan_suat: ngay
+kieu: muc
+quyen:
+  finhay: chua_ro
+  ssi: chua_ro
+
+# Phỏng đoán ban đầu: xem phần lớn 5 năm gần nhất, lấy rộng hơn hẳn rồi làm tròn.
+thap: 500
+cao: 4000
+buoc_bat_thuong: 250
+
+# Có mỗi phiên giao dịch. Chừa cho một, hai ngày nghỉ lễ; Tết thì có thể bị báo thiếu.
+tre_cong_bo_ngay: 3
+
+lay_qua:
+  finhay:
+    cong_cu: get_index_history
+    tham_so: {symbol: VNINDEX, from: "{hom_nay-14}", to: "{hom_nay}"}
+    truong_ky: date
+    truong: c
+    loc: {symbol: VNINDEX}
+  ssi:
+    cong_cu: marketdata_list_index_daily_data
+    # `1d` hỏi vào Chủ nhật thì trả danh sách rỗng; `3m` là khoảng ngắn nhất tiếp theo.
+    tham_so: {indexCode: VNINDEX, range: 3m}
+    truong_ky: trading_date
+    truong: close
+    loc: {symbol: VNINDEX}
+    dang_ngay: "%d/%m/%Y"

@@ -1,0 +1,25 @@
+ma: vn_pmi
+ten: Chỉ số nhà quản trị mua hàng ngành sản xuất Việt Nam (PMI, trên 50 là mở rộng)
+don_vi: điểm
+tan_suat: thang
+kieu: muc
+# S&P Global giữ bản quyền số này, càng không được lưu cả lịch sử.
+quyen:
+  finhay: chua_ro
+
+# Phỏng đoán ban đầu: Finhay chỉ có hơn ba năm lịch sử; lấy rộng hơn hẳn rồi làm tròn.
+thap: 20
+cao: 70
+buoc_bat_thuong: 6
+
+# S&P Global công bố vào ngày làm việc đầu tiên của tháng sau, muộn nhất là ngày 4 khi đầu tháng
+# vướng nghỉ lễ và cuối tuần. Suy từ các lần đã công bố, chưa có lịch chính thức của năm 2027.
+tre_cong_bo_ngay: 4
+
+lay_qua:
+  finhay:
+    cong_cu: get_macro_indicator
+    tham_so: {indicator: vn-pmi-manufacturing, limit: 6}
+    truong_ky: period
+    truong: value
+    loc: {indicator: vn-pmi-manufacturing}

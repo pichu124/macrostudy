@@ -1,0 +1,25 @@
+ma: us_that_nghiep
+ten: Tỷ lệ thất nghiệp ở Mỹ
+don_vi: "%"
+tan_suat: thang
+kieu: muc
+quyen:
+  bls: luu
+  finhay: chua_ro
+
+# Phỏng đoán ban đầu: xem khoảng 5 năm gần nhất, lấy rộng hơn hẳn rồi làm tròn.
+thap: 1
+cao: 20
+buoc_bat_thuong: 0.5
+
+# Cục Thống kê Lao động Mỹ (BLS) công bố vào thứ Sáu đầu tháng sau; năm nào thứ Sáu đó là 1/1 thì
+# lùi một tuần. Số 6 tính cho lần chạy Chủ nhật: chạy bù ngày 7, 8/1 có thể bị báo thiếu oan.
+tre_cong_bo_ngay: 6
+
+lay_qua:
+  finhay:
+    cong_cu: get_macro_indicator
+    tham_so: {indicator: us-unemployment, limit: 6}
+    truong_ky: period
+    truong: value
+    loc: {indicator: us-unemployment}

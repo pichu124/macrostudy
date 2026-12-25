@@ -1,0 +1,17 @@
+ma: usd_index
+ten: Sức mạnh đồng đô la so với tiền của các nước buôn bán với Mỹ (chỉ số rộng của Fed)
+don_vi: điểm
+tan_suat: ngay
+kieu: muc
+# Chỉ có một nguồn. Bản ở DBnomics chép lại chính bảng này, còn chỉ số đô la hay gặp trên báo (DXY)
+# dùng rổ tiền khác nên không so được.
+quyen:
+  fed: luu
+
+# Phỏng đoán ban đầu: xem khoảng 5 năm gần nhất, lấy rộng hơn hẳn rồi làm tròn.
+thap: 70
+cao: 200
+buoc_bat_thuong: 4
+
+# Fed ra bảng này thứ Hai hằng tuần, có số tới thứ Sáu trước đó. Chừa thêm một ngày nghỉ lễ.
+tre_cong_bo_ngay: 9

@@ -1,0 +1,27 @@
+ma: us_viec_lam
+ten: Số việc làm ngoài nông nghiệp ở Mỹ tăng thêm trong tháng
+don_vi: nghìn người
+tan_suat: thang
+kieu: thay_doi
+quyen:
+  bls: luu
+  finhay: chua_ro
+
+# Phỏng đoán ban đầu: xem khoảng 5 năm gần nhất, lấy rộng hơn hẳn rồi làm tròn. Sàn để rất thấp
+# phòng khi khủng hoảng làm mất hàng chục triệu việc làm trong một tháng; trần vẫn đủ thấp để chặn
+# số viết theo người và tổng số việc làm.
+thap: -25000
+cao: 10000
+buoc_bat_thuong: 700
+
+# Cục Thống kê Lao động Mỹ (BLS) công bố vào thứ Sáu đầu tháng sau; năm nào thứ Sáu đó là 1/1 thì
+# lùi một tuần. Số 6 tính cho lần chạy Chủ nhật: chạy bù ngày 7, 8/1 có thể bị báo thiếu oan.
+tre_cong_bo_ngay: 6
+
+lay_qua:
+  finhay:
+    cong_cu: get_macro_indicator
+    tham_so: {indicator: us-nfp, limit: 6}
+    truong_ky: period
+    truong: value
+    loc: {indicator: us-nfp}

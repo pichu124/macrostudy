@@ -1,0 +1,35 @@
+# Hai nguồn là hai loại giá: Finhay ghi giá liên ngân hàng, SSI ghi giá Vietcombank mua chuyển
+# khoản, thường lệch dưới 1%. Tuần nào phải dùng SSI thì số nhảy bậc vì đổi loại giá, không phải
+# vì tỷ giá đổi. Lấy cột `transfer` vì nó gần giá liên ngân hàng hơn cột `sell`.
+ma: usd_vnd
+ten: Tỷ giá, số đồng đổi một đô la Mỹ
+don_vi: đồng/USD
+tan_suat: ngay
+kieu: muc
+quyen:
+  finhay: chua_ro
+  ssi: chua_ro
+
+# Phỏng đoán ban đầu: Finhay chỉ có vài tháng lịch sử theo ngày, nên xem thêm số theo tháng của
+# IMF; lấy rộng hơn hẳn rồi làm tròn. Bước đã tính cả cú nhảy bậc khi đổi nguồn.
+thap: 20000
+cao: 35000
+buoc_bat_thuong: 700
+
+# Có mỗi ngày làm việc. Chừa cho một, hai ngày nghỉ lễ; Tết thì có thể bị báo thiếu.
+tre_cong_bo_ngay: 3
+
+lay_qua:
+  finhay:
+    cong_cu: get_forex_history
+    tham_so: {symbol: USDVND, from: "{hom_nay-14}", to: "{hom_nay}"}
+    truong_ky: date
+    truong: c
+    loc: {symbol: USDVND}
+  ssi:
+    cong_cu: marketdata_list_foreign_currency_converter
+    tham_so: {bank: VCB, range: 1w}
+    truong_ky: trading_date
+    truong: transfer
+    loc: {currency_name: VCB_VND-USD}
+    dang_ngay: "%d/%m/%Y"

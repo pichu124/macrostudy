@@ -1,0 +1,24 @@
+ma: us_cpi_yoy
+ten: Giá tiêu dùng Mỹ (CPI) so với cùng tháng năm trước
+don_vi: "%"
+tan_suat: thang
+kieu: thay_doi
+quyen:
+  bls: luu
+  finhay: chua_ro
+
+# Phỏng đoán ban đầu: xem khoảng 5 năm gần nhất, lấy rộng hơn hẳn rồi làm tròn.
+thap: -5
+cao: 20
+buoc_bat_thuong: 1.5
+
+# Cục Thống kê Lao động Mỹ (BLS) công bố khoảng ngày 10 tới 13 tháng sau.
+tre_cong_bo_ngay: 13
+
+lay_qua:
+  finhay:
+    cong_cu: get_macro_indicator
+    tham_so: {indicator: us-cpi-yoy, limit: 6}
+    truong_ky: period
+    truong: value
+    loc: {indicator: us-cpi-yoy}

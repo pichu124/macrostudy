@@ -1,0 +1,24 @@
+ma: vn_cpi_yoy
+ten: Giá tiêu dùng Việt Nam (CPI) so với cùng tháng năm trước
+don_vi: "%"
+tan_suat: thang
+kieu: thay_doi
+quyen:
+  nso: luu
+  finhay: chua_ro
+
+# Phỏng đoán ban đầu: xem khoảng 5 năm gần nhất, lấy rộng hơn hẳn rồi làm tròn.
+thap: -5
+cao: 30
+buoc_bat_thuong: 2.5
+
+# Cục Thống kê công bố ngày 3 tháng sau. Để sát ngày này: đây là lưới cuối bắt bài CPI cũ.
+tre_cong_bo_ngay: 3
+
+lay_qua:
+  finhay:
+    cong_cu: get_macro_indicator
+    tham_so: {indicator: vn-cpi-yoy, limit: 6}
+    truong_ky: period
+    truong: value
+    loc: {indicator: vn-cpi-yoy}

@@ -1,0 +1,19 @@
+ma: us_ls_fed
+ten: Lãi suất qua đêm ở Mỹ (lãi suất Fed thực tế), bình quân tuần
+don_vi: "%/năm"
+# Số theo tuần, mang ngày thứ Tư cuối tuần tính.
+tan_suat: ngay
+kieu: muc
+# Chỉ có một nguồn. Không dùng Finhay dự phòng: ở đó là mức trần Fed đặt ra, ghi theo tháng, một
+# thước đo khác nên không so được với số này.
+quyen:
+  fed: luu
+
+# Phỏng đoán ban đầu: xem khoảng 5 năm gần nhất, lấy rộng hơn hẳn rồi làm tròn.
+thap: 0
+cao: 20
+buoc_bat_thuong: 1
+
+# Số của tuần hết thứ Tư ra vào thứ Năm; tuần Giáng sinh lùi sang thứ Hai. Chừa đúng một lần lùi
+# như vậy, trễ hai tuần thì bị báo thiếu.
+tre_cong_bo_ngay: 10

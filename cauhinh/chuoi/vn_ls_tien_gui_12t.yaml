@@ -1,0 +1,39 @@
+# Lấy cố định một ngân hàng để số tuần này so được với tuần trước. Vietcombank có ở cả hai nguồn.
+ma: vn_ls_tien_gui_12t
+ten: Lãi suất gửi tiết kiệm 12 tháng ở Vietcombank
+don_vi: "%/năm"
+# Đọc được bất cứ ngày nào. Khai theo tháng thì số của tháng chưa hết sẽ bị từ chối.
+tan_suat: ngay
+kieu: muc
+quyen:
+  finhay: chua_ro
+  ssi: chua_ro
+
+# Phỏng đoán ban đầu: xem hết lịch sử mà SSI có (chưa đủ 5 năm), lấy rộng hơn hẳn rồi làm tròn.
+# Sàn đặt trên 0 để bắt lỗi quên đổi phân số ra %.
+thap: 0.5
+cao: 15
+buoc_bat_thuong: 1.5
+
+# SSI có dòng của từng ngày; Finhay ghi một ngày chung cho cả bảng. Chừa cho một, hai ngày nghỉ
+# lễ; Tết thì có thể bị báo thiếu.
+tre_cong_bo_ngay: 3
+
+lay_qua:
+  finhay:
+    cong_cu: get_bank_interest_rates
+    tham_so: {}
+    truong_ky: effective_date
+    truong: value
+    loc: {bank_name: Vietcombank, duration_name: 12 Tháng}
+    dang_ngay: "%d/%m/%Y"
+    # Finhay ghi phân số.
+    he_so: 100
+  ssi:
+    cong_cu: marketdata_list_bank_interest_rate
+    tham_so: {bankName: Vietcombank, range: 1w}
+    truong_ky: update_date
+    truong: interests.value
+    loc: {bank_name: Vietcombank, interest_term: "12"}
+    # Tháng đứng trước ngày, khác các bảng khác của SSI.
+    dang_ngay: "%m/%d/%Y"

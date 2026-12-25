@@ -1,0 +1,24 @@
+ma: vang
+ten: Giá vàng thế giới, lúc đóng cửa
+don_vi: USD/ounce
+tan_suat: ngay
+kieu: muc
+quyen:
+  finhay: chua_ro
+
+# Phỏng đoán ban đầu: Finhay chỉ có khoảng hai năm lịch sử, trong đó có đợt vàng nhảy rất mạnh;
+# lấy rộng hơn hẳn rồi làm tròn.
+thap: 1000
+cao: 10000
+buoc_bat_thuong: 700
+
+# Có mỗi phiên giao dịch. Chừa cho một, hai ngày nghỉ lễ.
+tre_cong_bo_ngay: 3
+
+lay_qua:
+  finhay:
+    cong_cu: get_commodity_history
+    tham_so: {symbol: XAU, from: "{hom_nay-14}", to: "{hom_nay}"}
+    truong_ky: date
+    truong: c
+    loc: {symbol: XAU}

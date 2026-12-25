@@ -1,0 +1,26 @@
+ma: brent
+ten: Giá dầu thô Brent thế giới, lúc đóng cửa
+don_vi: USD/thùng
+tan_suat: ngay
+kieu: muc
+# Chỉ có một nguồn. Đã tìm nguồn chính thức thứ hai có giá theo ngày: cơ quan năng lượng Mỹ (EIA)
+# có, nhưng mạng của app chưa cho vào; DBnomics không có giá Brent theo ngày.
+quyen:
+  finhay: chua_ro
+
+# Phỏng đoán ban đầu: Finhay chưa có đủ một năm lịch sử theo ngày, nên xem thêm số theo năm của
+# IMF; lấy rộng hơn hẳn rồi làm tròn. Dầu có tuần nhảy rất mạnh khi có chiến sự.
+thap: 15
+cao: 250
+buoc_bat_thuong: 25
+
+# Có mỗi phiên giao dịch. Chừa cho một, hai ngày nghỉ lễ.
+tre_cong_bo_ngay: 3
+
+lay_qua:
+  finhay:
+    cong_cu: get_commodity_history
+    tham_so: {symbol: BZ, from: "{hom_nay-14}", to: "{hom_nay}"}
+    truong_ky: date
+    truong: c
+    loc: {symbol: BZ}

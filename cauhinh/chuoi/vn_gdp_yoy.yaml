@@ -1,0 +1,25 @@
+ma: vn_gdp_yoy
+ten: Tăng trưởng kinh tế Việt Nam (GDP) của quý so với cùng quý năm trước
+don_vi: "%"
+tan_suat: quy
+kieu: thay_doi
+# Chỉ có một nguồn: chương trình chưa biết đọc bảng GDP của Cục Thống kê.
+quyen:
+  finhay: chua_ro
+
+# Phỏng đoán ban đầu: xem khoảng 5 năm gần nhất, lấy rộng hơn hẳn rồi làm tròn. Bước tính theo
+# lúc bình thường, không theo đợt phong tỏa 2021.
+thap: -15
+cao: 20
+buoc_bat_thuong: 4
+
+# Cục Thống kê công bố ngày 3 của tháng sau quý; thêm một ngày cho Finhay chép lại.
+tre_cong_bo_ngay: 4
+
+lay_qua:
+  finhay:
+    cong_cu: get_macro_indicator
+    tham_so: {indicator: vn-gdp-growth-yoy, limit: 4}
+    truong_ky: period
+    truong: value
+    loc: {indicator: vn-gdp-growth-yoy}

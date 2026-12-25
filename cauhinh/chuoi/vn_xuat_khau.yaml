@@ -1,0 +1,26 @@
+ma: vn_xuat_khau
+ten: Xuất khẩu hàng hóa của Việt Nam trong tháng
+don_vi: tỷ USD
+tan_suat: thang
+# Finhay ghi số của riêng từng tháng, không cộng dồn từ đầu năm.
+kieu: muc
+# Chỉ có một nguồn: chương trình chưa biết đọc bảng xuất khẩu của Cục Thống kê.
+quyen:
+  finhay: chua_ro
+
+# Phỏng đoán ban đầu: xem khoảng 5 năm gần nhất, lấy rộng hơn hẳn rồi làm tròn. Trần đặt đủ thấp
+# để số cộng dồn từ đầu năm bị chặn. Bước để rộng vì tháng Tết luôn tụt rồi bật lại.
+thap: 5
+cao: 150
+buoc_bat_thuong: 20
+
+# Cục Thống kê công bố ngày 3 tháng sau; thêm một ngày cho Finhay chép lại.
+tre_cong_bo_ngay: 4
+
+lay_qua:
+  finhay:
+    cong_cu: get_macro_indicator
+    tham_so: {indicator: vn-exports, limit: 6}
+    truong_ky: period
+    truong: value
+    loc: {indicator: vn-exports}
