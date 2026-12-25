@@ -55,7 +55,7 @@ Trang thống kê và ngân hàng trung ương Indonesia không mở được, n
 
 - **Tăng trưởng đều.** IMF dự báo 5,1% năm 2026 và cả năm 2027 [id01]. Quý 3 là 5,47% [id32].
 - **Giá cả không quá nóng.** IMF dự báo giá tiêu dùng tăng 3,3% năm 2026 [id01]. Tháng 11 là 3,01% [id31].
-- **Việc làm ổn định.** Thất nghiệp khoảng 4,7% [id01]; tháng 8 là 4,75%, chưa xác nhận [id38].
+- **Việc làm ổn định.** Thất nghiệp khoảng 4,7% [id01]; tháng 8 là 4,75% [id38].
 - **Đồng rupiah là chỗ yếu.** Năm 2025, bình quân một USD đổi 16.478 rupiah [rupiah_2025]. Đầu tháng 12/2026 phải hơn 18.400, lúc đó là mức yếu kỷ lục [id33]; ngày 14/12 là 18.433 [id45].
 
 ## Vì sao

@@ -81,7 +81,7 @@ Từ tháng 12/2025 tới tháng 9/2026, tính bình quân tháng:
 
 Lợi nhuận kéo lên, lãi suất có thể đã kéo xuống. Biên bản họp Fed cũng ghi lãi suất cao đã góp phần hạ định giá cổ phiếu [n36]. Nhưng P/E giảm còn do lợi nhuận tăng nhanh hơn giá, chưa tách được phần nào do lãi suất.
 
-Sau đó thị trường yếu đi. Bình quân tháng 11 thấp hơn tháng 10 là 4,4% [21C_10_11]. Ngày 7/12 chỉ số còn 7.222,54 điểm [n44]. Ngày 9/12 Fed tăng lãi suất lên 4–4,25% [n47]. Tin chưa xác nhận: đóng cửa 24/12 ở khoảng 7.431 điểm [n49].
+Sau đó thị trường yếu đi. Bình quân tháng 11 thấp hơn tháng 10 là 4,4% [21C_10_11]. Ngày 7/12 chỉ số còn 7.222,54 điểm [n44]. Ngày 9/12 Fed tăng lãi suất lên 4–4,25% [n47]. Ngày 24/12 đóng cửa ở khoảng 7.431 điểm [n49].
 
 **Vẫn đắt.** Tháng 11 Fed nói P/E tính theo lợi nhuận dự đoán còn cao hơn hẳn mức giữa của lịch sử [n37]. Giá chia lợi nhuận bình quân 10 năm trong tháng 11 là 38,4 [21C_pe10_9_2026]; mức giữa từ 1960 là 21,2 [21C_pe10_trung_vi], đỉnh cuối 1999 là 44,2 [21C_pe10_dinh_1999].
 

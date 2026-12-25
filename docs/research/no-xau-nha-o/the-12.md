@@ -57,8 +57,8 @@ Vậy "lượng trước" đúng lúc xấu đi, chưa chắc đúng lúc hồi 
 
 **2025–2026: có quý thuận, có quý ngược.** Số so với cùng kỳ năm trước:
 
-- **Lãi còn thấp:** quý 1/2025 giảm 6% [c-gd-2025q1]; quý 2/2025 tăng khoảng 33%, tính từ một số suy ra [c-gd-2025q2]; quý 3/2025 giảm 16%, chưa xác nhận [n77]. Hai quý ngược với thẻ.
-- **Lãi đã lên:** quý 1/2026 giảm 8% [c-gd-2026q1]; quý 2/2026 giảm 23% [n50]; quý 3/2026 còn 22.847 giao dịch, giảm 29%, chưa xác nhận [n68].
+- **Lãi còn thấp:** quý 1/2025 giảm 6% [c-gd-2025q1]; quý 2/2025 tăng khoảng 33%, tính từ một số suy ra [c-gd-2025q2]; quý 3/2025 giảm 16% [n77]. Hai quý ngược với thẻ.
+- **Lãi đã lên:** quý 1/2026 giảm 8% [c-gd-2026q1]; quý 2/2026 giảm 23% [n50]; quý 3/2026 còn 22.847 giao dịch, giảm 29% [n68].
 
 Lãi bình quân mọi loại vay khoảng 6,6–8,9% giữa năm 2025 [n55], lên 8,4–10,9% vào tháng 9/2026 [n56]. Riêng vay nhà đất, quý 2/2026 phổ biến 12–14% [n54]; tháng 12/2026 gói ưu đãi 9–10% [n78], có người vay cũ bị nâng lên 14,5–15,5% [n79]. Giá bán lại bắt đầu giảm từ quý 2/2026 [n59].
 

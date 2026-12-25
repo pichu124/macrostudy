@@ -436,16 +436,16 @@
  {
   "id": "p32",
   "khang_dinh": "NOAA 10/12/2026: khả năng cao El Niño rất mạnh",
-  "trich_nguyen_van": "",
-  "dia_chi": "https://watchers.news/2026/12/10/noaa-lowers-chance-of-historic-strength-el-nino-to-25-but-very-strong-event-remains-likely/",
+  "trich_nguyen_van": "A very strong ‌El Niño will likely peak in the next month or two before beginning to weaken",
+  "dia_chi": "https://www.thestar.com.my/news/world/2026/12/11/us-forecaster-says-strong-to-very-strong-el-nino-likely-through-jan-march",
   "ngay_lay": "2026-12-25",
   "nuoc": "Thế giới",
   "giai_doan": "12/2026",
-  "cach_lam": "tóm tắt tìm kiếm",
-  "nguon_goc": "NOAA",
-  "trang_thai": "chi_thay_tom_tat",
-  "khong_chung_minh": "Chưa mở được trang gốc",
-  "tep_van_ban": "van-ban/tom-tat-tim-kiem.txt"
+  "cach_lam": "báo cáo hoặc tin báo",
+  "nguon_goc": "NOAA (Trung tâm Dự báo Khí hậu Mỹ), qua Reuters, The Star",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Đọc qua báo hoặc trang dẫn lại, không phải bảng số gốc",
+  "tep_van_ban": "van-ban/p32c.txt"
  },
  {
   "id": "p41",

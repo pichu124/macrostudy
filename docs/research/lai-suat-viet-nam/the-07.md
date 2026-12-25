@@ -53,7 +53,7 @@ Tín dụng tăng nhanh hơn huy động bao nhiêu, tính từ đầu năm:
 | 22/12/2025 | 3,97 điểm [7E_chenh_2025-12-22] |
 | 28/9/2026 (mới 9 tháng, đừng so thẳng) | 1,11 điểm [7E_chenh_2026-09-28] |
 
-**2025–2026: lãi suất tăng dù lãi suất điều hành đứng yên.** Tiền gửi 6–12 tháng bình quân là 4,5–5,5% theo số công bố giữa 2025 [l11], lên 6,6–8,1% vào tháng 9/2026, gộp khoản cũ và mới [l12]. Riêng khoản mới, mọi kỳ hạn, là 6,38% [l10]. Trong khi đó lãi suất tái cấp vốn, một loại lãi suất điều hành, vẫn là 4,5% từ 6/2023 tới ít nhất 1/6/2026 [l58]. Tin họp báo nói cả năm 2026 giữ nguyên, chưa xác nhận [l92]. Vậy đợt này khó đổ cho lãi suất điều hành. Đây là điều đỡ thẻ mạnh nhất, nhưng mới là một đợt.
+**2025–2026: lãi suất tăng dù lãi suất điều hành đứng yên.** Tiền gửi 6–12 tháng bình quân là 4,5–5,5% theo số công bố giữa 2025 [l11], lên 6,6–8,1% vào tháng 9/2026, gộp khoản cũ và mới [l12]. Riêng khoản mới, mọi kỳ hạn, là 6,38% [l10]. Trong khi đó lãi suất tái cấp vốn, một loại lãi suất điều hành, vẫn là 4,5% từ 6/2023 tới ít nhất 1/6/2026 [l58]. Tin họp báo nói cả năm 2026 giữ nguyên [l92]. Vậy đợt này khó đổ cho lãi suất điều hành. Đây là điều đỡ thẻ mạnh nhất, nhưng mới là một đợt.
 
 **2021–2022: chênh lệch lớn mà lãi suất gần như đứng yên.** Từ tháng 10/2021 tới 7/2022 chỉ từ 3,39% lên 3,53% [Z_gui_2021-10, Z_gui_2022-07]. Tới tháng 2/2023 mới là 5,7% [Z_gui_2023-02], sau hai lần nâng lãi suất điều hành. Hai lần đó cũng nâng trần lãi suất gửi từ 4% lên 5% rồi 6% [l53, l54]. Bằng chứng ngược này yếu, vì lý do dưới đây.
 

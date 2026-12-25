@@ -54,7 +54,7 @@ Ngân hàng nhận tiền gửi rồi cho vay lại. Lãi trả cho người g�
 
 Số 0,42 là do cách đo: lãi vay lấy ba tháng sau đỉnh, khi nó đã rơi. Đo ngay tại đỉnh thì là 1,03 [R8C_tai_dinh_2002-01_2008-08].
 
-**2025–2026: cả hai cùng tăng dù lãi suất điều hành đứng yên.** Lãi vay bình quân 6,6–8,9% theo số công bố giữa 2025 [l60], lên 7,4–9,7% tháng 3/2026 [l59] và 8,4–10,9% tháng 9 [l38]. Lãi gửi 6–12 tháng đi từ 4,5–5,5% lên 6,6–8,1% [l11, l12]. Lãi suất tái cấp vốn, một loại lãi suất điều hành, vẫn 4,5% tới ít nhất 1/6/2026 [l58]. Tin họp báo nói cả năm giữ nguyên, chưa xác nhận [l92].
+**2025–2026: cả hai cùng tăng dù lãi suất điều hành đứng yên.** Lãi vay bình quân 6,6–8,9% theo số công bố giữa 2025 [l60], lên 7,4–9,7% tháng 3/2026 [l59] và 8,4–10,9% tháng 9 [l38]. Lãi gửi 6–12 tháng đi từ 4,5–5,5% lên 6,6–8,1% [l11, l12]. Lãi suất tái cấp vốn, một loại lãi suất điều hành, vẫn 4,5% tới ít nhất 1/6/2026 [l58]. Tin họp báo nói cả năm giữ nguyên [l92].
 
 **Bằng chứng ngược: 2024–2025.** Lãi gửi nhích lên 0,35 điểm mà lãi vay giảm 0,25 [8E_gui_2024_2025, 8E_vay_2024_2025]. Quỹ Tiền tệ Quốc tế (IMF) cũng thấy vậy, và nói phần lời của ngân hàng bị bóp lại [l29, l30].
 

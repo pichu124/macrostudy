@@ -100,7 +100,7 @@ Nếu giảm thuế đẩy được bán lẻ, dòng dưới phải dương ở 
 
 Còn ba chỗ yếu. Chưa rõ số bán lẻ có gồm thuế không; riêng điều này có thể làm lệch gần 2 điểm. Dòng 1/1 chỉ so được với hai năm, và đổi dấu khi dùng số chưa chỉnh [29_G_tang_0123_3th_tho]. Cột ăn uống, các năm thuế đứng yên tự lệch nhau 4,1 điểm [29_G_giam_0723_an_3th_z].
 
-Kết luận: **chưa thấy** giảm 2 điểm thuế đẩy lượng hàng bán, chứ chưa chứng minh là không có. Ở Đức năm 2020 có nghiên cứu nói giảm thuế tạm thời làm chi tiêu tăng, chưa xác nhận [t60].
+Kết luận: **chưa thấy** giảm 2 điểm thuế đẩy lượng hàng bán, chứ chưa chứng minh là không có. Ở Đức năm 2020 có nghiên cứu nói giảm thuế tạm thời làm chi tiêu tăng, IMF dẫn lại [t60].
 
 ## Chắc tới đâu
 

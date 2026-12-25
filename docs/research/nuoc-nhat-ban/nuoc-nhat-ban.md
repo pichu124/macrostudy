@@ -48,11 +48,11 @@ xem_lai_truoc: "2027-01-25"
 
 ## Đang ở đâu
 
-IMF, tức Quỹ Tiền tệ Quốc tế, dự báo Nhật tăng trưởng 0,7% cả năm 2026 lẫn 2027 [jp05]. Năm 2025 là 1,2% [jp_gdp_2025]. Có tin quý 3 thu hẹp 0,8% tính theo năm, chưa xác nhận [jp31].
+IMF, tức Quỹ Tiền tệ Quốc tế, dự báo Nhật tăng trưởng 0,7% cả năm 2026 lẫn 2027 [jp05]. Năm 2025 là 1,2% [jp_gdp_2025]. Quý 3 thu hẹp 0,8% tính theo năm [jp31].
 
-Giá tiêu dùng tháng 10 cao hơn một năm trước 2,5% [jp_cpi_chung]. Bỏ thực phẩm tươi thì là 2,2% [jp_cpi_loi]. Có tin tháng 11, cũng bỏ thực phẩm tươi, là 2,6%, chưa xác nhận [jp32]. Thất nghiệp chỉ 2,4% [jp_that_nghiep].
+Giá tiêu dùng tháng 10 cao hơn một năm trước 2,5% [jp_cpi_chung]. Bỏ thực phẩm tươi thì là 2,2% [jp_cpi_loi]. Tháng 11, cũng bỏ thực phẩm tươi, là 2,6% [jp32]. Thất nghiệp chỉ 2,4% [jp_that_nghiep].
 
-Đầu năm thương lượng tăng lương trên 5% [jp11]. Trừ phần giá tăng, lương tháng 10 chỉ hơn năm trước 0,9%, chưa xác nhận [jp33].
+Đầu năm thương lượng tăng lương trên 5% [jp11]. Trừ phần giá tăng, lương tháng 10 chỉ hơn năm trước 0,9% [jp33].
 
 ## Vì sao
 
@@ -94,7 +94,7 @@ Hồi tháng 2, Trung Quốc ngừng bán cho 20 công ty Nhật loại hàng d�
 
 ## Chạm tới Mỹ thế nào
 
-Nhật thuộc nhóm giữ nhiều trái phiếu chính phủ Mỹ nhất [jp21]. Có tin là 1.094 tỉ USD vào tháng 10, chưa xác nhận [jp36]. Lãi trong nước cao hơn thì họ có lý do mang tiền về.
+Nhật thuộc nhóm giữ nhiều trái phiếu chính phủ Mỹ nhất [jp21]. Tháng 7/2026 họ giữ khoảng 1.100 tỉ USD [jp36]. Lãi trong nước cao hơn thì họ có lý do mang tiền về.
 
 Một nghiên cứu của IMF thấy khi tin từ BOJ làm lợi suất Nhật giảm 0,1 điểm, lợi suất nước khác giảm khoảng 0,05 điểm [jp22]. Số dừng ở 2023, chưa đo việc nâng lãi suất.
 

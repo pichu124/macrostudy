@@ -81,7 +81,7 @@ Theo giá ngày của Finhay: cao nhất 5.400 ngày 28/1, còn 3.637 ngày 24/1
 
 **Trước 2022, vàng đi ngược lợi suất khá đều.** Lợi suất tăng 1 điểm thì vàng giảm khoảng 10% [A_2006_2021_r].
 
-**Từ 2022 quan hệ này có vỡ không? Độ mạnh thì có, hướng thì chưa rõ.** Từ cuối 2021 tới 11/2026 lợi suất tăng 3,8 điểm. Theo thói quen cũ, đã tính cả đà tăng sẵn có của vàng, giá phải giảm khoảng 11%; thực tế nó tăng 113% [ngoai_mau_r, ngoai_mau_doan, ngoai_mau_that]. Tác động riêng của lợi suất còn khoảng 3%, có thể bằng 0 [A_2022_2026_r]. Theo tiêu chuẩn ghi trước, thế là đã vỡ [gay_2022_r]. ECB cũng nói vậy (chưa xác nhận) [v37].
+**Từ 2022 quan hệ này có vỡ không? Độ mạnh thì có, hướng thì chưa rõ.** Từ cuối 2021 tới 11/2026 lợi suất tăng 3,8 điểm. Theo thói quen cũ, đã tính cả đà tăng sẵn có của vàng, giá phải giảm khoảng 11%; thực tế nó tăng 113% [ngoai_mau_r, ngoai_mau_doan, ngoai_mau_that]. Tác động riêng của lợi suất còn khoảng 3%, có thể bằng 0 [A_2022_2026_r]. Theo tiêu chuẩn ghi trước, thế là đã vỡ [gay_2022_r]. ECB cũng nói vậy (chưa xác nhận) [v37]. IMF thì thấy vàng vẫn đi ngược lợi suất ở mọi giai đoạn [v38], nhưng họ xét lợi suất chưa trừ lạm phát.
 
 Nhưng khi không tách USD ra (phép thêm sau), lợi suất tăng 1 điểm vẫn đi với vàng giảm 8,6% [P_mot_bien_2022_r]. Hai thứ nay hay lên cùng nhau, khó chia phần. Vì vậy thẻ để "đang xét" chứ không ghi "gãy"; đó là phán đoán.
 

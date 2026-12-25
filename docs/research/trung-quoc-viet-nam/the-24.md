@@ -74,11 +74,11 @@ Tỷ giá USD/CNY tăng là một USD đổi được nhiều nhân dân tệ h�
 
 **Lãi suất thì mờ.** Chênh lệch lãi suất ba tháng rộng thêm 1 điểm đi cùng tệ yếu thêm khoảng 1% [B1_3_thang]. Nhưng lãi suất mười năm lại ra ngược chiều [B2_10_nam]. Đồng baht Thái, không liên quan tới lãi suất Trung Quốc, cũng ra gần giống tệ [B_3m_thu_baht].
 
-**Điều hành.** Ngày 11/8/2015, Trung Quốc đổi cách đặt mốc; sau hai phiên, tệ yếu đi 1,3% so với sáu đồng châu Á [C1_2015_08_11]. Đó là lần rõ nhất. Tính cả các lần đổi tỷ lệ dự trữ ngoại tệ (ngày lấy từ bản tóm tắt, chưa xác nhận [c20]), chỉ 4 trong 7 lần đi đúng hướng [C1_so_lan_dung_huong].
+**Điều hành.** Ngày 11/8/2015, Trung Quốc đổi cách đặt mốc; sau hai phiên, tệ yếu đi 1,3% so với sáu đồng châu Á [C1_2015_08_11]. Đó là lần rõ nhất. Tính cả các lần đổi tỷ lệ dự trữ ngoại tệ [c20, c48, c49, c50, c51], chỉ 4 trong 7 lần đi đúng hướng [C1_so_lan_dung_huong].
 
 **Hiện nay.** Ngày 18/12/2026, một USD đổi 6,7030 tệ [c01], so với 7,17 hồi tháng 8/2025 [cny_t8_2025]. Tính tới tháng 11, USD/CNY năm 2026 giảm 5,3% [nam_2026_cny], **dù USD thế giới tăng 3,9%** [nam_2026_usd] (bình quân tháng 11 so với tháng 12/2025, đo với tiền các nước giàu). Vậy USD không giải thích được năm nay. Chênh lệch lãi suất ba tháng thì hẹp lại, từ 2,6 điểm tháng 8/2025 xuống 1,9 điểm tháng 1/2026 [S_chenh_3m_2025_08, S_chenh_3m_2026_01], hợp với việc tệ lên, nhưng chưa tách được nguyên nhân; số lãi suất dừng ở tháng 4/2026. Sau khi Fed tăng lãi ngày 9/12 [c16], tệ yếu đi chút ít [S_cny_2026_12_08]. IMF gắn đà lên giá từ 8/2025 với căng thẳng thương mại dịu đi [c08].
 
-Trung Quốc đang **kìm**, không phải đẩy, đà lên giá. Đầu 2025 họ đặt mốc mạnh để đỡ tệ [c04]; từ cuối 2025 thì ngược lại [c06]. Riêng tháng 12/2025, các ngân hàng nước này mua ngoại tệ kỷ lục, 100 tỷ USD [c05]. Tháng 11/2026, họ báo nâng tỷ lệ dự trữ ngoại tệ (chưa xác nhận, trang gốc bị chặn [c19]).
+Trung Quốc đang **kìm**, không phải đẩy, đà lên giá. Đầu 2025 họ đặt mốc mạnh để đỡ tệ [c04]; từ cuối 2025 thì ngược lại [c06]. Riêng tháng 12/2025, các ngân hàng nước này mua ngoại tệ kỷ lục, 100 tỷ USD [c05]. Tháng 11/2026, họ báo nâng tỷ lệ dự trữ ngoại tệ từ 4% lên 6% [c19].
 
 ## Nhân dân tệ yếu thì tiền đồng có yếu theo không?
 

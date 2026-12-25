@@ -56,12 +56,12 @@ Trang thống kê Trung Quốc không mở được; số chỉ thấy qua tìm 
 
 ## Đang ở đâu
 
-- **Tăng trưởng chậm lại.** Quý 2/2026 tăng 4,3% [cn01]. Quý 3 là 4,5%, chưa xác nhận [cn63]. IMF dự báo cả năm 4,5% và năm 2027 còn 4,0% [cn02]. Mục tiêu năm 2026 là 4,5–5% [cn17].
+- **Tăng trưởng chậm lại.** Quý 2/2026 tăng 4,3% [cn01]. Quý 3 là 4,5% [cn63]. IMF dự báo cả năm 4,5% và năm 2027 còn 4,0% [cn02]. Mục tiêu năm 2026 là 4,5–5% [cn17].
 - **Mục tiêu 2027: chưa có.** Thường công bố ở kỳ họp quốc hội tháng 3 [cn46]. Hội nghị tháng 12 mới nêu ưu tiên là sức mua trong nước và việc làm, chưa xác nhận [cn65, cn69].
 - **Trong nước yếu.** Bán lẻ tháng 11 chỉ tăng 0,5% [cn61]; đầu tư 11 tháng giảm 8,9% [cn67]; chưa xác nhận.
-- **Bên ngoài mạnh.** Tháng 11, xuất khẩu tăng 30,2%, chưa xác nhận [cn64].
+- **Bên ngoài mạnh.** Tháng 11, xuất khẩu tăng 30,2% [cn64].
 
-**Giá giảm kéo dài đã hết chưa?** Hết một nửa. Giá xuất xưởng, tức giá bán tại cổng nhà máy, giảm liên tục tới tháng 2/2026 [cn11]. Tháng 11 nó đã tăng 5,3% [cn60], nhưng giá tiêu dùng chỉ tăng 0,6% [cn68], chưa xác nhận. Bộ Tài chính Mỹ đã chờ điều này từ tháng 7, vì hàng hóa thế giới đắt [cn12]; chưa chứng tỏ dân mua nhiều hơn.
+**Giá giảm kéo dài đã hết chưa?** Hết một nửa. Giá xuất xưởng, tức giá bán tại cổng nhà máy, giảm liên tục tới tháng 2/2026 [cn11]. Tháng 10 nó đã tăng 5,7% [cn77], nhưng giá tiêu dùng chỉ tăng 0,7% [cn78]. Số tháng 11 là 5,3% và 0,6%, chưa xác nhận [cn60, cn68]. Bộ Tài chính Mỹ đã chờ điều này từ tháng 7, vì hàng hóa thế giới đắt [cn12]; chưa chứng tỏ dân mua nhiều hơn.
 
 ## Vì sao
 

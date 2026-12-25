@@ -82,7 +82,7 @@ xem_lai_truoc: 2027-03-20
 
 **Fed.** Đã tăng hai lần, tháng 9 và tháng 12, lên 4–4,25% [fed-va-usd/f03, fed-va-usd/f01]. Dự báo giữa của người trong Fed là 4,6% vào cuối 2027 [fed-va-usd/f24], tức còn cao hơn nay.
 
-**Ngân sách.** Nợ công là 40.810 tỷ USD [us08]. Các công ty môi giới trái phiếu dự báo năm tài khóa 2027 (tháng 10/2026 tới 9/2027) chi vượt thu khoảng 2.056 tỷ USD [us09]. Năm 2026 vượt khoảng 2.000 tỷ, chưa xác nhận [us10].
+**Ngân sách.** Nợ công là 40.810 tỷ USD [us08]. Các công ty môi giới trái phiếu dự báo năm tài khóa 2027 (tháng 10/2026 tới 9/2027) chi vượt thu khoảng 2.056 tỷ USD [us09]. Năm 2026 vượt khoảng 2.000 tỷ [us10].
 
 **Thuế quan đã áp dụng.** Tháng 2, Tòa tối cao nói Tổng thống không được dùng luật khẩn cấp để đặt thuế [xuat-khau-my/e07]. Chính phủ chuyển sang luật thương mại: từ 24/7 hàng Việt Nam chịu thêm 12,5%, trừ danh mục miễn [xuat-khau-my/e10]. Tính tới 24/11, 138 trong khoảng 166 tỷ USD thu sai luật đã được trả lại cho bên nhập khẩu [us32]. Từ 4/12, polysilicon và một số hàng làm từ nó, như pin mặt trời, chịu thuế riêng thay cho khoản 12,5%; chưa rõ mức [us30].
 
@@ -92,11 +92,11 @@ xem_lai_truoc: 2027-03-20
 
 **Quốc hội đổi chủ từ 3/1.** Đảng Dân chủ sẽ có 56 trên 100 ghế Thượng viện [us01] và 260 trên 435 ghế Hạ viện, tính tới 5/12 [us02]. Họ muốn bỏ bớt thuế quan [us04]. Phần lớn dự luật cần 60 phiếu ở Thượng viện [us23]; riêng luật ngân sách và thuế có đường chỉ cần quá nửa [us26]. Nhưng Tổng thống phủ quyết được nếu không đủ hai phần ba mỗi viện [us05]. Nên chưa chắc đổi được thuế.
 
-**Tiền cho chính phủ.** Luật ký ngày 12/12 cấp tiền cho hầu hết cơ quan tới 19/3/2027 [us07]. Hết hạn mà không có luật mới, nhiều cơ quan phải đóng cửa. Trần nợ (mức chính phủ được phép vay) có thể chạm trong nửa đầu 2027, chưa xác nhận, các nguồn nói khác nhau [us11].
+**Tiền cho chính phủ.** Luật ký ngày 12/12 cấp tiền cho hầu hết cơ quan tới 19/3/2027 [us07]. Hết hạn mà không có luật mới, nhiều cơ quan phải đóng cửa. Trần nợ (mức chính phủ được phép vay) có thể chạm trong nửa đầu 2027 [us11].
 
 **Fed bị ép.** Ông Trump nói "không có lạm phát" và gọi việc tăng lãi suất là vô lý [us18]. Chủ tịch Fed đáp rằng Fed vẫn độc lập [us19]. Tháng 10 ông Trump lập ủy ban xét việc cách chức Thống đốc Fed Lisa Cook [us27]; hồi tháng 6 Tòa tối cao không cho cách chức trong lúc còn kiện [us28].
 
-**Tòa án.** Thuế 12,5% cũng bị nhiều bang và doanh nghiệp kiện, chưa thấy phán quyết, chưa xác nhận [us21].
+**Tòa án.** Thuế 12,5% cũng bị 25 bang và vài doanh nghiệp nhỏ kiện [us21]. Tới nay chúng tôi chưa thấy phán quyết.
 
 ## Chạm tới Việt Nam thế nào
 

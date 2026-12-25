@@ -67,7 +67,7 @@ Theo một mô hình của Fed, ngày 18/12/2026 phần đầu là 4,13%, phần
 
 **Nợ công: có một lần gần như thí nghiệm.** Tháng 1/2021, bang Georgia bầu lại hai ghế thượng nghị sĩ. Trước đó kết quả khó đoán như tung đồng xu [y03]. Kết quả mở đường cho chính phủ vay thêm, và trong một ngày lãi 10 năm tăng khoảng 0,1 điểm [y04]. Mức này chưa trừ lạm phát dự kiến, nên một phần có thể do người ta đoán lạm phát cao hơn, không chỉ do nợ. Nhóm nghiên cứu ở Fed tính: nợ dự kiến thêm 1% GDP thì lãi dài hạn tính từ 5 năm sau trở đi, đã trừ lạm phát, tăng 0,03–0,04 điểm [y01]. Một nhóm khác, tôi mới thấy qua bài dẫn lại, đo riêng phần bù và ra khoảng 0,015 [y05].
 
-Các nghiên cứu đo những loại lãi khác nhau nên không gộp được. Với đúng lãi 10 năm đã trừ lạm phát, vụ Georgia cho khoảng 0,26 điểm mỗi 10% GDP nợ dự kiến [y92, 34S_georgia_10], chưa đủ chắc. IMF, dùng số liệu dài hơn, ra 0,2–0,3 (chưa xác nhận) [y93].
+Các nghiên cứu đo những loại lãi khác nhau nên không gộp được. Với đúng lãi 10 năm đã trừ lạm phát, vụ Georgia cho khoảng 0,26 điểm mỗi 10% GDP nợ dự kiến [y92, 34S_georgia_10], chưa đủ chắc. IMF, dùng số liệu dài hơn, ra 0,2–0,3 [y93].
 
 **Bằng chứng ngược.** Từ 2007 tới 2020, nợ Mỹ tăng từ 65% lên 132% GDP [34E_no_2007, 34E_no_2020]. Lãi 10 năm lại giảm từ 4,72% xuống 0,95% [34E_lai_2007, 34E_lai_2020]. Một lý do là Fed mua nhiều trái phiếu, được ước đã kéo lãi 10 năm xuống khoảng 1 điểm tính tới cuối 2016 [y08]. Nợ chỉ là một lực đẩy, dễ bị lực khác lấn át.
 

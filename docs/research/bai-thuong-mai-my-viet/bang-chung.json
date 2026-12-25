@@ -113,17 +113,17 @@
  },
  {
   "id": "tm10",
-  "khang_dinh": "Bộ trưởng Thương mại Mỹ nói sẽ có giai đoạn hai của thuế chip, có thể chạm máy chủ, máy tính",
-  "trich_nguyen_van": "",
-  "dia_chi": "https://www.techtimes.com/articles/326474/20260903/chip-tariff-phase-two-confirmed-build-america-pay-lutnick-announces.htm",
+  "khang_dinh": "Bộ trưởng Thương mại Mỹ xác nhận (2/9/2026) đang soạn thuế chip mới; theo Politico, một phương án có thể chạm máy tính xách tay, máy chơi game và máy chủ trung tâm dữ liệu",
+  "trich_nguyen_van": "During a CNBC interview, Lutnick confirmed that the administration is working on the envisioned tariffs, after Politico, a media outlet, reported last week that it is weighing new chip tariffs",
+  "dia_chi": "https://www.koreatimes.co.kr/world/20260903/lutnick-trump-govt-considering-targeted-thoughtful-tariff-policy-for-semiconductors",
   "ngay_lay": "2026-12-25",
   "nuoc": "Mỹ",
   "giai_doan": "9/2026",
-  "cach_lam": "báo, chỉ thấy tóm tắt",
-  "nguon_goc": "Tech Times",
-  "trang_thai": "chi_thay_tom_tat",
-  "khong_chung_minh": "Trang bị chặn; chưa thấy văn bản, chưa có mức thuế",
-  "tep_van_ban": ""
+  "cach_lam": "báo cáo hoặc tin báo",
+  "nguon_goc": "Yonhap, qua Korea Times (3/9/2026)",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Phần máy chủ là tin của Politico, không phải lời Bộ trưởng",
+  "tep_van_ban": "van-ban/tm10d.txt"
  },
  {
   "id": "tm13",

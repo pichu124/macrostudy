@@ -64,7 +64,7 @@ Mức 35% đã trừ thuế 301 đang có. Hàng đang chịu 12,5% vì vậy th
 
 ## Có bền không?
 
-**Máy tính: đứng trên danh sách miễn.** Bản đề xuất 35% vẫn chừa máy tính xách tay, mã hàng thường dùng cho máy chủ, điện thoại thông minh và chip [xuat-khau-my/e39, xuat-khau-my/e40, xuat-khau-my/e41, xuat-khau-my/e42]. Máy tính và điện thoại thông minh Trung Quốc thì bị đề xuất tới 10% [tm14], nên lợi thế của hàng Việt Nam ở nhóm này có thể rộng thêm. Mối lo là thuế chip theo Mục 232: nếu lan sang máy chủ (chưa xác nhận [tm10]), hoặc AI chậm lại, chỗ dựa lớn nhất sẽ lung lay.
+**Máy tính: đứng trên danh sách miễn.** Bản đề xuất 35% vẫn chừa máy tính xách tay, mã hàng thường dùng cho máy chủ, điện thoại thông minh và chip [xuat-khau-my/e39, xuat-khau-my/e40, xuat-khau-my/e41, xuat-khau-my/e42]. Máy tính và điện thoại thông minh Trung Quốc thì bị đề xuất tới 10% [tm14], nên lợi thế của hàng Việt Nam ở nhóm này có thể rộng thêm. Mối lo là thuế chip theo Mục 232: nếu lan sang máy chủ (Bộ trưởng Thương mại Mỹ xác nhận đang soạn thuế chip mới; gồm cả máy chủ hay không mới là tin của báo Politico [tm10]), hoặc AI chậm lại, chỗ dựa lớn nhất sẽ lung lay.
 
 **Hàng may, giày: đứng trên khoảng cách thuế.** Đề xuất chính cho Trung Quốc tới 20% [tm03], Bangladesh 18% [tm02], thấp hơn 35% của Việt Nam. Áp đủ cả hai thì lợi thế của quần áo, giày Việt Nam trước Trung Quốc hẹp đi 15 điểm [tmq_hep_trung_quoc], có thể mất hẳn. Nhưng Mỹ cũng nêu phương án tới 40% cho Trung Quốc nếu đàm phán không đạt [tm13]. Mỹ còn nêu mức 20% cho Việt Nam nếu đạt hiệp định; đó là đề xuất, không phải lời hứa [xuat-khau-my/e13]. Nếu mức này cũng trừ thuế đang có, hai bên cùng thêm 7,5 điểm [tmq_them_20].
 

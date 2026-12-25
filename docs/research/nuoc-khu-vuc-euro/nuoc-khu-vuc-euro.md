@@ -70,7 +70,7 @@ Ngày 18/12, một euro đổi được 1,0693 USD [eu10]. Cả năm, euro hư�
 
 Lạm phát đi lên từ đầu năm chủ yếu do năng lượng. Tháng 11, giá năng lượng cao hơn một năm trước 18,1% [eu02]. Bỏ năng lượng và thực phẩm ra, giá chỉ tăng 2,4% [eu03].
 
-Chiến sự Trung Đông đẩy giá dầu và khí lên [eu45]. Cơ sở khí của Qatar bị hư hại, còn kho dự trữ châu Âu gần mức thấp nhất 15 năm, theo IMF hồi tháng 10 [eu15]. Ngày 28/10, giá khí lên 100,45 euro mỗi MWh, cao nhất từ 2022 [eu14]. Giữa tháng 12 giá khoảng 69–72 euro, chưa xác nhận [eu43].
+Chiến sự Trung Đông đẩy giá dầu và khí lên [eu45]. Cơ sở khí của Qatar bị hư hại, còn kho dự trữ châu Âu gần mức thấp nhất 15 năm, theo IMF hồi tháng 10 [eu15]. Ngày 28/10, giá khí lên 100,45 euro mỗi MWh, cao nhất từ 2022 [eu14]. Ngày 16/12 giá còn khoảng 68 euro [eu43].
 
 ## Chính sách đang làm gì
 

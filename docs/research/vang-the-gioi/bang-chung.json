@@ -516,5 +516,19 @@
   "trang_thai": "chi_thay_tom_tat",
   "khong_chung_minh": "Chưa đọc bản gốc",
   "tep_van_ban": ""
+ },
+ {
+  "id": "v38",
+  "khang_dinh": "IMF: vàng vẫn đi ngược lợi suất Mỹ 10 năm ở mọi giai đoạn được xét",
+  "trich_nguyen_van": "Gold’s negative correlation with the 10-year US yield is the most stable and consistent finding across all periods",
+  "dia_chi": "https://www.imf.org/-/media/files/publications/imf-notes/2026/english/insea2026007.pdf",
+  "nuoc": "Toàn cầu",
+  "giai_doan": "2026",
+  "cach_lam": "báo cáo hoặc tin báo",
+  "nguon_goc": "IMF",
+  "khong_chung_minh": "Là lợi suất chưa trừ lạm phát, không phải lợi suất thực",
+  "tep_van_ban": "van-ban/v37b.txt",
+  "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
  }
 ]

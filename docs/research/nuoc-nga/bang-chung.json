@@ -617,17 +617,17 @@
  },
  {
   "id": "ru45",
-  "khang_dinh": "Ngân sách 2027 đã ký, chi quân sự 17.100 tỷ rúp, khoảng 35% chi tiêu",
-  "trich_nguyen_van": "",
-  "dia_chi": "https://meduza.io/en/news/2026/12/01/putin-signs-russia-s-2027-2029-budget-which-allocates-a-record-17-1-trillion-rubles-for-military-spending-in-2027",
+  "khang_dinh": "Ngân sách Nga 2027 đã ký, chi quân sự khoảng 17.000 tỷ rúp, bằng 35% tổng chi",
+  "trich_nguyen_van": "allocates a record 17 trillion roubles (€189 billion) to military spending in 2027 alone, according to the document published on Russia's official legal information portal. This is 35% of all expenditure.",
+  "dia_chi": "https://www.euronews.com/2026/12/01/russias-new-budget-allocates-record-military-spending-for-war-in-ukraine",
   "ngay_lay": "2026-12-25",
   "nuoc": "Nga",
   "giai_doan": "12/2026",
-  "cach_lam": "chỉ thấy ở kết quả tìm kiếm",
-  "nguon_goc": "Meduza",
-  "trang_thai": "chi_thay_tom_tat",
-  "khong_chung_minh": "Chưa mở được trang gốc",
-  "tep_van_ban": ""
+  "cach_lam": "báo cáo hoặc tin báo",
+  "nguon_goc": "Euronews",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Đọc qua báo hoặc trang dẫn lại, không phải bảng số gốc",
+  "tep_van_ban": "van-ban/ru45c.txt"
  },
  {
   "id": "ru46",

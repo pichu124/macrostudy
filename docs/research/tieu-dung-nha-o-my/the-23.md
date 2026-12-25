@@ -68,7 +68,7 @@ Mã d là bằng chứng, còn lại là phép tính.
 
 Lợi suất 10 năm tháng 11/2026 là 4,97% [H_10_nam], hơn một năm trước 0,9 điểm [P_2026_lai]. Quý 3/2026, lượng xây nhà riêng lẻ thấp hơn một năm trước 5,0% [H_xay_rieng_le_yoy], thấp hơn đỉnh đầu 2022 tới 26,5% [H_xay_rieng_le_tu_dinh]. Cuối tháng 11, doanh nghiệp vùng Dallas kể nhà bán chậm hẳn vì lãi vay vượt 7% [d30]; vùng New York kể khóa lãi vay vẫn cản việc dời nhà [d31]. Nhưng phần lớn mức giảm của một năm qua xảy ra trước khi lãi tăng mạnh: chỉ số xây nhà từ 98,7 ở quý 3/2025 xuống 93,8 ở quý 1/2026 [S_xay_2025Q3, S_xay_2026Q1], rồi gần như đứng yên. Chưa thể quy cho lãi.
 
-Số mới hơn, chưa xác nhận (chỉ thấy ở kết quả tìm kiếm), quy ra cả năm: tháng 11 bán 3,49 triệu nhà cũ, thấp nhất từ 7/2010 [d46]; khởi công 786.000 nhà riêng lẻ, thấp nhất từ 5/2020 [d47]. Lãi vay 30 năm giữa tháng 12 là 7,15%, một năm trước 6,21% [d48].
+Số mới hơn, quy ra cả năm: tháng 11 khởi công 786.000 nhà riêng lẻ, thấp nhất từ 5/2020 [d47]. Hai số sau chưa xác nhận: tháng 11 bán 3,49 triệu nhà cũ, thấp nhất từ 7/2010 [d46]; lãi vay 30 năm giữa tháng 12 là 7,15%, một năm trước 6,21% [d48].
 
 Còn lý do khác: Fed nói nhà xây xong chưa bán còn nhiều nên chủ thầu ngừng xây [d35].
 

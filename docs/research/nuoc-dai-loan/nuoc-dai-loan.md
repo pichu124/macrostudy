@@ -69,7 +69,7 @@ Trang thống kê và ngân hàng trung ương Đài Loan không mở được, 
 
 **Eo biển: đang nóng lên.** Đài Loan đếm được 244 tàu Trung Quốc quanh đảo trong tháng 7; cùng tháng năm trước là 58 [tw25]. Tháng 5, quân đội Trung Quốc hai lần trong một tuần tuần tra quanh đảo [tw60]. Bắc Kinh nói vùng biển này thuộc quyền mình. Cuối năm ngoái, Trung Quốc từng diễn tập phong tỏa [tw32]. Chưa thấy phong tỏa thật.
 
-**Mỹ: chưa rõ sẽ làm gì.** Tháng 5, một quan chức Mỹ nói tạm dừng gói vũ khí 14 tỷ USD cho Đài Loan [tw30]. Có tin tới giữa tháng 12 gói này vẫn chờ, chưa xác nhận [tw55].
+**Mỹ: chưa rõ sẽ làm gì.** Tháng 5, một quan chức Mỹ nói tạm dừng gói vũ khí 14 tỷ USD cho Đài Loan [tw30]. Có tin tới giữa tháng 12 gói này vẫn chờ [tw55].
 
 **Bên trong: hai phe giằng co.** Phe đối lập nắm cơ quan lập pháp và đã cắt ngân sách quốc phòng đặc biệt [tw29]. Ở bầu cử địa phương cuối tháng 11, đảng cầm quyền thắng gấp đôi số nơi so với 2022 [tw62].
 

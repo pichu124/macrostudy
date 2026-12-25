@@ -89,7 +89,7 @@ Phần lớn ưu đãi thuế xăng dầu hết hạn 31/12/2026 [x25]. Nếu gi
 - **phương án 1, đề xuất, Bộ Tài chính kiến nghị chọn, thu lại thuế giá trị gia tăng:** khoảng 0,4 điểm [5_2027_phuong_an_1]; Bộ ước 0,25 [x61];
 - **phương án 2, đề xuất, như trên và 1.000 đồng thuế môi trường:** khoảng 0,7 điểm [5_2027_phuong_an_2]; Bộ ước 0,33 [x62].
 
-Báo không nói số của Bộ là cho một tháng hay bình quân cả năm. Số ở đây dùng tỷ trọng xăng dầu 4,53%, chưa xác nhận được từ văn bản gốc [c03]. Cũng từ 1/1, nhiều hàng khác trở lại thuế giá trị gia tăng 10% [c59], nên CPI tháng 1 không chỉ nói về xăng. Mốc sau là 31/3/2027, xem thẻ vn-gia-xang.
+Báo không nói số của Bộ là cho một tháng hay bình quân cả năm. Số ở đây dùng tỷ trọng xăng dầu 4,53%, theo Bộ Tài chính tại họp báo Chính phủ ngày 4/11/2026 [c03]. Cũng từ 1/1, nhiều hàng khác trở lại thuế giá trị gia tăng 10% [c59], nên CPI tháng 1 không chỉ nói về xăng. Mốc sau là 31/3/2027, xem thẻ vn-gia-xang.
 
 ## Dùng vào việc gì
 

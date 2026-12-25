@@ -757,17 +757,17 @@
  },
  {
   "id": "t60",
-  "khang_dinh": "Đức 2020: giảm thuế tạm thời được ước tính làm chi tiêu tăng, nhất là hàng bền.",
-  "trich_nguyen_van": "",
-  "dia_chi": "https://www.nber.org/papers/w29442",
+  "khang_dinh": "Đức 2020: giảm thuế VAT tạm thời làm tổng tiêu dùng tăng rõ (IMF dẫn Bachmann và cộng sự)",
+  "trich_nguyen_van": "In Germany, the temporary VAT cut by 3 percentage points in the second half of 2020 significantly raised aggregate consumption.",
+  "dia_chi": "https://www.imf.org/-/media/files/publications/wp/2025/english/wpiea2025165-source-pdf.pdf",
   "ngay_lay": "2026-12-25",
   "nuoc": "Đức",
   "giai_doan": "2020",
-  "cach_lam": "Chỉ thấy trong kết quả tìm kiếm",
-  "nguon_goc": "Bachmann và cộng sự (NBER)",
-  "trang_thai": "chi_thay_tom_tat",
-  "khong_chung_minh": "Chưa mở được bài.",
-  "tep_van_ban": ""
+  "cach_lam": "báo cáo hoặc tin báo",
+  "nguon_goc": "IMF",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "IMF dẫn lại nghiên cứu khác; không nói riêng hàng bền",
+  "tep_van_ban": "van-ban/t60a.txt"
  },
  {
   "id": "t61",

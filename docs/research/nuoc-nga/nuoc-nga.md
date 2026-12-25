@@ -67,7 +67,7 @@ Trang của nhà nước Nga không mở được, nên số lấy từ IMF và 
 ## Chính sách đang làm gì
 
 - **Lãi suất:** giữ 14% [ru02]. Ngân hàng trung ương sẽ xét có cần *tăng* không ở các kỳ họp tới [ru04].
-- **Ngân sách 2027:** đã ký, chi quân sự khoảng 35% tổng chi, chưa xác nhận [ru45].
+- **Ngân sách 2027:** đã ký, chi quân sự khoảng 35% tổng chi [ru45].
 - **Mỹ vừa siết vừa nới.** Tháng 9, ông Trump ký luật nhắm vào cả nước mua dầu khí Nga [ru19]: thuế tới 100% lên hàng của năm nước mua nhiều nhất [ru49]. Ngày 16/10, hai ngày trước hạn trong luật, ông ký hoãn [ru50, ru21], tới khi Mỹ thấy cần làm thêm [ru22]. Dầu diesel Nga được miễn trừng phạt tới tháng 4/2027 [ru23].
 - **Châu Âu vẫn siết.** Giá trần (mức cao nhất châu Âu chấp nhận) với dầu Nga giữ 44 USD một thùng trong 12 tháng, theo thỏa thuận cấp đại sứ hồi tháng 7 [ru25]. Gói trừng phạt thứ 22 được thông qua ngày 17/12 [ru54].
 

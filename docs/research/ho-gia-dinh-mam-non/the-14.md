@@ -73,7 +73,7 @@ Ngân hàng Thế giới cũng ra giảm, 6,7% [14_doi_3_5_2028_nhtg]. Nhưng s�
 
 **Trẻ đi học.** Bộ Giáo dục và Đào tạo báo tỷ lệ 93,6% [h43], nhiều khả năng là nhóm 3–5 tuổi. Trẻ 3–36 tháng chỉ 17,5% [h42]. Năm học 2025–2026 có 4,85 triệu trẻ đi học, giảm 2,6% [h26].
 
-**Nước khác.** Trung Quốc: số trường mẫu giáo giảm, chậm vài năm sau số sinh [h48]; riêng 2025 số trẻ giảm 10%, chưa xác nhận [h49]. Hàn Quốc 2013–2018: trẻ trường công tăng 20%, trường tư giảm 6%, tổng gần như đứng yên [14_han_cong, 14_han_tu, 14_han_tong]. Ở Mỹ, lớp công miễn phí lấy bớt trẻ của trường tư, chưa xác nhận [h50].
+**Nước khác.** Trung Quốc: số trường mẫu giáo giảm, chậm vài năm sau số sinh [h48]; số trẻ từ 48,18 triệu năm 2020 còn 32,26 triệu năm 2025, giảm hơn 30% [h49]. Hàn Quốc 2013–2018: trẻ trường công tăng 20%, trường tư giảm 6%, tổng gần như đứng yên [14_han_cong, 14_han_tu, 14_han_tong]. Ở Mỹ, lớp công miễn phí lấy bớt trẻ của trường tư, chưa xác nhận [h50].
 
 ## Miễn học phí: luật nói gì
 

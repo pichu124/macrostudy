@@ -45,7 +45,7 @@ Lãi ở Mỹ cao hơn nơi khác thì gửi tiền, mua trái phiếu bằng US
 
 **Đầu tháng 4/2025: lãi suất tăng mà USD yếu.** Từ 4 tới 11/4, sau tin thuế quan, lợi suất 10 năm của Mỹ tăng 0,47 điểm, chênh lệch 2 năm với khu vực euro rộng thêm 0,37 điểm, mà USD giảm 1,4% [5K_4_11_4_2025_10y, 5K_4_11_4_2025_chenh_lech, 5K_4_11_4_2025_usd]. Fed ghi nhận chuyện này trái thói quen cũ [f37]. Thị trường gắn nó với lo ngại chính sách thương mại [f38]; vài người ở Fed lo tài sản Mỹ bớt được coi là nơi trú ẩn [f39]. Trọn tháng 4, chênh lệch gần như đứng yên (+0,03 điểm) mà USD giảm 3,0% [5K_4_2025_chenh_lech, 5K_4_2025_usd]. IMF nói USD lúc đó tách khỏi các yếu tố cơ bản [f41], có thể do người ta đòi bù rủi ro cao hơn [f43].
 
-**Còn nỗi lo Fed mất độc lập?** Một bài nghiên cứu và một bài báo nói niềm tin vào thể chế Mỹ hay vào Fed là một lý do năm 2025, nhưng mới đọc tóm tắt, chưa xác nhận [f51, f52].
+**Còn nỗi lo Fed mất độc lập?** Tháng 6/2025, báo ghi USD giảm thêm khi giới giao dịch lo Fed mất độc lập, cùng lúc họ đoán Fed hạ lãi nhiều hơn [f52]. Một bài nghiên cứu cũng nói niềm tin vào thể chế Mỹ là một lý do, nhưng mới đọc tóm tắt, chưa xác nhận [f51].
 
 **Cả năm 2025 và cuối 2026.** Năm 2025 chênh lệch hẹp lại 0,88 điểm, USD giảm 7,4% [5K_2025_chenh_lech, 5K_2025_usd]. Từ 15/9 tới 10/12/2026 chênh lệch rộng thêm 0,32 điểm, USD lên 5,3% [5K_tu_9_2026_chenh_lech, 5P_usd_15_9_toi_10_12_2026]. Cả hai lần **đúng hướng, nhưng USD đi xa hơn hẳn** mức lãi suất giải thích được, khoảng −2,8% và +1,0% (tính thêm sau khi thấy kết quả) [5P_2025_5M, 5P_tu_9_2026_5M].
 

@@ -68,4 +68,4 @@ Từ tháng 3 ngược lại: xăng dầu so với mức đã cao của 2026 [c2
 
 ## Chưa chắc ở đâu
 
-Tỷ trọng 4,53% của xăng dầu trong rổ mới thấy qua tóm tắt báo chí, **chưa xác nhận** [c03, c74]. Đo lại từ số của Cục Thống kê ra 3,9% tới 4,7% tùy cách lấy giá xăng [4B2_tu_11_2025_gia_tran, 4B2_tu_11_2025_F_yoy], mới có 13 tháng. Thang tin cậy có bốn bậc: rất thấp, thấp, vừa, cao. "Xăng dầu đẩy CPI lên" ở bậc vừa; "đẩy bao nhiêu" ở bậc thấp, vì các phép tính dùng số của cùng một cơ quan [thẻ vn-cpi].
+Tỷ trọng 4,53% của xăng dầu trong rổ do Bộ Tài chính nêu tại họp báo Chính phủ ngày 4/11/2026 [c03, c74]. Đo lại từ số của Cục Thống kê ra 3,9% tới 4,7% tùy cách lấy giá xăng [4B2_tu_11_2025_gia_tran, 4B2_tu_11_2025_F_yoy], mới có 13 tháng. Thang tin cậy có bốn bậc: rất thấp, thấp, vừa, cao. "Xăng dầu đẩy CPI lên" ở bậc vừa; "đẩy bao nhiêu" ở bậc thấp, vì các phép tính dùng số của cùng một cơ quan [thẻ vn-cpi].

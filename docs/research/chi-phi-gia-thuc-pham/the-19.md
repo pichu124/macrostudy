@@ -103,7 +103,7 @@ Bão làm hỏng ít rau, hoặc hàng nơi khác tới kịp, thì giá gần n
 ## Mốc sắp tới
 
 - **Tết 2027:** giá thường tăng rồi giảm, đừng coi là lạm phát mới.
-- **Nửa đầu 2027, El Niño:** báo dẫn chuyên gia dự báo tác động trễ ít nhất khoảng 6 tháng [p26]. Một nghiên cứu IMF ước tính El Niño cỡ thường làm lạm phát Indonesia thêm 0,87 điểm, Thái Lan 0,55 [p25]; chưa có số cho Việt Nam. Cơ quan khí tượng Mỹ nói khả năng cao là đợt rất mạnh (chưa xác nhận từ trang gốc) [p32].
+- **Nửa đầu 2027, El Niño:** báo dẫn chuyên gia dự báo tác động trễ ít nhất khoảng 6 tháng [p26]. Một nghiên cứu IMF ước tính El Niño cỡ thường làm lạm phát Indonesia thêm 0,87 điểm, Thái Lan 0,55 [p25]; chưa có số cho Việt Nam. Cơ quan khí tượng Mỹ nói khả năng cao là đợt rất mạnh, theo Reuters [p32].
 - **Ấn Độ:** có tin cân nhắc thuế xuất khẩu gạo; báo nước này nói chính phủ bác tin, chưa xác nhận. Đợt 2023–2024 nước này ngừng xuất, giá gạo sốt toàn cầu [p27].
 
 ## Dùng vào việc gì

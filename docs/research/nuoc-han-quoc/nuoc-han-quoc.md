@@ -66,7 +66,7 @@ Trang thống kê Hàn Quốc không mở được, nên vài số lấy qua bá
 
 - **Lãi suất tăng.** Ngân hàng trung ương giữ 2,5% từ tháng 5/2025 [kr04], rồi tăng trong nửa cuối năm nay để đỡ đồng won [kr05] và kìm giá. Từ 26/11, mức mới là 3,25% [kr51].
 - **Dồn sức cho chip.** Kế hoạch 800.000 tỷ won của doanh nghiệp gồm bốn nhà máy chip nhớ [kr11]. Nhà nước hứa lập quỹ 5.000 tỷ won cho hãng cung ứng [kr12]. Đây là kế hoạch, chưa phải tiền đã chi.
-- **Thỏa thuận với Mỹ.** Quốc hội Hàn Quốc đã thông qua luật cho gói đầu tư 350 tỷ USD vào Mỹ, chưa xác nhận [kr55].
+- **Thỏa thuận với Mỹ.** Quốc hội Hàn Quốc đã thông qua luật cho gói đầu tư 350 tỷ USD vào Mỹ [kr55].
 
 ## Rủi ro chính trị
 

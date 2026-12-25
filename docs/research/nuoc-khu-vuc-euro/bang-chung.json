@@ -617,17 +617,17 @@
  },
  {
   "id": "eu43",
-  "khang_dinh": "Giá khí châu Âu giữa tháng 12/2026 khoảng 69–72 euro mỗi MWh",
-  "trich_nguyen_van": "",
-  "dia_chi": "https://tradingeconomics.com/commodity/eu-natural-gas",
+  "khang_dinh": "Ngày 16/12/2026 giá khí châu Âu khoảng 68 euro mỗi MWh; thứ Hai 14/12 đóng cửa dưới 70 euro, lần đầu trong mùa sưởi này",
+  "trich_nguyen_van": "in late October and is trading at around €68 per MWh at the time of writing.",
+  "dia_chi": "https://www.euronews.com/2026/12/16/eu-households-could-face-record-gas-bills-in-2027-even-as-wholesale-prices-ease",
   "ngay_lay": "2026-12-25",
   "nuoc": "Khu vực euro",
   "giai_doan": "12/2026",
   "cach_lam": "số thống kê",
-  "nguon_goc": "Trading Economics",
-  "trang_thai": "chi_thay_tom_tat",
-  "khong_chung_minh": "Chỉ thấy qua kết quả tìm kiếm",
-  "tep_van_ban": ""
+  "nguon_goc": "Euronews",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Đọc qua báo hoặc trang dẫn lại, không phải bảng số gốc",
+  "tep_van_ban": "van-ban/eu43a.txt"
  },
  {
   "id": "eu50",

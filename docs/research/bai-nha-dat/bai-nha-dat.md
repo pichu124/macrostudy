@@ -10,7 +10,7 @@
 
 ## Khó bán tới mức nào: ba loại số khác nhau
 
-- **Số giao dịch.** Bộ Xây dựng ghi quý 2/2026 có 26.567 căn hộ và nhà riêng được bán, giảm 23% so với cùng kỳ [no-xau-nha-o/n50]. Đất nền giảm mạnh hơn, khoảng 40% [nd14]; tính chung giảm khoảng 36% [nd13]. Quý 3, căn hộ và nhà riêng còn 22.847, giảm khoảng 29%, chưa xác nhận [no-xau-nha-o/n68].
+- **Số giao dịch.** Bộ Xây dựng ghi quý 2/2026 có 26.567 căn hộ và nhà riêng được bán, giảm 23% so với cùng kỳ [no-xau-nha-o/n50]. Đất nền giảm mạnh hơn, khoảng 40% [nd14]; tính chung giảm khoảng 36% [nd13]. Quý 3, căn hộ và nhà riêng còn 22.847, giảm khoảng 29% [no-xau-nha-o/n68].
 - **Giá rao** là giá người bán mong muốn. Nhà ế, giá rao vẫn có thể đứng yên.
 - **Giá bán thật** là giá hai bên chốt. Bộ nêu giá bán lại căn hộ Hà Nội quý 2 khoảng 123 triệu đồng/m² [no-xau-nha-o/n60]; nguồn không nói tính từ giá chốt hay giá rao. Báo Thanh Niên ghi giá bán lại bắt đầu giảm từ quý 2 và tiếp tục giảm mạnh, không nêu tỷ lệ [no-xau-nha-o/n59].
 

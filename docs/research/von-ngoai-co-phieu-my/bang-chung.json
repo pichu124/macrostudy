@@ -604,16 +604,16 @@
  {
   "id": "n49",
   "khang_dinh": "Tin chưa mở nguồn: S&P 500 đóng cửa 24/12/2026 ở 7.430,93 điểm",
-  "trich_nguyen_van": "",
-  "dia_chi": "https://ceoeconomy.com/article/nyse-market-close-2026-12-24",
+  "trich_nguyen_van": "All told, the S&P 500 rose 52.49 points to 7,430.93.",
+  "dia_chi": "https://www.koreatimes.co.kr/world/20261225/us-stocks-rise-to-the-finish-of-a-second-straight-winning-week",
   "ngay_lay": "2026-12-25",
   "nuoc": "Mỹ",
   "giai_doan": "24/12/2026",
-  "cach_lam": "chỉ thấy tóm tắt tìm kiếm",
-  "nguon_goc": "ceoeconomy.com",
-  "trang_thai": "chi_thay_tom_tat",
-  "khong_chung_minh": "Chưa mở trang; một trang khác ghi 7.378,44",
-  "tep_van_ban": ""
+  "cach_lam": "báo cáo hoặc tin báo",
+  "nguon_goc": "AP, qua The Korea Times",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Đọc qua báo hoặc trang dẫn lại, không phải bảng số gốc",
+  "tep_van_ban": "van-ban/n49a.txt"
  },
  {
   "id": "n50",
