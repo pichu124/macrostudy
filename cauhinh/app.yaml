@@ -34,6 +34,13 @@ da_dong_y_sua: []
 #   - {ma: vi_du, ky: "2026-12-25", gia_tri: 95.0}
 da_dong_y_so: []
 
+# Các repo chủ app đã đồng ý để công khai, dạng chủ/tên. Repo công khai mà không có ở đây thì
+# chương trình không ghi gì. Chủ app đồng ý ngày 25/12/2026.
+# Ai cũng đọc được repo công khai, nên thông tin riêng, tài sản và kế hoạch riêng của chủ app
+# không bao giờ được đưa vào.
+da_dong_y_cong_khai:
+  - pichu124/macrostudy
+
 # Mốc hiệu lực, hết hạn trong bấy nhiêu ngày tới thì được nhắc. Phỏng đoán ban đầu.
 so_ngay_sap_den_han: 60
 

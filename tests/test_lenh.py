@@ -131,6 +131,7 @@ APP = {
     "da_dong_y_bo": [],
     "da_dong_y_sua": [],
     "da_dong_y_so": [],
+    "da_dong_y_cong_khai": [],
     "so_ngay_sap_den_han": 60,
     "trang_quet": {
         "fed_fomc": {
@@ -518,6 +519,36 @@ def test_repo_cong_khai_thi_van_thoat_2_du_cau_hinh_hong(kho):
 
 
 @pytest.mark.parametrize("lenh", LENH_GHI)
+def test_cong_khai_ma_chu_app_da_dong_y_thi_lam_nhu_repo_rieng_tu(kho, lenh):
+    goc_2 = kho.goc.parent / "hai"
+    goc_2.mkdir()
+    cong_khai = Kho(goc_2 / "kho")
+    cong_khai.ghi_app(da_dong_y_cong_khai=["o/dung"])
+    cong_khai.repo = {"private": False, "full_name": "o/dung"}
+    kq, kq_rieng_tu = (k.lenh(*argv_cua(k, lenh)) for k in (cong_khai, kho))
+    assert kq.ma_thoat == kq_rieng_tu.ma_thoat != 2
+    assert cong_khai.tep_moi() == kho.tep_moi()
+    if lenh != "an-toan":
+        assert kq.chu == kq_rieng_tu.chu
+
+
+def test_an_toan_noi_dung_tinh_trang_cua_repo(kho):
+    assert "đang riêng tư" in kho.lenh("an-toan").chu
+    kho.ghi_app(da_dong_y_cong_khai=["o/dung"])
+    kho.repo = {"private": False, "full_name": "o/dung"}
+    chu = kho.lenh("an-toan").chu
+    assert "đang công khai, chủ app đã đồng ý" in chu and "thông tin riêng" in chu
+    assert "riêng tư" not in chu and "còn nguyên" in chu
+
+
+def test_dong_y_cho_repo_khac_thi_van_dung(kho):
+    kho.ghi_app(da_dong_y_cong_khai=["o/khac"])
+    kho.repo = {"private": False, "full_name": "o/dung"}
+    kq = kho.lenh("tai")
+    assert kq.ma_thoat == 2 and kho.tep_moi() == [] and kho.mang.goi == []
+
+
+@pytest.mark.parametrize("lenh", LENH_GHI)
 def test_hoi_dung_repo_sap_ghi_vao(kho, lenh):
     kho.lenh(*argv_cua(kho, lenh))
     assert kho.da_hoi_repo == [kho.goc]
@@ -706,6 +737,7 @@ def test_app_yaml_that():
         "us_ls_fed", "us_2y", "us_10y", "usd_index",
     ]  # fmt: skip
     assert ch.da_dong_y_bo == ch.da_dong_y_sua == ch.da_dong_y_so == []
+    assert ch.da_dong_y_cong_khai == ["pichu124/macrostudy"]
     assert ch.so_ngay_sap_den_han == 60
     assert {ten: trang["dau_hieu"] for ten, trang in ch.trang_quet.items()} == {
         "federal_register": '"document_number"',
@@ -766,6 +798,13 @@ TRANG = APP["trang_quet"]["fed_fomc"]
         ({"da_dong_y_so": [DONG_Y_BRENT | {"gia_tri": True}]}, "gia_tri"),
         ({"da_dong_y_so": [DONG_Y_BRENT | {"gia_tri": float("nan")}]}, "gia_tri"),
         ({"da_dong_y_so": [DONG_Y_BRENT, DONG_Y_BRENT | {"gia_tri": 96}]}, "hai lần"),
+        ({"da_dong_y_cong_khai": None}, "da_dong_y_cong_khai"),
+        ({"da_dong_y_cong_khai": True}, "da_dong_y_cong_khai"),
+        ({"da_dong_y_cong_khai": "o/dung"}, "da_dong_y_cong_khai"),
+        ({"da_dong_y_cong_khai": ["dung"]}, "da_dong_y_cong_khai"),
+        ({"da_dong_y_cong_khai": ["o/*"]}, "da_dong_y_cong_khai"),
+        ({"da_dong_y_cong_khai": ["https://github.com/o/dung"]}, "da_dong_y_cong_khai"),
+        ({"da_dong_y_cong_khai": [True]}, "da_dong_y_cong_khai"),
         ({"so_ngay_sap_den_han": "60"}, "so_ngay_sap_den_han"),
         ({"so_ngay_sap_den_han": 0}, "so_ngay_sap_den_han"),
         ({"so_ngay_sap_den_han": True}, "so_ngay_sap_den_han"),

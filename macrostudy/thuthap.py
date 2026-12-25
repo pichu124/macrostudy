@@ -66,6 +66,7 @@ class MoiTruong:
     lay: Callable[..., str] = tai.lay
     lay_repo: Callable[[Path], dict] = riengtu.lay_tu_github
     in_ra: Callable[[str], None] = print
+    cong_khai: bool = False  # repo công khai mà chủ app đã đồng ý
 
     @property
     def du_lieu(self) -> Path:

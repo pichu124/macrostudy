@@ -1,7 +1,7 @@
 """Các lệnh chạy hằng tuần: python -m macrostudy <lệnh>.
 
-Mã thoát: 0 là xong; 1 là có mục bị từ chối hoặc có lỗi; 2 chỉ dùng khi repo đang công khai hoặc
-chưa xác nhận được là riêng tư.
+Mã thoát: 0 là xong; 1 là có mục bị từ chối hoặc có lỗi; 2 chỉ dùng khi repo đang công khai mà chủ
+app chưa đồng ý, hoặc chưa xác nhận được là riêng tư.
 """
 
 import hashlib
@@ -128,7 +128,9 @@ def chay(argv: list[str], mt: MoiTruong) -> int:
     try:
         if lenh.chi_doc:
             return lenh.ham(mt, *argv[1:])
-        bat_buoc_rieng_tu(lambda: mt.lay_repo(mt.goc))
+        mt.cong_khai = bat_buoc_rieng_tu(
+            lambda: mt.lay_repo(mt.goc), lambda: _cau_hinh(mt).da_dong_y_cong_khai
+        )
         ch = _cau_hinh(mt)
         kiem_chi_them(mt.goc, ch.da_dong_y_sua)
         return lenh.ham(mt, ch, *argv[1:])
@@ -161,13 +163,19 @@ def _mo_ta_loi(loi: Exception) -> str:
 
 
 def _an_toan(mt: MoiTruong, ch: CauHinh) -> int:
+    repo = "công khai, chủ app đã đồng ý" if mt.cong_khai else "riêng tư"
     if la_ban_sao_nong(mt.goc):
         mt.in_ra(
-            "An toàn: repo đang riêng tư. Dữ liệu và dự báo mới chỉ kiểm được ở các commit gần đây,"
+            f"An toàn: repo đang {repo}. Dữ liệu và dự báo mới chỉ kiểm được ở các commit gần đây,"
             " chưa thấy bị sửa; muốn kiểm đủ thì chạy git fetch --unshallow rồi chạy lại an-toan."
         )
     else:
-        mt.in_ra("An toàn: repo đang riêng tư, dữ liệu và dự báo cũ còn nguyên.")
+        mt.in_ra(f"An toàn: repo đang {repo}; dữ liệu và dự báo cũ còn nguyên.")
+    if mt.cong_khai:
+        mt.in_ra(
+            "Ai cũng đọc được repo này: không commit thông tin riêng của chủ app, tài sản, kế hoạch"
+            " riêng, mã khóa hay nguyên văn câu trả lời của kết nối."
+        )
     return 0
 
 
@@ -716,7 +724,7 @@ class _Lenh:
 
 
 _LENH = {
-    "an-toan": _Lenh(_an_toan, "kiểm repo riêng tư và dữ liệu cũ còn nguyên"),
+    "an-toan": _Lenh(_an_toan, "kiểm repo được phép ghi và dữ liệu cũ còn nguyên"),
     "tai": _Lenh(chay_tai, "tải số và trang từ nguồn công khai"),
     "can-nhap": _Lenh(
         lambda mt: chay_can_nhap(mt, _cau_hinh(mt)),

@@ -17,6 +17,7 @@ class CauHinh:
     da_dong_y_bo: list[str]
     da_dong_y_sua: list[str]
     da_dong_y_so: list[dict]
+    da_dong_y_cong_khai: list[str]  # các repo "chủ/tên" được phép để công khai
     so_ngay_sap_den_han: int
     trang_quet: dict[str, dict[str, str]]
 
@@ -67,6 +68,10 @@ def _loi_cau_hinh(ch: CauHinh) -> list[str]:
         loi += filter(None, map(_loi_dong_y_so, ch.da_dong_y_so))
     else:
         loi.append("da_dong_y_so phải là danh sách; không có gì thì ghi []")
+    if not _la_danh_sach(ch.da_dong_y_cong_khai, _la_ten_repo):
+        loi.append(
+            "da_dong_y_cong_khai phải là danh sách repo dạng chủ/tên; không có gì thì ghi []"
+        )
     if type(ch.so_ngay_sap_den_han) is not int or ch.so_ngay_sap_den_han <= 0:
         loi.append("so_ngay_sap_den_han phải là số nguyên lớn hơn 0")
     if not isinstance(ch.trang_quet, dict) or not ch.trang_quet:
@@ -150,6 +155,13 @@ def _la_dang_ngay(gia_tri: object) -> bool:
 
 def _la_danh_sach(gia_tri: object, dung: Callable[[object], bool]) -> bool:
     return isinstance(gia_tri, list) and all(map(dung, gia_tri))
+
+
+def _la_ten_repo(gia_tri: object) -> bool:
+    return (
+        isinstance(gia_tri, str)
+        and re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", gia_tri) is not None
+    )
 
 
 def _la_ma_commit(gia_tri: object) -> bool:

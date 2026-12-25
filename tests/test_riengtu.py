@@ -5,6 +5,7 @@ import subprocess
 
 import pytest
 
+from macrostudy.chuoi import LoiKhuonMau
 from macrostudy.riengtu import (
     LoiCongKhai,
     bat_buoc_rieng_tu,
@@ -30,7 +31,7 @@ def test_thieu_truong_private_cung_dung():
         bat_buoc_rieng_tu(lambda: {})
 
 def test_rieng_tu_thi_chay():
-    assert bat_buoc_rieng_tu(lambda: {"private": True}) is None
+    assert bat_buoc_rieng_tu(lambda: {"private": True}) is False
 
 
 def test_cong_khai_thi_noi_dang_cong_khai():
@@ -58,6 +59,54 @@ def test_gia_tri_la_thi_noi_chua_xac_nhan_duoc(ket_qua):
         bat_buoc_rieng_tu(lambda: ket_qua)
     assert str(loi.value).startswith(CHUA_XAC_NHAN)
     assert "đang công khai" not in str(loi.value)
+
+
+# --- Repo công khai mà chủ app đã đồng ý ---
+
+
+def repo(**sua):
+    return lambda: {"private": False, "full_name": "chu/kho"} | sua
+
+
+@pytest.mark.parametrize("ten", ["chu/kho", "Chu/Kho"])
+def test_cong_khai_ma_chu_app_da_dong_y_thi_qua(ten):
+    assert bat_buoc_rieng_tu(repo(), lambda: ["a/b", ten]) is True
+
+
+def test_repo_rieng_tu_thi_khong_can_loi_dong_y():
+    def khong_duoc_hoi():
+        raise AssertionError("không cần đọc lời đồng ý")
+
+    assert bat_buoc_rieng_tu(repo(private=True), khong_duoc_hoi) is False
+
+
+@pytest.mark.parametrize("dong_y", [[], ["chu/khac"], ["khac/kho"], ["kho"], ["chu/kho2"]])
+def test_loi_dong_y_chi_dung_cho_dung_repo_do(dong_y):
+    with pytest.raises(LoiCongKhai) as loi:
+        bat_buoc_rieng_tu(repo(), lambda: dong_y)
+    assert str(loi.value) == CONG_KHAI
+
+
+@pytest.mark.parametrize("ten", [None, "", 5, ["chu/kho"]])
+def test_khong_biet_ten_repo_thi_loi_dong_y_khong_co_tac_dung(ten):
+    with pytest.raises(LoiCongKhai):
+        bat_buoc_rieng_tu(repo(full_name=ten), lambda: ["chu/kho"])
+
+
+@pytest.mark.parametrize("rieng_tu", [None, 0, "false"])
+def test_chua_ro_cong_khai_hay_rieng_tu_thi_van_dung_du_da_dong_y(rieng_tu):
+    with pytest.raises(LoiCongKhai) as loi:
+        bat_buoc_rieng_tu(repo(private=rieng_tu), lambda: ["chu/kho"])
+    assert str(loi.value).startswith(CHUA_XAC_NHAN)
+
+
+def test_khong_doc_duoc_loi_dong_y_thi_dung_va_noi_vi_sao():
+    def hong():
+        raise LoiKhuonMau("app.yaml: thiếu trường x")
+
+    with pytest.raises(LoiCongKhai) as loi:
+        bat_buoc_rieng_tu(repo(), hong)
+    assert str(loi.value).startswith(CONG_KHAI) and "thiếu trường x" in str(loi.value)
 
 
 @pytest.mark.parametrize("goc", [OSError("mất mạng"), ValueError("hỏng"), KeyError("x")])
@@ -162,7 +211,7 @@ def test_lay_tu_github_hoi_dung_repo_cua_origin(kho_gia):
     so_goi = kho_gia("git@github.com:o/r.git", json.dumps({"private": True}))
     assert lay_tu_github() == {"private": True}
     assert so_goi.read_text().splitlines() == ["api repos/o/r"]
-    assert bat_buoc_rieng_tu(lay_tu_github) is None
+    assert bat_buoc_rieng_tu(lay_tu_github) is False
 
 
 def test_gh_bao_loi_thi_dung(kho_gia):

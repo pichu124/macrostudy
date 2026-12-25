@@ -1,4 +1,4 @@
-"""Chặn ghi dữ liệu khi chưa chắc repo là riêng tư."""
+"""Chặn ghi dữ liệu vào repo công khai mà chủ app chưa đồng ý."""
 
 import json
 import re
@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from macrostudy.chithem import moi_truong_git
+from macrostudy.chuoi import LoiKhuonMau, la_chu
 
 _CONG_KHAI = "Repo đang công khai. Dừng, không ghi gì."
 _CHUA_XAC_NHAN = "Chưa xác nhận được repo là riêng tư. Dừng, không ghi gì."
@@ -22,7 +23,13 @@ class _LoiLenh(Exception):
     """Lỗi của git hoặc gh, lời đã viết sẵn cho người đọc."""
 
 
-def bat_buoc_rieng_tu(lay: Callable[[], dict]) -> None:
+def bat_buoc_rieng_tu(
+    lay: Callable[[], dict], doc_dong_y: Callable[[], list[str]] = lambda: []
+) -> bool:
+    """Trả True khi repo công khai mà chủ app đã đồng ý, False khi repo riêng tư.
+
+    `doc_dong_y` trả các repo dạng "chủ/tên", chỉ được gọi khi GitHub nói rõ là công khai.
+    """
     try:
         thong_tin = lay()
     except Exception as loi:
@@ -33,8 +40,16 @@ def bat_buoc_rieng_tu(lay: Callable[[], dict]) -> None:
 
     rieng_tu = thong_tin.get("private") if isinstance(thong_tin, dict) else None
     if rieng_tu is True:
-        return
+        return False
     if rieng_tu is False:
+        try:
+            dong_y = {ten.lower() for ten in doc_dong_y()}
+        except LoiKhuonMau as loi:
+            raise LoiCongKhai(f"{_CONG_KHAI} Không đọc được lời đồng ý: {loi}") from loi
+        # GitHub không phân biệt chữ hoa, chữ thường trong tên repo.
+        ten = thong_tin.get("full_name")
+        if la_chu(ten) and ten.lower() in dong_y:
+            return True
         raise LoiCongKhai(_CONG_KHAI)
     raise LoiCongKhai(f"{_CHUA_XAC_NHAN} Lý do: GitHub trả lời không rõ trường private.")
 

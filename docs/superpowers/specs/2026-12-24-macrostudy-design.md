@@ -171,7 +171,7 @@ App viết dự đoán và ngày kiểm tra *trước* khi có kết quả, sau 
 
 ### Hằng tuần **[Tôi chọn: sáng Chủ nhật, giờ Việt Nam]**
 
-1. Kiểm tra an toàn. Chỉ dừng hẳn nếu repo đang công khai. Tuần trước bị thiếu thì chạy tiếp từ lần hoàn chỉnh gần nhất và ghi rõ khoảng trống.
+1. Kiểm tra an toàn. Chỉ dừng hẳn nếu repo công khai mà chủ app chưa đồng ý, hoặc không hỏi được GitHub. Tuần trước bị thiếu thì chạy tiếp từ lần hoàn chỉnh gần nhất và ghi rõ khoảng trống.
 2. Lấy số liệu, kiểm tra.
 3. Quét chính sách và chính trị, cập nhật giai đoạn, mốc sắp đến hạn.
 4. Khớp cái mới với thẻ, đi theo chuỗi tối đa 3 bước. Độ tin cậy của chuỗi không cao hơn thẻ yếu nhất, và bị trừ một bậc cho mỗi bước sau bước đầu.
@@ -314,7 +314,7 @@ Quy tắc chỉ viết bằng lời sẽ dần bị bỏ qua, nên chương trì
 
 | # | Quy tắc | Khi vi phạm |
 |---|---|---|
-| 1 | Repo riêng tư | Dừng hẳn, báo chủ app |
+| 1 | Repo riêng tư, hoặc công khai mà chủ app đã đồng ý | Dừng hẳn, báo chủ app |
 | 2 | Không lưu lịch sử chuỗi không được phép | Dừng, không ghi |
 | 3 | Dữ liệu và dự báo ghi sẵn chỉ thêm, không sửa | Dừng, không ghi |
 | 4 | Tệp đúng khuôn mẫu | Bỏ mục đó, cảnh báo |
@@ -339,13 +339,14 @@ Phép tính do mã lệnh làm. Claude đọc, lập luận và viết, không g
 
 ### Riêng tư
 
-- Repo phải riêng tư trước khi có số liệu, kết quả khảo sát hay kế hoạch.
+- **Đổi ngày 25/12/2026:** chủ app cho phép để repo công khai, ghi ở `da_dong_y_cong_khai` trong `cauhinh/app.yaml`. Số liệu, sự kiện, bằng chứng, dự báo và kết quả nghiên cứu chung nằm trong repo.
+- Hồ sơ của chủ app, kết quả khảo sát, kế hoạch đầu tư và kinh doanh riêng **không vào repo công khai**; để ở trang riêng tư trên claude.ai.
 - Hồ sơ của chủ app chỉ ghi tỷ lệ và khoảng ước chừng. Không ghi số tiền, số tài khoản, mã cổ phiếu đang giữ.
 
 ## 12. Thứ tự làm
 
 0. **Làm ngay, một lần:** một trang về thay đổi thuế và lương từ 1/1/2027: điều gì chắc chắn, điều gì mới là đề xuất, cần chuẩn bị gì. App chưa kịp có trước ngày này nên phải làm tay.
-1. **Nền:** repo riêng tư, nhánh `main`, môi trường riêng, thử từng địa chỉ bằng một lần tải thật. Quyết định thẻ nào có số, thẻ nào chỉ nêu hướng.
+1. **Nền:** nhánh `main`, môi trường riêng, thử từng địa chỉ bằng một lần tải thật. Quyết định thẻ nào có số, thẻ nào chỉ nêu hướng.
 2. **Khung chạy** với khoảng 20 chuỗi số, chưa có phân tích. Qua bước này khi một lần hẹn giờ chạy đủ.
 3. **Sổ sự kiện và 8–12 dự báo ghi sẵn.**
 4. **Thẻ 2 và 3** làm mẫu cho phương pháp, rồi các thẻ còn lại, 5 bài và 3 trang nước.
@@ -353,11 +354,10 @@ Phép tính do mã lệnh làm. Claude đọc, lập luận và viết, không g
 6. **Hồ sơ chủ app** (khoảng 10 câu hỏi), rồi bức tranh, kịch bản và kế hoạch loại A, B đầu tiên.
 7. **Sau 8 tuần chạy:** xem lại cái gì hữu ích, rồi mở đợt 2.
 
-Mục tiêu thời gian, tính từ khi repo riêng tư và mạng được duyệt: lần chạy thử đầu tiên trong vòng một tuần, 14 thẻ trong khoảng một tháng.
+Mục tiêu thời gian, tính từ khi mạng được duyệt: lần chạy thử đầu tiên trong vòng một tuần, 14 thẻ trong khoảng một tháng.
 
 ### Chủ app cần làm
 
-- Chuyển repo sang riêng tư: GitHub → Settings → General → Danger Zone → Change visibility.
 - Duyệt môi trường và danh sách địa chỉ mạng khi được hỏi.
 - Trả lời khoảng 10 câu: tỷ lệ gần đúng giữa tiền gửi, cổ phiếu, vàng, nhà đất, kinh doanh; nợ vay; 3–5 quyết định sắp phải đưa ra; kế hoạch mở rộng; mức lỗ tối đa chịu được.
 - Góp ý bản mẫu giao diện.
@@ -401,7 +401,7 @@ App ghi "chưa đủ dữ liệu" về khả năng dự báo cho đến khi có 
 
 ## 15. Tài liệu có sẵn cho người dựng
 
-54 thẻ nháp kèm kết quả đối chiếu, bản đồ hơn 100 nguồn dữ liệu và chính sách, và mã tính ở mục 3. Chúng được đưa vào `docs/research/` ngay khi repo chuyển sang riêng tư. Đây là điểm xuất phát, không phải kiến thức đã kiểm.
+54 thẻ nháp kèm kết quả đối chiếu, bản đồ hơn 100 nguồn dữ liệu và chính sách, và mã tính ở mục 3. Chúng nằm ở trang riêng tư "Bản lưu nghiên cứu nháp" của chủ app; phần nào kiểm xong thì đưa vào `docs/research/`. Đây là điểm xuất phát, không phải kiến thức đã kiểm.
 
 ## 16. Để người dựng tự quyết
 

@@ -23,6 +23,7 @@ Thiết kế có nhiều phần độc lập, nên chia thành bốn kế hoạc
 
 ## Global Constraints
 
+- *(Đổi ngày 25/12/2026: chủ app cho phép làm với repo công khai, xem `da_dong_y_cong_khai` trong `cauhinh/app.yaml`. Dòng dưới là quy định cũ.)*
 - Repo phải **riêng tư** trước khi ghi bất kỳ số liệu, sự kiện hay kết quả nghiên cứu nào. Nhiệm vụ 1–7 chỉ có mã và dữ liệu giả nên làm được ngay; nhiệm vụ 8 và 9 phải chờ.
 - Dữ liệu và dự báo ghi sẵn **chỉ thêm, không sửa**. Số sửa sau là dòng mới.
 - Quyền lưu có bốn mức: `luu`, `chi_trich`, `chua_ro`, `chi_xem`. Finhay, SSI, DNSE là `chua_ro`.
@@ -69,7 +70,7 @@ Thiết kế có nhiều phần độc lập, nên chia thành bốn kế hoạc
 | `macrostudy/riengtu.py` | Kiểm tra repo riêng tư |
 | `macrostudy/__main__.py` | Các lệnh |
 | `cauhinh/chuoi/*.yaml`, `cauhinh/app.yaml` | Khoảng 20 chuỗi số; ngưỡng và nguồn bắt buộc |
-| `dulieu/*.csv`, `sukien/*.yaml`, `bangchung/*.yaml`, `dubao/*.jsonl`, `lanchay/*.json` | Kho (chỉ có sau khi repo riêng tư) |
+| `dulieu/*.csv`, `sukien/*.yaml`, `bangchung/*.yaml`, `dubao/*.jsonl`, `lanchay/*.json` | Kho (chỉ có từ việc 8) |
 | `CLAUDE.md` | Hướng dẫn cho phiên hẹn giờ |
 
 ---
@@ -453,7 +454,7 @@ def test_loi_giua_chung_khong_de_lai_lan_chay_hoan_tat(kho):
 
 ### Task 8: Hai mươi chuỗi số và một lần chạy thật
 
-**Chỉ bắt đầu khi `python -m macrostudy an-toan` chạy qua, tức repo đã riêng tư.**
+**Chỉ bắt đầu khi `python -m macrostudy an-toan` chạy qua.**
 
 **Files:**
 - Create: `cauhinh/chuoi/*.yaml` (20 tệp), `CLAUDE.md`, `sukien/*.yaml`, `bangchung/*.yaml`
@@ -501,5 +502,5 @@ Giá xăng dầu trong nước chưa có nguồn chạy được. Phiên Claude 
 
 ## Chủ app cần làm
 
-1. Chuyển repo sang riêng tư: GitHub → Settings → General → Danger Zone → Change visibility. Nhiệm vụ 8 và 9 chờ việc này.
+1. ~~Chuyển repo sang riêng tư.~~ Ngày 25/12/2026 chủ app cho phép để repo công khai.
 2. Đồng ý tạo nhánh `main` và cho phiên hẹn giờ ghi vào đó.
