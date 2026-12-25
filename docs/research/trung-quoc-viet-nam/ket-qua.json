@@ -1,0 +1,2348 @@
+{
+ "phuong_phap_sha256": "bf700feb7d2301bb538e39b96912b9819dfe9e05de298b0cda9d2915c6c52208",
+ "so": [
+  {
+   "id": "A1_chinh",
+   "gia_tri": 0.6965,
+   "don_vi": "% USD/CNY / +1% USD thế giới",
+   "cach": "tổng 4 tháng, USD đo với các nước giàu",
+   "ky": "2016-01–2026-11",
+   "n": 131,
+   "khong_chac": {
+    "thap": 0.4279,
+    "cao": 0.9651,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A2_12_thang",
+   "gia_tri": 0.6954,
+   "don_vi": "% USD/CNY / +1% USD thế giới",
+   "cach": "thay đổi 12 tháng",
+   "ky": "2016-01–2026-11",
+   "n": 131,
+   "khong_chac": {
+    "thap": 0.477,
+    "cao": 0.9138,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A3_huber",
+   "gia_tri": 0.604,
+   "don_vi": "% USD/CNY / +1% USD thế giới",
+   "cach": "như A1, chống số lạ",
+   "ky": "2016-01–2026-11",
+   "n": 131,
+   "khong_chac": {
+    "thap": 0.4304,
+    "cao": 0.7777,
+    "kieu": "95%, Huber"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A4_2016_2021",
+   "gia_tri": 0.8376,
+   "don_vi": "% USD/CNY / +1% USD thế giới",
+   "cach": "như A1, riêng giai đoạn",
+   "ky": "2016-01–2021-12",
+   "n": 72,
+   "khong_chac": {
+    "thap": 0.4602,
+    "cao": 1.2149,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A4_2022_2026",
+   "gia_tri": 0.5823,
+   "don_vi": "% USD/CNY / +1% USD thế giới",
+   "cach": "như A1, riêng giai đoạn",
+   "ky": "2022-01–2026-11",
+   "n": 59,
+   "khong_chac": {
+    "thap": 0.2053,
+    "cao": 0.9593,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A5_ro_rong",
+   "gia_tri": 0.8279,
+   "don_vi": "% USD/CNY / +1% USD thế giới",
+   "cach": "như A1, rổ rộng (có nhân dân tệ trong rổ)",
+   "ky": "2016-01–2026-11",
+   "n": 131,
+   "khong_chac": {
+    "thap": 0.5515,
+    "cao": 1.1042,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A1_R2",
+   "gia_tri": 0.4248,
+   "don_vi": "tỷ lệ",
+   "cach": "phần biến động tháng của USD/CNY mà USD giải thích được",
+   "ky": null,
+   "n": 131,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_thu_usd_thang_sau",
+   "gia_tri": -0.0808,
+   "don_vi": "% USD/CNY / +1% USD thế giới",
+   "cach": "USD của 1–3 tháng SAU; phải gần 0",
+   "ky": "2016-01–2026-09",
+   "n": 129,
+   "khong_chac": {
+    "thap": -0.2289,
+    "cao": 0.0674,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B1_3_thang",
+   "gia_tri": 1.0221,
+   "don_vi": "% USD/CNY / chênh lệch lãi suất rộng thêm 1 điểm %",
+   "cach": "thay đổi chênh lệch 3m, tổng 4 tháng, đã trừ USD thế giới",
+   "ky": "2016-01–2026-04",
+   "n": 119,
+   "khong_chac": {
+    "thap": 0.2166,
+    "cao": 1.8276,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_3m_khong_tru_usd",
+   "gia_tri": 1.4985,
+   "don_vi": "% USD/CNY / chênh lệch lãi suất rộng thêm 1 điểm %",
+   "cach": "như trên, chưa trừ USD thế giới",
+   "ky": "2016-01–2026-04",
+   "n": 119,
+   "khong_chac": {
+    "thap": 0.0401,
+    "cao": 2.9569,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_3m_thu_baht",
+   "gia_tri": 0.7059,
+   "don_vi": "% USD/THB / +1 điểm %",
+   "cach": "thay tệ bằng baht Thái; phải gần 0",
+   "ky": "2016-01–2026-04",
+   "n": 119,
+   "khong_chac": {
+    "thap": -0.0961,
+    "cao": 1.5078,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_3m_2016_2021",
+   "gia_tri": 0.96,
+   "don_vi": "% USD/CNY / chênh lệch lãi suất rộng thêm 1 điểm %",
+   "cach": "riêng giai đoạn",
+   "ky": "2016-01–2021-12",
+   "n": 67,
+   "khong_chac": {
+    "thap": -0.1892,
+    "cao": 2.1093,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_3m_2022_2026",
+   "gia_tri": 1.7955,
+   "don_vi": "% USD/CNY / chênh lệch lãi suất rộng thêm 1 điểm %",
+   "cach": "riêng giai đoạn",
+   "ky": "2022-01–2026-04",
+   "n": 52,
+   "khong_chac": {
+    "thap": 1.0731,
+    "cao": 2.518,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "chenh_3m_moi_nhat",
+   "gia_tri": 2.13,
+   "don_vi": "điểm %",
+   "cach": "lãi suất Mỹ trừ Trung Quốc, 3m",
+   "ky": "2026-04",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "chenh_3m_dau_2025",
+   "gia_tri": 2.39,
+   "don_vi": "điểm %",
+   "cach": "lãi suất Mỹ trừ Trung Quốc, 3m",
+   "ky": "2025-01",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B2_10_nam",
+   "gia_tri": -0.6102,
+   "don_vi": "% USD/CNY / chênh lệch lãi suất rộng thêm 1 điểm %",
+   "cach": "thay đổi chênh lệch 10y, tổng 4 tháng, đã trừ USD thế giới",
+   "ky": "2016-01–2026-04",
+   "n": 124,
+   "khong_chac": {
+    "thap": -2.0527,
+    "cao": 0.8323,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_10y_khong_tru_usd",
+   "gia_tri": 2.3988,
+   "don_vi": "% USD/CNY / chênh lệch lãi suất rộng thêm 1 điểm %",
+   "cach": "như trên, chưa trừ USD thế giới",
+   "ky": "2016-01–2026-04",
+   "n": 124,
+   "khong_chac": {
+    "thap": 0.4873,
+    "cao": 4.3104,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_10y_thu_baht",
+   "gia_tri": 1.5724,
+   "don_vi": "% USD/THB / +1 điểm %",
+   "cach": "thay tệ bằng baht Thái; phải gần 0",
+   "ky": "2016-01–2026-04",
+   "n": 124,
+   "khong_chac": {
+    "thap": -0.5059,
+    "cao": 3.6507,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_10y_2016_2021",
+   "gia_tri": -1.945,
+   "don_vi": "% USD/CNY / chênh lệch lãi suất rộng thêm 1 điểm %",
+   "cach": "riêng giai đoạn",
+   "ky": "2016-01–2021-12",
+   "n": 72,
+   "khong_chac": {
+    "thap": -3.6394,
+    "cao": -0.2506,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_10y_2022_2026",
+   "gia_tri": 1.6545,
+   "don_vi": "% USD/CNY / chênh lệch lãi suất rộng thêm 1 điểm %",
+   "cach": "riêng giai đoạn",
+   "ky": "2022-01–2026-04",
+   "n": 52,
+   "khong_chac": {
+    "thap": -0.6706,
+    "cao": 3.9796,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "chenh_10y_moi_nhat",
+   "gia_tri": 2.57,
+   "don_vi": "điểm %",
+   "cach": "lãi suất Mỹ trừ Trung Quốc, 10y",
+   "ky": "2026-04",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "chenh_10y_dau_2025",
+   "gia_tri": 3.0,
+   "don_vi": "điểm %",
+   "cach": "lãi suất Mỹ trừ Trung Quốc, 10y",
+   "ky": "2025-01",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B3_muc_doan_3_thang",
+   "gia_tri": 0.0162,
+   "don_vi": "% USD/CNY 3 tháng sau / +1 điểm % mức chênh",
+   "cach": "mức chênh hôm nay với thay đổi tỷ giá 3 tháng sau",
+   "ky": "2016-01–2026-04",
+   "n": 123,
+   "khong_chac": {
+    "thap": -0.2701,
+    "cao": 0.3025,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1_2015_08_11",
+   "gia_tri": 1.3039,
+   "don_vi": "% USD/CNY so với 6 đồng châu Á",
+   "cach": "đổi cách đặt mốc; 2015-08-10 tới 2015-08-12; hướng chờ đợi: tăng",
+   "ky": "2015-08-11",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "bằng 3.29 lần độ lệch chuẩn 2 phiên; riêng USD/CNY đổi 2.78%"
+  },
+  {
+   "id": "C1_2021_05_31",
+   "gia_tri": 0.3736,
+   "don_vi": "% USD/CNY so với 6 đồng châu Á",
+   "cach": "tăng dự trữ 5→7%; 2021-05-28 tới 2021-06-01; hướng chờ đợi: tăng",
+   "ky": "2021-05-31",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "bằng 1.75 lần độ lệch chuẩn 2 phiên; riêng USD/CNY đổi 0.19%"
+  },
+  {
+   "id": "C1_2021_12_09",
+   "gia_tri": 0.2176,
+   "don_vi": "% USD/CNY so với 6 đồng châu Á",
+   "cach": "tăng 7→9%; 2021-12-08 tới 2021-12-10; hướng chờ đợi: tăng",
+   "ky": "2021-12-09",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "bằng 0.86 lần độ lệch chuẩn 2 phiên; riêng USD/CNY đổi 0.39%"
+  },
+  {
+   "id": "C1_2022_04_25",
+   "gia_tri": 0.1971,
+   "don_vi": "% USD/CNY so với 6 đồng châu Á",
+   "cach": "giảm 9→8%; 2022-04-22 tới 2022-04-26; hướng chờ đợi: giảm",
+   "ky": "2022-04-25",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "bằng 0.54 lần độ lệch chuẩn 2 phiên; riêng USD/CNY đổi 0.83%"
+  },
+  {
+   "id": "C1_2022_09_05",
+   "gia_tri": 0.2743,
+   "don_vi": "% USD/CNY so với 6 đồng châu Á",
+   "cach": "giảm 8→6%; 2022-09-02 tới 2022-09-06; hướng chờ đợi: giảm",
+   "ky": "2022-09-05",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "bằng 0.96 lần độ lệch chuẩn 2 phiên; riêng USD/CNY đổi 0.79%"
+  },
+  {
+   "id": "C1_2023_09_01",
+   "gia_tri": 0.0018,
+   "don_vi": "% USD/CNY so với 6 đồng châu Á",
+   "cach": "giảm 6→4%; 2023-08-31 tới 2023-09-05; hướng chờ đợi: giảm",
+   "ky": "2023-09-01",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "bằng 0.00 lần độ lệch chuẩn 2 phiên; riêng USD/CNY đổi 0.60%"
+  },
+  {
+   "id": "C1_2026_11_03",
+   "gia_tri": 0.4039,
+   "don_vi": "% USD/CNY so với 6 đồng châu Á",
+   "cach": "tăng 4→6%; 2026-11-02 tới 2026-11-04; hướng chờ đợi: tăng",
+   "ky": "2026-11-03",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "bằng 1.59 lần độ lệch chuẩn 2 phiên; riêng USD/CNY đổi 0.38%"
+  },
+  {
+   "id": "C1_so_lan_dung_huong",
+   "gia_tri": 4.0,
+   "don_vi": "lần trên 7",
+   "cach": "đi đúng hướng chờ đợi",
+   "ky": null,
+   "n": 7,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "ngày đổi dự trữ ngoại tệ lấy từ bản tóm tắt tìm kiếm, chưa mở nguồn gốc"
+  },
+  {
+   "id": "C2_do_rung_cny_2016_2026",
+   "gia_tri": 1.141,
+   "don_vi": "%/tháng",
+   "cach": "độ lệch chuẩn",
+   "ky": "2016-01–2026-11",
+   "n": 131,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_do_rung_trung_vi_2016_2026",
+   "gia_tri": 1.4585,
+   "don_vi": "%/tháng",
+   "cach": "trung vị sáu đồng châu Á",
+   "ky": "2016-01–2026-11",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_do_rung_cny_2016_2021",
+   "gia_tri": 1.1224,
+   "don_vi": "%/tháng",
+   "cach": "độ lệch chuẩn",
+   "ky": "2016-01–2021-12",
+   "n": 72,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_do_rung_trung_vi_2016_2021",
+   "gia_tri": 1.3423,
+   "don_vi": "%/tháng",
+   "cach": "trung vị sáu đồng châu Á",
+   "ky": "2016-01–2021-12",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_do_rung_cny_2022_2026",
+   "gia_tri": 1.1708,
+   "don_vi": "%/tháng",
+   "cach": "độ lệch chuẩn",
+   "ky": "2022-01–2026-11",
+   "n": 59,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_do_rung_trung_vi_2022_2026",
+   "gia_tri": 1.6958,
+   "don_vi": "%/tháng",
+   "cach": "trung vị sáu đồng châu Á",
+   "ky": "2022-01–2026-11",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nam_2025_cny",
+   "gia_tri": -3.262,
+   "don_vi": "% USD/CNY",
+   "cach": "2025-12 so với 2024-12, bình quân tháng",
+   "ky": null,
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nam_2025_vnd",
+   "gia_tri": 3.587,
+   "don_vi": "% USD/VND",
+   "cach": "2025-12 so với 2024-12, bình quân tháng",
+   "ky": null,
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nam_2025_usd",
+   "gia_tri": -6.846,
+   "don_vi": "% USD",
+   "cach": "so với các nước giàu",
+   "ky": null,
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nam_2025_dong_tren_te",
+   "gia_tri": 7.0799,
+   "don_vi": "% số đồng đổi một nhân dân tệ",
+   "cach": "2025-12 so với 2024-12",
+   "ky": null,
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nam_2026_cny",
+   "gia_tri": -5.343,
+   "don_vi": "% USD/CNY",
+   "cach": "2026-11 so với 2025-12, bình quân tháng",
+   "ky": null,
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nam_2026_vnd",
+   "gia_tri": -2.4175,
+   "don_vi": "% USD/VND",
+   "cach": "2026-11 so với 2025-12, bình quân tháng",
+   "ky": null,
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nam_2026_usd",
+   "gia_tri": 3.9122,
+   "don_vi": "% USD",
+   "cach": "so với các nước giàu",
+   "ky": null,
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nam_2026_dong_tren_te",
+   "gia_tri": 3.0907,
+   "don_vi": "% số đồng đổi một nhân dân tệ",
+   "cach": "2026-11 so với 2025-12",
+   "ky": null,
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dong_tren_te_moi",
+   "gia_tri": 3853.9773,
+   "don_vi": "đồng / 1 nhân dân tệ",
+   "cach": "chia hai tỷ giá bình quân tháng 11/2026",
+   "ky": "2026-11",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D0_chua_tru_gi",
+   "gia_tri": 0.3357,
+   "don_vi": "% USD/VND / +1% USD/CNY",
+   "cach": "chưa trừ gì",
+   "ky": "2016-01–2026-11",
+   "n": 131,
+   "khong_chac": {
+    "thap": 0.1234,
+    "cao": 0.5481,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D1_tru_usd",
+   "gia_tri": 0.3134,
+   "don_vi": "% USD/VND / +1% USD/CNY",
+   "cach": "trừ USD thế giới",
+   "ky": "2016-01–2026-11",
+   "n": 131,
+   "khong_chac": {
+    "thap": 0.1148,
+    "cao": 0.512,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D2_chinh",
+   "gia_tri": 0.2089,
+   "don_vi": "% USD/VND / +1% USD/CNY",
+   "cach": "trừ USD và trung bình sáu đồng châu Á",
+   "ky": "2016-01–2026-11",
+   "n": 131,
+   "khong_chac": {
+    "thap": 0.0409,
+    "cao": 0.3768,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D3_2016_2021",
+   "gia_tri": 0.0757,
+   "don_vi": "% USD/VND / +1% USD/CNY",
+   "cach": "như D2, riêng giai đoạn",
+   "ky": "2016-01–2021-12",
+   "n": 72,
+   "khong_chac": {
+    "thap": -0.0891,
+    "cao": 0.2405,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D3_2022_2026",
+   "gia_tri": 0.3742,
+   "don_vi": "% USD/VND / +1% USD/CNY",
+   "cach": "như D2, riêng giai đoạn",
+   "ky": "2022-01–2026-11",
+   "n": 59,
+   "khong_chac": {
+    "thap": 0.04,
+    "cao": 0.7084,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D2_huber",
+   "gia_tri": 0.1742,
+   "don_vi": "% USD/VND / +1% USD/CNY",
+   "cach": "như D2, chống số lạ",
+   "ky": "2016-01–2026-11",
+   "n": 131,
+   "khong_chac": {
+    "thap": 0.0485,
+    "cao": 0.2999,
+    "kieu": "95%, Huber"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_thu_te_thang_sau",
+   "gia_tri": -0.1126,
+   "don_vi": "% USD/VND / +1% USD/CNY",
+   "cach": "nhân dân tệ của 1–2 tháng SAU; phải gần 0",
+   "ky": "2016-01–2026-10",
+   "n": 130,
+   "khong_chac": {
+    "thap": -0.2381,
+    "cao": 0.0128,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_thay_thb",
+   "gia_tri": 0.1599,
+   "don_vi": "% USD/VND / +1% USD/THB",
+   "cach": "như D2, thay nhân dân tệ bằng đồng khác",
+   "ky": "2016-01–2026-11",
+   "n": 131,
+   "khong_chac": {
+    "thap": 0.0171,
+    "cao": 0.3028,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_thay_myr",
+   "gia_tri": 0.1025,
+   "don_vi": "% USD/VND / +1% USD/MYR",
+   "cach": "như D2, thay nhân dân tệ bằng đồng khác",
+   "ky": "2016-01–2026-11",
+   "n": 131,
+   "khong_chac": {
+    "thap": -0.0073,
+    "cao": 0.2124,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_thay_sgd",
+   "gia_tri": -0.2574,
+   "don_vi": "% USD/VND / +1% USD/SGD",
+   "cach": "như D2, thay nhân dân tệ bằng đồng khác",
+   "ky": "2016-01–2026-11",
+   "n": 131,
+   "khong_chac": {
+    "thap": -0.5852,
+    "cao": 0.0705,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_thay_krw",
+   "gia_tri": 0.0715,
+   "don_vi": "% USD/VND / +1% USD/KRW",
+   "cach": "như D2, thay nhân dân tệ bằng đồng khác",
+   "ky": "2016-01–2026-11",
+   "n": 131,
+   "khong_chac": {
+    "thap": -0.0191,
+    "cao": 0.1621,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_thay_twd",
+   "gia_tri": 0.0006,
+   "don_vi": "% USD/VND / +1% USD/TWD",
+   "cach": "như D2, thay nhân dân tệ bằng đồng khác",
+   "ky": "2016-01–2026-11",
+   "n": 131,
+   "khong_chac": {
+    "thap": -0.1607,
+    "cao": 0.162,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_thay_inr",
+   "gia_tri": -0.0191,
+   "don_vi": "% USD/VND / +1% USD/INR",
+   "cach": "như D2, thay nhân dân tệ bằng đồng khác",
+   "ky": "2016-01–2026-11",
+   "n": 131,
+   "khong_chac": {
+    "thap": -0.1072,
+    "cao": 0.0689,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D4_thang_te_yeu_vnd",
+   "gia_tri": 0.7982,
+   "don_vi": "% USD/VND",
+   "cach": "trung bình các tháng USD/CNY tăng từ 1,5%: 2016-01 (tệ 1.9, đồng -0.4), 2016-11 (tệ 1.6, đồng 0.7), 2018-07 (tệ 3.8, đồng 1.1), 2018-08 (tệ 1.9, đồng 0.8), 2019-05 (tệ 2.0, đồng 0.6), 2019-08 (tệ 2.7, đồng -0.0), 2022-05 (tệ 4.1, đồng 0.7), 2022-09 (tệ 3.2, đồng 1.0), 2022-10 (tệ 2.4, đồng 2.8), 2023-06 (tệ 2.5, đồng 0.2), 2024-11 (tệ 1.7, đồng 1.3)",
+   "ky": null,
+   "n": 11,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D4_thang_khac_vnd",
+   "gia_tri": 0.0374,
+   "don_vi": "% USD/VND",
+   "cach": "trung bình các tháng còn lại",
+   "ky": null,
+   "n": 120,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D4_so_thang_dong_mat_gia",
+   "gia_tri": 9.0,
+   "don_vi": "tháng trên 11",
+   "cach": "tháng tệ yếu mạnh mà đồng cũng mất giá",
+   "ky": null,
+   "n": 11,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_tuong_quan",
+   "gia_tri": 0.4949,
+   "don_vi": "hệ số",
+   "cach": "tương quan thay đổi tháng USD/CNY và USD/VND",
+   "ky": "2016-01–2026-11",
+   "n": 131,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "noi_chuoi_xk",
+   "gia_tri": 5.377,
+   "don_vi": "%",
+   "cach": "xuất khẩu theo Cục Thống kê so với IMF, 1–5/2025; kiểm chỗ nối",
+   "ky": null,
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E1_chinh",
+   "gia_tri": 0.6344,
+   "don_vi": "% nhập từ Trung Quốc / +1% xuất khẩu",
+   "cach": "theo quý, so cùng quý năm trước; xuất khẩu không kể sang Trung Quốc",
+   "ky": "2011Q1–2026Q3",
+   "n": 63,
+   "khong_chac": {
+    "thap": 0.254,
+    "cao": 1.0149,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E2_tru_xk_trung_quoc",
+   "gia_tri": 0.4372,
+   "don_vi": "% nhập từ Trung Quốc / +1% xuất khẩu",
+   "cach": "như E1, trừ nhịp xuất khẩu của Trung Quốc sang nơi khác",
+   "ky": "2011Q1–2025Q1",
+   "n": 57,
+   "khong_chac": {
+    "thap": 0.1558,
+    "cao": 0.7185,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E4_2011_2018",
+   "gia_tri": 0.2198,
+   "don_vi": "% nhập từ Trung Quốc / +1% xuất khẩu",
+   "cach": "như E1, riêng giai đoạn",
+   "ky": "2011Q1–2018Q4",
+   "n": 32,
+   "khong_chac": {
+    "thap": 0.0574,
+    "cao": 0.3823,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E4_2019_2026",
+   "gia_tri": 1.1699,
+   "don_vi": "% nhập từ Trung Quốc / +1% xuất khẩu",
+   "cach": "như E1, riêng giai đoạn",
+   "ky": "2019Q1–2026Q3",
+   "n": 31,
+   "khong_chac": {
+    "thap": 0.9308,
+    "cao": 1.4089,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E4_bo_2026",
+   "gia_tri": 0.5988,
+   "don_vi": "% nhập từ Trung Quốc / +1% xuất khẩu",
+   "cach": "như E1, riêng giai đoạn",
+   "ky": "2011Q1–2025Q4",
+   "n": 60,
+   "khong_chac": {
+    "thap": 0.2205,
+    "cao": 0.9772,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E1_noi_muc",
+   "gia_tri": 0.6385,
+   "don_vi": "% nhập từ Trung Quốc / +1% xuất khẩu",
+   "cach": "như E1 nhưng nối thẳng mức hai nguồn (lần chạy đầu, có lỗi nối)",
+   "ky": "2011Q1–2026Q3",
+   "n": 63,
+   "khong_chac": {
+    "thap": 0.2689,
+    "cao": 1.0082,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E_huber",
+   "gia_tri": 0.6049,
+   "don_vi": "% nhập từ Trung Quốc / +1% xuất khẩu",
+   "cach": "như E1, chống số lạ",
+   "ky": "2011Q1–2026Q3",
+   "n": 63,
+   "khong_chac": {
+    "thap": 0.3863,
+    "cao": 0.8236,
+    "kieu": "95%, Huber"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E_quy_sau",
+   "gia_tri": 0.2731,
+   "don_vi": "% nhập từ Trung Quốc / +1% xuất khẩu",
+   "cach": "xuất khẩu của quý SAU: đo việc nhập linh kiện trước khi xuất",
+   "ky": "2011Q1–2026Q2",
+   "n": 62,
+   "khong_chac": {
+    "thap": 0.0251,
+    "cao": 0.5211,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E3_dien_tu",
+   "gia_tri": 1.1138,
+   "don_vi": "% nhập đầu vào của ngành / +1% xuất của ngành",
+   "cach": "theo quý, so cùng quý năm trước",
+   "ky": "2021Q1–2026Q3",
+   "n": 23,
+   "khong_chac": {
+    "thap": 0.8779,
+    "cao": 1.3497,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E3_may_giay",
+   "gia_tri": 0.5847,
+   "don_vi": "% nhập đầu vào của ngành / +1% xuất của ngành",
+   "cach": "theo quý, so cùng quý năm trước",
+   "ky": "2021Q1–2026Q3",
+   "n": 23,
+   "khong_chac": {
+    "thap": 0.2129,
+    "cao": 0.9566,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E3_cheo_nhap_dt_xuat_may",
+   "gia_tri": 0.52,
+   "don_vi": "%",
+   "cach": "ghép chéo; phải yếu hơn",
+   "ky": "2021Q1–2026Q3",
+   "n": 23,
+   "khong_chac": {
+    "thap": -0.1537,
+    "cao": 1.1937,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E3_cheo_nhap_may_xuat_dt",
+   "gia_tri": 0.3671,
+   "don_vi": "%",
+   "cach": "ghép chéo; phải yếu hơn",
+   "ky": "2021Q1–2026Q3",
+   "n": 23,
+   "khong_chac": {
+    "thap": -0.1209,
+    "cao": 0.855,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F1_gia_quy_truoc",
+   "gia_tri": -0.9756,
+   "don_vi": "% lượng Trung Quốc so với nơi khác / giá Trung Quốc so với nơi khác +1%",
+   "cach": "cách chính: giá quý trước",
+   "ky": "2021Q2–2026Q3",
+   "n": 154,
+   "khong_chac": {
+    "thap": -1.3812,
+    "cao": -0.57,
+    "kieu": "95%, gộp theo quý"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "22 quý, 7 mặt hàng"
+  },
+  {
+   "id": "F2_cung_quy",
+   "gia_tri": -1.3539,
+   "don_vi": "% lượng Trung Quốc so với nơi khác / giá Trung Quốc so với nơi khác +1%",
+   "cach": "cùng quý; lệch sẵn về phía âm",
+   "ky": "2021Q1–2026Q3",
+   "n": 161,
+   "khong_chac": {
+    "thap": -1.971,
+    "cao": -0.7368,
+    "kieu": "95%, gộp theo quý"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "23 quý, 7 mặt hàng"
+  },
+  {
+   "id": "F_thu_gia_quy_sau",
+   "gia_tri": -0.8907,
+   "don_vi": "% lượng Trung Quốc so với nơi khác / giá Trung Quốc so với nơi khác +1%",
+   "cach": "giá quý SAU; phải gần 0",
+   "ky": "2021Q1–2026Q2",
+   "n": 154,
+   "khong_chac": {
+    "thap": -1.2961,
+    "cao": -0.4854,
+    "kieu": "95%, gộp theo quý"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "22 quý, 7 mặt hàng"
+  },
+  {
+   "id": "F3_chi_so_gia_xuat",
+   "gia_tri": -0.2665,
+   "don_vi": "% nhập từ Trung Quốc trừ nhập nơi khác / giá xuất khẩu Trung Quốc +1%",
+   "cach": "giá quý trước, trị giá chứ không phải lượng",
+   "ky": "2011Q1–2024Q4",
+   "n": 56,
+   "khong_chac": {
+    "thap": -0.9886,
+    "cao": 0.4556,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_soi_9t2025",
+   "gia_tri": -2.3813,
+   "don_vi": "%",
+   "cach": "giá bình quân một tấn xơ, sợi dệt các loại từ Trung Quốc, 9 tháng 2025 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "luong_soi_9t2025",
+   "gia_tri": 14.0465,
+   "don_vi": "%",
+   "cach": "số tấn xơ, sợi dệt các loại từ Trung Quốc, 9 tháng 2025 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_soi_9t2026",
+   "gia_tri": 12.2202,
+   "don_vi": "%",
+   "cach": "giá bình quân một tấn xơ, sợi dệt các loại từ Trung Quốc, 9 tháng 2026 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "luong_soi_9t2026",
+   "gia_tri": 4.646,
+   "don_vi": "%",
+   "cach": "số tấn xơ, sợi dệt các loại từ Trung Quốc, 9 tháng 2026 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_thep_9t2025",
+   "gia_tri": -1.7599,
+   "don_vi": "%",
+   "cach": "giá bình quân một tấn sắt thép các loại từ Trung Quốc, 9 tháng 2025 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "luong_thep_9t2025",
+   "gia_tri": -22.3137,
+   "don_vi": "%",
+   "cach": "số tấn sắt thép các loại từ Trung Quốc, 9 tháng 2025 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_thep_9t2026",
+   "gia_tri": 8.9887,
+   "don_vi": "%",
+   "cach": "giá bình quân một tấn sắt thép các loại từ Trung Quốc, 9 tháng 2026 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "luong_thep_9t2026",
+   "gia_tri": -8.6236,
+   "don_vi": "%",
+   "cach": "số tấn sắt thép các loại từ Trung Quốc, 9 tháng 2026 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_kim_loai_9t2025",
+   "gia_tri": 21.0488,
+   "don_vi": "%",
+   "cach": "giá bình quân một tấn kim loại thường khác từ Trung Quốc, 9 tháng 2025 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "luong_kim_loai_9t2025",
+   "gia_tri": 11.7781,
+   "don_vi": "%",
+   "cach": "số tấn kim loại thường khác từ Trung Quốc, 9 tháng 2025 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_kim_loai_9t2026",
+   "gia_tri": 27.6928,
+   "don_vi": "%",
+   "cach": "giá bình quân một tấn kim loại thường khác từ Trung Quốc, 9 tháng 2026 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "luong_kim_loai_9t2026",
+   "gia_tri": 14.077,
+   "don_vi": "%",
+   "cach": "số tấn kim loại thường khác từ Trung Quốc, 9 tháng 2026 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_giay_9t2025",
+   "gia_tri": -6.508,
+   "don_vi": "%",
+   "cach": "giá bình quân một tấn giấy các loại từ Trung Quốc, 9 tháng 2025 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "luong_giay_9t2025",
+   "gia_tri": 26.7716,
+   "don_vi": "%",
+   "cach": "số tấn giấy các loại từ Trung Quốc, 9 tháng 2025 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_giay_9t2026",
+   "gia_tri": 1.7853,
+   "don_vi": "%",
+   "cach": "giá bình quân một tấn giấy các loại từ Trung Quốc, 9 tháng 2026 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "luong_giay_9t2026",
+   "gia_tri": 12.761,
+   "don_vi": "%",
+   "cach": "số tấn giấy các loại từ Trung Quốc, 9 tháng 2026 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_chat_deo_9t2025",
+   "gia_tri": -8.9896,
+   "don_vi": "%",
+   "cach": "giá bình quân một tấn chất dẻo nguyên liệu từ Trung Quốc, 9 tháng 2025 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "luong_chat_deo_9t2025",
+   "gia_tri": 38.663,
+   "don_vi": "%",
+   "cach": "số tấn chất dẻo nguyên liệu từ Trung Quốc, 9 tháng 2025 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_chat_deo_9t2026",
+   "gia_tri": 6.3309,
+   "don_vi": "%",
+   "cach": "giá bình quân một tấn chất dẻo nguyên liệu từ Trung Quốc, 9 tháng 2026 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "luong_chat_deo_9t2026",
+   "gia_tri": 38.8226,
+   "don_vi": "%",
+   "cach": "số tấn chất dẻo nguyên liệu từ Trung Quốc, 9 tháng 2026 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_cao_su_9t2025",
+   "gia_tri": -11.6747,
+   "don_vi": "%",
+   "cach": "giá bình quân một tấn cao su từ Trung Quốc, 9 tháng 2025 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "luong_cao_su_9t2025",
+   "gia_tri": 43.3418,
+   "don_vi": "%",
+   "cach": "số tấn cao su từ Trung Quốc, 9 tháng 2025 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_cao_su_9t2026",
+   "gia_tri": 5.8288,
+   "don_vi": "%",
+   "cach": "giá bình quân một tấn cao su từ Trung Quốc, 9 tháng 2026 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "luong_cao_su_9t2026",
+   "gia_tri": 35.9957,
+   "don_vi": "%",
+   "cach": "số tấn cao su từ Trung Quốc, 9 tháng 2026 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_phan_bon_9t2025",
+   "gia_tri": 10.678,
+   "don_vi": "%",
+   "cach": "giá bình quân một tấn phân bón các loại từ Trung Quốc, 9 tháng 2025 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "luong_phan_bon_9t2025",
+   "gia_tri": 40.6678,
+   "don_vi": "%",
+   "cach": "số tấn phân bón các loại từ Trung Quốc, 9 tháng 2025 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gia_phan_bon_9t2026",
+   "gia_tri": -18.9996,
+   "don_vi": "%",
+   "cach": "giá bình quân một tấn phân bón các loại từ Trung Quốc, 9 tháng 2026 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "luong_phan_bon_9t2026",
+   "gia_tri": -45.9383,
+   "don_vi": "%",
+   "cach": "số tấn phân bón các loại từ Trung Quốc, 9 tháng 2026 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G1_chinh",
+   "gia_tri": -75.765,
+   "don_vi": "điểm log (x100), lượng Trung Quốc / nơi khác",
+   "cach": "thép trừ trung bình bốn mặt hàng kia",
+   "ky": "2024-03–2025-02 so với 2025-08–2026-09",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "Sắt thép các loại: -58; Giấy các loại: 4; Chất dẻo nguyên liệu: 45; Xơ, sợi dệt các loại: 15; Kim loại thường khác: 8"
+  },
+  {
+   "id": "G_thu_doi_mot_nam",
+   "gia_tri": -10.2192,
+   "don_vi": "điểm log (x100), lượng Trung Quốc / nơi khác",
+   "cach": "dời về trước một năm, cắt trước ngày có thuế; phải gần 0",
+   "ky": "2023-03–2024-02 so với 2024-08–2025-02",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "Sắt thép các loại: -3; Giấy các loại: -6; Chất dẻo nguyên liệu: 22; Xơ, sợi dệt các loại: 23; Kim loại thường khác: -10"
+  },
+  {
+   "id": "G_phan_thep_tq_truoc",
+   "gia_tri": 70.0284,
+   "don_vi": "% số tấn thép nhập từ các nước trong biểu",
+   "cach": "phần từ Trung Quốc",
+   "ky": "2024-03–2025-02",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G_tan_thep_tq_truoc",
+   "gia_tri": 972.5017,
+   "don_vi": "nghìn tấn một tháng",
+   "cach": "thép từ Trung Quốc",
+   "ky": "2024-03–2025-02",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G_phan_thep_tq_sau",
+   "gia_tri": 56.7022,
+   "don_vi": "% số tấn thép nhập từ các nước trong biểu",
+   "cach": "phần từ Trung Quốc",
+   "ky": "2025-08–2026-09",
+   "n": 14,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G_tan_thep_tq_sau",
+   "gia_tri": 714.8581,
+   "don_vi": "nghìn tấn một tháng",
+   "cach": "thép từ Trung Quốc",
+   "ky": "2025-08–2026-09",
+   "n": 14,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_tong_2024",
+   "gia_tri": 144.021,
+   "don_vi": "tỷ USD",
+   "cach": "nhập từ Trung Quốc",
+   "ky": "2024",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_tieu_dung_2024",
+   "gia_tri": 2.5037,
+   "don_vi": "% tổng nhập từ Trung Quốc",
+   "cach": "nhóm tiêu dùng rõ ràng theo tên: Ô tô nguyên chiếc các loại, Hàng điện gia dụng và linh kiện, Hàng rau quả, Hàng thuỷ sản, Chất thơm, mỹ phẩm và chế phẩm vệ sinh, Bánh kẹo và các sản phẩm từ ngũ cốc, Chế phẩm thực phẩm khác, Dược phẩm",
+   "ky": "2024",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_lan_lon_2024",
+   "gia_tri": 8.6904,
+   "don_vi": "%",
+   "cach": "nhóm lẫn lộn: Sản phẩm từ chất dẻo, Sản phẩm từ giấy, Sản phẩm từ cao su, Gỗ và sản phẩm gỗ, Sản phẩm từ kim loại thường khác, Thủy tinh và các sản phẩm từ thủy tinh, Đá quý, kim loại quý và sản phẩm, Phương tiện vận tảI khác và phụ tùng, Máy ảnh, máy quay phim và linh kiện",
+   "ky": "2024",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_dau_vao_2024",
+   "gia_tri": 83.9675,
+   "don_vi": "%",
+   "cach": "các mặt hàng còn lại có tên: linh kiện, nguyên liệu, máy, nhiên liệu",
+   "ky": "2024",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_khong_ten_2024",
+   "gia_tri": 4.8384,
+   "don_vi": "%",
+   "cach": "không ghi tên mặt hàng",
+   "ky": "2024",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_tieu_dung_usd_2024",
+   "gia_tri": 3.6058,
+   "don_vi": "tỷ USD",
+   "cach": "nhóm tiêu dùng rõ ràng",
+   "ky": "2024",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_tong_2025",
+   "gia_tri": 186.0349,
+   "don_vi": "tỷ USD",
+   "cach": "nhập từ Trung Quốc",
+   "ky": "2025",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_tieu_dung_2025",
+   "gia_tri": 2.4796,
+   "don_vi": "% tổng nhập từ Trung Quốc",
+   "cach": "nhóm tiêu dùng rõ ràng theo tên: Ô tô nguyên chiếc các loại, Hàng điện gia dụng và linh kiện, Hàng rau quả, Hàng thuỷ sản, Chất thơm, mỹ phẩm và chế phẩm vệ sinh, Bánh kẹo và các sản phẩm từ ngũ cốc, Chế phẩm thực phẩm khác, Dược phẩm",
+   "ky": "2025",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_lan_lon_2025",
+   "gia_tri": 9.1215,
+   "don_vi": "%",
+   "cach": "nhóm lẫn lộn: Sản phẩm từ chất dẻo, Sản phẩm từ giấy, Sản phẩm từ cao su, Gỗ và sản phẩm gỗ, Sản phẩm từ kim loại thường khác, Thủy tinh và các sản phẩm từ thủy tinh, Đá quý, kim loại quý và sản phẩm, Phương tiện vận tảI khác và phụ tùng, Máy ảnh, máy quay phim và linh kiện",
+   "ky": "2025",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_dau_vao_2025",
+   "gia_tri": 83.5229,
+   "don_vi": "%",
+   "cach": "các mặt hàng còn lại có tên: linh kiện, nguyên liệu, máy, nhiên liệu",
+   "ky": "2025",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_khong_ten_2025",
+   "gia_tri": 4.876,
+   "don_vi": "%",
+   "cach": "không ghi tên mặt hàng",
+   "ky": "2025",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_tieu_dung_usd_2025",
+   "gia_tri": 4.6129,
+   "don_vi": "tỷ USD",
+   "cach": "nhóm tiêu dùng rõ ràng",
+   "ky": "2025",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_tong_9t2025",
+   "gia_tri": 134.4764,
+   "don_vi": "tỷ USD",
+   "cach": "nhập từ Trung Quốc",
+   "ky": "9t2025",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_tieu_dung_9t2025",
+   "gia_tri": 2.3459,
+   "don_vi": "% tổng nhập từ Trung Quốc",
+   "cach": "nhóm tiêu dùng rõ ràng theo tên: Ô tô nguyên chiếc các loại, Hàng điện gia dụng và linh kiện, Hàng rau quả, Hàng thuỷ sản, Chất thơm, mỹ phẩm và chế phẩm vệ sinh, Bánh kẹo và các sản phẩm từ ngũ cốc, Chế phẩm thực phẩm khác, Dược phẩm",
+   "ky": "9t2025",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_lan_lon_9t2025",
+   "gia_tri": 8.992,
+   "don_vi": "%",
+   "cach": "nhóm lẫn lộn: Sản phẩm từ chất dẻo, Sản phẩm từ giấy, Sản phẩm từ cao su, Gỗ và sản phẩm gỗ, Sản phẩm từ kim loại thường khác, Thủy tinh và các sản phẩm từ thủy tinh, Đá quý, kim loại quý và sản phẩm, Phương tiện vận tảI khác và phụ tùng, Máy ảnh, máy quay phim và linh kiện",
+   "ky": "9t2025",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_dau_vao_9t2025",
+   "gia_tri": 83.9377,
+   "don_vi": "%",
+   "cach": "các mặt hàng còn lại có tên: linh kiện, nguyên liệu, máy, nhiên liệu",
+   "ky": "9t2025",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_khong_ten_9t2025",
+   "gia_tri": 4.7244,
+   "don_vi": "%",
+   "cach": "không ghi tên mặt hàng",
+   "ky": "9t2025",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_tieu_dung_usd_9t2025",
+   "gia_tri": 3.1546,
+   "don_vi": "tỷ USD",
+   "cach": "nhóm tiêu dùng rõ ràng",
+   "ky": "9t2025",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_tong_9t2026",
+   "gia_tri": 187.3381,
+   "don_vi": "tỷ USD",
+   "cach": "nhập từ Trung Quốc",
+   "ky": "9t2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_tieu_dung_9t2026",
+   "gia_tri": 2.5228,
+   "don_vi": "% tổng nhập từ Trung Quốc",
+   "cach": "nhóm tiêu dùng rõ ràng theo tên: Ô tô nguyên chiếc các loại, Hàng điện gia dụng và linh kiện, Hàng rau quả, Hàng thuỷ sản, Chất thơm, mỹ phẩm và chế phẩm vệ sinh, Bánh kẹo và các sản phẩm từ ngũ cốc, Chế phẩm thực phẩm khác, Dược phẩm",
+   "ky": "9t2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_lan_lon_9t2026",
+   "gia_tri": 7.9491,
+   "don_vi": "%",
+   "cach": "nhóm lẫn lộn: Sản phẩm từ chất dẻo, Sản phẩm từ giấy, Sản phẩm từ cao su, Gỗ và sản phẩm gỗ, Sản phẩm từ kim loại thường khác, Thủy tinh và các sản phẩm từ thủy tinh, Đá quý, kim loại quý và sản phẩm, Phương tiện vận tảI khác và phụ tùng, Máy ảnh, máy quay phim và linh kiện",
+   "ky": "9t2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_dau_vao_9t2026",
+   "gia_tri": 85.1361,
+   "don_vi": "%",
+   "cach": "các mặt hàng còn lại có tên: linh kiện, nguyên liệu, máy, nhiên liệu",
+   "ky": "9t2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_khong_ten_9t2026",
+   "gia_tri": 4.392,
+   "don_vi": "%",
+   "cach": "không ghi tên mặt hàng",
+   "ky": "9t2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_tieu_dung_usd_9t2026",
+   "gia_tri": 4.7262,
+   "don_vi": "tỷ USD",
+   "cach": "nhóm tiêu dùng rõ ràng",
+   "ky": "9t2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_tang_9t2026",
+   "gia_tri": 39.3093,
+   "don_vi": "%",
+   "cach": "nhập từ Trung Quốc 9 tháng 2026 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_may_tinh_9t2026",
+   "gia_tri": 69.6856,
+   "don_vi": "tỷ USD",
+   "cach": "Máy vi tính, sp điện tử và linh kiện",
+   "ky": "1–9/2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_may_tinh_tang",
+   "gia_tri": 81.3593,
+   "don_vi": "%",
+   "cach": "9 tháng 2026 so với cùng kỳ: Máy vi tính, sp điện tử và linh kiện",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_may_tinh_gop",
+   "gia_tri": 59.1383,
+   "don_vi": "% của phần tăng thêm",
+   "cach": "phần góp vào mức tăng 9 tháng 2026",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_dien_thoai_9t2026",
+   "gia_tri": 6.572,
+   "don_vi": "tỷ USD",
+   "cach": "Điện thoại các loại và linh kiện",
+   "ky": "1–9/2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_dien_thoai_tang",
+   "gia_tri": -7.1671,
+   "don_vi": "%",
+   "cach": "9 tháng 2026 so với cùng kỳ: Điện thoại các loại và linh kiện",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_dien_thoai_gop",
+   "gia_tri": -0.9598,
+   "don_vi": "% của phần tăng thêm",
+   "cach": "phần góp vào mức tăng 9 tháng 2026",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_may_moc_9t2026",
+   "gia_tri": 34.9139,
+   "don_vi": "tỷ USD",
+   "cach": "Máy móc, thiết bị, dụng cụ, phụ tùng khác",
+   "ky": "1–9/2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_may_moc_tang",
+   "gia_tri": 23.8406,
+   "don_vi": "%",
+   "cach": "9 tháng 2026 so với cùng kỳ: Máy móc, thiết bị, dụng cụ, phụ tùng khác",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_may_moc_gop",
+   "gia_tri": 12.7148,
+   "don_vi": "% của phần tăng thêm",
+   "cach": "phần góp vào mức tăng 9 tháng 2026",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_det_may_9t2026",
+   "gia_tri": 13.414,
+   "don_vi": "tỷ USD",
+   "cach": "Vải các loại + Xơ, sợi dệt các loại + Nguyên phụ liệu dệt may, da, giầy",
+   "ky": "1–9/2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_det_may_tang",
+   "gia_tri": 8.8586,
+   "don_vi": "%",
+   "cach": "9 tháng 2026 so với cùng kỳ: Vải các loại + Xơ, sợi dệt các loại + Nguyên phụ liệu dệt may, da, giầy",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_det_may_gop",
+   "gia_tri": 2.065,
+   "don_vi": "% của phần tăng thêm",
+   "cach": "phần góp vào mức tăng 9 tháng 2026",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_thep_9t2026",
+   "gia_tri": 4.07,
+   "don_vi": "tỷ USD",
+   "cach": "Sắt thép các loại",
+   "ky": "1–9/2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_thep_tang",
+   "gia_tri": -0.41,
+   "don_vi": "%",
+   "cach": "9 tháng 2026 so với cùng kỳ: Sắt thép các loại",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_thep_gop",
+   "gia_tri": -0.0317,
+   "don_vi": "% của phần tăng thêm",
+   "cach": "phần góp vào mức tăng 9 tháng 2026",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_mi_pham_9t2026",
+   "gia_tri": 0.2689,
+   "don_vi": "tỷ USD",
+   "cach": "Chất thơm, mỹ phẩm và chế phẩm vệ sinh",
+   "ky": "1–9/2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_mi_pham_tang",
+   "gia_tri": 79.9575,
+   "don_vi": "%",
+   "cach": "9 tháng 2026 so với cùng kỳ: Chất thơm, mỹ phẩm và chế phẩm vệ sinh",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_mi_pham_gop",
+   "gia_tri": 0.2261,
+   "don_vi": "% của phần tăng thêm",
+   "cach": "phần góp vào mức tăng 9 tháng 2026",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_rau_qua_9t2026",
+   "gia_tri": 1.0132,
+   "don_vi": "tỷ USD",
+   "cach": "Hàng rau quả",
+   "ky": "1–9/2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_rau_qua_tang",
+   "gia_tri": 51.5525,
+   "don_vi": "%",
+   "cach": "9 tháng 2026 so với cùng kỳ: Hàng rau quả",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_rau_qua_gop",
+   "gia_tri": 0.652,
+   "don_vi": "% của phần tăng thêm",
+   "cach": "phần góp vào mức tăng 9 tháng 2026",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_o_to_9t2026",
+   "gia_tri": 1.7752,
+   "don_vi": "tỷ USD",
+   "cach": "Ô tô nguyên chiếc các loại",
+   "ky": "1–9/2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_o_to_tang",
+   "gia_tri": 57.027,
+   "don_vi": "%",
+   "cach": "9 tháng 2026 so với cùng kỳ: Ô tô nguyên chiếc các loại",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_o_to_gop",
+   "gia_tri": 1.2196,
+   "don_vi": "% của phần tăng thêm",
+   "cach": "phần góp vào mức tăng 9 tháng 2026",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_gia_dung_9t2026",
+   "gia_tri": 1.0652,
+   "don_vi": "tỷ USD",
+   "cach": "Hàng điện gia dụng và linh kiện",
+   "ky": "1–9/2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_gia_dung_tang",
+   "gia_tri": 42.4834,
+   "don_vi": "%",
+   "cach": "9 tháng 2026 so với cùng kỳ: Hàng điện gia dụng và linh kiện",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_gia_dung_gop",
+   "gia_tri": 0.6008,
+   "don_vi": "% của phần tăng thêm",
+   "cach": "phần góp vào mức tăng 9 tháng 2026",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_sp_nhua_9t2026",
+   "gia_tri": 5.9293,
+   "don_vi": "tỷ USD",
+   "cach": "Sản phẩm từ chất dẻo",
+   "ky": "1–9/2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_sp_nhua_tang",
+   "gia_tri": 20.0465,
+   "don_vi": "%",
+   "cach": "9 tháng 2026 so với cùng kỳ: Sản phẩm từ chất dẻo",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_sp_nhua_gop",
+   "gia_tri": 1.8731,
+   "don_vi": "% của phần tăng thêm",
+   "cach": "phần góp vào mức tăng 9 tháng 2026",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_tieu_dung_gop",
+   "gia_tri": 2.973,
+   "don_vi": "% của phần tăng thêm",
+   "cach": "nhóm tiêu dùng rõ ràng góp vào mức tăng 9 tháng 2026",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_ty_le_ban_my_dien_tu",
+   "gia_tri": 31.4428,
+   "don_vi": "% xuất khẩu của ngành",
+   "cach": "bán sang Mỹ, 9 tháng 2026",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_dau_vao_di_my_dien_tu",
+   "gia_tri": 23.9775,
+   "don_vi": "tỷ USD",
+   "cach": "hàng đầu vào từ Trung Quốc nhân tỷ lệ bán sang Mỹ; giả định dùng như nhau cho mọi thị trường và không bán trong nước",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_ty_le_ban_my_may_giay",
+   "gia_tri": 43.5877,
+   "don_vi": "% xuất khẩu của ngành",
+   "cach": "bán sang Mỹ, 9 tháng 2026",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_dau_vao_di_my_may_giay",
+   "gia_tri": 5.8469,
+   "don_vi": "tỷ USD",
+   "cach": "hàng đầu vào từ Trung Quốc nhân tỷ lệ bán sang Mỹ; giả định dùng như nhau cho mọi thị trường và không bán trong nước",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_dau_vao_di_my_phan",
+   "gia_tri": 15.9201,
+   "don_vi": "% nhập từ Trung Quốc",
+   "cach": "cộng hai ngành trên; ước theo tỷ lệ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_tong_nhap_ca_nuoc_9t2025",
+   "gia_tri": 331.9973,
+   "don_vi": "tỷ USD",
+   "cach": "tổng nhập khẩu, biểu V02",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_phan_trung_quoc_9t2025",
+   "gia_tri": 40.5053,
+   "don_vi": "% tổng nhập khẩu",
+   "cach": "phần từ Trung Quốc",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_tong_nhap_ca_nuoc_9t2026",
+   "gia_tri": 453.7146,
+   "don_vi": "tỷ USD",
+   "cach": "tổng nhập khẩu, biểu V02",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_phan_trung_quoc_9t2026",
+   "gia_tri": 41.2898,
+   "don_vi": "% tổng nhập khẩu",
+   "cach": "phần từ Trung Quốc",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_muoi_mot_thang_phan",
+   "gia_tri": 41.9309,
+   "don_vi": "% tổng nhập khẩu",
+   "cach": "240,05 / 572,49 tỷ USD, thông cáo Cục Thống kê",
+   "ky": "1–11/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G2_truoc_dieu_tra",
+   "gia_tri": -90.844,
+   "don_vi": "điểm log (x100), lượng Trung Quốc / nơi khác",
+   "cach": "như G1, mốc trước là 12 tháng trước khi mở điều tra (7/2024), để tránh phần nhập dồn chờ thuế",
+   "ky": "2023-07–2024-06 so với 2025-08–2026-09",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm sau khi đã thấy kết quả chính; Sắt thép các loại: -69; Giấy các loại: -4; Chất dẻo nguyên liệu: 58; Xơ, sợi dệt các loại: 26; Kim loại thường khác: 6"
+  },
+  {
+   "id": "X_may_tinh_9t2026",
+   "gia_tri": 123.6593,
+   "don_vi": "tỷ USD",
+   "cach": "xuất khẩu Máy vi tính cả nước",
+   "ky": "1–9/2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm sau khi đã thấy kết quả chính"
+  },
+  {
+   "id": "X_may_tinh_tang",
+   "gia_tri": 59.557,
+   "don_vi": "%",
+   "cach": "xuất khẩu Máy vi tính, 9 tháng 2026 so với cùng kỳ (77.5 tỷ USD)",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm sau khi đã thấy kết quả chính"
+  },
+  {
+   "id": "X_dien_thoai_9t2026",
+   "gia_tri": 51.7683,
+   "don_vi": "tỷ USD",
+   "cach": "xuất khẩu Điện thoại các loại cả nước",
+   "ky": "1–9/2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm sau khi đã thấy kết quả chính"
+  },
+  {
+   "id": "X_dien_thoai_tang",
+   "gia_tri": 18.7722,
+   "don_vi": "%",
+   "cach": "xuất khẩu Điện thoại các loại, 9 tháng 2026 so với cùng kỳ (43.6 tỷ USD)",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm sau khi đã thấy kết quả chính"
+  },
+  {
+   "id": "X_det_may_9t2026",
+   "gia_tri": 30.3234,
+   "don_vi": "tỷ USD",
+   "cach": "xuất khẩu Hàng dệt may cả nước",
+   "ky": "1–9/2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm sau khi đã thấy kết quả chính"
+  },
+  {
+   "id": "X_det_may_tang",
+   "gia_tri": 1.9168,
+   "don_vi": "%",
+   "cach": "xuất khẩu Hàng dệt may, 9 tháng 2026 so với cùng kỳ (29.8 tỷ USD)",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm sau khi đã thấy kết quả chính"
+  },
+  {
+   "id": "X_tong_tang_9t2026",
+   "gia_tri": 24.4667,
+   "don_vi": "%",
+   "cach": "tổng xuất khẩu cả nước",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm sau khi đã thấy kết quả chính"
+  },
+  {
+   "id": "cny_ngay_moi",
+   "gia_tri": 6.703,
+   "don_vi": "nhân dân tệ / 1 USD",
+   "cach": "Fed H.10",
+   "ky": "2026-12-18",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm sau khi đã thấy kết quả chính"
+  },
+  {
+   "id": "cny_t8_2025",
+   "gia_tri": 7.1727,
+   "don_vi": "nhân dân tệ / 1 USD",
+   "cach": "bình quân tháng",
+   "ky": "2025-08",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm sau khi đã thấy kết quả chính"
+  },
+  {
+   "id": "cny_t11_2026",
+   "gia_tri": 6.6669,
+   "don_vi": "nhân dân tệ / 1 USD",
+   "cach": "bình quân tháng",
+   "ky": "2026-11",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm sau khi đã thấy kết quả chính"
+  },
+  {
+   "id": "D5_te_yeu_5",
+   "gia_tri": 1.0445,
+   "don_vi": "% USD/VND",
+   "cach": "nhân D2 với 5: tệ yếu thêm 5% thì đồng yếu thêm chừng này",
+   "ky": null,
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm sau khi đã thấy kết quả chính"
+  },
+  {
+   "id": "D6_12_thang_2025_cung_huong",
+   "gia_tri": 3.0,
+   "don_vi": "tháng trên 12",
+   "cach": "tháng 2025 mà USD/CNY và USD/VND đi cùng hướng",
+   "ky": "2025",
+   "n": 12,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "làm thêm sau khi đã thấy kết quả chính"
+  },
+  {
+   "id": "S_A_2025_2026",
+   "gia_tri": 0.0815,
+   "don_vi": "% USD/CNY / +1% USD thế giới",
+   "cach": "như A1, chỉ từ 2025",
+   "ky": "2025-01–2026-11",
+   "n": 23,
+   "khong_chac": {
+    "thap": -0.0446,
+    "cao": 0.2075,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_D_2022_2024",
+   "gia_tri": 0.0825,
+   "don_vi": "% USD/VND / +1% USD/CNY",
+   "cach": "như D2, riêng giai đoạn",
+   "ky": "2022-01–2024-12",
+   "n": 36,
+   "khong_chac": {
+    "thap": -0.2586,
+    "cao": 0.4235,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_D_2025_2026",
+   "gia_tri": 0.4909,
+   "don_vi": "% USD/VND / +1% USD/CNY",
+   "cach": "như D2, riêng giai đoạn",
+   "ky": "2025-01–2026-11",
+   "n": 23,
+   "khong_chac": {
+    "thap": 0.1714,
+    "cao": 0.8104,
+    "kieu": "95%, Newey-West"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_chenh_3m_2025_08",
+   "gia_tri": 2.56,
+   "don_vi": "điểm %",
+   "cach": "lãi suất ba tháng Mỹ trừ Trung Quốc",
+   "ky": "2025-08",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_chenh_3m_2026_01",
+   "gia_tri": 1.88,
+   "don_vi": "điểm %",
+   "cach": "lãi suất ba tháng Mỹ trừ Trung Quốc",
+   "ky": "2026-01",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_chenh_3m_2026_04",
+   "gia_tri": 2.13,
+   "don_vi": "điểm %",
+   "cach": "lãi suất ba tháng Mỹ trừ Trung Quốc",
+   "ky": "2026-04",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_cny_2026_12_08",
+   "gia_tri": 6.6743,
+   "don_vi": "nhân dân tệ / 1 USD",
+   "cach": "Fed H.10",
+   "ky": "2026-12-08",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_cny_2026_12_18",
+   "gia_tri": 6.703,
+   "don_vi": "nhân dân tệ / 1 USD",
+   "cach": "Fed H.10",
+   "ky": "2026-12-18",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_cny_tu_cuoi_2025",
+   "gia_tri": -4.1484,
+   "don_vi": "% USD/CNY",
+   "cach": "2026-12-18 so với 2025-12-31, số ngày",
+   "ky": null,
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_thang_khac_dong_yeu",
+   "gia_tri": 51.6667,
+   "don_vi": "% số tháng",
+   "cach": "tiền đồng mất giá trong các tháng tệ không yếu đi từ 1,5%",
+   "ky": "2016-01–2026-11",
+   "n": 120,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_gia_chat_deo_noi_khac_9t2026",
+   "gia_tri": 9.4938,
+   "don_vi": "%",
+   "cach": "giá bình quân một tấn hạt nhựa từ nơi khác, 9 tháng 2026 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_luong_chat_deo_noi_khac_9t2026",
+   "gia_tri": -11.1242,
+   "don_vi": "%",
+   "cach": "số tấn hạt nhựa từ nơi khác, 9 tháng 2026 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_phan_thep_truoc_thue",
+   "gia_tri": 63.432,
+   "don_vi": "% số tấn thép nhập từ các nước trong biểu",
+   "cach": "phần từ Trung Quốc",
+   "ky": "2024-11–2025-02",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_phan_thep_dau_2026",
+   "gia_tri": 48.1621,
+   "don_vi": "% số tấn thép nhập từ các nước trong biểu",
+   "cach": "phần từ Trung Quốc",
+   "ky": "2025-12–2026-04",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_phan_thep_gan_day",
+   "gia_tri": 60.5953,
+   "don_vi": "% số tấn thép nhập từ các nước trong biểu",
+   "cach": "phần từ Trung Quốc",
+   "ky": "2026-05–2026-09",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_khong_ten_9t2026",
+   "gia_tri": 4.392,
+   "don_vi": "% tổng nhập từ Trung Quốc",
+   "cach": "phần không nằm trong nhóm nào",
+   "ky": "1–9/2026",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_tieu_dung_tang",
+   "gia_tri": 49.8185,
+   "don_vi": "%",
+   "cach": "nhóm tiêu dùng nhận ra được, 9 tháng 2026 so với cùng kỳ",
+   "ky": null,
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  }
+ ]
+}

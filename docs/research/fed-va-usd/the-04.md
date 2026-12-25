@@ -43,7 +43,7 @@ cau_hoi_mo:
   - Đo bằng đúng số Fed thấy lúc họp, thay vì số đã sửa về sau, thì tác động của lạm phát có rõ hơn không?
   - Fed năm 2026 có phản ứng với giá tăng do dầu và thuế quan như với giá tăng do sức mua không?
   - Vì sao lãi suất cuối 2026 vẫn thấp hơn mức các công thức đòi?
-noi_toi: [suc-manh-usd, usd-vnd, vn-von-ngoai]
+noi_toi: [suc-manh-usd, usd-vnd, vn-von-ngoai, cny]
 xem_lai_truoc: 2027-02-15
 ---
 

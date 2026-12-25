@@ -28,13 +28,13 @@ moc_sap_toi:
   - {ngay: "2027-03", viec: "Kỳ họp quốc hội, nơi thường công bố mục tiêu tăng trưởng; ngày cụ thể chưa có", ma: [cn46]}
   - {ngay: "2027-07-10", viec: "Hết hạn đình chiến thương mại đã gia hạn", ma: [cn22, cn23]}
 kenh_viet_nam:
-  - {kenh: Linh kiện rẻ cho nhà máy xuất khẩu, chieu: "+", mo_ta: "Đầu vào rẻ giúp nhà máy lắp ráp; IMF thấy lợi này lớn hơn thiệt do cạnh tranh", chac: thap, the: [vn-xuat-khau-my], ma: [cn20, cn34]}
+  - {kenh: Linh kiện rẻ cho nhà máy xuất khẩu, chieu: "+", mo_ta: "Đầu vào rẻ giúp nhà máy lắp ráp; IMF thấy lợi này lớn hơn thiệt do cạnh tranh", chac: thap, the: [vn-nhap-tu-trung-quoc, vn-xuat-khau-my], ma: [cn20, cn34]}
   - {kenh: Hàng thành phẩm rẻ cạnh tranh, chieu: "-", mo_ta: "Người mua lợi, nhà sản xuất cùng loại mất khách", chac: thap, the: [vn-cpi], ma: [cn21, cn43, cn70]}
   - {kenh: Hàng Việt bán sang Trung Quốc, chieu: "+", mo_ta: "Dân Trung Quốc mua nhiều thì hàng Việt dễ bán; nay họ đang dè dặt. Mới là lập luận, chưa đo", chac: rat_thap, the: [usd-vnd], ma: [vn_ban_sang_tq]}
   - {kenh: Nhà máy và đơn hàng chuyển sang, chieu: "+", mo_ta: "Mỹ đánh thuế Trung Quốc nặng hơn thì đơn hàng chạy sang Việt Nam; thấy ở 2018–2023, chưa chắc còn đúng khi Việt Nam cũng bị thuế", chac: vua, the: [vn-xuat-khau-my], ma: [cn44, cn37, cn36]}
   - {kenh: Thuế Mỹ nhắm hàng dính tới Trung Quốc, chieu: "-", mo_ta: "Mỹ dùng chuyện hàng đi vòng làm một lý do đề xuất thuế với Việt Nam", chac: rat_thap, the: [vn-xuat-khau-my, usd-vnd], ma: [cn39, cn38, cn40]}
   - {kenh: Du khách, chieu: "+", mo_ta: "Nhóm khách đông nhất, nhưng gần như không tăng", chac: rat_thap, the: [vn-chi-tieu-dich-vu], ma: [cn41, cn42]}
-  - {kenh: Nhân dân tệ, chieu: "hai chiều", mo_ta: "Đồng tiền này lên giá thì hàng nhập đắt hơn, hàng Việt dễ cạnh tranh hơn. Mới là lập luận, chưa đo", chac: rat_thap, the: [usd-vnd, vn-cpi], ma: [cn13, cny_len_gia_2026]}
+  - {kenh: Nhân dân tệ, chieu: "hai chiều", mo_ta: "Đồng tiền này lên giá thì hàng nhập đắt hơn, hàng Việt dễ cạnh tranh hơn; đó mới là lập luận. Thẻ cny đo thử, thấy tiền đồng chưa chắc đi theo nhân dân tệ", chac: rat_thap, the: [cny, usd-vnd, vn-cpi], ma: [cn13, cny_len_gia_2026]}
 kenh_my:
   - {kenh: Thuế và nguồn hàng nhập, chieu: "-", mo_ta: "Thuế cao thì Mỹ mua ít từ Trung Quốc, chuyển sang nước khác", chac: vua, the: [vn-xuat-khau-my], ma: [cn45, cn18]}
   - {kenh: Đất hiếm và chip, chieu: "-", mo_ta: "Mỗi bên giữ một thứ bên kia cần; siết lại thì nhà máy cả hai phía thiếu hàng", chac: rat_thap, the: [], ma: [cn29, cn30, cn31]}

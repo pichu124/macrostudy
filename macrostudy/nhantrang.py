@@ -47,6 +47,12 @@ NHOM_THE = [
                 "USD thế giới lên thì tỷ giá thường lên theo, nhưng 2025 và 2026 đi ngược.",
             ),
             (
+                "cny",
+                "the-nhan-dan-te",
+                "Nhân dân tệ",
+                "Năm 2026 nhân dân tệ lên giá. Tiền đồng có đi theo nhân dân tệ hay không thì chưa chắc.",
+            ),
+            (
                 "vn-ls-tien-gui",
                 "the-lai-gui",
                 "Lãi suất tiền gửi",
@@ -113,14 +119,20 @@ NHOM_THE = [
         ],
     ),
     (
-        "Buôn bán với Mỹ",
+        "Buôn bán với nước ngoài",
         [
             (
                 "vn-xuat-khau-my",
                 "the-xuat-khau",
                 "Xuất khẩu sang Mỹ",
                 "Hàng sang Mỹ tăng chủ yếu nhờ máy tính, là hàng đang được miễn thuế.",
-            )
+            ),
+            (
+                "vn-nhap-tu-trung-quoc",
+                "the-nhap-trung-quoc",
+                "Hàng nhập từ Trung Quốc",
+                "Phần lớn là linh kiện, máy móc, vải để làm hàng rồi bán đi. Hàng tiêu dùng chỉ là phần nhỏ.",
+            ),
         ],
     ),
     (
@@ -153,6 +165,8 @@ TEN_QUAN_HE = {
     "vn-index-dinh-gia": ["lãi suất", "lợi nhuận"],
     "vn-von-ngoai": ["USD mạnh lên", "lãi suất Mỹ", "nâng hạng"],
     "us-co-phieu": ["lãi suất dài hạn", "lợi nhuận"],
+    "cny": ["USD mạnh lên", "lãi suất Mỹ", "điều hành"],
+    "vn-nhap-tu-trung-quoc": ["xuất khẩu", "giá so với nơi khác", "thuế chống bán phá giá"],
     "us-tieu-dung": ["thu nhập", "thuế quan", "tài sản"],
     "us-nha-o": ["lãi vay", "khóa lãi vay"],
 }
@@ -167,6 +181,8 @@ MUI_TEN = {
     ("suc-manh-usd", "usd-vnd"): ("+", "thap"),
     ("us-co-phieu", "us-tieu-dung"): ("+", "rat_thap"),
     ("us-tieu-dung", "vn-xuat-khau-my"): ("+", "thap"),
+    ("us-lai-suat-fed", "cny"): ("+", "rat_thap"),
+    ("suc-manh-usd", "cny"): ("+", "vua"),
     ("us-lai-suat-fed", "vn-von-ngoai"): ("-", "rat_thap"),
     ("suc-manh-usd", "vn-von-ngoai"): ("-", "thap"),
     ("usd-vnd", "vn-gia-xang"): ("+", "rat_thap"),
