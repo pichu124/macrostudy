@@ -71,6 +71,7 @@ from macrostudy.sukien import (
     con_da_doi_chieu,
     doc_bang_chung,
     doc_su_kien,
+    nhac_van_ban_moi,
     sap_den_han,
     viet_moc,
     xac_nhan_trich,
@@ -236,21 +237,22 @@ def _su_kien(mt: MoiTruong, ch: CauHinh) -> int:
     cac_lan = cac_lan_hoan_tat_truoc(mt.goc / "lanchay", mt.hom_nay)
     thieu = defaultdict(list, {ma: [ly_do] for ma, ly_do in sk_hong.items()})
     de_xet_moc = []
+    cac_xet = {ma: xet_su_kien(sk, cac_bc, cac_lan, mt.hom_nay) for ma, sk in cac_sk.items()}
     for ma, sk in cac_sk.items():
         if f"su_kien:{ma}" in ch.da_dong_y_bo:
             thieu[ma].append(
                 f"sự kiện vẫn còn mà su_kien:{ma} lại nằm ở da_dong_y_bo trong app.yaml;"
                 " còn theo dõi thì xóa mã đó khỏi da_dong_y_bo"
             )
-        xet = xet_su_kien(sk, cac_bc, cac_lan, mt.hom_nay)
+        xet = cac_xet[ma]
         if xet.thieu:
             thieu[ma] += xet.thieu
         if xet.giai_doan:
             _luu_giai_doan(dc, sk, xet)
             if xet.giai_doan != sk.giai_doan or xet.nhan:
                 mt.in_ra(_loi_giai_doan(sk, xet.giai_doan, xet.nhan))
-        if xet.nhac:
-            mt.in_ra(f"Nhắc, {ma}: {'; '.join(xet.nhac)}. Hãy kiểm lại ngày và giai đoạn.")
+        if nhac := xet.nhac + nhac_van_ban_moi(sk, cac_xet):
+            mt.in_ra(f"Nhắc, {ma}: {'; '.join(nhac)}. Hãy kiểm lại ngày và giai đoạn.")
         if xet.giai_doan_xet_moc:
             de_xet_moc.append(replace(sk, giai_doan=xet.giai_doan_xet_moc))
     for ma, cac_ly_do in thieu.items():
