@@ -1,0 +1,1192 @@
+{
+ "phuong_phap_sha256": "5f51729304a9b933e7561dde326e48a0d59cc3906e9fb976d3d4d56b768942a8",
+ "so": [
+  {
+   "id": "13_lech_tong_2010",
+   "gia_tri": 0.0,
+   "don_vi": "% lệch lớn nhất",
+   "cach": "cộng ăn uống và không phải ăn uống, so với tổng in",
+   "ky": "2010",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_lech_tong_2012",
+   "gia_tri": 0.0,
+   "don_vi": "% lệch lớn nhất",
+   "cach": "cộng ăn uống và không phải ăn uống, so với tổng in",
+   "ky": "2012",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_lech_tong_2014",
+   "gia_tri": 0.0,
+   "don_vi": "% lệch lớn nhất",
+   "cach": "cộng ăn uống và không phải ăn uống, so với tổng in",
+   "ky": "2014",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_lech_tong_2016",
+   "gia_tri": 0.0,
+   "don_vi": "% lệch lớn nhất",
+   "cach": "cộng ăn uống và không phải ăn uống, so với tổng in",
+   "ky": "2016",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_lech_tong_2018",
+   "gia_tri": 0.0,
+   "don_vi": "% lệch lớn nhất",
+   "cach": "cộng ăn uống và không phải ăn uống, so với tổng in",
+   "ky": "2018",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_lech_tong_2020",
+   "gia_tri": 33.4,
+   "don_vi": "% lệch lớn nhất",
+   "cach": "cộng ăn uống và không phải ăn uống, so với tổng in",
+   "ky": "2020",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_lech_tong_2022",
+   "gia_tri": 44.9,
+   "don_vi": "% lệch lớn nhất",
+   "cach": "cộng ăn uống và không phải ăn uống, so với tổng in",
+   "ky": "2022",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_lech_tong_2024",
+   "gia_tri": 0.0,
+   "don_vi": "% lệch lớn nhất",
+   "cach": "cộng ăn uống và không phải ăn uống, so với tổng in",
+   "ky": "2024",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_A_hep",
+   "gia_tri": 0.91,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "A: 5 nhóm thu nhập, hằng số riêng từng năm; ăn ngoài + giáo dục + văn hóa",
+   "ky": "2010, 2012, 2014, 2016, 2018, 2024",
+   "n": 30,
+   "khong_chac": {
+    "thap": 0.85,
+    "cao": 0.99,
+    "kieu": "bỏ lần lượt từng năm, từng nhóm"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_A_rong",
+   "gia_tri": 0.82,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "A, thêm y tế, đi lại, khoản khác",
+   "ky": "2010, 2012, 2014, 2016, 2018, 2024",
+   "n": 30,
+   "khong_chac": {
+    "thap": 0.79,
+    "cao": 0.84,
+    "kieu": "bỏ lần lượt từng năm, từng nhóm"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_A_an_ngoai",
+   "gia_tri": 0.94,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "A, riêng một khoản",
+   "ky": "2010, 2012, 2014, 2016, 2018, 2024",
+   "n": 30,
+   "khong_chac": {
+    "thap": 0.84,
+    "cao": 1.06,
+    "kieu": "bỏ lần lượt từng năm, từng nhóm"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_A_giao_duc",
+   "gia_tri": 0.74,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "A, riêng một khoản",
+   "ky": "2010, 2012, 2014, 2016, 2018, 2024",
+   "n": 30,
+   "khong_chac": {
+    "thap": 0.66,
+    "cao": 0.81,
+    "kieu": "bỏ lần lượt từng năm, từng nhóm"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_A_van_hoa",
+   "gia_tri": 1.97,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "A, riêng một khoản",
+   "ky": "2010, 2012, 2014, 2016, 2018, 2024",
+   "n": 30,
+   "khong_chac": {
+    "thap": 1.93,
+    "cao": 2.07,
+    "kieu": "bỏ lần lượt từng năm, từng nhóm"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_A_y_te",
+   "gia_tri": 0.48,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "A, riêng một khoản",
+   "ky": "2010, 2012, 2014, 2016, 2018, 2024",
+   "n": 30,
+   "khong_chac": {
+    "thap": 0.45,
+    "cao": 0.5,
+    "kieu": "bỏ lần lượt từng năm, từng nhóm"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_A_di_lai",
+   "gia_tri": 0.9,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "A, riêng một khoản",
+   "ky": "2010, 2012, 2014, 2016, 2018, 2024",
+   "n": 30,
+   "khong_chac": {
+    "thap": 0.86,
+    "cao": 0.93,
+    "kieu": "bỏ lần lượt từng năm, từng nhóm"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_A_khac",
+   "gia_tri": 0.67,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "A, riêng một khoản",
+   "ky": "2010, 2012, 2014, 2016, 2018, 2024",
+   "n": 30,
+   "khong_chac": {
+    "thap": 0.65,
+    "cao": 0.68,
+    "kieu": "bỏ lần lượt từng năm, từng nhóm"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_A_giu_2020",
+   "gia_tri": 0.91,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "A, giữ năm 2020 bị lỗi tổng",
+   "ky": "2010–2020, 2024",
+   "n": 35,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_A_moi_nam",
+   "gia_tri": 0.95,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "A, giữ cả 2020 và 2022",
+   "ky": "2010–2024",
+   "n": 40,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_A_2024",
+   "gia_tri": 0.95,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "A, riêng 2024",
+   "ky": "2024",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_A_2010",
+   "gia_tri": 0.99,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "A, riêng 2010",
+   "ky": "2010",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_khong_gao",
+   "gia_tri": 0.03,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "phép thử phải gần 0: lương thực",
+   "ky": "2010, 2012, 2014, 2016, 2018, 2024",
+   "n": 30,
+   "khong_chac": {
+    "thap": 0.02,
+    "cao": 0.05,
+    "kieu": "bỏ lần lượt từng năm, từng nhóm"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_B_ca_nuoc",
+   "gia_tri": 0.52,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "B: đổi theo thời gian, trừ CPI chung",
+   "ky": "2010–2024",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_B_ca_nuoc_2018",
+   "gia_tri": 0.63,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "B: tới trước dịch",
+   "ky": "2010–2018",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_B_ca_nuoc_rong",
+   "gia_tri": 0.39,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "B, dịch vụ rộng",
+   "ky": "2010–2024",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_B_thanh_thi",
+   "gia_tri": 0.36,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "B: đổi theo thời gian, trừ CPI chung",
+   "ky": "2010–2024",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_B_thanh_thi_2018",
+   "gia_tri": 0.49,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "B: tới trước dịch",
+   "ky": "2010–2018",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_B_thanh_thi_rong",
+   "gia_tri": 0.14,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "B, dịch vụ rộng",
+   "ky": "2010–2024",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_B_nong_thon",
+   "gia_tri": 0.51,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "B: đổi theo thời gian, trừ CPI chung",
+   "ky": "2010–2024",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_B_nong_thon_2018",
+   "gia_tri": 0.71,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "B: tới trước dịch",
+   "ky": "2010–2018",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_B_nong_thon_rong",
+   "gia_tri": 0.45,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "B, dịch vụ rộng",
+   "ky": "2010–2024",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_B_ca_nuoc_2012_2024",
+   "gia_tri": 0.43,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "B: chỉ đổi năm đầu, để xem số có đứng vững không",
+   "ky": "2012–2024",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_B_ca_nuoc_2018_2024",
+   "gia_tri": 0.11,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "B: chỉ đổi năm đầu, để xem số có đứng vững không",
+   "ky": "2018–2024",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_C_hep",
+   "gia_tri": 1.68,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "C: chênh thành thị – nông thôn, bình quân 8 năm",
+   "ky": "2010–2024",
+   "n": 8,
+   "khong_chac": {
+    "thap": 1.41,
+    "cao": 2.11,
+    "kieu": "thấp nhất, cao nhất trong 8 năm"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_C_gao",
+   "gia_tri": -0.18,
+   "don_vi": "% chi / +1% thu nhập",
+   "cach": "C với lương thực, phải gần 0",
+   "ky": "2010–2024",
+   "n": 8,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_ty_trong_2024_nhom1",
+   "gia_tri": 10.9,
+   "don_vi": "% chi đời sống",
+   "cach": "dịch vụ hẹp trong chi đời sống",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_ty_trong_2024_nhom2",
+   "gia_tri": 16.1,
+   "don_vi": "% chi đời sống",
+   "cach": "dịch vụ hẹp trong chi đời sống",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_ty_trong_2024_nhom3",
+   "gia_tri": 19.8,
+   "don_vi": "% chi đời sống",
+   "cach": "dịch vụ hẹp trong chi đời sống",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_ty_trong_2024_nhom4",
+   "gia_tri": 22.1,
+   "don_vi": "% chi đời sống",
+   "cach": "dịch vụ hẹp trong chi đời sống",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_ty_trong_2024_nhom5",
+   "gia_tri": 23.2,
+   "don_vi": "% chi đời sống",
+   "cach": "dịch vụ hẹp trong chi đời sống",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_ty_trong_2024_thanh_thi",
+   "gia_tri": 24.7,
+   "don_vi": "% chi đời sống",
+   "cach": "dịch vụ hẹp trong chi đời sống",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_ty_trong_2024_nong_thon",
+   "gia_tri": 15.5,
+   "don_vi": "% chi đời sống",
+   "cach": "dịch vụ hẹp trong chi đời sống",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_gap_nhom5_nhom1",
+   "gia_tri": 6.6,
+   "don_vi": "lần",
+   "cach": "chi dịch vụ hẹp nhóm giàu nhất so với nghèo nhất",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_an_uong_gia",
+   "gia_tri": 7.1,
+   "don_vi": "%",
+   "cach": "CPI ăn uống ngoài gia đình, bình quân 11 tháng",
+   "ky": "11 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_an_uong_thuc",
+   "gia_tri": 9.6,
+   "don_vi": "%",
+   "cach": "doanh thu lưu trú, ăn uống chia giá ăn ngoài",
+   "ky": "11 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_thu_nhap_thuc_2026",
+   "gia_tri": 4.4,
+   "don_vi": "%",
+   "cach": "thu nhập bình quân người lao động chia CPI",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_gtgt_8_len_10",
+   "gia_tri": 1.9,
+   "don_vi": "%",
+   "cach": "giá thanh toán tăng nếu người bán chuyển hết phần thuế từ 8% lên 10%",
+   "ky": "từ 1/1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_dich_vu_9t_tang",
+   "gia_tri": 15.3,
+   "don_vi": "%",
+   "cach": "lưu trú ăn uống + lữ hành + dịch vụ khác",
+   "ky": "9 tháng 2026",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_khach_quoc_te_ty_trong_tran",
+   "gia_tri": 23.0,
+   "don_vi": "%",
+   "cach": "trần: coi mọi khoản khách quốc tế chi đều rơi vào ba nhóm dịch vụ",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "đổi ra đồng theo giá bán 30/9/2026; khách còn mua hàng và vé bay nên số thật thấp hơn"
+  },
+  {
+   "id": "13_khach_quoc_te_dong_gop_tran",
+   "gia_tri": 26.0,
+   "don_vi": "% phần tăng",
+   "cach": "như trên, coi tỷ giá không đổi",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_ban_le_an_uong_22_24",
+   "gia_tri": 36.0,
+   "don_vi": "%",
+   "cach": "doanh thu lưu trú, ăn uống",
+   "ky": "2022–2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "13_an_ngoai_2020",
+   "gia_tri": 334.6,
+   "don_vi": "nghìn đồng/người/tháng",
+   "cach": "hộ khai chi ăn ngoài, cả nước",
+   "ky": "2020",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "bảng in năm này có lỗi cộng (xem 13_lech_tong)"
+  },
+  {
+   "id": "13_an_ngoai_2022",
+   "gia_tri": 238.0,
+   "don_vi": "nghìn đồng/người/tháng",
+   "cach": "hộ khai chi ăn ngoài, cả nước",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "bảng in năm này có lỗi cộng (xem 13_lech_tong)"
+  },
+  {
+   "id": "13_ksms_an_ngoai_22_24",
+   "gia_tri": 24.0,
+   "don_vi": "%",
+   "cach": "hộ khai chi ăn ngoài, theo đầu người",
+   "ky": "2022–2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_sinh_2019",
+   "gia_tri": 1.58,
+   "don_vi": "triệu trẻ",
+   "cach": "tỷ suất sinh thô × dân số",
+   "ky": "2019",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_sinh_2020",
+   "gia_tri": 1.6,
+   "don_vi": "triệu trẻ",
+   "cach": "tỷ suất sinh thô × dân số",
+   "ky": "2020",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_sinh_2021",
+   "gia_tri": 1.55,
+   "don_vi": "triệu trẻ",
+   "cach": "tỷ suất sinh thô × dân số",
+   "ky": "2021",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_sinh_2022",
+   "gia_tri": 1.52,
+   "don_vi": "triệu trẻ",
+   "cach": "tỷ suất sinh thô × dân số",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_sinh_2023",
+   "gia_tri": 1.43,
+   "don_vi": "triệu trẻ",
+   "cach": "tỷ suất sinh thô × dân số",
+   "ky": "2023",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_sinh_2024",
+   "gia_tri": 1.36,
+   "don_vi": "triệu trẻ",
+   "cach": "tỷ suất sinh thô × dân số",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_sinh_2025",
+   "gia_tri": 1.39,
+   "don_vi": "triệu trẻ",
+   "cach": "tỷ suất sinh thô × dân số",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_sinh_2025_ho_tich",
+   "gia_tri": 1.4,
+   "don_vi": "triệu trẻ",
+   "cach": "khai sinh chia tỷ lệ đăng ký",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_khong_doi_chieu_0_4",
+   "gia_tri": 0.4,
+   "don_vi": "% lệch",
+   "cach": "phép thử phải gần 0: cộng số sinh so với điều tra 1/4/2024",
+   "ky": "4/2019–3/2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_nhtg_0_4_2024",
+   "gia_tri": 7.06,
+   "don_vi": "triệu trẻ",
+   "cach": "cộng dân số 0–4 tuổi, Ngân hàng Thế giới",
+   "ky": "2024",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chuỗi trượt ngưỡng 5% đặt trước (14_nhtg_lech_0_4_2024): không dùng mức tuyệt đối"
+  },
+  {
+   "id": "14_nhtg_lech_0_4_2024",
+   "gia_tri": -7.1,
+   "don_vi": "% lệch",
+   "cach": "Ngân hàng Thế giới so với điều tra 1/4/2024",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "ngưỡng đặt trước là 5%"
+  },
+  {
+   "id": "14_tre_3_5_2025",
+   "gia_tri": 4.67,
+   "don_vi": "triệu trẻ",
+   "cach": "cộng số sinh ba năm; Cục Thống kê",
+   "ky": "năm học 2025–2026",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_tre_3_5_2025_nhtg",
+   "gia_tri": 4.27,
+   "don_vi": "triệu trẻ",
+   "cach": "dân số từng tuổi, Ngân hàng Thế giới",
+   "ky": "năm học 2025–2026",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chuỗi trượt ngưỡng 5% đặt trước (14_nhtg_lech_0_4_2024): không dùng mức tuyệt đối"
+  },
+  {
+   "id": "14_tre_3_5_2026",
+   "gia_tri": 4.49,
+   "don_vi": "triệu trẻ",
+   "cach": "cộng số sinh ba năm; Cục Thống kê",
+   "ky": "năm học 2026–2027",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_tre_3_5_2026_nhtg",
+   "gia_tri": 4.17,
+   "don_vi": "triệu trẻ",
+   "cach": "dân số từng tuổi, Ngân hàng Thế giới",
+   "ky": "năm học 2026–2027",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chuỗi trượt ngưỡng 5% đặt trước (14_nhtg_lech_0_4_2024): không dùng mức tuyệt đối"
+  },
+  {
+   "id": "14_tre_3_5_2027",
+   "gia_tri": 4.3,
+   "don_vi": "triệu trẻ",
+   "cach": "cộng số sinh ba năm; Cục Thống kê",
+   "ky": "năm học 2027–2028",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_tre_3_5_2027_nhtg",
+   "gia_tri": 4.07,
+   "don_vi": "triệu trẻ",
+   "cach": "dân số từng tuổi, Ngân hàng Thế giới",
+   "ky": "năm học 2027–2028",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chuỗi trượt ngưỡng 5% đặt trước (14_nhtg_lech_0_4_2024): không dùng mức tuyệt đối"
+  },
+  {
+   "id": "14_tre_3_5_2028",
+   "gia_tri": 4.18,
+   "don_vi": "triệu trẻ",
+   "cach": "cộng số sinh ba năm; Cục Thống kê",
+   "ky": "năm học 2028–2029",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_tre_3_5_2028_nhtg",
+   "gia_tri": 3.98,
+   "don_vi": "triệu trẻ",
+   "cach": "dân số từng tuổi, Ngân hàng Thế giới",
+   "ky": "năm học 2028–2029",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chuỗi trượt ngưỡng 5% đặt trước (14_nhtg_lech_0_4_2024): không dùng mức tuyệt đối"
+  },
+  {
+   "id": "14_tre_3_5_2029",
+   "gia_tri": 4.13,
+   "don_vi": "triệu trẻ",
+   "cach": "cộng số sinh ba năm; Cục Thống kê",
+   "ky": "năm học 2029–2030",
+   "n": 3,
+   "khong_chac": {
+    "thap": 4.11,
+    "cao": 4.15,
+    "kieu": "hai kịch bản số sinh từ 2026"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_tre_3_5_2029_nhtg",
+   "gia_tri": 3.91,
+   "don_vi": "triệu trẻ",
+   "cach": "dân số từng tuổi, Ngân hàng Thế giới",
+   "ky": "năm học 2029–2030",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chuỗi trượt ngưỡng 5% đặt trước (14_nhtg_lech_0_4_2024): không dùng mức tuyệt đối"
+  },
+  {
+   "id": "14_tre_3_5_2030",
+   "gia_tri": 4.11,
+   "don_vi": "triệu trẻ",
+   "cach": "cộng số sinh ba năm; Cục Thống kê",
+   "ky": "năm học 2030–2031",
+   "n": 3,
+   "khong_chac": {
+    "thap": 4.05,
+    "cao": 4.18,
+    "kieu": "hai kịch bản số sinh từ 2026"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_tre_3_5_2030_nhtg",
+   "gia_tri": 3.85,
+   "don_vi": "triệu trẻ",
+   "cach": "dân số từng tuổi, Ngân hàng Thế giới",
+   "ky": "năm học 2030–2031",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chuỗi trượt ngưỡng 5% đặt trước (14_nhtg_lech_0_4_2024): không dùng mức tuyệt đối"
+  },
+  {
+   "id": "14_doi_3_5_2026",
+   "gia_tri": -3.7,
+   "don_vi": "% so với năm học 2025–2026",
+   "cach": "cộng số sinh",
+   "ky": "năm học 2026–2027",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_doi_3_5_2026_nhtg",
+   "gia_tri": -2.3,
+   "don_vi": "% so với năm học 2025–2026",
+   "cach": "Ngân hàng Thế giới",
+   "ky": "năm học 2026–2027",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_doi_3_5_2027",
+   "gia_tri": -7.8,
+   "don_vi": "% so với năm học 2025–2026",
+   "cach": "cộng số sinh",
+   "ky": "năm học 2027–2028",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_doi_3_5_2027_nhtg",
+   "gia_tri": -4.6,
+   "don_vi": "% so với năm học 2025–2026",
+   "cach": "Ngân hàng Thế giới",
+   "ky": "năm học 2027–2028",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_doi_3_5_2028",
+   "gia_tri": -10.4,
+   "don_vi": "% so với năm học 2025–2026",
+   "cach": "cộng số sinh",
+   "ky": "năm học 2028–2029",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_doi_3_5_2028_nhtg",
+   "gia_tri": -6.7,
+   "don_vi": "% so với năm học 2025–2026",
+   "cach": "Ngân hàng Thế giới",
+   "ky": "năm học 2028–2029",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_doi_3_5_2029",
+   "gia_tri": -11.1,
+   "don_vi": "% so với năm học 2025–2026",
+   "cach": "cộng số sinh",
+   "ky": "năm học 2029–2030",
+   "n": 3,
+   "khong_chac": {
+    "thap": -12.0,
+    "cao": -11.1,
+    "kieu": "hai kịch bản số sinh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_doi_3_5_2029_nhtg",
+   "gia_tri": -8.5,
+   "don_vi": "% so với năm học 2025–2026",
+   "cach": "Ngân hàng Thế giới",
+   "ky": "năm học 2029–2030",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_doi_3_5_2030",
+   "gia_tri": -10.5,
+   "don_vi": "% so với năm học 2025–2026",
+   "cach": "cộng số sinh",
+   "ky": "năm học 2030–2031",
+   "n": 3,
+   "khong_chac": {
+    "thap": -13.2,
+    "cao": -10.5,
+    "kieu": "hai kịch bản số sinh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_doi_3_5_2030_nhtg",
+   "gia_tri": -9.9,
+   "don_vi": "% so với năm học 2025–2026",
+   "cach": "Ngân hàng Thế giới",
+   "ky": "năm học 2030–2031",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_tre_0_5_2025",
+   "gia_tri": 8.85,
+   "don_vi": "triệu trẻ",
+   "cach": "cộng số sinh sáu năm",
+   "ky": "cuối 2025",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_tre_0_5_2025_nhtg",
+   "gia_tri": 8.28,
+   "don_vi": "triệu trẻ",
+   "cach": "Ngân hàng Thế giới",
+   "ky": "cuối 2025",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chuỗi trượt ngưỡng 5% đặt trước (14_nhtg_lech_0_4_2024): không dùng mức tuyệt đối"
+  },
+  {
+   "id": "14_tre_0_5_2026",
+   "gia_tri": 8.62,
+   "don_vi": "triệu trẻ",
+   "cach": "cộng số sinh sáu năm",
+   "ky": "cuối 2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": 8.6,
+    "cao": 8.64,
+    "kieu": "hai kịch bản số sinh từ 2026"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_tre_0_5_2026_nhtg",
+   "gia_tri": 8.1,
+   "don_vi": "triệu trẻ",
+   "cach": "Ngân hàng Thế giới",
+   "ky": "cuối 2026",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chuỗi trượt ngưỡng 5% đặt trước (14_nhtg_lech_0_4_2024): không dùng mức tuyệt đối"
+  },
+  {
+   "id": "14_tre_0_5_2027",
+   "gia_tri": 8.42,
+   "don_vi": "triệu trẻ",
+   "cach": "cộng số sinh sáu năm",
+   "ky": "cuối 2027",
+   "n": 6,
+   "khong_chac": {
+    "thap": 8.36,
+    "cao": 8.48,
+    "kieu": "hai kịch bản số sinh từ 2026"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_tre_0_5_2027_nhtg",
+   "gia_tri": 7.94,
+   "don_vi": "triệu trẻ",
+   "cach": "Ngân hàng Thế giới",
+   "ky": "cuối 2027",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chuỗi trượt ngưỡng 5% đặt trước (14_nhtg_lech_0_4_2024): không dùng mức tuyệt đối"
+  },
+  {
+   "id": "14_tre_0_5_2028",
+   "gia_tri": 8.23,
+   "don_vi": "triệu trẻ",
+   "cach": "cộng số sinh sáu năm",
+   "ky": "cuối 2028",
+   "n": 6,
+   "khong_chac": {
+    "thap": 8.11,
+    "cao": 8.36,
+    "kieu": "hai kịch bản số sinh từ 2026"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_tre_0_5_2028_nhtg",
+   "gia_tri": 7.8,
+   "don_vi": "triệu trẻ",
+   "cach": "Ngân hàng Thế giới",
+   "ky": "cuối 2028",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chuỗi trượt ngưỡng 5% đặt trước (14_nhtg_lech_0_4_2024): không dùng mức tuyệt đối"
+  },
+  {
+   "id": "14_tre_0_5_2029",
+   "gia_tri": 8.12,
+   "don_vi": "triệu trẻ",
+   "cach": "cộng số sinh sáu năm",
+   "ky": "cuối 2029",
+   "n": 6,
+   "khong_chac": {
+    "thap": 7.92,
+    "cao": 8.32,
+    "kieu": "hai kịch bản số sinh từ 2026"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_tre_0_5_2029_nhtg",
+   "gia_tri": 7.7,
+   "don_vi": "triệu trẻ",
+   "cach": "Ngân hàng Thế giới",
+   "ky": "cuối 2029",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chuỗi trượt ngưỡng 5% đặt trước (14_nhtg_lech_0_4_2024): không dùng mức tuyệt đối"
+  },
+  {
+   "id": "14_tre_0_5_2030",
+   "gia_tri": 8.05,
+   "don_vi": "triệu trẻ",
+   "cach": "cộng số sinh sáu năm",
+   "ky": "cuối 2030",
+   "n": 6,
+   "khong_chac": {
+    "thap": 7.75,
+    "cao": 8.35,
+    "kieu": "hai kịch bản số sinh từ 2026"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_tre_0_5_2030_nhtg",
+   "gia_tri": 7.63,
+   "don_vi": "triệu trẻ",
+   "cach": "Ngân hàng Thế giới",
+   "ky": "cuối 2030",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chuỗi trượt ngưỡng 5% đặt trước (14_nhtg_lech_0_4_2024): không dùng mức tuyệt đối"
+  },
+  {
+   "id": "14_tu_du_thao",
+   "gia_tri": 21.0,
+   "don_vi": "% trẻ ở trường ngoài công lập",
+   "cach": "chia thẳng",
+   "ky": "năm học 2023–2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nguồn khác nêu 24,9% cho cùng năm học (h61, chưa mở được)"
+  },
+  {
+   "id": "14_tu_2025_2026",
+   "gia_tri": 25.0,
+   "don_vi": "% trẻ ở trường ngoài công lập",
+   "cach": "chia thẳng",
+   "ky": "năm học 2025–2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_tong_tre_doi",
+   "gia_tri": 3.2,
+   "don_vi": "%",
+   "cach": "4,91 triệu so với 4,76 triệu",
+   "ky": "2024–2025 tới 2025–2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "hai kỳ có thể đếm hai phạm vi khác nhau"
+  },
+  {
+   "id": "14_tphcm_7_2026_tu",
+   "gia_tri": 60.0,
+   "don_vi": "% trẻ ngoài công lập, TP.HCM",
+   "cach": "chia thẳng",
+   "ky": "7/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_tphcm_11_2026_tu",
+   "gia_tri": 58.9,
+   "don_vi": "% trẻ ngoài công lập, TP.HCM",
+   "cach": "chia thẳng",
+   "ky": "11/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_tphcm_tong_doi",
+   "gia_tri": -11.0,
+   "don_vi": "%",
+   "cach": "11/2026 so với 7/2026",
+   "ky": "2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "đầu năm học thường chưa đủ trẻ và chưa đủ cơ sở báo cáo"
+  },
+  {
+   "id": "14_han_tong",
+   "gia_tri": -1.0,
+   "don_vi": "%",
+   "cach": "tổng trẻ mẫu giáo Hàn Quốc",
+   "ky": "2013–2018",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_han_tu",
+   "gia_tri": -6.0,
+   "don_vi": "%",
+   "cach": "trẻ trường tư Hàn Quốc",
+   "ky": "2013–2018",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_han_cong",
+   "gia_tri": 20.0,
+   "don_vi": "%",
+   "cach": "trẻ trường công Hàn Quốc",
+   "ky": "2013–2018",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "14_ho_tro_so_hoc_phi",
+   "gia_tri": 6.0,
+   "don_vi": "% số tiền phụ huynh trả",
+   "cach": "180.000 đồng hỗ trợ ở TP.HCM chia 3 triệu đồng một lớp tư thu mỗi tháng, gồm tiền ăn",
+   "ky": "2023 và 2025–2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "một lớp duy nhất, chỉ để thấy cỡ"
+  },
+  {
+   "id": "14_vi_du_100_tre",
+   "gia_tri": 90.0,
+   "don_vi": "trẻ",
+   "cach": "ví dụ: trường đang có 100 trẻ 3–5 tuổi, giữ nguyên phần của mình; không phải dự báo cho một trường",
+   "ky": "năm học 2028–2029",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}

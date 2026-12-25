@@ -13,3 +13,4 @@ Mỗi thư mục là một nhóm thẻ dùng chung số liệu: `the-*.md` là t
 | `gia-dau-the-gioi` | Thẻ 1 giá dầu Brent |
 | `fed-va-usd` | Thẻ 4 lãi suất Fed, thẻ 5 sức mạnh đồng USD |
 | `lai-suat-viet-nam` | Thẻ 7 lãi suất tiền gửi, thẻ 8 lãi suất cho vay |
+| `ho-gia-dinh-mam-non` | Thẻ 13 chi tiêu dịch vụ của hộ gia đình, thẻ 14 nhu cầu mầm non tư |
