@@ -1,0 +1,2263 @@
+{
+ "phuong_phap_sha256": "b4685842b0be174b0592bc100a2680af74ae0f3f8a04a6399a69c57593b52181",
+ "so": [
+  {
+   "id": "7A_chinh_6thang",
+   "gia_tri": 0.69,
+   "don_vi": "điểm % lãi suất gửi / +10 điểm % chênh lệch",
+   "cach": "đổi lãi suất gửi 6 tháng tới theo chênh lệch hôm nay",
+   "ky": "2002–2023",
+   "n": 246,
+   "khong_chac": {
+    "thap": -0.11,
+    "cao": 1.49,
+    "kieu": "95% Newey–West 12"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.091"
+  },
+  {
+   "id": "7A_chinh_khoi",
+   "gia_tri": 0.69,
+   "don_vi": "điểm % lãi suất gửi / +10 điểm % chênh lệch",
+   "cach": "như 7A, sai số lấy mẫu theo khối 12 tháng",
+   "ky": "2002–2023",
+   "n": 246,
+   "khong_chac": {
+    "thap": -0.17,
+    "cao": 1.83,
+    "kieu": "95% lấy mẫu lại theo khối"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7A_3thang",
+   "gia_tri": 0.21,
+   "don_vi": "điểm % lãi suất gửi / +10 điểm % chênh lệch",
+   "cach": "biến thể của 7A",
+   "ky": "2002-01 – 2023-11",
+   "n": 248,
+   "khong_chac": {
+    "thap": -0.25,
+    "cao": 0.67,
+    "kieu": "95% Newey–West 12"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.372"
+  },
+  {
+   "id": "7A_12thang",
+   "gia_tri": -0.04,
+   "don_vi": "điểm % lãi suất gửi / +10 điểm % chênh lệch",
+   "cach": "biến thể của 7A",
+   "ky": "2002-01 – 2023-11",
+   "n": 241,
+   "khong_chac": {
+    "thap": -1.23,
+    "cao": 1.16,
+    "kieu": "95% Newey–West 12"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.952"
+  },
+  {
+   "id": "7A_bo2008",
+   "gia_tri": 0.48,
+   "don_vi": "điểm % lãi suất gửi / +10 điểm % chênh lệch",
+   "cach": "biến thể của 7A",
+   "ky": "2002-01 – 2023-11",
+   "n": 234,
+   "khong_chac": {
+    "thap": 0.22,
+    "cao": 0.74,
+    "kieu": "95% Newey–West 12"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "7A_bo2008_2012",
+   "gia_tri": 0.45,
+   "don_vi": "điểm % lãi suất gửi / +10 điểm % chênh lệch",
+   "cach": "biến thể của 7A",
+   "ky": "2002-01 – 2023-11",
+   "n": 186,
+   "khong_chac": {
+    "thap": 0.06,
+    "cao": 0.83,
+    "kieu": "95% Newey–West 12"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.023"
+  },
+  {
+   "id": "7A_truoc_2012",
+   "gia_tri": 0.37,
+   "don_vi": "điểm % lãi suất gửi / +10 điểm % chênh lệch",
+   "cach": "biến thể của 7A",
+   "ky": "2002-01 – 2011-12",
+   "n": 117,
+   "khong_chac": {
+    "thap": -0.8,
+    "cao": 1.54,
+    "kieu": "95% Newey–West 12"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.535"
+  },
+  {
+   "id": "7A_tu_2012",
+   "gia_tri": 0.77,
+   "don_vi": "điểm % lãi suất gửi / +10 điểm % chênh lệch",
+   "cach": "biến thể của 7A",
+   "ky": "2012-01 – 2023-11",
+   "n": 129,
+   "khong_chac": {
+    "thap": 0.14,
+    "cao": 1.41,
+    "kieu": "95% Newey–West 12"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.017"
+  },
+  {
+   "id": "7A_them_lam_phat",
+   "gia_tri": 0.91,
+   "don_vi": "điểm % lãi suất gửi / +10 điểm % chênh lệch",
+   "cach": "biến thể của 7A",
+   "ky": "2002-01 – 2023-11",
+   "n": 246,
+   "khong_chac": {
+    "thap": 0.04,
+    "cao": 1.77,
+    "kieu": "95% Newey–West 12"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.040"
+  },
+  {
+   "id": "7B_doi_theo_doi",
+   "gia_tri": 1.23,
+   "don_vi": "điểm % lãi suất gửi / +10 điểm % chênh lệch",
+   "cach": "đổi lãi suất 6 tháng theo đổi chênh lệch 6 tháng, cùng lúc",
+   "ky": "2002–2023",
+   "n": 250,
+   "khong_chac": {
+    "thap": 0.49,
+    "cao": 1.97,
+    "kieu": "95% Newey–West 12"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.001"
+  },
+  {
+   "id": "7_gia_lai_suat_my",
+   "gia_tri": 0.12,
+   "don_vi": "điểm % lãi suất gửi / +10 điểm % chênh lệch",
+   "cach": "phép thử phải ra số không: đoán lãi suất Mỹ",
+   "ky": "2002–2023",
+   "n": 254,
+   "khong_chac": {
+    "thap": -0.21,
+    "cao": 0.45,
+    "kieu": "95% Newey–West 12"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.474"
+  },
+  {
+   "id": "7_gia_chenh_lech_nam_sau",
+   "gia_tri": -0.32,
+   "don_vi": "điểm % lãi suất gửi / +10 điểm % chênh lệch",
+   "cach": "phép thử: chênh lệch 12 tháng sau với mức đổi đã qua",
+   "ky": "2002–2023",
+   "n": 245,
+   "khong_chac": {
+    "thap": -1.33,
+    "cao": 0.69,
+    "kieu": "95% Newey–West 12"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.535"
+  },
+  {
+   "id": "7C_cao_tang",
+   "gia_tri": 51.0,
+   "don_vi": "% số tháng",
+   "cach": "6 tháng sau khi chênh lệch thuộc phần ba cao nhất",
+   "ky": "2002–2023",
+   "n": 83,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "ngưỡng 3.17"
+  },
+  {
+   "id": "7C_cao_dung",
+   "gia_tri": 34.0,
+   "don_vi": "% số tháng",
+   "cach": "6 tháng sau khi chênh lệch thuộc phần ba cao nhất",
+   "ky": "2002–2023",
+   "n": 83,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "ngưỡng 3.17"
+  },
+  {
+   "id": "7C_cao_giam",
+   "gia_tri": 16.0,
+   "don_vi": "% số tháng",
+   "cach": "6 tháng sau khi chênh lệch thuộc phần ba cao nhất",
+   "ky": "2002–2023",
+   "n": 83,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "ngưỡng 3.17"
+  },
+  {
+   "id": "7C_thap_tang",
+   "gia_tri": 16.0,
+   "don_vi": "% số tháng",
+   "cach": "6 tháng sau khi chênh lệch thuộc phần ba thap nhất",
+   "ky": "2002–2023",
+   "n": 83,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "ngưỡng -2.01"
+  },
+  {
+   "id": "7C_thap_dung",
+   "gia_tri": 40.0,
+   "don_vi": "% số tháng",
+   "cach": "6 tháng sau khi chênh lệch thuộc phần ba thap nhất",
+   "ky": "2002–2023",
+   "n": 83,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "ngưỡng -2.01"
+  },
+  {
+   "id": "7C_thap_giam",
+   "gia_tri": 45.0,
+   "don_vi": "% số tháng",
+   "cach": "6 tháng sau khi chênh lệch thuộc phần ba thap nhất",
+   "ky": "2002–2023",
+   "n": 83,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "ngưỡng -2.01"
+  },
+  {
+   "id": "7C_dot_2002-02_G",
+   "gia_tri": 6.89,
+   "don_vi": "điểm %",
+   "cach": "chênh lệch bình quân của đợt",
+   "ky": "2002-02 – 2003-01",
+   "n": 12,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7C_dot_2002-02_doi",
+   "gia_tri": 0.38,
+   "don_vi": "điểm %",
+   "cach": "lãi suất gửi đổi 6 tháng sau, bình quân các tháng trong đợt",
+   "ky": "2002-02 – 2003-01",
+   "n": 12,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7C_dot_2003-05_G",
+   "gia_tri": 3.28,
+   "don_vi": "điểm %",
+   "cach": "chênh lệch bình quân của đợt",
+   "ky": "2003-05 – 2003-05",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7C_dot_2003-05_doi",
+   "gia_tri": -1.02,
+   "don_vi": "điểm %",
+   "cach": "lãi suất gửi đổi 6 tháng sau, bình quân các tháng trong đợt",
+   "ky": "2003-05 – 2003-05",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7C_dot_2004-09_G",
+   "gia_tri": 7.24,
+   "don_vi": "điểm %",
+   "cach": "chênh lệch bình quân của đợt",
+   "ky": "2004-09 – 2005-07",
+   "n": 10,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7C_dot_2004-09_doi",
+   "gia_tri": 0.5,
+   "don_vi": "điểm %",
+   "cach": "lãi suất gửi đổi 6 tháng sau, bình quân các tháng trong đợt",
+   "ky": "2004-09 – 2005-07",
+   "n": 10,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7C_dot_2008-01_G",
+   "gia_tri": 20.05,
+   "don_vi": "điểm %",
+   "cach": "chênh lệch bình quân của đợt",
+   "ky": "2008-01 – 2008-11",
+   "n": 11,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7C_dot_2008-01_doi",
+   "gia_tri": -2.35,
+   "don_vi": "điểm %",
+   "cach": "lãi suất gửi đổi 6 tháng sau, bình quân các tháng trong đợt",
+   "ky": "2008-01 – 2008-11",
+   "n": 11,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7C_dot_2009-09_G",
+   "gia_tri": 9.75,
+   "don_vi": "điểm %",
+   "cach": "chênh lệch bình quân của đợt",
+   "ky": "2009-09 – 2010-06",
+   "n": 10,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7C_dot_2009-09_doi",
+   "gia_tri": 1.3,
+   "don_vi": "điểm %",
+   "cach": "lãi suất gửi đổi 6 tháng sau, bình quân các tháng trong đợt",
+   "ky": "2009-09 – 2010-06",
+   "n": 10,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7C_dot_2011-01_G",
+   "gia_tri": 7.06,
+   "don_vi": "điểm %",
+   "cach": "chênh lệch bình quân của đợt",
+   "ky": "2011-01 – 2011-10",
+   "n": 8,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7C_dot_2011-01_doi",
+   "gia_tri": -0.37,
+   "don_vi": "điểm %",
+   "cach": "lãi suất gửi đổi 6 tháng sau, bình quân các tháng trong đợt",
+   "ky": "2011-01 – 2011-10",
+   "n": 8,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7C_dot_2015-10_G",
+   "gia_tri": 3.99,
+   "don_vi": "điểm %",
+   "cach": "chênh lệch bình quân của đợt",
+   "ky": "2015-10 – 2016-02",
+   "n": 5,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7C_dot_2015-10_doi",
+   "gia_tri": 0.47,
+   "don_vi": "điểm %",
+   "cach": "lãi suất gửi đổi 6 tháng sau, bình quân các tháng trong đợt",
+   "ky": "2015-10 – 2016-02",
+   "n": 5,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7C_dot_2017-03_G",
+   "gia_tri": 4.31,
+   "don_vi": "điểm %",
+   "cach": "chênh lệch bình quân của đợt",
+   "ky": "2017-03 – 2017-12",
+   "n": 10,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7C_dot_2017-03_doi",
+   "gia_tri": -0.05,
+   "don_vi": "điểm %",
+   "cach": "lãi suất gửi đổi 6 tháng sau, bình quân các tháng trong đợt",
+   "ky": "2017-03 – 2017-12",
+   "n": 10,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7C_dot_2021-10_G",
+   "gia_tri": 5.75,
+   "don_vi": "điểm %",
+   "cach": "chênh lệch bình quân của đợt",
+   "ky": "2021-10 – 2023-02",
+   "n": 16,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7C_dot_2021-10_doi",
+   "gia_tri": 0.53,
+   "don_vi": "điểm %",
+   "cach": "lãi suất gửi đổi 6 tháng sau, bình quân các tháng trong đợt",
+   "ky": "2021-10 – 2023-02",
+   "n": 16,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7D_nhieu_nuoc",
+   "gia_tri": 0.18,
+   "don_vi": "điểm % lãi suất gửi / +10 điểm % chênh lệch",
+   "cach": "bảng nước theo năm, hiệu ứng nước và năm, chênh lệch năm nay và năm trước",
+   "ky": "1991–2025",
+   "n": 3091,
+   "khong_chac": {
+    "thap": 0.06,
+    "cao": 0.3,
+    "kieu": "95% gộp theo nước"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "143 nước; p=0.003"
+  },
+  {
+   "id": "7D_gia_nam_sau",
+   "gia_tri": -0.18,
+   "don_vi": "điểm % lãi suất gửi / +10 điểm % chênh lệch",
+   "cach": "phép thử: chênh lệch năm sau",
+   "ky": "1991–2025",
+   "n": 3053,
+   "khong_chac": {
+    "thap": -0.26,
+    "cao": -0.1,
+    "kieu": "95% gộp theo nước"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "142 nước; p=0.000"
+  },
+  {
+   "id": "8A_chinh_0thang",
+   "gia_tri": 0.76,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "cộng dồn tới 0 tháng, mô hình 6 độ trễ",
+   "ky": "2002–2023",
+   "n": 237,
+   "khong_chac": {
+    "thap": 0.6,
+    "cao": 0.92,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_chinh_1thang",
+   "gia_tri": 0.87,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "cộng dồn tới 1 tháng, mô hình 6 độ trễ",
+   "ky": "2002–2023",
+   "n": 237,
+   "khong_chac": {
+    "thap": 0.76,
+    "cao": 0.99,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_chinh_3thang",
+   "gia_tri": 0.91,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "cộng dồn tới 3 tháng, mô hình 6 độ trễ",
+   "ky": "2002–2023",
+   "n": 237,
+   "khong_chac": {
+    "thap": 0.8,
+    "cao": 1.02,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_chinh_6thang",
+   "gia_tri": 0.89,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "cộng dồn tới 6 tháng, mô hình 6 độ trễ",
+   "ky": "2002–2023",
+   "n": 237,
+   "khong_chac": {
+    "thap": 0.77,
+    "cao": 1.01,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_chinh_khoi",
+   "gia_tri": 0.89,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "như 8A 6 tháng, sai số theo khối",
+   "ky": "2002–2023",
+   "n": 237,
+   "khong_chac": {
+    "thap": 0.7,
+    "cao": 1.19,
+    "kieu": "95% lấy mẫu lại theo khối"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8A_3tre",
+   "gia_tri": 0.95,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "biến thể của 8A",
+   "ky": "2002–2023",
+   "n": 245,
+   "khong_chac": {
+    "thap": 0.86,
+    "cao": 1.04,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_12tre",
+   "gia_tri": 0.95,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "biến thể của 8A",
+   "ky": "2002–2023",
+   "n": 225,
+   "khong_chac": {
+    "thap": 0.67,
+    "cao": 1.23,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_bo2008",
+   "gia_tri": 0.8,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "biến thể của 8A",
+   "ky": "{'bo': (2008,)}",
+   "n": 225,
+   "khong_chac": {
+    "thap": 0.59,
+    "cao": 1.01,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_bo2008_2009",
+   "gia_tri": 0.93,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "biến thể của 8A",
+   "ky": "{'bo': (2008, 2009)}",
+   "n": 213,
+   "khong_chac": {
+    "thap": 0.6,
+    "cao": 1.26,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_truoc_2012",
+   "gia_tri": 0.95,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "biến thể của 8A",
+   "ky": "{'den': '2011-12'}",
+   "n": 112,
+   "khong_chac": {
+    "thap": 0.84,
+    "cao": 1.07,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_tu_2012",
+   "gia_tri": 0.74,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "biến thể của 8A",
+   "ky": "{'tu': '2012-01'}",
+   "n": 125,
+   "khong_chac": {
+    "thap": 0.56,
+    "cao": 0.93,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8_gia_lai_gui_thang_sau",
+   "gia_tri": 0.07,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "phép thử: lãi suất gửi 1–3 tháng sau",
+   "ky": "2002–2023",
+   "n": 228,
+   "khong_chac": {
+    "thap": -0.09,
+    "cao": 0.22,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.391"
+  },
+  {
+   "id": "8_gia_lai_vay_my",
+   "gia_tri": -0.0,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "phép thử: lãi suất vay của Mỹ",
+   "ky": "2002–2021",
+   "n": 224,
+   "khong_chac": {
+    "thap": -0.13,
+    "cao": 0.12,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.955"
+  },
+  {
+   "id": "8A_len_1thang",
+   "gia_tri": 0.92,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "tách lúc lãi gửi tăng",
+   "ky": "2002-01 – 2023-12",
+   "n": 237,
+   "khong_chac": {
+    "thap": 0.71,
+    "cao": 1.14,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_len_3thang",
+   "gia_tri": 1.03,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "tách lúc lãi gửi tăng",
+   "ky": "2002-01 – 2023-12",
+   "n": 237,
+   "khong_chac": {
+    "thap": 0.82,
+    "cao": 1.25,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_len_6thang",
+   "gia_tri": 0.86,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "tách lúc lãi gửi tăng",
+   "ky": "2002-01 – 2023-12",
+   "n": 237,
+   "khong_chac": {
+    "thap": 0.57,
+    "cao": 1.14,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_xuong_1thang",
+   "gia_tri": 0.78,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "tách lúc lãi gửi giảm",
+   "ky": "2002-01 – 2023-12",
+   "n": 237,
+   "khong_chac": {
+    "thap": 0.62,
+    "cao": 0.93,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_xuong_3thang",
+   "gia_tri": 0.83,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "tách lúc lãi gửi giảm",
+   "ky": "2002-01 – 2023-12",
+   "n": 237,
+   "khong_chac": {
+    "thap": 0.68,
+    "cao": 0.97,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_xuong_6thang",
+   "gia_tri": 0.86,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "tách lúc lãi gửi giảm",
+   "ky": "2002-01 – 2023-12",
+   "n": 237,
+   "khong_chac": {
+    "thap": 0.71,
+    "cao": 1.0,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_len_tru_xuong",
+   "gia_tri": 0.0,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "hiệu hai tổng 6 tháng: lên trừ xuống",
+   "ky": "2002-01 – 2023-12",
+   "n": 237,
+   "khong_chac": {
+    "thap": -0.26,
+    "cao": 0.26,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.996"
+  },
+  {
+   "id": "8A_len_1thang_tu_2012",
+   "gia_tri": 0.74,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "tách lúc lãi gửi tăng",
+   "ky": "2012-01 – 2023-12",
+   "n": 125,
+   "khong_chac": {
+    "thap": 0.44,
+    "cao": 1.04,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_len_3thang_tu_2012",
+   "gia_tri": 1.01,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "tách lúc lãi gửi tăng",
+   "ky": "2012-01 – 2023-12",
+   "n": 125,
+   "khong_chac": {
+    "thap": 0.52,
+    "cao": 1.5,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_len_6thang_tu_2012",
+   "gia_tri": 0.51,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "tách lúc lãi gửi tăng",
+   "ky": "2012-01 – 2023-12",
+   "n": 125,
+   "khong_chac": {
+    "thap": -0.54,
+    "cao": 1.56,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.342"
+  },
+  {
+   "id": "8A_xuong_1thang_tu_2012",
+   "gia_tri": 0.57,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "tách lúc lãi gửi giảm",
+   "ky": "2012-01 – 2023-12",
+   "n": 125,
+   "khong_chac": {
+    "thap": 0.34,
+    "cao": 0.8,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_xuong_3thang_tu_2012",
+   "gia_tri": 0.7,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "tách lúc lãi gửi giảm",
+   "ky": "2012-01 – 2023-12",
+   "n": 125,
+   "khong_chac": {
+    "thap": 0.51,
+    "cao": 0.89,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_xuong_6thang_tu_2012",
+   "gia_tri": 0.75,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "tách lúc lãi gửi giảm",
+   "ky": "2012-01 – 2023-12",
+   "n": 125,
+   "khong_chac": {
+    "thap": 0.55,
+    "cao": 0.95,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "8A_len_tru_xuong_tu_2012",
+   "gia_tri": -0.24,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "hiệu hai tổng 6 tháng: lên trừ xuống",
+   "ky": "2012-01 – 2023-12",
+   "n": 125,
+   "khong_chac": {
+    "thap": -1.33,
+    "cao": 0.85,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.667"
+  },
+  {
+   "id": "8B_duong_dai",
+   "gia_tri": 0.93,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "so mức: vay theo gửi",
+   "ky": "2002-01 – 2023-12",
+   "n": 259,
+   "khong_chac": {
+    "thap": 0.84,
+    "cao": 1.01,
+    "kieu": "95% Newey–West 12"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8B_khep_moi_thang",
+   "gia_tri": 10.0,
+   "don_vi": "% khoảng lệch được khép mỗi tháng",
+   "cach": "mô hình sửa sai số",
+   "ky": "2002-01 – 2023-12",
+   "n": 251,
+   "khong_chac": {
+    "thap": 4.0,
+    "cao": 15.0,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.001"
+  },
+  {
+   "id": "8B_nua_duong",
+   "gia_tri": 6.7,
+   "don_vi": "tháng",
+   "cach": "số tháng để khép nửa khoảng lệch",
+   "ky": "2002-01 – 2023-12",
+   "n": 251,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8B_duong_dai_adf_p",
+   "gia_tri": 0.14,
+   "don_vi": "p",
+   "cach": "phần dư có dừng không (p nhỏ là dừng; bảng chuẩn, còn dễ dãi)",
+   "ky": "2002-01 – 2023-12",
+   "n": 259,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8B_duong_dai_tu_2012",
+   "gia_tri": 0.87,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "so mức: vay theo gửi",
+   "ky": "2012-01 – 2023-12",
+   "n": 140,
+   "khong_chac": {
+    "thap": 0.71,
+    "cao": 1.03,
+    "kieu": "95% Newey–West 12"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8B_khep_moi_thang_tu_2012",
+   "gia_tri": 4.0,
+   "don_vi": "% khoảng lệch được khép mỗi tháng",
+   "cach": "mô hình sửa sai số",
+   "ky": "2012-01 – 2023-12",
+   "n": 134,
+   "khong_chac": {
+    "thap": -1.0,
+    "cao": 9.0,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.137"
+  },
+  {
+   "id": "8B_nua_duong_tu_2012",
+   "gia_tri": 16.6,
+   "don_vi": "tháng",
+   "cach": "số tháng để khép nửa khoảng lệch",
+   "ky": "2012-01 – 2023-12",
+   "n": 134,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8B_duong_dai_tu_2012_adf_p",
+   "gia_tri": 0.52,
+   "don_vi": "p",
+   "cach": "phần dư có dừng không (p nhỏ là dừng; bảng chuẩn, còn dễ dãi)",
+   "ky": "2012-01 – 2023-12",
+   "n": 140,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8C_2002-01_2008-08",
+   "gia_tri": 0.42,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "đợt len: gửi 5.85 → 17.16; vay 8.55 → 13.26 (3 tháng sau)",
+   "ky": "2002-01 – 2008-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8C_2008-08_2009-02",
+   "gia_tri": 1.0,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "đợt xuong: gửi 17.16 → 6.54; vay 20.19 → 9.60 (3 tháng sau)",
+   "ky": "2008-08 – 2009-02",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8C_2009-02_2011-02",
+   "gia_tri": 1.16,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "đợt len: gửi 6.54 → 14.00; vay 9.39 → 18.07 (3 tháng sau)",
+   "ky": "2009-02 – 2011-02",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8C_2011-02_2021-03",
+   "gia_tri": 0.8,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "đợt xuong: gửi 14.00 → 3.34; vay 16.42 → 7.90 (3 tháng sau)",
+   "ky": "2011-02 – 2021-03",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8C_2021-03_2023-02",
+   "gia_tri": 0.74,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "đợt len: gửi 3.34 → 5.70; vay 8.05 → 9.79 (3 tháng sau)",
+   "ky": "2021-03 – 2023-02",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8C_2023-02_2023-12",
+   "gia_tri": 0.86,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "đợt xuong: gửi 5.70 → 3.49; vay 9.91 → 8.01 (3 tháng sau)",
+   "ky": "2023-02 – 2023-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8C_trung_vi_len",
+   "gia_tri": 0.74,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "trung vị các đợt len",
+   "ky": "2002–2023",
+   "n": 3,
+   "khong_chac": {
+    "thap": 0.42,
+    "cao": 1.16,
+    "kieu": "nhỏ nhất – lớn nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8C_trung_vi_xuong",
+   "gia_tri": 0.86,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "trung vị các đợt xuong",
+   "ky": "2002–2023",
+   "n": 3,
+   "khong_chac": {
+    "thap": 0.8,
+    "cao": 1.0,
+    "kieu": "nhỏ nhất – lớn nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8C_trung_vi",
+   "gia_tri": 0.83,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "trung vị mọi đợt",
+   "ky": "2002–2023",
+   "n": 6,
+   "khong_chac": {
+    "thap": 0.42,
+    "cao": 1.16,
+    "kieu": "nhỏ nhất – lớn nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8D_nhieu_nuoc",
+   "gia_tri": 0.92,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "bảng nước theo năm: năm nay cộng năm trước",
+   "ky": "1991–2025",
+   "n": 3293,
+   "khong_chac": {
+    "thap": 0.84,
+    "cao": 1.0,
+    "kieu": "95% gộp theo nước"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "136 nước; p=0.000"
+  },
+  {
+   "id": "8D_nhieu_nuoc_nam_dau",
+   "gia_tri": 0.81,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "riêng năm đầu",
+   "ky": "1991–2025",
+   "n": 3293,
+   "khong_chac": {
+    "thap": 0.73,
+    "cao": 0.88,
+    "kieu": "95% gộp theo nước"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8D_gia_nam_sau",
+   "gia_tri": 0.04,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "phép thử: lãi gửi năm sau",
+   "ky": "1991–2025",
+   "n": 3139,
+   "khong_chac": {
+    "thap": -0.01,
+    "cao": 0.09,
+    "kieu": "95% gộp theo nước"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.120"
+  },
+  {
+   "id": "8E_gui_2025_2026",
+   "gia_tri": 2.35,
+   "don_vi": "điểm %",
+   "cach": "giữa khoảng lãi suất gửi 6–12 tháng",
+   "ky": "công bố 6/2025 → tháng 9/2026",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8E_vay_2025_2026",
+   "gia_tri": 1.9,
+   "don_vi": "điểm %",
+   "cach": "giữa khoảng lãi suất vay, nợ cũ và mới",
+   "ky": "công bố 6/2025 → tháng 9/2026",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8E_ty_le",
+   "gia_tri": 0.81,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "giữa khoảng NHNN công bố",
+   "ky": "công bố 6/2025 → tháng 9/2026",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "nhóm ngân hàng được tính đổi tên giữa hai kỳ"
+  },
+  {
+   "id": "8E_gui_2024_2025",
+   "gia_tri": 0.35,
+   "don_vi": "điểm %",
+   "cach": "giữa khoảng lãi suất gửi 6–12 tháng",
+   "ky": "8/2024 → công bố 6/2025",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8E_vay_2024_2025",
+   "gia_tri": -0.25,
+   "don_vi": "điểm %",
+   "cach": "giữa khoảng lãi suất vay",
+   "ky": "8/2024 → công bố 6/2025",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7E_chenh_2021-12-24",
+   "gia_tri": 4.53,
+   "don_vi": "điểm %",
+   "cach": "tín dụng trừ huy động, từ đầu năm",
+   "ky": "tới 2021-12-24",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7E_chenh_2022-12-21",
+   "gia_tri": 6.88,
+   "don_vi": "điểm %",
+   "cach": "tín dụng trừ huy động, từ đầu năm",
+   "ky": "tới 2022-12-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7E_chenh_2023-12-21",
+   "gia_tri": 0.24,
+   "don_vi": "điểm %",
+   "cach": "tín dụng trừ huy động, từ đầu năm",
+   "ky": "tới 2023-12-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7E_chenh_2024-12-25",
+   "gia_tri": 4.76,
+   "don_vi": "điểm %",
+   "cach": "tín dụng trừ huy động, từ đầu năm",
+   "ky": "tới 2024-12-25",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7E_chenh_2025-06-26",
+   "gia_tri": 2.19,
+   "don_vi": "điểm %",
+   "cach": "tín dụng trừ huy động, từ đầu năm",
+   "ky": "tới 2025-06-26",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7E_chenh_2025-12-22",
+   "gia_tri": 3.97,
+   "don_vi": "điểm %",
+   "cach": "tín dụng trừ huy động, từ đầu năm",
+   "ky": "tới 2025-12-22",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7E_chenh_2026-03-24",
+   "gia_tri": 1.71,
+   "don_vi": "điểm %",
+   "cach": "tín dụng trừ huy động, từ đầu năm",
+   "ky": "tới 2026-03-24",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7E_chenh_2026-09-28",
+   "gia_tri": 1.11,
+   "don_vi": "điểm %",
+   "cach": "tín dụng trừ huy động, từ đầu năm",
+   "ky": "tới 2026-09-28",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7E_chenh_2026-11-30",
+   "gia_tri": 0.55,
+   "don_vi": "điểm %",
+   "cach": "tín dụng trừ huy động, từ đầu năm",
+   "ky": "tới 2026-11-30",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "7E_chenh_2026-12-21",
+   "gia_tri": -0.12,
+   "don_vi": "điểm %",
+   "cach": "tín dụng trừ huy động, từ đầu năm",
+   "ky": "tới 2026-12-21",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8F_dau_9_12",
+   "gia_tri": 9.0,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "vay 1 tỉ, 20 năm, trả đều, trong ưu đãi",
+   "ky": "9%",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8F_sau_9_12",
+   "gia_tri": 10.94,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "sau 12 tháng ưu đãi",
+   "ky": "12%",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8F_tang_9_12",
+   "gia_tri": 22.0,
+   "don_vi": "%",
+   "cach": "mức trả tăng",
+   "ky": "9_12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8F_dau_9_14.3",
+   "gia_tri": 9.0,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "vay 1 tỉ, 20 năm, trả đều, trong ưu đãi",
+   "ky": "9%",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8F_sau_9_14.3",
+   "gia_tri": 12.54,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "sau 12 tháng ưu đãi",
+   "ky": "14.3%",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8F_tang_9_14.3",
+   "gia_tri": 39.0,
+   "don_vi": "%",
+   "cach": "mức trả tăng",
+   "ky": "9_14.3",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8F_dau_9_15.5",
+   "gia_tri": 9.0,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "vay 1 tỉ, 20 năm, trả đều, trong ưu đãi",
+   "ky": "9%",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8F_sau_9_15.5",
+   "gia_tri": 13.39,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "sau 12 tháng ưu đãi",
+   "ky": "15.5%",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8F_tang_9_15.5",
+   "gia_tri": 49.0,
+   "don_vi": "%",
+   "cach": "mức trả tăng",
+   "ky": "9_15.5",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8F_dau_6.5_10",
+   "gia_tri": 7.46,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "vay 1 tỉ, 20 năm, trả đều, trong ưu đãi",
+   "ky": "6.5%",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8F_sau_6.5_10",
+   "gia_tri": 9.48,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "sau 24 tháng ưu đãi",
+   "ky": "10%",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8F_tang_6.5_10",
+   "gia_tri": 27.0,
+   "don_vi": "%",
+   "cach": "mức trả tăng",
+   "ky": "6.5_10",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_gui_2008-01",
+   "gia_tri": 7.2,
+   "don_vi": "%/năm",
+   "cach": "lãi suất gửi IMF",
+   "ky": "2008-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_vay_2008-01",
+   "gia_tri": 11.18,
+   "don_vi": "%/năm",
+   "cach": "lãi suất vay IMF",
+   "ky": "2008-01",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_gui_2008-08",
+   "gia_tri": 17.16,
+   "don_vi": "%/năm",
+   "cach": "lãi suất gửi IMF",
+   "ky": "2008-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_vay_2008-08",
+   "gia_tri": 20.19,
+   "don_vi": "%/năm",
+   "cach": "lãi suất vay IMF",
+   "ky": "2008-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_gui_2009-02",
+   "gia_tri": 6.54,
+   "don_vi": "%/năm",
+   "cach": "lãi suất gửi IMF",
+   "ky": "2009-02",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_vay_2009-02",
+   "gia_tri": 9.39,
+   "don_vi": "%/năm",
+   "cach": "lãi suất vay IMF",
+   "ky": "2009-02",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_gui_2021-10",
+   "gia_tri": 3.39,
+   "don_vi": "%/năm",
+   "cach": "lãi suất gửi IMF",
+   "ky": "2021-10",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_vay_2021-10",
+   "gia_tri": 7.48,
+   "don_vi": "%/năm",
+   "cach": "lãi suất vay IMF",
+   "ky": "2021-10",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_gui_2022-07",
+   "gia_tri": 3.53,
+   "don_vi": "%/năm",
+   "cach": "lãi suất gửi IMF",
+   "ky": "2022-07",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_vay_2022-07",
+   "gia_tri": 7.78,
+   "don_vi": "%/năm",
+   "cach": "lãi suất vay IMF",
+   "ky": "2022-07",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_gui_2023-02",
+   "gia_tri": 5.7,
+   "don_vi": "%/năm",
+   "cach": "lãi suất gửi IMF",
+   "ky": "2023-02",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_vay_2023-02",
+   "gia_tri": 9.91,
+   "don_vi": "%/năm",
+   "cach": "lãi suất vay IMF",
+   "ky": "2023-02",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_gui_2023-12",
+   "gia_tri": 3.49,
+   "don_vi": "%/năm",
+   "cach": "lãi suất gửi IMF",
+   "ky": "2023-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_vay_2023-12",
+   "gia_tri": 8.01,
+   "don_vi": "%/năm",
+   "cach": "lãi suất vay IMF",
+   "ky": "2023-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_G_2008-04",
+   "gia_tri": 32.12,
+   "don_vi": "điểm %",
+   "cach": "chênh lệch tín dụng – tiền gửi so cùng kỳ",
+   "ky": "2008-04",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_G_2008-09",
+   "gia_tri": 13.34,
+   "don_vi": "điểm %",
+   "cach": "chênh lệch tín dụng – tiền gửi so cùng kỳ",
+   "ky": "2008-09",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_G_2021-10",
+   "gia_tri": 3.73,
+   "don_vi": "điểm %",
+   "cach": "chênh lệch tín dụng – tiền gửi so cùng kỳ",
+   "ky": "2021-10",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_G_2022-07",
+   "gia_tri": 6.44,
+   "don_vi": "điểm %",
+   "cach": "chênh lệch tín dụng – tiền gửi so cùng kỳ",
+   "ky": "2022-07",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_G_2022-10",
+   "gia_tri": 8.08,
+   "don_vi": "điểm %",
+   "cach": "chênh lệch tín dụng – tiền gửi so cùng kỳ",
+   "ky": "2022-10",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z_G_2023-10",
+   "gia_tri": -1.4,
+   "don_vi": "điểm %",
+   "cach": "chênh lệch tín dụng – tiền gửi so cùng kỳ",
+   "ky": "2023-10",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z8_them_lai_dieu_hanh",
+   "gia_tri": 1.06,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "8A thêm lãi suất tái cấp vốn",
+   "ky": "2002-01 – 2023-12",
+   "n": 237,
+   "khong_chac": {
+    "thap": 0.7,
+    "cao": 1.41,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "Z8_them_lai_dieu_hanh_phan_dieu_hanh",
+   "gia_tri": -0.2,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "phần đi theo lãi suất tái cấp vốn, khi lãi gửi đứng yên",
+   "ky": "2002-01 – 2023-12",
+   "n": 237,
+   "khong_chac": {
+    "thap": -0.61,
+    "cao": 0.21,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.336"
+  },
+  {
+   "id": "Z8_them_lai_dieu_hanh_tu_2012",
+   "gia_tri": 0.84,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "8A thêm lãi suất tái cấp vốn",
+   "ky": "2012-01 – 2023-12",
+   "n": 125,
+   "khong_chac": {
+    "thap": 0.29,
+    "cao": 1.39,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.003"
+  },
+  {
+   "id": "Z8_them_lai_dieu_hanh_tu_2012_phan_dieu_hanh",
+   "gia_tri": -0.08,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "phần đi theo lãi suất tái cấp vốn, khi lãi gửi đứng yên",
+   "ky": "2012-01 – 2023-12",
+   "n": 125,
+   "khong_chac": {
+    "thap": -0.62,
+    "cao": 0.47,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.786"
+  },
+  {
+   "id": "Z7_them_lai_dieu_hanh",
+   "gia_tri": 0.19,
+   "don_vi": "điểm % lãi suất gửi / +10 điểm % chênh lệch",
+   "cach": "7A thêm mức đổi lãi suất tái cấp vốn cùng 6 tháng",
+   "ky": "2002–2023",
+   "n": 246,
+   "khong_chac": {
+    "thap": -0.19,
+    "cao": 0.57,
+    "kieu": "95% Newey–West 12"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.319"
+  },
+  {
+   "id": "Z8_bo_2015_01",
+   "gia_tri": 0.89,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "8A bỏ tháng 1/2015, lúc chuỗi vay nhảy bậc",
+   "ky": "2002–2023",
+   "n": 236,
+   "khong_chac": {
+    "thap": 0.77,
+    "cao": 1.01,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "Z8_thong_doc",
+   "gia_tri": 0.7,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "Thống đốc nêu: gửi tăng 1,42, vay tăng 0,99",
+   "ky": "2026, nêu ngày 31/10/2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8A_chinh_khoi_thap",
+   "gia_tri": 0.7,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "cận dưới khoảng 95% của 8A_chinh_khoi",
+   "ky": "2002–2023",
+   "n": 237,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "8A_chinh_khoi_cao",
+   "gia_tri": 1.19,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "cận trên khoảng 95% của 8A_chinh_khoi",
+   "ky": "2002–2023",
+   "n": 237,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R8_tu_2_2015",
+   "gia_tri": 0.5,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "8A chỉ từ 2/2015",
+   "ky": "2015-02 – 2023-12",
+   "n": 88,
+   "khong_chac": {
+    "thap": 0.08,
+    "cao": 0.91,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.020"
+  },
+  {
+   "id": "R8_dieu_hanh_dung_yen",
+   "gia_tri": 0.58,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "8A, chỉ các tháng lãi suất tái cấp vốn không đổi suốt 7 tháng",
+   "ky": "2002–2023",
+   "n": 113,
+   "khong_chac": {
+    "thap": 0.09,
+    "cao": 1.06,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.019"
+  },
+  {
+   "id": "R_dieu_hanh_sang_gui",
+   "gia_tri": 0.8,
+   "don_vi": "điểm % / +1 điểm % lãi suất tái cấp vốn",
+   "cach": "cộng dồn 6 tháng",
+   "ky": "2012–2023",
+   "n": 125,
+   "khong_chac": {
+    "thap": 0.58,
+    "cao": 1.01,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "R_dieu_hanh_sang_vay",
+   "gia_tri": 0.62,
+   "don_vi": "điểm % / +1 điểm % lãi suất tái cấp vốn",
+   "cach": "cộng dồn 6 tháng",
+   "ky": "2012–2023",
+   "n": 125,
+   "khong_chac": {
+    "thap": 0.44,
+    "cao": 0.81,
+    "kieu": "95% Newey–West 6"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.000"
+  },
+  {
+   "id": "R_tuong_quan_gui_dieu_hanh",
+   "gia_tri": 0.87,
+   "don_vi": "hệ số tương quan",
+   "cach": "đổi 6 tháng của lãi gửi và lãi tái cấp vốn",
+   "ky": "2012–2023",
+   "n": 137,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R8C_tai_dinh_2002-01_2008-08",
+   "gia_tri": 1.03,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "như 8C nhưng đo lãi vay ngay tháng lãi gửi đạt đỉnh/đáy",
+   "ky": "2002-01 – 2008-08",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R8C_tai_dinh_2008-08_2009-02",
+   "gia_tri": 1.02,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "như 8C nhưng đo lãi vay ngay tháng lãi gửi đạt đỉnh/đáy",
+   "ky": "2008-08 – 2009-02",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R8C_tai_dinh_2009-02_2011-02",
+   "gia_tri": 0.94,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "như 8C nhưng đo lãi vay ngay tháng lãi gửi đạt đỉnh/đáy",
+   "ky": "2009-02 – 2011-02",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R8C_tai_dinh_2011-02_2021-03",
+   "gia_tri": 0.78,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "như 8C nhưng đo lãi vay ngay tháng lãi gửi đạt đỉnh/đáy",
+   "ky": "2011-02 – 2021-03",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R8C_tai_dinh_2021-03_2023-02",
+   "gia_tri": 0.79,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "như 8C nhưng đo lãi vay ngay tháng lãi gửi đạt đỉnh/đáy",
+   "ky": "2021-03 – 2023-02",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R8C_tai_dinh_2023-02_2023-12",
+   "gia_tri": 0.86,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "như 8C nhưng đo lãi vay ngay tháng lãi gửi đạt đỉnh/đáy",
+   "ky": "2023-02 – 2023-12",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R8C_tai_dinh_trung_vi",
+   "gia_tri": 0.9,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "trung vị sáu đợt, đo ngay tại đỉnh/đáy",
+   "ky": "2002–2023",
+   "n": 6,
+   "khong_chac": {
+    "thap": 0.78,
+    "cao": 1.03,
+    "kieu": "nhỏ nhất – lớn nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R8E_ky_han_1_6",
+   "gia_tri": 2.53,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "như 8E nhưng lấy tiền gửi kỳ hạn 1–6 tháng",
+   "ky": "công bố 6/2025 → tháng 9/2026",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R8E_ky_han_12_24",
+   "gia_tri": 1.19,
+   "don_vi": "điểm % lãi suất vay / +1 điểm % lãi suất gửi",
+   "cach": "như 8E nhưng lấy tiền gửi kỳ hạn 12–24 tháng",
+   "ky": "công bố 6/2025 → tháng 9/2026",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R7C_cao_tang_bo_cham_tran",
+   "gia_tri": 56.0,
+   "don_vi": "% số tháng",
+   "cach": "7C, phần ba cao nhất, bỏ 1/2011–2/2012 vì chạm trần 14%",
+   "ky": "2002–2023",
+   "n": 75,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R_so_thang_dung_14",
+   "gia_tri": 13.0,
+   "don_vi": "tháng",
+   "cach": "số tháng lãi suất gửi IMF đúng 14,00",
+   "ky": "2011-02 – 2012-02",
+   "n": 13,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  }
+ ]
+}
