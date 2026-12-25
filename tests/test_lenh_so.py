@@ -310,10 +310,12 @@ def test_dong_y_so_o_dung_ky_dang_can_thi_nhap_lai_duoc_ngay(kho_bls):
 SO_DA_SUA = '- {ma: us_10y, ky: "2026-12-24", gia_tri: 5.6}'
 
 
-def tuan_us_10y(kho, ngay, so):
+def tuan_us_10y(kho, ngay, so, fed=None):
     """Một Chủ nhật chỉ theo dõi us_10y; Treasury có các số này."""
     kho.ngay(ngay)
     kho.ghi_app(bat_buoc=["us_10y"])
+    if fed:
+        kho.mang.trang |= trang_fed_trai_phieu({n: (4.2, g) for n, g in fed.items()})
     kho.mang.trang |= trang_treasury({n: (4.2, g) for n, g in so.items()}, kho.hom_nay.year)
     return kho.chay("tai", "su-kien", "ket-luan")
 
@@ -909,6 +911,125 @@ def test_thu_tu_muc_trong_tep_khong_doi_ket_qua(kho, hai, tmp_path):
         ket_qua.append((bo_ba(kho.doc("usd_vnd")), kho.trang_thai().thieu.get("usd_vnd")))
     assert ket_qua[0] == ket_qua[1]
     assert so_dang_dung(kho, "usd_vnd")[0] == "2026-12-25"
+
+
+# --- Các kỳ cũ trong câu trả lời so với kho ---
+
+
+def kho_hai_nguon(kho, *cac_dong, **sua):
+    """Chuỗi "thu" theo ngày, lấy được qua finhay hoặc ssi, cùng một khuôn câu trả lời."""
+    kho.ghi_mo_ta(
+        mo_ta("thu", quyen={"finhay": "chua_ro", "ssi": "chua_ro"}, cao=20000,
+              lay_qua={"finhay": LAY_BRENT, "ssi": LAY_BRENT}, **sua)
+    )  # fmt: skip
+    kho.ghi_so("thu", *cac_dong)
+
+
+def thu(cac_so, nguon="finhay"):
+    """Câu trả lời có các kỳ trong `cac_so`; nhập kỳ mới nhất."""
+    ky = max(cac_so)
+    tra_ve = [GIA_BZ | {"date": k, "price": g} for k, g in cac_so.items()]
+    return muc_nhap("thu", ky, cac_so[ky], tra_ve, nguon)
+
+
+@pytest.mark.parametrize(
+    "nguon, so_cu, so_moi, nhan",
+    [
+        ("finhay", 4.7, 4.6, True),
+        ("finhay", 4.9, 4.6, True),
+        ("finhay", 5.3, 4.6, False),
+        ("ssi", 4.8, 4.6, False),  # cùng một nơi thì số đã chốt không đổi
+        ("finhay", 1500, 1480, True),
+        ("finhay", 1500, 1300, False),
+        ("finhay", 47, 4.7, False),
+    ],
+)
+def test_hai_noi_chep_cung_mot_bang_duoc_lech_vai_bac(kho, nguon, so_cu, so_moi, nhan):
+    kho_hai_nguon(kho, ("2026-12-18", so_cu, "2026-12-20", nguon, "nhan"), buoc_bat_thuong=250)
+    kq = kho.nhap([thu({"2026-12-18": so_moi, "2026-12-25": so_moi}, "ssi")])
+    assert bool(kq.dong("TỪ CHỐI")) is not nhan and (len(kho.doc("thu")) == 2) is nhan
+
+
+@pytest.mark.parametrize(
+    "cac_so, trang_thai",
+    [
+        ({"2026-12-18": 1234.5, "2026-12-25": 1240}, "nhan"),
+        ({"2026-12-25": 1240}, "cho_xac_nhan"),  # không cho thấy kỳ trước đã đúng lại
+    ],
+)
+def test_nguon_da_tra_dung_don_vi_tro_lai_thi_khong_phai_cho(kho, cac_so, trang_thai):
+    kho_hai_nguon(
+        kho,
+        ("2026-12-18", 1234.5, "2026-12-20", "finhay", "nhan"),
+        ("2026-12-18", 123.45, "2026-12-20", "ssi", "cho_xac_nhan"),
+        buoc_bat_thuong=250,
+    )
+    kho.nhap([thu(cac_so, "ssi")])
+    assert bo_ba(kho.doc("thu"))[2:] == [("2026-12-25", 1240, "ssi", trang_thai)]
+
+
+DANG_CHAY = {f"2026-12-{n}": 70 + n / 10 for n in (14, 15, 16, 17, 18)}
+
+
+def dung_tu(ngay, gia_tri=71.8):
+    return {f"2026-12-{n}": gia_tri for n in range(ngay, 26) if n not in (19, 20)}
+
+
+@pytest.mark.parametrize(
+    "cac_so, nhan",
+    [
+        (DANG_CHAY | dung_tu(21), False),  # cả tuần 21 tới 25 vẫn là giá của thứ Sáu 18
+        (DANG_CHAY | dung_tu(21, 72), False),
+        (DANG_CHAY | dung_tu(23) | {"2026-12-21": 72, "2026-12-22": 72.5}, True),
+        (DANG_CHAY | dung_tu(21) | {"2026-12-25": 71.9}, True),
+        # Trước đó cũng hiếm khi đổi, như lãi suất tiền gửi, thì đứng yên là thường.
+        (dict.fromkeys(DANG_CHAY, 71.8) | dung_tu(21), True),
+        ({"2026-12-14": 71, "2026-12-15": 71.5} | dung_tu(16), True),
+        (dung_tu(21), True),  # chưa có gì để biết giá này hay đổi
+    ],
+)
+def test_gia_van_chay_ma_ca_tuan_dung_im_thi_tu_choi(kho, cac_so, nhan):
+    kho_hai_nguon(kho, buoc_bat_thuong=20)
+    kq = kho.nhap([thu(cac_so)])
+    assert (len(kho.doc("thu")) == 1) is nhan
+    if not nhan:
+        [dong] = kq.dong("TỪ CHỐI")
+        assert "5 ngày" in dong or "6 ngày" in dong
+        assert "đứng yên" in dong and "da_dong_y_so" in dong
+
+
+def test_cau_tra_loi_dung_im_ca_thi_xem_cac_ky_trong_kho(kho):
+    cac_ky = ("2026-11-20", "2026-11-27", "2026-12-04", "2026-12-11")
+    cu = [(k, 70 + i, k, "finhay", "nhan") for i, k in enumerate(cac_ky)]
+    kho_hai_nguon(kho, *cu, buoc_bat_thuong=20)
+    [dong] = kho.nhap([thu(dung_tu(21, 73))]).dong("TỪ CHỐI")
+    assert "5 ngày từ 2026-12-21 tới 2026-12-25 đều ghi 73" in dong
+    kho.ghi_app(da_dong_y_so=[{"ma": "thu", "ky": "2026-12-25", "gia_tri": 73}])
+    assert kho.nhap([thu(dung_tu(21, 73))]).ma_thoat == 0 and len(kho.doc("thu")) == 5
+
+
+NGAY_CU = [f"2026-12-{n}" for n in (14, 15, 16, 17, 18)]
+
+
+def test_trang_cong_khai_ghi_so_cua_nam_khac_thi_doc_trang_sau(kho):
+    tuan_us_10y(kho, "2026-12-20", {n: 4.5 + i / 100 for i, n in enumerate(NGAY_CU)})
+    nam_ngoai = {n: 4.9 + i / 100 for i, n in enumerate([*NGAY_CU, "2026-12-23", "2026-12-24"])}
+    kq = tuan_us_10y(kho, CHU_NHAT, nam_ngoai)
+    [dong] = kq.dong("us_10y: đã lấy")
+    assert "từ fed" in dong and "treasury ghi kỳ 2026-12-18 là 4,94 còn kho có 4,54" in dong
+    assert so_dang_dung(kho, "us_10y") == ("2026-12-25", 4.5, "fed")
+    assert not [d for d in kho.doc("us_10y") if d.gia_tri >= 4.9]
+
+
+def test_ca_hai_trang_cong_khai_ghi_so_cua_nam_khac_thi_thieu(kho):
+    tuan_us_10y(kho, "2026-12-20", dict.fromkeys(NGAY_CU, 5.5))
+    nam_ngoai = dict.fromkeys([*NGAY_CU, "2026-12-24"], 4.9)
+    kq = tuan_us_10y(kho, CHU_NHAT, nam_ngoai, nam_ngoai)
+    assert "năm khác" in kq.lan_chay.thieu["us_10y"] and "da_dong_y_so" in kq.chu
+    assert so_dang_dung(kho, "us_10y") == ("2026-12-18", 5.5, "treasury")
+    dong_y = [{"ma": "us_10y", "ky": "2026-12-24", "gia_tri": 4.9}]
+    kho.ghi_app(bat_buoc=["us_10y"], da_dong_y_so=dong_y)
+    assert kho.chay("tai", "su-kien", "ket-luan").lan_chay.thieu == {}
 
 
 # --- Số chờ của chính hôm nay ---

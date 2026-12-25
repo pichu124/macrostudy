@@ -1032,8 +1032,8 @@ def test_ca_lich_su_doi_don_vi_thi_khong_duoc_nhan(kho):
     kho.mang.trang |= trang_treasury({n: (0.42, 0.45) for n in ngay})
     del kho.mang.trang[FED_TRAI_PHIEU]
     kq = kho.chay("tai", "su-kien", "ket-luan")
-    assert {d.gia_tri for d in kho.doc("us_10y") if d.trang_thai == "nhan"} == {4.5}
-    assert "số bất thường" in kq.lan_chay.thieu["us_10y"] and kq.ket_luan == "CHƯA ĐỦ DỮ LIỆU"
+    assert {d.gia_tri for d in kho.doc("us_10y")} == {4.5}
+    assert "sai đơn vị" in kq.lan_chay.thieu["us_10y"] and kq.ket_luan == "CHƯA ĐỦ DỮ LIỆU"
 
 
 @pytest.mark.parametrize("so", ["0,31", "31,00"])
@@ -1065,7 +1065,7 @@ def test_nguon_doi_don_vi_thi_ky_moi_cua_no_cung_khong_duoc_nhan(kho):
     dung |= {"2026-12-24": (4.2, 4.7)}
     kho.mang.trang |= trang_treasury({n: (a / 10, b / 10) for n, (a, b) in dung.items()})
     kq = kho.chay("tai", "su-kien", "ket-luan")
-    assert kho.doc("us_10y")[-1].trang_thai == "cho_xac_nhan"
+    assert kho.doc("us_10y")[-1].ky == "2026-12-18"
     assert "đơn vị" in kq.lan_chay.thieu["us_10y"] and kq.ket_luan == "CHƯA ĐỦ DỮ LIỆU"
     kho.mang.trang |= trang_treasury(dung)
     assert kho.chay("tai", "su-kien", "ket-luan").ket_luan == "KHÔNG ĐỔI"
@@ -2412,16 +2412,16 @@ def test_su_kien_luu_giai_doan_va_in_moc(kho):
     assert dc.giai_doan == {"vn-thue-gia": "co_hieu_luc", "vn-khac": "da_ban_hanh"}
     [ha] = kq.dong("vn-khac: khai là")
     assert "chưa tới ngày hiệu lực" in ha and "có hiệu lực" in ha and "đã ban hành" in ha
-    [moc] = kq.dong("2027-02-01")
+    [moc] = kq.dong("Mốc sắp tới, 2027-02-01")
     assert "vn-thue-gia" in moc and "hết hạn" in moc and "thuế suất về lại 10%" in moc
     assert all(t.read_bytes() == noi_dung for t, noi_dung in truoc.items())
 
 
 def test_so_ngay_nhac_moc_lay_tu_app_yaml(kho):
     kho.ghi_app(so_ngay_sap_den_han=35)
-    assert not kho.lenh("su-kien").dong("2027-02-01")
+    assert not kho.lenh("su-kien").dong("Mốc sắp tới, 2027-02-01")
     kho.ghi_app(so_ngay_sap_den_han=36)
-    assert kho.lenh("su-kien").dong("2027-02-01")
+    assert kho.lenh("su-kien").dong("Mốc sắp tới, 2027-02-01")
 
 
 def test_da_mo_nguon_ma_chua_doi_chieu_thi_chi_la_tom_tat(kho):
