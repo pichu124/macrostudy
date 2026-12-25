@@ -18,7 +18,7 @@ Chạy ở thư mục gốc của repo, dạng `python -m macrostudy <lệnh>`. 
 1. `git fetch --unshallow` nếu `git rev-parse --is-shallow-repository` in ra `true`.
 2. `an-toan`
 3. `tai`: lấy số từ nguồn công khai và sáu trang chính sách. Có trang hay nguồn lỗi mạng thì chạy lại đúng một lần, ngay lúc này; báo hết lượt tải trong ngày thì thôi. Chạy lại `tai` về sau là phải làm lại mọi bước sau nó.
-4. `can-nhap`: in ra công cụ cần gọi, tham số, tên trường. Gọi mỗi nguồn một lần. Nguồn dự phòng chỉ gọi khi nguồn chính không được.
+4. `can-nhap`: in ra công cụ cần gọi, tham số, tên trường. Tên công cụ có thể mang tiền tố khác nhau tùy phiên, nên tìm bằng ToolSearch theo phần đuôi, ví dụ `get_macro_indicator`. Gọi mỗi nguồn một lần. Nguồn dự phòng chỉ gọi khi nguồn chính không được.
 5. Ghi `tam/nhap.json`, chạy `nhap tam/nhap.json`, rồi `can-nhap` lần nữa. Cả buổi chạy `can-nhap` tối đa hai lần; còn thiếu thì để thiếu.
 6. Quét chính sách và chính trị (mục dưới), mỗi bằng chứng chạy `doi-chieu <mã> <tệp chữ>`.
 7. `su-kien`. Sửa bất kỳ tệp nào trong `sukien/` hay `bangchung/` sau đó thì chạy lại.
