@@ -81,7 +81,7 @@ Mã d là bằng chứng, còn lại là phép tính; X nghĩ ra sau khi xem s�
 
 Thu nhập thật kể cả trợ cấp hơn một năm trước 1,6% [H_thu_nhap_10], không kể trợ cấp chỉ 0,8% [H_thu_nhap_tru_tro_cap_10]. Phần chi vượt lấy từ tiết kiệm: tỷ lệ để dành từ 4,9% [H_tiet_kiem_2025_10] xuống 4,1% thu nhập [H_tiet_kiem]; bình quân 2015–2019 là 6,1% [H_tiet_kiem_2015_2019].
 
-Dấu hiệu yếu đi: tháng 11 mất 6.000 việc làm, dù thất nghiệp chỉ 4,0% [d18]. Lương giờ tăng 3,0% [d21], giá tăng khoảng 3,7% [d22]. Nửa số nhà có ít cổ phiếu căng hơn: 29% nói đã tiêu quá thu nhập, năm 2019 là 19% [d13].
+Dấu hiệu yếu đi: tháng 11 mất 6.000 việc làm, dù thất nghiệp chỉ 4,0% [d18]. Lương giờ tăng 3,0% [d21], giá tăng 3,8% [fed-va-usd/f54]. Nửa số nhà có ít cổ phiếu căng hơn: 29% nói đã tiêu quá thu nhập, năm 2019 là 19% [d13].
 
 Dấu hiệu ngược lại: Chủ tịch Fed vẫn nói tiêu dùng vững [d16]. Thuế đối ứng năm 2025 cũng đã bị tòa Mỹ bác tháng 2/2026; mức đang áp với hàng Việt Nam xem ở thẻ xuất khẩu sang Mỹ. Số tháng 11, mới thấy ở kết quả tìm kiếm, chưa xác nhận: chi tiêu tăng 0,4% chưa trừ giá, để dành 4,2% [d20].
 

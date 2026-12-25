@@ -1,0 +1,135 @@
+---
+nuoc: VN
+ten: Việt Nam
+cap_nhat: 2026-12-25
+chi_so:
+  - {ten: Tăng trưởng kinh tế, gia_tri: 9.95, don_vi: "% so với cùng kỳ", ky: "quý 3/2026; chín tháng là 9,01", ma: [tang-truong-ban-le/t01, tang-truong-ban-le/t02]}
+  - {ten: Lạm phát giá tiêu dùng, gia_tri: 3.14, don_vi: "% so với cùng kỳ", ky: "tháng 11/2026; bình quân 11 tháng là 4,44", ma: [vn01, vn02]}
+  - {ten: Lãi suất chính sách (tái cấp vốn), gia_tri: 4.5, don_vi: "%/năm", ky: "số mở được gần nhất là 1/6/2026", ma: [lai-suat-viet-nam/l58]}
+  - {ten: Lãi tiền gửi mới bình quân, gia_tri: 6.38, don_vi: "%/năm", ky: "tháng 9/2026, tăng 1,15 điểm so với cuối 2025", ma: [lai-suat-viet-nam/l10]}
+  - {ten: Thất nghiệp trong độ tuổi lao động, gia_tri: 2.22, don_vi: "%", ky: "quý 3/2026", ma: [vn13]}
+  - {ten: Tỷ giá, gia_tri: 26150, don_vi: "đồng/USD", ky: "giá ngân hàng bán cho khách, 25/12/2026; thấp hơn cuối 2025 là 0,9%", ma: [vn_gia_ban_usd, ty-gia-usd-vnd/S_vcb_2026]}
+  - {ten: Xuất khẩu, gia_tri: 564.68, don_vi: "tỷ USD", ky: "11 tháng 2026, tăng 31,0%", ma: [tang-truong-ban-le/t08]}
+  - {ten: Bội chi ngân sách dự toán, gia_tri: 4.5, don_vi: "% GDP", ky: "năm 2027", ma: [vn05]}
+chinh_sach:
+  - {ten: Mục tiêu 2027, noi_dung: "Tăng trưởng từ 10%, giá tăng khoảng 4,5%, vốn đầu tư 36–38% GDP. Nghị quyết số 47/2026/QH16", giai_doan: da_ban_hanh, ngay: "2026-11-07", ma: [tang-truong-ban-le/t22, vn03, vn04]}
+  - {ten: Ngân sách 2027, noi_dung: "Bội chi 739.597 tỷ đồng, 4,5% GDP. Nghị quyết số 48/2026/QH16", giai_doan: da_ban_hanh, ngay: "2026-11", ma: [vn05]}
+  - {ten: Ép giảm lãi suất, noi_dung: "Ngân hàng Nhà nước yêu cầu giảm lãi gửi ít nhất 0,5 điểm và giảm 1,5–2 điểm lãi vay cho sản xuất, lĩnh vực ưu tiên. Là yêu cầu, không phải kết quả", giai_doan: co_hieu_luc, ngay: "2026-10", ma: [lai-suat-viet-nam/l23, lai-suat-viet-nam/l51]}
+  - {ten: Thuế giá trị gia tăng trở lại 10%, noi_dung: "Mức giảm còn 8% chỉ kéo dài tới 31/12/2026", giai_doan: da_ban_hanh, ngay: "2027-01-01", ma: [tang-truong-ban-le/t52, tang-truong-ban-le/t53]}
+  - {ten: Thuế xăng dầu đầu 2027, noi_dung: "Bộ Tài chính đưa hai phương án thay cho ưu đãi hết hạn 31/12/2026. Chưa ký", giai_doan: de_xuat, ngay: "2026-12", ma: [gia-xang-cpi/x25, gia-xang-cpi/x61, gia-xang-cpi/x62]}
+  - {ten: Giảm biên chế, noi_dung: "Định hướng giảm khoảng 5–10% cả hệ thống trong 2027–2031", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12", ma: [vn18]}
+  - {ten: Hiệp định thương mại với Mỹ, noi_dung: "Hai nước ra tuyên bố chung kết thúc đàm phán. Hiệp định chưa ký", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12-14", ma: [xuat-khau-my/e15]}
+rui_ro_chinh_tri:
+  - {ten: Mỹ đánh thêm thuế, noi_dung: "Đang chịu thêm 12,5%; Mỹ đề xuất tới 35%", giai_doan: leo_thang, ma: [xuat-khau-my/e10, xuat-khau-my/e11, bai-thuong-mai-my-viet/tm01]}
+  - {ten: Bộ máy đang sắp xếp, noi_dung: "Cắt biên chế và gộp đơn vị trong lúc cần đẩy nhanh dự án; Chính phủ thừa nhận việc rà soát chưa đạt yêu cầu", giai_doan: am_i, ma: [vn18, vn19]}
+  - {ten: Kỷ luật cán bộ và dự án treo, noi_dung: "Vẫn làm mạnh. Phần lớn dự án chậm được báo là đã xử lý", giai_doan: am_i, ma: [vn20, vn21]}
+  - {ten: Nhân sự cấp cao, noi_dung: "Nhiệm kỳ 2026–2031 đã bầu xong từ tháng 4, chưa thấy thay đổi mới", giai_doan: am_i, ma: [vn16, vn17]}
+moc_sap_toi:
+  - {ngay: "2027-01-01", viec: "Thuế 10% trở lại với hàng đang chịu 8%; lương tối thiểu tăng; ưu đãi thuế xăng dầu hết hạn", ma: [tang-truong-ban-le/t53, bai-gia-dinh-mam-non/gd12, gia-xang-cpi/x25]}
+  - {ngay: "2027-01-05", viec: "Hết hạn góp ý về thuế Mỹ tới 35%; điều trần từ 25/1", ma: [xuat-khau-my/e47, xuat-khau-my/e14]}
+  - {ngay: "2027-02-15", viec: "Hạn cuối của nhóm trẻ độc lập tối đa 7 cháu", ma: [bai-gia-dinh-mam-non/gd35, ho-gia-dinh-mam-non/h41]}
+  - {ngay: "2027-02-28", viec: "Mỹ kết luận điều tra sở hữu trí tuệ; ngày này là tự tính", ma: [xuat-khau-my/e48, xuat-khau-my/e49]}
+  - {ngay: "2027-03-01", viec: "Luật Lao động và Luật Bảo hiểm xã hội sửa đổi áp dụng", ma: [vn31, vn32]}
+  - {ngay: "2027-03", viec: "Quỹ theo chỉ số FTSE thêm phần 20% cổ phiếu Việt Nam", ma: [von-ngoai-co-phieu-my/n13]}
+  - {ngay: "2027-03-31", viec: "Hết miễn thuế tiêu thụ đặc biệt với xăng", ma: [gia-xang-cpi/x26]}
+  - {ngay: "2027-06-01", viec: "Luật Điện lực sửa đổi áp dụng", ma: [no-cong-my-gia-dien/y73]}
+  - {ngay: "2027-07-01", viec: "Ba luật nhà đất mới áp dụng", ma: [vn34, vn35, vn36]}
+kenh_viet_nam:
+  - {kenh: Thuế làm giá tăng, chieu: "-", mo_ta: "Thuế 10% trở lại và thuế xăng dầu thu lại cùng đầu năm, túi tiền bị trừ thẳng", chac: vua, the: [vn-cpi, vn-gia-xang], ma: [tang-truong-ban-le/t53, gia-xang-cpi/x61]}
+  - {kenh: Giá dầu thế giới, chieu: "-", mo_ta: "Dầu đắt thì xăng đắt theo", chac: vua, the: [gia-brent, vn-gia-xang, vn-cpi], ma: [gia-xang-cpi/c08, gia-xang-cpi/x60]}
+  - {kenh: Lãi suất trong nước, chieu: "-", mo_ta: "Ngân hàng trả lãi gửi cao thì lãi vay cũng cao; nặng nhất là người vay mua nhà và cửa hàng nhỏ", chac: vua, the: [vn-ls-cho-vay], ma: [lai-suat-viet-nam/l37, lai-suat-viet-nam/l38]}
+  - {kenh: Thuế Mỹ với hàng xuất khẩu, chieu: "-", mo_ta: "Thêm thuế thì nhà máy dễ mất đơn; số liệu chưa cho thấy rõ", chac: rat_thap, the: [vn-xuat-khau-my], ma: [xuat-khau-my/e10, xuat-khau-my/e11]}
+  - {kenh: Linh kiện Trung Quốc và đơn hàng AI, chieu: "+", mo_ta: "Mỹ mua nhiều máy tính, nhà máy ở đây nhập linh kiện về lắp", chac: thap, the: [vn-xuat-khau-my, vn-dien-tu, vn-nhap-tu-trung-quoc], ma: [xuat-khau-my/e26, nuoc-trung-quoc/cn34]}
+  - {kenh: Lương tối thiểu, chieu: "hai chiều", mo_ta: "Người làm lương thấp được thêm, cửa hàng nhỏ tốn thêm", chac: thap, the: [vn-chi-phi-dn-nho, mam-non-chi-phi], ma: [bai-gia-dinh-mam-non/gd12]}
+  - {kenh: Tiền ngoại sau nâng hạng chứng khoán, chieu: "+", mo_ta: "Quỹ theo chỉ số phải nắm cổ phiếu Việt Nam. Nhưng ngay tháng nâng hạng, khối ngoại vẫn rút ròng", chac: rat_thap, the: [vn-von-ngoai, vn-index-dinh-gia], ma: [von-ngoai-co-phieu-my/n13, von-ngoai-co-phieu-my/n17]}
+kenh_my:
+  - {kenh: Nguồn hàng nhập, chieu: "+", mo_ta: "Mỹ đánh thuế Trung Quốc thì mua thêm nhiều loại hàng ở Việt Nam. Thuế cao hơn thì người Mỹ trả đắt hơn", chac: thap, the: [vn-xuat-khau-my, us-tieu-dung], ma: [xuat-khau-my/e01, xuat-khau-my/e24]}
+cau_hoi_mo:
+  - Chính phủ chọn phương án thuế xăng dầu nào từ 1/1/2027?
+  - Mức thuế Mỹ cuối cùng là 12,5%, 20% hay 35%?
+  - Vốn cho mục tiêu 10% lấy ở đâu nếu ngân hàng không hạ được lãi?
+  - Bộ máy sắp xếp lại làm giấy tờ nhanh hơn hay chậm hơn?
+xem_lai_truoc: 2027-03-20
+---
+
+# Việt Nam
+
+**Câu ngắn nhất:** Kinh tế tăng rất nhanh, nhưng phần nhanh nhất nằm ở nhà máy vốn nước ngoài, còn lãi vay đang cao. Đầu năm 2027 nhiều khoản thuế cùng đổi, gia đình và cửa hàng nhỏ thấy ngay.
+
+**Ba việc gần nhất:** bán hàng thì tính lại giá, hóa đơn và lương trước 1/1; chờ nghị quyết thuế xăng dầu, có thể ký sát 31/12; đang gửi con ở nhóm trẻ độc lập tối đa 7 cháu thì tìm chỗ khác trước 15/2 [ho-gia-dinh-mam-non/h41].
+
+## Đang ở đâu
+
+- **Tăng trưởng.** Quý 3 tăng 9,95% [tang-truong-ban-le/t01]. Muốn cả năm đạt 10%, quý 4 phải tăng khoảng 12,5% [vn09].
+- **Giá cả.** Tháng 11, giá giảm 1,41% so với tháng 10 [vn_cpi_thang], chủ yếu nhờ xăng [gia-xang-cpi/c08]. Bình quân 11 tháng vẫn tăng 4,44% [vn02].
+- **Việc làm.** Thất nghiệp 2,22% [vn13], nhưng ở người 15–24 tuổi là 9,07% [vn14].
+- **Thu nhập.** Trừ giá, thu nhập người lao động chín tháng tăng khoảng 4,4% [tang-truong-ban-le/28_C_thu_nhap_thuc].
+- **Doanh nghiệp.** Mười một tháng có gần 195.000 nơi rút lui, ít hơn năm trước khoảng 5,1% nhưng vẫn nhiều hơn số lập mới [vn12].
+
+## Vì sao
+
+**Nhà máy nước ngoài kéo.** Xuất khẩu của họ tăng 37,3%, của doanh nghiệp trong nước chỉ 9,0% [tang-truong-ban-le/t09]. Nhưng hàng nhập về còn tăng nhanh hơn, nên 11 tháng cả nước mua của thế giới nhiều hơn bán 7,81 tỷ USD [tang-truong-ban-le/t10].
+
+**Nhà nước bơm vốn.** Vốn đầu tư từ ngân sách tăng 20,1%, mới đạt 77,4% kế hoạch [tang-truong-ban-le/t05].
+
+**Tiền vay đắt.** Lãi tiền gửi mới lên 6,38% [lai-suat-viet-nam/l10], lãi vay bình quân 8,4–10,9% hồi tháng 9 [lai-suat-viet-nam/l38].
+
+## Chính sách đang làm gì
+
+**Mục tiêu 2027.** Tăng trưởng từ 10% [tang-truong-ban-le/t22], giá tăng khoảng 4,5% [vn03]. Ngân hàng Thế giới dự báo 8,6%, Ngân hàng Phát triển châu Á 8,2% [tang-truong-ban-le/t23].
+
+**Ngân sách.** Dự toán chi vượt thu 4,5% GDP [vn05]; năm 2025 quyết toán là 3,1% [vn06]. Năm 2026 thu tốt: 11 tháng đã đạt 105,7% dự toán [vn08].
+
+**Lãi suất.** Ngân hàng Nhà nước yêu cầu giảm lãi gửi ít nhất 0,5 điểm [lai-suat-viet-nam/l23]. Tới cuối tháng 10, lãi gửi giảm 0,5–0,7 điểm, lãi vay mới chỉ giảm 0,2–0,5 [lai-suat-viet-nam/l24].
+
+## Điều gì áp dụng trong nửa đầu 2027
+
+| Từ ngày | Đã ký, sẽ áp dụng | Ai thấy trước |
+|---|---|---|
+| **1/1/2027** | Hàng đang chịu thuế giá trị gia tăng 8% trở lại 10%; hàng vốn chịu mức khác không đổi [tang-truong-ban-le/t53] | Mọi gia đình |
+| | Lương tối thiểu vùng I lên 5,7 triệu đồng một tháng, tăng 7,3% [bai-gia-dinh-mam-non/gd12, bai-gia-dinh-mam-non/gd_luong_vung_1] | Người lương thấp, chủ thuê người |
+| | Hộ kinh doanh thu trên 1 tỷ tới 10 tỷ đồng một năm được chọn cách tính thuế; quy định chuyển tiếp còn là dự thảo [vn22] | Hộ kinh doanh |
+| | Miễn thuế thu nhập cho tiền lãi từ suất ăn bán cho trường học, bệnh viện [vn26] | Bếp ăn, cả doanh nghiệp lẫn cá nhân |
+| | Trường tư không vì lợi nhuận được miễn thuế thu nhập doanh nghiệp [vn40] | Trường tư |
+| | Tiền ăn trưa cho trẻ mẫu giáo diện chính sách từ 160.000 lên 360.000 đồng một tháng [bai-gia-dinh-mam-non/gd26] | Gia đình thuộc diện, trường mầm non |
+| | Quy định mới về giao dịch nào phải công chứng [vn38] | Người mua bán, tặng cho nhà đất |
+| | Thêm nhiều nơi được tính là doanh nghiệp nhỏ và vừa để hưởng ưu đãi thuế [vn27] | Doanh nghiệp vừa |
+| **1/2/2027** | Nơi thuê người đóng quỹ tai nạn lao động 0,3% thay cho 0,5%, tới hết năm [bai-gia-dinh-mam-non/gd33] | Chủ thuê người |
+| **1/3/2027** | Thêm ngày nghỉ lễ 27/7 [vn30, vn31]. Ngày 24/11 đã nghỉ từ 2026 [vn39] | Người đi làm, chủ thuê người |
+| | Luật Bảo hiểm xã hội sửa thủ tục, sổ và vài chế độ [vn32]. Quyền đóng một lần khi thiếu tối đa 6 tháng đã có từ trước, nay giữ lại [vn33] | Người đóng bảo hiểm |
+| **1/7/2027** | Ba luật nhà đất mới [vn34, vn35, vn36]. Nhà ở xã hội sau 5 năm chỉ bán lại được cho người đủ diện mua [bai-nha-dat/nd04]; chủ đầu tư không được thu tiền giữ chỗ sớm [bai-nha-dat/nd01] | Người mua bán nhà |
+| | Đất bỏ hoang chịu thuế 0,2% [vn24, vn25] | Người giữ đất trống |
+| | Phần hỗ trợ còn lại cho doanh nghiệp nhỏ và vừa [vn28] | Chủ doanh nghiệp |
+
+**Chưa ký: thuế xăng dầu.** Ưu đãi hiện nay hết ngày 31/12 [gia-xang-cpi/x25]; không ký gì thì các khoản thuế đó trở lại đủ. Bộ Tài chính nêu hai phương án và nghiêng về phương án đầu: xăng tăng khoảng 1.900 đồng [gia-xang-cpi/x61] hoặc 3.000 đồng một lít [gia-xang-cpi/x62]. Dầu diesel tăng khoảng 2.400 đồng ở cả hai. Hai lần trước, Chính phủ đều ký đúng ngày cuối [gia-xang-cpi/x66].
+
+**Các mốc khác.** Đang áp dụng: nơi có doanh thu không quá 10 tỷ đồng được giảm 30% thuế thu nhập của 2026 và 2027 [bai-gia-dinh-mam-non/gd39]. Miễn thuế tiêu thụ đặc biệt cho xăng hết 31/3 [gia-xang-cpi/x26]. Luật Điện lực sửa đổi từ 1/6 [no-cong-my-gia-dien/y73].
+
+## Rủi ro chính trị
+
+**Thuế Mỹ.** Hàng Việt đang chịu thêm 12,5% [xuat-khau-my/e10]. Mỹ *đề xuất* tới 35% [xuat-khau-my/e11], hoặc 20% nếu có hiệp định [xuat-khau-my/e13]. Tuyên bố chung ngày 14/12 chưa phải hiệp định [xuat-khau-my/e15].
+
+**Bộ máy.** Ông Tô Lâm giữ cả chức Tổng Bí thư và Chủ tịch nước [vn16]; ông Lê Minh Hưng là Thủ tướng [vn17]. Định hướng là giảm 5–10% biên chế trong 2027–2031 [vn18]. Chính phủ thừa nhận chất lượng và tiến độ rà soát chưa đạt yêu cầu [vn19]. Giấy tờ có thể chậm trong lúc chuyển; đây là suy luận, chưa đo.
+
+## Thế giới chạm tới Việt Nam thế nào
+
+- **Dầu: tin vừa.** Giá dầu đổi là giá xăng và giá chung đổi theo.
+- **Mỹ: hướng xấu, tin rất thấp** với thuế. Mỹ mua 179,03 tỷ USD hàng Việt trong 11 tháng [xuat-khau-my/e01].
+- **Trung Quốc: tin vừa** rằng xuất khẩu tăng thì nhập linh kiện tăng theo; 11 tháng nhập 240,05 tỷ USD [nuoc-trung-quoc/cn34].
+- **Tiền ngoại: tin rất thấp.** Tháng 3 tới, quỹ theo chỉ số FTSE thêm phần 20% [von-ngoai-co-phieu-my/n13].
+
+## Điều gì làm bức tranh này sai
+
+- **Tăng nhanh nhưng yếu bên trong.** Cơ quan thẩm tra của Quốc hội cảnh báo: nếu chậm sửa, tăng trưởng cao vẫn phụ thuộc vào vốn, tín dụng và đầu tư công [vn10]. Vốn đầu tư chín tháng mới đáp ứng khoảng 60% nhu cầu cho mục tiêu hai con số [vn37].
+- **Giá tăng lại.** IMF dự báo năm 2027 giá tăng 4,9%, còn tăng trưởng 7,5% [vn15].
+- **Hướng ngược lại:** Mỹ hạ thuế sau hiệp định, dầu rẻ, lãi vay giảm nhanh.
+
+## Dùng vào việc gì
+
+- **Gia đình:** khoản nào đang chịu thuế 8% thì tính thêm tối đa khoảng 1,9% [ho-gia-dinh-mam-non/13_gtgt_8_len_10]. Đang vay mua nhà thì hỏi ngân hàng ngày hết lãi ưu đãi.
+- **Kinh doanh nhỏ:** hộ có doanh thu trên 1 tỷ tới 10 tỷ đồng thì so hai cách tính thuế, và chờ quy định chuyển tiếp được ký.
+- **Nhà đầu tư:** tách doanh nghiệp sống nhờ xuất khẩu khỏi doanh nghiệp sống nhờ sức mua trong nước.
+
+## Còn chưa biết
+
+Phương án thuế xăng dầu; thuế Mỹ cuối cùng; GDP quý 4. Nghị định hướng dẫn ba luật nhà đất.

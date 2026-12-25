@@ -1,21 +1,24 @@
 id: vn-luat-lao-dong-2026
 loai: chinh_sach
-ten: Luật sửa Bộ luật Lao động, thêm hai ngày nghỉ lễ
+ten: Luật sửa Bộ luật Lao động, thêm ngày nghỉ lễ 27/7
 ban_hanh: Quốc hội
 so_hieu: 52/2026/QH16
-thay_doi: >-
-  Thêm hai ngày nghỉ lễ mỗi năm là 27/7 và 24/11. Luật còn sửa Luật Lưu trữ, Luật Bình đẳng giới, Luật Hoạt động chữ thập đỏ và
-  Luật Việc làm. Có một nghị quyết của Quốc hội trùng số 52/2026/QH16, đừng nhầm
-ngay_cong_bo: "2026-11-21"
-ngay_hieu_luc: "2027-03-01"
-ngay_het_han: ""
-sau_khi_het_han: ""
+thay_doi: Thêm ngày nghỉ lễ 27/7. Ngày 24/11 cũng được ghi vào Bộ luật Lao động, nhưng đã là ngày nghỉ hưởng nguyên
+  lương từ Nghị quyết 28/2026/QH16, hiệu lực 1/7/2026. Luật còn sửa Luật Lưu trữ, Luật Bình đẳng giới, Luật Hoạt
+  động chữ thập đỏ và Luật Việc làm. Có một nghị quyết của Quốc hội trùng số 52/2026/QH16, đừng nhầm
+ngay_cong_bo: '2026-11-21'
+ngay_hieu_luc: '2027-03-01'
+ngay_het_han: ''
+sau_khi_het_han: ''
 kenh: số ngày làm việc trong năm, chi phí tiền lương của nơi thuê người
-the: ["13", "14"]
+the:
+- '13'
+- '14'
 giai_doan: da_ban_hanh
 bang_chung:
-  - luat-lao-dong-52-2026-chinh-phu
-  - luat-lao-dong-52-2026-hieu-luc
-  - luat-lao-dong-52-2026-ngay-27-7
-  - luat-lao-dong-52-2026-ngay-24-11
+- luat-lao-dong-52-2026-chinh-phu
+- luat-lao-dong-52-2026-hieu-luc
+- luat-lao-dong-52-2026-ngay-27-7
+- luat-lao-dong-52-2026-ngay-24-11
+- nq-28-2026-nghi-24-11
 thay_the_boi: null

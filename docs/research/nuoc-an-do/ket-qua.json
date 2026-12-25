@@ -1,0 +1,85 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "rupee_18_12",
+   "gia_tri": 92.31,
+   "don_vi": "rupee/USD",
+   "cach": "Fed H.10",
+   "ky": "18/12/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "rupee_dinh",
+   "gia_tri": 96.82,
+   "don_vi": "rupee/USD",
+   "cach": "ngày rupee yếu nhất năm trong bảng Fed H.10",
+   "ky": "20/5/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "usd_tang_so_rupee",
+   "gia_tri": 2.7,
+   "don_vi": "%",
+   "cach": "giá USD tính bằng rupee 18/12/2026 chia cuối 2025, trừ 1",
+   "ky": "31/12/2025-18/12/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "in_ngan_sach_2026",
+   "gia_tri": -7.5,
+   "don_vi": "% GDP",
+   "cach": "dự báo của IMF",
+   "ky": "năm tài khóa 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "in_no_cong_2026",
+   "gia_tri": 83.1,
+   "don_vi": "% GDP",
+   "cach": "dự báo của IMF",
+   "ky": "năm tài khóa 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "phan_dau_nga",
+   "gia_tri": 48,
+   "don_vi": "%",
+   "cach": "dầu Nga chia tổng dầu thô nhập",
+   "ky": "7/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "gao_viet_dat_hon",
+   "gia_tri": 51.0,
+   "don_vi": "USD/tấn",
+   "cach": "gạo 5% tấm Việt Nam trừ Ấn Độ",
+   "ky": "11/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "chenh_de_xuat",
+   "gia_tri": 10.0,
+   "don_vi": "điểm phần trăm",
+   "cach": "mức đề xuất tối đa của Việt Nam trừ của Ấn Độ",
+   "ky": "11/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}

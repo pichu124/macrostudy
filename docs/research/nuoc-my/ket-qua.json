@@ -1,0 +1,33 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "us_cpi_loi_moi_nhat",
+   "gia_tri": 2.9,
+   "don_vi": "% so với cùng kỳ",
+   "cach": "chép từ dulieu/us_cpi_loi_yoy.csv, nguồn BLS",
+   "ky": "2026-11",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "us_luong_thuc_11",
+   "gia_tri": -0.8,
+   "don_vi": "%",
+   "cach": "lương giờ tăng 3,0% (tieu-dung-nha-o-my/d21) chia giá PCE tăng 3,8% (fed-va-usd/f54), trừ 1",
+   "ky": "2026-11",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "us_cpi_finhay",
+   "don_vi": "% so với cùng kỳ",
+   "cach": "chép từ dulieu/us_cpi_yoy.csv, nguồn Finhay",
+   "ky": "2026-11",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  }
+ ]
+}

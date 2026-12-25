@@ -1,0 +1,75 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "kr_won_2026",
+   "gia_tri": 7.7,
+   "don_vi": "%",
+   "cach": "tỷ giá cuối 2025 chia tỷ giá 18/12/2026, trừ 1",
+   "ky": "31/12/2025-18/12/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "kr_won_tu_thang7",
+   "gia_tri": 15.6,
+   "don_vi": "%",
+   "cach": "tỷ giá 1/7/2026 chia tỷ giá 18/12/2026, trừ 1",
+   "ky": "1/7-18/12/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "kr_phan_chip_t3",
+   "gia_tri": 38.1,
+   "don_vi": "% tổng xuất khẩu",
+   "cach": "xuất khẩu chip chia tổng xuất khẩu",
+   "ky": "3/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "kr_vn_nhap_dien_tu",
+   "gia_tri": 50.6,
+   "don_vi": "tỷ USD",
+   "cach": "cộng 9 tháng, máy tính, điện tử và linh kiện nhập từ Hàn Quốc",
+   "ky": "1-9/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "kr_vn_nhap_dien_tu_tang",
+   "gia_tri": 82.8,
+   "don_vi": "%",
+   "cach": "9 tháng 2026 chia 9 tháng 2025, trừ 1",
+   "ky": "1-9/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "kr_phan_khach",
+   "gia_tri": 16.9,
+   "don_vi": "% tổng khách",
+   "cach": "khách Hàn Quốc chia tổng khách quốc tế",
+   "ky": "1-11/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "kr_khach_vn_so_thai",
+   "gia_tri": 4.3,
+   "don_vi": "lần",
+   "cach": "khách Hàn đến Việt Nam chia khách Hàn đến Thái Lan",
+   "ky": "1-7/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}

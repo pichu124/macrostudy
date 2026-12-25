@@ -1,0 +1,35 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "vn_cpi_thang",
+   "gia_tri": -1.41,
+   "don_vi": "% so với tháng trước",
+   "cach": "chép từ dulieu/vn_cpi_mom.csv, nguồn Cục Thống kê",
+   "ky": "2026-11",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "vn_gia_ban_usd",
+   "gia_tri": 26150,
+   "don_vi": "đồng/USD",
+   "cach": "giá bán USD của Vietcombank, chép từ cách tính của ty-gia-usd-vnd/S_vcb_2026",
+   "ky": "2026-12-25",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "vn_gui_tru_gia",
+   "gia_tri": 1.9,
+   "don_vi": "điểm phần trăm",
+   "cach": "lãi tiền gửi mới bình quân 6,38 (lai-suat-viet-nam/l10) trừ CPI bình quân 11 tháng 4,44 (vn02)",
+   "ky": "2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}

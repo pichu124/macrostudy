@@ -1,0 +1,55 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "rupiah_2025",
+   "gia_tri": 16478,
+   "don_vi": "rupiah/USD",
+   "cach": "bình quân năm, Ngân hàng Thế giới",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "id_ngan_sach_2026",
+   "gia_tri": -2.9,
+   "don_vi": "% GDP",
+   "cach": "dự báo của IMF",
+   "ky": "2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "id_no_cong_2026",
+   "gia_tri": 41.7,
+   "don_vi": "% GDP",
+   "cach": "dự báo của IMF",
+   "ky": "2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "chenh_dang_thu",
+   "gia_tri": 2.5,
+   "don_vi": "điểm phần trăm",
+   "cach": "thuế Việt Nam trừ thuế Indonesia",
+   "ky": "từ 24/7/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "chenh_de_xuat",
+   "gia_tri": 17.0,
+   "don_vi": "điểm phần trăm",
+   "cach": "mức đề xuất tối đa của Việt Nam trừ của Indonesia",
+   "ky": "11/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}

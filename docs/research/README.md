@@ -37,9 +37,15 @@ Mỗi thư mục là một nhóm thẻ dùng chung số liệu: `the-*.md` là t
 | `bai-gia-dinh-mam-non` | Bài: đầu 2027 thuế, lương, trợ cấp chạm tới gia đình và trường mầm non tư thế nào |
 | `bai-trung-dong-dau` | Bài: chiến sự ở Hormuz đi vào giá xăng, giá tiêu dùng, lãi suất, vàng bằng đường nào |
 | `bai-nha-dat` | Bài: vì sao cuối 2026 nhà khó bán, người đang vay phải lo gì trong 2027, ba luật mới đổi gì |
+| `nuoc-my` | Trang nước Mỹ: kinh tế, Fed, thuế quan, Quốc hội mới, các đường chạm tới Việt Nam |
+| `nuoc-viet-nam` | Trang nước Việt Nam: kinh tế, chính sách, bảng những điều áp dụng trong nửa đầu 2027 |
 | `nuoc-trung-quoc` | Trang nước Trung Quốc: đang ở đâu, chính sách, rủi ro chính trị, chạm tới Việt Nam và Mỹ thế nào |
 | `nuoc-khu-vuc-euro` | Trang nước khu vực đồng euro |
 | `nuoc-nhat-ban` | Trang nước Nhật Bản |
+| `nuoc-han-quoc` | Trang nước Hàn Quốc: chip, vốn và khách sang Việt Nam |
+| `nuoc-thai-lan` | Trang nước Thái Lan: nợ dân, du lịch, thuế Mỹ so với Việt Nam |
+| `nuoc-indonesia` | Trang nước Indonesia: than, dệt may, đồng rupiah, chính trị |
+| `nuoc-an-do` | Trang nước Ấn Độ: điện thoại, dệt may, gạo, dầu Nga |
 | `kich-ban` | Nguồn và phép đếm riêng cho `kichban/` và `buctranh/`: dự báo của IMF, tần suất dầu lên xuống trong quá khứ |
 
 ## Đọc cho đúng
