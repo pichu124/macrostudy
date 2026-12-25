@@ -46,6 +46,7 @@ Mỗi thư mục là một nhóm thẻ dùng chung số liệu: `the-*.md` là t
 | `nuoc-thai-lan` | Trang nước Thái Lan: nợ dân, du lịch, thuế Mỹ so với Việt Nam |
 | `nuoc-indonesia` | Trang nước Indonesia: than, dệt may, đồng rupiah, chính trị |
 | `nuoc-an-do` | Trang nước Ấn Độ: điện thoại, dệt may, gạo, dầu Nga |
+| `nuoc-nga` | Trang nước Nga: dầu khí, chiến sự, trừng phạt, phân bón, du khách |
 | `kich-ban` | Nguồn và phép đếm riêng cho `kichban/` và `buctranh/`: dự báo của IMF, tần suất dầu lên xuống trong quá khứ |
 
 ## Đọc cho đúng

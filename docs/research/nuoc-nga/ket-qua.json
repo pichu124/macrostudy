@@ -1,0 +1,35 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "rup_thang_9",
+   "gia_tri": 84.1,
+   "don_vi": "rúp/USD",
+   "cach": "suy ra từ một khoản tiền Tân Hoa Xã ghi bằng cả rúp và USD; không phải tỷ giá niêm yết",
+   "ky": "21/9/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "phan_khach_nga",
+   "gia_tri": 6.3,
+   "don_vi": "%",
+   "cach": "khách Nga chia tổng khách nước ngoài",
+   "ky": "1-11/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "phan_buon_ban_nga",
+   "gia_tri": 0.4,
+   "don_vi": "%",
+   "cach": "buôn bán hai chiều với Nga chia tổng xuất nhập khẩu Việt Nam",
+   "ky": "1-10/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}

@@ -13,7 +13,7 @@ chinh_sach:
   - {ten: Hiệp định thương mại tạm thời với Mỹ, noi_dung: "Cơ bản xong đàm phán. Chưa ký, tuyên bố chung không nêu mức thuế", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12-14", ma: [in10, in11]}
   - {ten: Thuế Mỹ 10% vì lao động cưỡng bức, noi_dung: "Mỹ thu thêm với hàng Ấn Độ, trừ danh mục miễn", giai_doan: co_hieu_luc, ngay: "2026-07-24", ma: [xuat-khau-my/e44]}
   - {ten: Thuế Mỹ vì dư thừa công suất, noi_dung: "Tối đa 25%, đã tính cả 10% đang thu; Mỹ xem xét mức 17% nếu có hiệp định", giai_doan: de_xuat, ngay: "2026-11-25", ma: [in13, in14]}
-  - {ten: Dự luật Mỹ phạt nước mua dầu Nga, noi_dung: "Thuế thêm 100% với nhóm nước mua nhiều dầu, khí Nga nhất", giai_doan: de_xuat, ngay: "2026-07-16", ma: [in07]}
+  - {ten: Luật Mỹ cho phạt nước mua dầu Nga, noi_dung: "Thuế tới 100% với năm nước mua dầu, khí Nga nhiều nhất. Ký tháng 9, đang hoãn từ 16/10, không ghi ngày hết hoãn", giai_doan: da_ban_hanh, ngay: "2026-10-16", ma: [nuoc-nga/ru49, nuoc-nga/ru20, nuoc-nga/ru21]}
   - {ten: Thuế xuất khẩu gạo, noi_dung: "Có tin cân nhắc mức 20% để giữ giá gạo trong nước; tin chính phủ bác bỏ còn chưa xác nhận", giai_doan: phat_tin_hieu, ngay: "2026-11", ma: [in22]}
   - {ten: Hiệp định thương mại với Anh, noi_dung: "Dệt may, da giày Ấn Độ vào Anh dễ hơn", giai_doan: co_hieu_luc, ngay: "2026-07-15", ma: [in08]}
   - {ten: Hiệp định thương mại với EU, noi_dung: "Đã ký ngày 16/12/2026, chờ phê chuẩn; dệt may Ấn Độ sẽ được thuế bằng 0", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12-16", ma: [in37, in38]}
@@ -78,7 +78,7 @@ Số chính lấy từ ngân hàng trung ương, Bộ Thống kê Ấn Độ và
 
 - **Trung Quốc: âm ỉ.** Tháng 9, ông Tập Cận Bình thăm Ấn Độ lần đầu từ 2019 [in26]. Nhưng tháng 10, phía Ấn Độ nói có đối đầu ở nhiều điểm vùng Arunachal Pradesh [in25].
 - **Pakistan: âm ỉ.** Tháng 5/2025 hai nước đánh nhau bốn ngày, gần 70 người chết [in27]. Tháng 12 này, Pakistan cáo buộc Ấn Độ dính líu một vụ tấn công; Ấn Độ bác bỏ [in28]. Chưa thấy đợt đánh nhau mới.
-- **Dầu Nga.** Một dự luật ở Thượng viện Mỹ đòi thuế thêm 100% với nước mua nhiều dầu Nga [in07]. Chưa thấy tin mới từ tháng 7.
+- **Dầu Nga.** Tháng 9, Mỹ ký luật cho đánh thuế tới 100% lên hàng của năm nước mua dầu, khí Nga nhiều nhất [nuoc-nga/ru49], trong đó có Ấn Độ [nuoc-nga/ru24]. Ngày 16/10, ông Trump hoãn khoản phạt này [nuoc-nga/ru21], không ghi hoãn tới bao giờ.
 
 ## Chạm tới Việt Nam thế nào
 
