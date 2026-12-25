@@ -1,0 +1,59 @@
+{
+ "so": [
+  {
+   "id": "tmq_tang_bo_may_tinh",
+   "gia_tri": 33.1326,
+   "don_vi": "%",
+   "cach": "tổng trừ máy tính, 2026 so 2024",
+   "ky": "9 tháng 2026 so 9 tháng 2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "Số học, không phải ước lượng"
+  },
+  {
+   "id": "tmq_ngoai_12_5",
+   "gia_tri": 63,
+   "don_vi": "% kim ngạch",
+   "cach": "100 trừ 37 (tm01)",
+   "ky": "7/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "Gồm cả hàng chịu thuế Mục 232, không phải đều miễn"
+  },
+  {
+   "id": "tmq_them_35",
+   "gia_tri": 22.5,
+   "don_vi": "điểm phần trăm",
+   "cach": "35 (e11, đã trừ thuế 301 đang có) trừ 12,5 (e10)",
+   "ky": "nếu áp đủ đề xuất",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "Số học, không phải ước lượng"
+  },
+  {
+   "id": "tmq_them_20",
+   "gia_tri": 7.5,
+   "don_vi": "điểm phần trăm",
+   "cach": "20 (e13) trừ 12,5 (e10)",
+   "ky": "nếu có hiệp định",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "Giả định mức 20% cũng trừ thuế 301 đang có; văn bản chưa nói rõ"
+  },
+  {
+   "id": "tmq_hep_trung_quoc",
+   "gia_tri": 15.0,
+   "don_vi": "điểm phần trăm",
+   "cach": "phần thêm của Việt Nam trừ phần thêm của Trung Quốc (tm03)",
+   "ky": "nếu áp đủ cả hai đề xuất",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "Không tính các danh sách riêng của Trung Quốc"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 import json, shutil, yaml
 from pathlib import Path
-S=Path('/tmp/claude-0/s/526894030384/scratchpad'); D=S/'kho/bai-gia-dinh-mam-non'; V=D/'van-ban'
+S=Path(__file__).resolve().parents[3]; D=S/'kho/bai-gia-dinh-mam-non'; V=D/'van-ban'
 T=D/'tai'; M=S/'that/macrostudy/tam'; H=S/'kho/hogiadinh/van-ban'; BC=S/'gop/kho/bangchung'
 out=[]
 def them(id,kd,q,url,gd,cl,ng,kc,src):
