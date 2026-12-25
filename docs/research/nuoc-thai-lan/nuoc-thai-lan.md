@@ -14,7 +14,7 @@ chinh_sach:
   - {ten: Giảm lãi suất, noi_dung: "Từ tháng 10/2024 tới tháng 4/2026 giảm tổng cộng 1,5 điểm phần trăm, rồi giữ nguyên", giai_doan: co_hieu_luc, ngay: "2026-04", ma: [th05, th07]}
   - {ten: Tăng trợ cấp cho người thu nhập thấp, noi_dung: "Từ 300 lên 400 baht mỗi tháng cho hơn 13 triệu người. Biết qua báo, chưa mở được văn bản gốc nên chưa xếp là đã ban hành", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-04-11", ma: [th15]}
   - {ten: Rút ngắn miễn thị thực, noi_dung: "Khách từ 59 nước được ở 30 ngày, bằng nửa trước đây. Biết qua báo, chưa mở được văn bản gốc", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-07-14", ma: [th16, th38]}
-  - {ten: Khung hiệp định thương mại với Mỹ, noi_dung: "Mới có khung, chưa phải hiệp định", giai_doan: thong_nhat_nguyen_tac, ngay: "2025-10-26", ma: [th20]}
+  - {ten: Hiệp định thương mại với Mỹ, noi_dung: "Tháng 11/2026 hai bên ra tuyên bố chung; còn soạn văn bản rồi mới ký", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-11-17", ma: [th60, th20]}
   - {ten: Thuế Mỹ 12,5% vì lao động cưỡng bức, noi_dung: "Thu thêm với hàng Thái Lan, trừ danh mục miễn", giai_doan: co_hieu_luc, ngay: "2026-07-24", ma: [th17]}
   - {ten: Thuế Mỹ vì dư thừa công suất, noi_dung: "Tới 18%, đã tính cả 12,5% đang thu, không cộng chồng; tới 25% nếu đàm phán không đạt; điện thoại dự kiến được miễn", giai_doan: de_xuat, ngay: "2026-11-25", ma: [th18, th19, th39]}
 rui_ro_chinh_tri:

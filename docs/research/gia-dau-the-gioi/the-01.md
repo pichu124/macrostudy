@@ -84,7 +84,7 @@ Bốn đợt là quá ít để rút ra một con số. Chúng tôi tự xếp n
 - **Trước chiến tranh:** bình quân 20 phiên trước 28/2 là 70,9 USD/thùng [g26].
 - **Xuân:** Mỹ, Israel đánh Iran [b27], Hormuz gần như đóng, khoảng 8,5 triệu thùng dầu thô/ngày không xuất được [b20]. Giá lên đỉnh 138,2 USD ngày 7/4 [g26_dinh].
 - **Hè:** eo biển mở lại chốc lát, dầu kẹt tràn ra [b14], giá xuống 68,5 USD ngày 2/7 [g26_day_sau]. Ngày 8/7 ông Trump nói ngừng bắn đã kết thúc [b33]; giá lên 105,3 USD ngày 23/7 [g26_he_cao].
-- **Thu:** xung đột đã lan sang Biển Đỏ [b17]. Bình quân tháng 10 là 123,9 USD [thang_2026-10].
+- **Thu:** xung đột đã lan sang Biển Đỏ [b17]; Houthi (nhóm vũ trang Yemen) đánh cả Ả Rập Xê Út [b43, b44]. Bình quân tháng 10 là 123,9 USD [thang_2026-10].
 - **Cuối năm:** giá rơi khi có hy vọng thỏa thuận [b22], thấp nhất 83,3 USD ngày 15/12 [g26_thu_thap]. Tàu lại bị đánh [b31]; ngày 22/12 giá là 93,1 USD, cao hơn trước chiến tranh 31% [g26_cuoi, g26_cuoi_pct].
 
 Mô hình của IMF cho giá bình quân năm 110 USD nếu không có nguồn bù [b12], 85 USD nếu có [b13]. Thực tế tới 22/12 là 96 USD [nam_2026]. Nguồn bù là đường vòng, nước khác bơm thêm [b15] và kho dự trữ [b16].
@@ -103,7 +103,7 @@ Thẻ sai nếu ở hai trong ba đợt mất dầu lớn kế tiếp, giá sau 
 
 ## Mốc sắp tới
 
-- **Phía kéo xuống:** nguồn cung được cho là sắp vượt nhu cầu [b24]; Cơ quan Năng lượng Quốc tế dự báo năm tới thừa khoảng 2,5 triệu thùng/ngày [b26].
+- **Phía kéo xuống:** nguồn cung được cho là sắp vượt nhu cầu [b24]; Cơ quan Năng lượng Quốc tế dự báo năm tới thừa khoảng 2,5 triệu thùng/ngày [b26]. OPEC+ giữ mức bơm cũ, chưa thống nhất hạn mức mới [b45]; UAE đã rời khối [b46], Iraq đang cân nhắc [b47]. Khối lỏng ra thì giá dễ xuống khi tàu đi lại được; đây là suy luận.
 - **Tháng 3/2027:** IMF *giả định* Hormuz bắt đầu mở lại [b19]. *Kịch bản xấu* dùng giá 130 USD [b18].
 
 ## Dùng vào việc gì

@@ -5,7 +5,7 @@ cap_nhat: 2026-12-25
 chi_so:
   - {ten: Tăng trưởng kinh tế, gia_tri: 5.1, don_vi: "%", ky: "cả năm 2026, IMF dự báo tháng 10; quý 3 là 5,47", ma: [id01, id32]}
   - {ten: Lạm phát giá tiêu dùng, gia_tri: 3.01, don_vi: "%", ky: "tháng 11/2026 so với cùng kỳ; bình quân 2026 IMF dự báo 3,3", ma: [id31, id01]}
-  - {ten: Lãi suất chính sách, gia_tri: 6.0, don_vi: "%/năm", ky: "tháng 11/2026; cuối 2025 là 4,75. Tin tháng 12 tăng tiếp thì xem thân bài", ma: [id44, id05]}
+  - {ten: Lãi suất chính sách, gia_tri: 6.25, don_vi: "%/năm", ky: "tháng 12/2026; tháng 11 là 6, cuối 2025 là 4,75", ma: [id49, id44, id05]}
   - {ten: Thất nghiệp, gia_tri: 4.7, don_vi: "%", ky: "năm 2026, IMF dự báo tháng 10", ma: [id01]}
   - {ten: Tỷ giá, gia_tri: 18433, don_vi: "rupiah/USD", ky: "14/12/2026; bình quân 2025 là 16.478", ma: [id45, rupiah_2025]}
   - {ten: Cân đối ngân sách, gia_tri: -2.9, don_vi: "% GDP", ky: "năm 2026, IMF dự báo; luật chỉ cho thâm hụt tới 3", ma: [id_ngan_sach_2026, id03]}
@@ -13,16 +13,18 @@ chinh_sach:
   - {ten: Trần thâm hụt ngân sách, noi_dung: "Thâm hụt không quá 3% GDP, nợ công không quá 60% GDP", giai_doan: co_hieu_luc, ngay: "2026-01", ma: [id03]}
   - {ten: Bữa ăn miễn phí, noi_dung: "Chương trình trọng tâm của Tổng thống, nhắm 83 triệu trẻ em và phụ nữ mang thai", giai_doan: co_hieu_luc, ngay: "2026", ma: [id02, id09]}
   - {ten: Xuất than và dầu cọ phải qua cổng nhà nước, noi_dung: "Từ 1/1/2027, công ty nhà nước kiểm từng tờ khai; doanh nghiệp than vẫn tự bán", giai_doan: da_ban_hanh, ngay: "2026-12-16", ma: [id42, id43, id11]}
-  - {ten: Giảm sản lượng than, noi_dung: "Đầu 2026 xem xét cắt xuống khoảng 600 triệu tấn", giai_doan: phat_tin_hieu, ngay: "2026-01", ma: [id12]}
+  - {ten: Giảm sản lượng than, noi_dung: "Đầu 2026 xem xét cắt xuống khoảng 600 triệu tấn; tháng 10 lại cân nhắc nới có giới hạn vì giá lên", giai_doan: phat_tin_hieu, ngay: "2026-10-22", ma: [id12, id50]}
   - {ten: Hiệp định thương mại đối ứng với Mỹ, noi_dung: "Có văn bản từ tháng 2/2026, hứa hạn ngạch dệt may. Indonesia nói đã ký bản sửa, giữ thuế thêm tối đa 18%; phía Mỹ chưa chốt", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12-15", ma: [id37, id46, id16]}
   - {ten: Thuế Mỹ 10% vì lao động cưỡng bức, noi_dung: "Mỹ thu thêm với hàng Indonesia, trừ danh mục miễn", giai_doan: co_hieu_luc, ngay: "2026-07-24", ma: [xuat-khau-my/e45]}
   - {ten: Thuế Mỹ vì dư thừa công suất, noi_dung: "Tối đa 18%, đã tính cả 10% đang thu; có thể tới 25% nếu Mỹ thấy cam kết không đủ", giai_doan: de_xuat, ngay: "2026-11-25", ma: [id18, id19]}
+  - {ten: Hiệp định thương mại với EU, noi_dung: "Đã ký, Nghị viện châu Âu đã duyệt. Khi có hiệu lực, EU bỏ thuế ngay với 90,4% số dòng thuế", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-11-21", ma: [id47, id48]}
 rui_ro_chinh_tri:
   - {ten: Vụ điều tra phản quốc, noi_dung: "Cựu cảnh sát trưởng và năm sĩ quan là nghi phạm; ông phủ nhận. Chưa có án", giai_doan: leo_thang, ma: [id23, id24, id25]}
   - {ten: Bạo loạn ở Papua, noi_dung: "62 người chết tính tới 4/12; cảnh sát nói đang dần yên", giai_doan: xay_ra, ma: [id26, id27]}
   - {ten: Bê bối bữa ăn miễn phí, noi_dung: "Cựu lãnh đạo chương trình bị bắt tháng 6 với cáo buộc tham nhũng", giai_doan: xay_ra, ma: [id10]}
 moc_sap_toi:
   - {ngay: "2027-01-01", viec: "Hồ sơ xuất than, dầu cọ, hợp kim sắt phải qua cổng nhà nước", ma: [id42]}
+  - {ngay: "2027-01-01", viec: "Ngày dự kiến tạm áp dụng hiệp định với EU, nếu xong thủ tục", ma: [id47]}
   - {ngay: "2027-01-05", viec: "Hết hạn góp ý về thuế Mỹ vì dư thừa công suất", ma: [id20]}
   - {ngay: "2027-01-25", viec: "Mỹ bắt đầu điều trần về thuế này", ma: [id41]}
 kenh_viet_nam:
@@ -31,6 +33,7 @@ kenh_viet_nam:
   - {kenh: Rupiah yếu, chieu: "hai chiều", mo_ta: "Hàng Indonesia rẻ hơn: người mua Việt lợi, nhà xuất khẩu cùng loại thêm sức ép. Chưa đo", chac: rat_thap, the: [usd-vnd, vn-xuat-khau-my], ma: [bai-tien-ty-gia/tt01, id08]}
   - {kenh: Ô tô giá rẻ, chieu: "+", mo_ta: "Khoảng 40% xe nhập tháng 9/2026 là từ Indonesia", chac: thap, the: [], ma: [id28]}
   - {kenh: Gạo, chieu: "-", mo_ta: "Indonesia tự đủ gạo thì bớt mua, thậm chí muốn xuất", chac: rat_thap, the: [vn-gia-thuc-pham], ma: [id40]}
+  - {kenh: Cạnh tranh ở châu Âu, chieu: "-", mo_ta: "Khi hiệp định có hiệu lực, hàng Indonesia vào EU cũng được bỏ nhiều thuế như hàng Việt. Mới là lập luận, chưa đo", chac: rat_thap, the: [vn-det-may], ma: [id47, id48]}
 kenh_my:
   - {kenh: Niken, chieu: "-", mo_ta: "Indonesia chiếm phần lớn niken thế giới; siết lại thì nhà máy Mỹ thiếu nguyên liệu", chac: rat_thap, the: [], ma: [id06, id07]}
   - {kenh: Quần áo nhập khẩu, chieu: "hai chiều", mo_ta: "Thuế cao thì quần áo ở Mỹ đắt hơn; có hạn ngạch thì bớt", chac: rat_thap, the: [us-tieu-dung], ma: [id18, id21]}
@@ -65,7 +68,7 @@ Trang thống kê và ngân hàng trung ương Indonesia không mở được, n
 
 ## Chính sách đang làm gì
 
-**Nâng lãi suất để giữ tiền.** Cuối 2025 lãi suất chính sách là 4,75% [id05], tháng 11/2026 lên 6% [id44]. Ngày 16/12 có thể đã lên 6,25%, chưa xác nhận [id30].
+**Nâng lãi suất để giữ tiền.** Cuối 2025 lãi suất chính sách là 4,75% [id05], tháng 11/2026 lên 6% [id44]. Tháng 12 lên tiếp 6,25% [id49].
 
 **Bớt chi cho bữa ăn miễn phí.** Đây là lời hứa tranh cử trọng tâm của Tổng thống Prabowo: ít nhất 15 tỷ USD cho 83 triệu người [id09]. Tháng 12, chính phủ cắt thêm khoảng 1,1 tỷ USD để thâm hụt không vượt trần [id35].
 
@@ -83,10 +86,11 @@ Trang thống kê và ngân hàng trung ương Indonesia không mở được, n
 
 ## Chạm tới Việt Nam thế nào
 
-- **Than: tin thấp về mức độ, nhưng đáng lo nhất.** Năm 2026 Việt Nam cần nhập 17–19 triệu tấn than cho điện, khoảng một phần năm nhu cầu [id14]. Indonesia bán khoảng 43% lượng than giao dịch trên thế giới [id13]. Bộ Công Thương đã gửi công hàm đề nghị giữ nguồn than [id15]. Lo nhất là thủ tục mới làm hàng chậm và kế hoạch cắt sản lượng nêu hồi tháng 1 [id12], chưa biết kết quả. Than đắt lên thì giá thành điện tăng; xem thẻ giá điện.
+- **Than: tin thấp về mức độ, nhưng đáng lo nhất.** Năm 2026 Việt Nam cần nhập 17–19 triệu tấn than cho điện, khoảng một phần năm nhu cầu [id14]. Indonesia bán khoảng 43% lượng than giao dịch trên thế giới [id13]. Bộ Công Thương đã gửi công hàm đề nghị giữ nguồn than [id15]. Lo nhất là thủ tục mới làm hàng chậm và kế hoạch cắt sản lượng nêu hồi tháng 1 [id12]. Tháng 10 chính phủ lại nói cân nhắc nới vì giá than lên [id50]. Than đắt lên thì giá thành điện tăng; xem thẻ giá điện.
 - **Dệt may, giày: bất lợi, tin thấp.** Mỹ đang thu thêm 10% với hàng Indonesia [xuat-khau-my/e45], với hàng Việt Nam là 12,5% [xuat-khau-my/e10]. Mức *đề xuất* chênh xa hơn: Indonesia tối đa 18%, đã tính cả 10% đang thu [id18]; Việt Nam tới 35% [xuat-khau-my/e11], hoặc 20% nếu có hiệp định [xuat-khau-my/e13]. Nếu Việt Nam ký được, còn chênh 2 điểm, chưa kể hạn ngạch dưới đây.
 - **Hạn ngạch dệt may.** Mỹ hứa cho một lượng quần áo Indonesia được miễn khoản thuế thêm, vẫn chịu thuế thường, tùy lượng bông sợi mua của Mỹ [id16, du-lich-det-may/k59]. Bốn nước được hứa, không có Việt Nam. Cần một thông báo riêng mới mở [id17]; tới nay chưa thấy.
 - **Ô tô: người mua lợi.** Tháng 9, khoảng 40% xe nhập là từ Indonesia [id28].
+- **Hiệp định với châu Âu.** Đã ký, dự kiến áp dụng từ 1/1/2027 [id47], bỏ thuế ngay với 90,4% số dòng thuế [id48]. Dệt may, giày Việt Nam có thêm đối thủ ở châu Âu; chưa đo.
 - **Gạo.** Bộ Công Thương coi Indonesia là đối thủ *có thể* có [id40].
 
 ## Chạm tới Mỹ thế nào
@@ -101,7 +105,7 @@ Mỹ cần niken và lo nguồn này nằm trong tay Trung Quốc [id07]. Quần
 
 ## Mốc sắp tới
 
-1/1/2027: hồ sơ xuất than phải qua cổng nhà nước [id42].
+1/1/2027: hồ sơ xuất than phải qua cổng nhà nước [id42]; cùng ngày, hiệp định với EU dự kiến tạm áp dụng nếu xong thủ tục [id47].
 
 ## Dùng vào việc gì
 

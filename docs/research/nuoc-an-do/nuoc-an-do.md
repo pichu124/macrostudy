@@ -70,7 +70,7 @@ Số chính lấy từ ngân hàng trung ương, Bộ Thống kê Ấn Độ và
 
 **Thỏa thuận với Mỹ: gần xong, chưa ký.** Ngày 14/12, hai bên tuyên bố cơ bản kết thúc đàm phán một hiệp định *tạm thời* [in10]; giờ mới làm thủ tục để ký [in11]. Bản tuyên bố không nêu mức thuế. Riêng phía Mỹ nói Ấn Độ hứa mua 500 tỷ USD hàng trong 5 năm [in12].
 
-**Thuế Mỹ hiện nay.** Đang thu thêm 10% [xuat-khau-my/e44]. *Đề xuất* tối đa 25%, đã tính cả khoản đang thu [in13]. Mỹ xem xét mức 17% nếu có hiệp định [in14]; tuyên bố ngày 14/12 không xác nhận mức này.
+**Thuế Mỹ hiện nay.** Đang thu thêm 10% [xuat-khau-my/e44]. *Đề xuất* tối đa 25%, đã tính cả khoản đang thu [in13]. Mỹ xem xét mức 17% nếu có hiệp định [in14], báo chí cũng nêu mức trần này [in50]; tuyên bố ngày 14/12 không xác nhận. Còn vài tháng nữa mới ký và duyệt [in51].
 
 **Mở cửa với châu Âu.** Hiệp định với Anh đã chạy từ 15/7 [in08]. Hiệp định với EU đã ký ngày 16/12, dự kiến có hiệu lực tháng 5/2027 nếu được phê chuẩn [in37].
 

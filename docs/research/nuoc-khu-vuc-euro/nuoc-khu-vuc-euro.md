@@ -15,13 +15,14 @@ chi_so:
 chinh_sach:
   - {ten: "Tăng lãi suất", noi_dung: "Tăng ba lần trong năm 2026, lãi suất tiền gửi từ 2,0% lên 2,75%", giai_doan: co_hieu_luc, ngay: "2026-12-17", ma: [eu05, eu06]}
   - {ten: "Đức nới luật nợ", noi_dung: "Miễn phần chi quốc phòng trên 1% GDP; lập quỹ hạ tầng 500 tỷ euro trong 12 năm", giai_doan: co_hieu_luc, ngay: "2025-03", ma: [eu16]}
-  - {ten: "Ngân sách an sinh xã hội Pháp 2027", noi_dung: "Chính phủ thông qua một phần dự luật mà không bỏ phiếu; có tin đã thông qua nửa cuối tháng 12, chưa xác nhận", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12-08", ma: [eu21]}
+  - {ten: "Ngân sách Pháp 2027", noi_dung: "Thông qua ngày 18/12 sau nhiều lần bỏ phiếu bất tín nhiệm không thành; còn Hội đồng Hiến pháp xét", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12-18", ma: [eu56, eu57, eu21]}
   - {ten: "Thuế Mỹ với hàng EU", noi_dung: "Ít nhất 10%, đã gồm thuế thường, có miễn trừ", giai_doan: co_hieu_luc, ngay: "2026-07-24", ma: [eu23]}
   - {ten: "Mỹ xét nâng thuế với hàng EU", noi_dung: "Đề xuất mức 15%, có miễn trừ", giai_doan: de_xuat, ngay: "2026-11-25", ma: [eu24]}
-  - {ten: "EU bỏ thuế một số hàng công nghiệp Mỹ", noi_dung: "Nghị viện châu Âu đã thông qua; có tin đã áp dụng từ 1/7/2026, chưa xác nhận", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-06-16", ma: [eu26]}
+  - {ten: "EU bỏ thuế nhiều hàng công nghiệp Mỹ", noi_dung: "Nghị viện châu Âu thông qua tháng 6, áp dụng từ 1/7/2026", giai_doan: co_hieu_luc, ngay: "2026-07-01", ma: [eu58, eu26]}
   - {ten: "CBAM, phí các-bon ở biên giới", noi_dung: "Sắt thép, nhôm, xi măng, phân bón; năm đầu hoãn việc trả tiền", giai_doan: co_hieu_luc, ngay: "2026-01-01", ma: [eu32, eu33]}
   - {ten: "EUDR, quy định chống phá rừng", noi_dung: "Cuối 2026 với doanh nghiệp lớn và vừa, giữa 2027 với phần lớn doanh nghiệp nhỏ. Chưa đối chiếu bản gốc của EU", giai_doan: da_ban_hanh, ngay: "2026-12-30", ma: [eu34, eu52]}
   - {ten: "EU ngừng nhập khí Nga", noi_dung: "Khí hóa lỏng chậm nhất cuối 2026, khí qua ống chậm nhất 30/9/2027", giai_doan: da_ban_hanh, ngay: "2026-01-26", ma: [eu44]}
+  - {ten: "Hạn ngạch thép", noi_dung: "Chỉ miễn thuế 18,3 triệu tấn mỗi năm, phần vượt chịu 50%", giai_doan: co_hieu_luc, ngay: "2026-07-01", ma: [eu54, eu55]}
 rui_ro_chinh_tri:
   - {ten: "Nợ công và bầu cử tổng thống Pháp", noi_dung: "Quốc hội chia rẽ, chính phủ phải né bỏ phiếu, bầu cử tháng 4/2027", giai_doan: leo_thang, ma: [eu20, eu21, eu22]}
   - {ten: "Chiến tranh Ukraine", noi_dung: "Có các đợt ngừng bắn ngắn, chưa có thỏa thuận chấm dứt", giai_doan: ha_nhiet, ma: [eu27, eu28]}
@@ -34,7 +35,7 @@ moc_sap_toi:
   - {ngay: "2027-04", viec: "Bầu cử tổng thống Pháp, vòng một", ma: [eu22]}
 kenh_viet_nam:
   - {kenh: "Sức mua của châu Âu", chieu: "+", mo_ta: "Châu Âu mua ít đi thì đơn hàng dệt may, giày, điện tử của Việt Nam dễ giảm; năm 2026 số tổng vẫn tăng, tức đi ngược", chac: rat_thap, the: [], ma: [eu38, eu37, eu30, eu53]}
-  - {kenh: "Thép", chieu: "-", mo_ta: "EU cắt lượng thép được miễn thuế và tăng thuế phần vượt", chac: thap, the: [vn-thep], ma: [eu50]}
+  - {kenh: "Thép", chieu: "-", mo_ta: "EU cắt lượng thép được miễn thuế, phần vượt chịu 50%", chac: thap, the: [vn-thep], ma: [eu50, eu54]}
   - {kenh: "Khí đốt", chieu: "+", mo_ta: "Châu Âu mua thêm khí hóa lỏng có thể đẩy giá thế giới lên; đây là suy luận", chac: rat_thap, the: [], ma: [eu15]}
   - {kenh: "EVFTA", chieu: "+", mo_ta: "Thuế nhập thấp hơn có thể giúp hàng Việt Nam, nhưng nhiều lô hàng chưa dùng ưu đãi", chac: rat_thap, the: [], ma: [eu31]}
   - {kenh: "CBAM", chieu: "-", mo_ta: "Thêm chi phí cho thép, nhôm, xi măng, phân bón; dệt may, giày, đồ gỗ không nằm trong nhóm này", chac: thap, the: [], ma: [eu32, eu33]}
@@ -77,11 +78,11 @@ Chiến sự Trung Đông đẩy giá dầu và khí lên [eu45]. Cơ sở khí 
 
 **Đức, đã thành luật.** Từ tháng 3/2025, Đức cho nhà nước vay thêm để chi quốc phòng và lập quỹ hạ tầng 500 tỷ euro trong 12 năm [eu16]. IMF dự báo kinh tế Đức tăng 1,3% năm 2026, từ 0,2% năm 2025 [eu17].
 
-**Thuế của Mỹ.** Đang áp dụng: hàng EU chịu ít nhất 10%, đã gồm thuế thường, từ 24/7/2026, trừ hàng được miễn [eu23]. Mới là đề xuất: mức 15% [eu24]. Tháng 6, Nghị viện châu Âu đồng ý bỏ thuế một số hàng Mỹ [eu26]; có tin sau đó đã áp dụng, chưa xác nhận.
+**Thuế của Mỹ.** Đang áp dụng: hàng EU chịu ít nhất 10%, đã gồm thuế thường, từ 24/7/2026, trừ hàng được miễn [eu23]. Mới là đề xuất: mức 15% [eu24]. Tháng 6, Nghị viện châu Âu đồng ý bỏ thuế nhiều hàng công nghiệp Mỹ [eu26], áp dụng từ 1/7 [eu58].
 
 ## Rủi ro chính trị
 
-**Pháp.** Nợ công là 115,7% GDP năm 2025 [eu19]. Bộ Tài chính Pháp dự tính 121,7% năm 2027 [eu20]. IMF dự báo kinh tế Pháp năm 2026 chỉ tăng 0,4% [eu18]. Ngày 8/12, chính phủ thông qua một phần ngân sách an sinh xã hội mà không cho bỏ phiếu [eu21]. Có tin ngân sách 2027 đã xong, chưa xác nhận [eu41].
+**Pháp.** Nợ công là 115,7% GDP năm 2025 [eu19]. Bộ Tài chính Pháp dự tính 121,7% năm 2027 [eu20]. IMF dự báo kinh tế Pháp năm 2026 chỉ tăng 0,4% [eu18]. Ngày 8/12, chính phủ thông qua một phần ngân sách an sinh xã hội mà không cho bỏ phiếu [eu21]. Ngân sách 2027 được thông qua ngày 18/12 [eu56], còn chờ Hội đồng Hiến pháp [eu57].
 
 Tháng 4/2027 Pháp bầu tổng thống; bà Marine Le Pen đang dẫn thăm dò vòng một [eu22].
 
@@ -94,7 +95,7 @@ Thước đo nỗi lo: lãi suất trái phiếu 10 năm của Pháp trừ của
 - **Đơn hàng.** IMF cho rằng cầu thế giới yếu thì hàng Việt Nam bán sang EU cũng giảm [eu38]. Nhưng 8 tháng 2026, xuất khẩu sang EU vẫn tăng 19,8% [eu53]. Trụ cột là dệt may, giày dép, điện tử [eu37].
 - **EVFTA**, hiệp định thương mại Việt Nam–EU. Năm 2025, tỷ lệ dùng giấy xuất xứ để hưởng ưu đãi mới khoảng 34,6% [eu31].
 - **CBAM**, khoản phí các-bon ở biên giới EU. Từ đầu 2026 nhắm vào sắt thép, nhôm, xi măng, phân bón [eu32], không phải dệt may, giày hay đồ gỗ. Hàng năm 2026 bị tính khoảng 2,5% lượng phát thải [eu51], trả tiền sau [eu33]; có tin chứng chỉ bán từ tháng 2/2027, chưa xác nhận [eu42].
-- **Thép.** Tháng 5, Nghị viện châu Âu duyệt cắt 47% lượng thép được miễn thuế [eu50].
+- **Thép.** EU cắt 47% lượng thép được miễn thuế [eu50]. Từ 1/7/2026 chỉ còn miễn 18,3 triệu tấn mỗi năm, phần vượt chịu 50% [eu54, eu55].
 - **EUDR**, quy định chống phá rừng. Gỗ, cà phê, cao su phải chứng minh nguồn gốc: từ 30/12/2026 với doanh nghiệp lớn và vừa [eu52], giữa 2027 với phần lớn doanh nghiệp nhỏ [eu34]. Người mua lớn ở EU có thể hỏi giấy tờ ngay, dù người bán nhỏ. Việt Nam thuộc nhóm rủi ro thấp, tỷ lệ kiểm tra 1% [eu35].
 - **Euro yếu.** Hàng báo giá bằng USD đắt hơn với khách châu Âu; mới là suy luận.
 

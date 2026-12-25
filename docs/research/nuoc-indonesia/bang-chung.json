@@ -642,5 +642,61 @@
   "tep_van_ban": "van-ban/xn_art1.txt",
   "ngay_lay": "2026-12-25",
   "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "id47",
+  "khang_dinh": "Nghị viện châu Âu đã duyệt hiệp định Indonesia–EU; dự kiến tạm áp dụng từ 1/1/2027 nếu xong thủ tục",
+  "trich_nguyen_van": "The approval clears the path for provisional application to start on January 1, 2027, once legal and administrative steps wrap up.",
+  "dia_chi": "https://en.antaranews.com/news/450770/how-ieu-cepa-shapes-indonesias-trade-and-growth-outlook",
+  "nuoc": "Indonesia",
+  "giai_doan": "12/2026",
+  "cach_lam": "Báo đưa tin",
+  "nguon_goc": "Antara",
+  "khong_chung_minh": "Chưa chắc ngày 1/1/2027 có kịp hay không",
+  "tep_van_ban": "van-ban/cepa-2.txt",
+  "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "id48",
+  "khang_dinh": "EU bỏ thuế ngay với 90,4% số dòng thuế khi hiệp định có hiệu lực",
+  "trich_nguyen_van": "90.4 percent of the European Union's total tariff lines will be reduced to zero percent immediately once the agreement takes effect.",
+  "dia_chi": "https://en.antaranews.com/news/444459/ieu-cepa-to-expand-indonesias-flagship-exports-trade-minister",
+  "nuoc": "Indonesia",
+  "giai_doan": "11/2026",
+  "cach_lam": "Báo đưa tin",
+  "nguon_goc": "Antara",
+  "khong_chung_minh": "Lời Bộ Thương mại Indonesia, chưa mở được văn bản hiệp định",
+  "tep_van_ban": "van-ban/cepa-1.txt",
+  "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "id49",
+  "khang_dinh": "Indonesia nâng lãi suất chính sách lên 6,25% trong tháng 12/2026",
+  "trich_nguyen_van": "the BI Rate would be lifted by 25 basis points (bps) to 6.25%.",
+  "dia_chi": "https://www.thestar.com.my/business/business-news/2026/12/18/bi-hikes-rate-again-to-protect-the-rupiah",
+  "nuoc": "Indonesia",
+  "giai_doan": "12/2026",
+  "cach_lam": "Báo đưa tin",
+  "nguon_goc": "The Star",
+  "khong_chung_minh": "Không cho biết kỳ họp tới sẽ làm gì",
+  "tep_van_ban": "van-ban/bi-star.txt",
+  "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "id50",
+  "khang_dinh": "Tháng 10/2026 chính phủ Indonesia cân nhắc nới có giới hạn hạn mức than vì giá lên",
+  "trich_nguyen_van": "the government is considering a limited relaxation of coal production quotas after Indonesian coal prices rose to US$154 per tonne",
+  "dia_chi": "https://www.thestar.com.my/business/business-news/2026/10/22/jakarta-to-allow-limited-coal-quota-relaxation",
+  "nuoc": "Indonesia",
+  "giai_doan": "10/2026",
+  "cach_lam": "Báo đưa tin",
+  "nguon_goc": "The Star",
+  "khong_chung_minh": "Mới là cân nhắc; chưa có hạn mức 2027",
+  "tep_van_ban": "van-ban/coal-oct.txt",
+  "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
  }
 ]

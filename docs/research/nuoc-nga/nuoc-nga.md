@@ -13,6 +13,7 @@ chinh_sach:
   - {ten: Luật Mỹ cho phép phạt nước mua dầu khí Nga, noi_dung: "Thuế tới 100% với năm nước mua nhiều nhất. Ký tháng 9; ngày 16/10 bị hoãn, không ghi ngày hết hoãn", giai_doan: da_ban_hanh, ngay: "2026-10-16", ma: [ru49, ru19, ru20, ru21]}
   - {ten: Mỹ miễn trừng phạt dầu diesel Nga, noi_dung: "Cho mua bán tới tháng 4/2027", giai_doan: co_hieu_luc, ngay: "2026-10", ma: [ru23]}
   - {ten: EU giữ giá trần dầu Nga, noi_dung: "44 USD một thùng trong 12 tháng; đại sứ các nước đã nhất trí, chưa mở được văn bản cuối", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-07-23", ma: [ru25]}
+  - {ten: Cấm xuất khẩu xăng, noi_dung: "Xăng: từ 1/8/2026 tới hết 31/1/2027. Diesel: từ 1/9 nhà máy lọc trực tiếp xuất thì được phép", giai_doan: co_hieu_luc, ngay: "2026-08-01", ma: [ru55, ru56]}
 rui_ro_chinh_tri:
   - {ten: Chiến sự với Ukraine, noi_dung: "Có ba đợt ngừng bắn ngắn quanh lễ, hai bên tố nhau vi phạm. Chưa có thỏa thuận hòa bình", giai_doan: xay_ra, ma: [ru12, ru15, ru16]}
   - {ten: Nhà máy lọc dầu bị đánh, noi_dung: "Nguồn tin của Reuters nói công suất chế biến giảm 45% từ cuối tháng 10 tới khoảng 20/11", giai_doan: xay_ra, ma: [ru09, ru08]}
@@ -22,6 +23,7 @@ moc_sap_toi:
   - {ngay: "2026-12-31", viec: "Hết hạn thuế xuất khẩu ngũ cốc bằng 0", ma: [ru27]}
   - {ngay: "2026-12-31", viec: "Hạn chót EU ngừng nhập khí hóa lỏng của Nga", ma: [nuoc-khu-vuc-euro/eu44]}
   - {ngay: "2027-01-06", viec: "Đợt ngừng bắn Giáng sinh Chính thống giáo, tới 8/1", ma: [ru16]}
+  - {ngay: "2027-01-31", viec: "Hết hạn lệnh cấm xuất khẩu xăng, nếu không kéo dài", ma: [ru55]}
   - {ngay: "2027-04", viec: "Hết hạn miễn trừng phạt của Mỹ cho dầu diesel Nga; giấy phép cho trạm xăng Lukoil ngoài Nga hết ngày 24/4", ma: [ru23, ru26]}
 kenh_viet_nam:
   - {kenh: Giá dầu và xăng, chieu: "hai chiều", mo_ta: "Nhà máy lọc dầu Nga bị đánh thì diesel, xăng dễ đắt; hòa bình hoặc nới trừng phạt thì ngược lại", chac: thap, the: [gia-brent, vn-gia-xang], ma: [ru08, ru09, ru10]}
@@ -67,7 +69,7 @@ Trang của nhà nước Nga không mở được, nên số lấy từ IMF và 
 - **Lãi suất:** giữ 14% [ru02]. Ngân hàng trung ương sẽ xét có cần *tăng* không ở các kỳ họp tới [ru04].
 - **Ngân sách 2027:** đã ký, chi quân sự khoảng 35% tổng chi, chưa xác nhận [ru45].
 - **Mỹ vừa siết vừa nới.** Tháng 9, ông Trump ký luật nhắm vào cả nước mua dầu khí Nga [ru19]: thuế tới 100% lên hàng của năm nước mua nhiều nhất [ru49]. Ngày 16/10, hai ngày trước hạn trong luật, ông ký hoãn [ru50, ru21], tới khi Mỹ thấy cần làm thêm [ru22]. Dầu diesel Nga được miễn trừng phạt tới tháng 4/2027 [ru23].
-- **Châu Âu vẫn siết.** Giá trần (mức cao nhất châu Âu chấp nhận) với dầu Nga giữ 44 USD một thùng trong 12 tháng, theo thỏa thuận cấp đại sứ hồi tháng 7 [ru25]. Gói trừng phạt thứ 22 đã thông qua trong tháng 12, chưa xác nhận [ru47].
+- **Châu Âu vẫn siết.** Giá trần (mức cao nhất châu Âu chấp nhận) với dầu Nga giữ 44 USD một thùng trong 12 tháng, theo thỏa thuận cấp đại sứ hồi tháng 7 [ru25]. Gói trừng phạt thứ 22 được thông qua ngày 17/12 [ru54].
 
 ## Rủi ro chính trị
 

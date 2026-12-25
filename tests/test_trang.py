@@ -197,3 +197,14 @@ def test_viet_so_va_ngay_kieu_viet_nam():
     assert viet_so(1571.11) == "1.571,11" and viet_so(-0.5) == "−0,5"
     assert viet_ngay("2026-12-24") == "24/12/2026"
     assert (viet_ngay("2026-Q3"), viet_ngay("2026-11")) == ("quý 3/2026", "tháng 11/2026")
+
+
+def test_bai_nganh_co_muc_rieng(goc):
+    thu_muc = goc / "docs/research/nganh-vi-du"
+    thu_muc.mkdir()
+    (thu_muc / "bang-chung.json").write_text("[]", "utf-8")
+    viet(goc, "docs/research/nganh-vi-du/nganh-vi-du.md", "# Ngành ví dụ\n\n## Sống nhờ gì\n\nKhách.\n")
+    trang = lam(goc)
+    assert '<main id="v-nganh-vi-du">' in trang
+    muc = re.search(r"<h2>Từng ngành ở Việt Nam</h2>.*?</section>", trang, re.S)[0]
+    assert '<a href="#nganh-vi-du">Ngành ví dụ</a>' in muc

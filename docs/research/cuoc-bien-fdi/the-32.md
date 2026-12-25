@@ -110,7 +110,7 @@ Tàu dầu: tháng 11, một lãnh đạo Cục Dự trữ Liên bang Mỹ nói 
 ## Mốc sắp tới
 
 - 5/1/2027: hạn gửi ý kiến cho Mỹ. 25/1/2027: Mỹ điều trần đề xuất thuế thêm tới 35% với hàng Việt Nam, đã tính cả 12,5% đang thu [b48, b47]. Mới là đề xuất. Hàng có thể dồn trước khi có thuế.
-- Giữa tháng 11, hai hãng tàu Maersk và Hapag-Lloyd báo đưa thêm ba tuyến Á – Âu về lại Suez (chưa xác nhận, mới thấy ở kết quả tìm kiếm) [b27]. Nếu giữ được, cước Á – Âu có thể hạ. Biển Đỏ xấu đi thì họ có thể đổi lại.
+- Giữa tháng 11, hai hãng tàu Maersk và Hapag-Lloyd báo đưa thêm ba tuyến Á – Âu về lại Suez (chưa xác nhận, mới thấy ở kết quả tìm kiếm) [b27]. Nếu giữ được, cước Á – Âu có thể hạ. Tháng 12, giao tranh giữa Houthi và Ả Rập Xê Út bên Biển Đỏ lại nặng hơn [gia-dau-the-gioi/b44], nên họ có thể đổi lại.
 
 ## Dùng vào việc gì
 

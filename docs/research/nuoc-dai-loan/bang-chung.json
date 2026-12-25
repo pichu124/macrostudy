@@ -614,5 +614,33 @@
   "tep_van_ban": "van-ban/tn_tuantra.txt",
   "ngay_lay": "2026-12-25",
   "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "tw61",
+  "khang_dinh": "Lãi suất chính sách của Đài Loan đang là 2,125%",
+  "trich_nguyen_van": "Taiwan, where the benchmark interest rate stands at 2.125%",
+  "dia_chi": "https://www.nationthailand.com/business/economy/40074903",
+  "nuoc": "Đài Loan",
+  "giai_doan": "12/2026",
+  "cach_lam": "Báo đưa tin",
+  "nguon_goc": "The Nation Thailand",
+  "khong_chung_minh": "Không nêu ngày tăng",
+  "tep_van_ban": "van-ban/tw-nation.txt",
+  "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "tw62",
+  "khang_dinh": "Đảng cầm quyền Đài Loan thắng gấp đôi số nơi so với bầu cử địa phương 2022",
+  "trich_nguyen_van": "doubling its tally from the 2022 local elections and recording its strongest performance in a decade.",
+  "dia_chi": "https://www.aljazeera.com/news/2026/11/29/china-insists-on-reunification-after-taiwan-governing-partys-poll-gains",
+  "nuoc": "Đài Loan",
+  "giai_doan": "11/2026",
+  "cach_lam": "Báo đưa tin",
+  "nguon_goc": "Al Jazeera",
+  "khong_chung_minh": "Bầu cử địa phương không đổi thế đa số ở cơ quan lập pháp",
+  "tep_van_ban": "van-ban/tw-aj.txt",
+  "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
  }
 ]

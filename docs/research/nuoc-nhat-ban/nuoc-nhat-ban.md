@@ -13,7 +13,7 @@ chi_so:
 chinh_sach:
   - {ten: Tiền tệ, noi_dung: "BOJ nâng lãi suất thêm 0,25 điểm, lên 1,5%", giai_doan: da_ban_hanh, ngay: "2026-12", ma: [jp01]}
   - {ten: Tỷ giá, noi_dung: "Đã cùng Mỹ mua yên cuối tháng 7; Mỹ nói sẵn sàng làm tiếp nếu yên biến động mất trật tự", giai_doan: phat_tin_hieu, ngay: "2026-08-02", ma: [jp02, jp03, jp04]}
-  - {ten: Tài khóa, noi_dung: "Giảm thuế tiêu dùng với thực phẩm, đồ uống từ 8% xuống 1% trong hai năm từ 4/2027; văn bản đã mở chỉ cho thấy dự luật đang ở Thượng viện; nhiều báo nói đã thông qua ngày 14/12, chưa xác nhận", giai_doan: de_xuat, ngay: "2026-12-08", ma: [jp09]}
+  - {ten: Tài khóa, noi_dung: "Giảm thuế tiêu dùng với thực phẩm, đồ uống từ 8% xuống 1% trong hai năm từ 4/2027; Quốc hội đã thông qua", giai_doan: da_ban_hanh, ngay: "2026-12-14", ma: [jp47, jp09]}
   - {ten: Thương mại, noi_dung: "Mỹ áp tổng thuế 12,5% lên hàng Nhật, trừ hàng miễn", giai_doan: co_hieu_luc, ngay: "2026-07-24", ma: [jp14, jp41]}
   - {ten: Thương mại, noi_dung: "Mỹ xét nâng tổng thuế lên tối đa 15%, kèm phương án dự phòng tới 20%", giai_doan: de_xuat, ngay: "2026-11-25", ma: [jp15, jp16]}
 rui_ro_chinh_tri:
@@ -23,7 +23,7 @@ rui_ro_chinh_tri:
 moc_sap_toi:
   - {ngay: "2027-01-05", viec: Hết hạn góp ý về đề xuất thuế mới của Mỹ với hàng Nhật, ma: [jp17]}
   - {ngay: "2027-01-25", viec: Mỹ bắt đầu điều trần về đề xuất thuế đó, ma: [jp17]}
-  - {ngay: "2027-04", viec: Ngày dự kiến giảm thuế tiêu dùng với thực phẩm, ma: [jp09]}
+  - {ngay: "2027-04", viec: Bắt đầu giảm thuế tiêu dùng với thực phẩm, ma: [jp47, jp09]}
   - {ngay: "2027", viec: Đảng cầm quyền bầu lãnh đạo (chưa thấy ngày cụ thể), ma: [jp30]}
 kenh_viet_nam:
   - {kenh: Đầu tư và vốn vay ưu đãi, chieu: "hai chiều", mo_ta: "Nhật là nước cho Việt Nam vay ưu đãi nhiều nhất và là nhà đầu tư lớn. Khoản vay bằng yên nhẹ đi khi yên yếu, nặng lên khi yên mạnh", chac: thap, the: [usd-vnd], ma: [jp23, jp25, jp26]}
@@ -72,9 +72,9 @@ Giá tiêu dùng tháng 10 cao hơn một năm trước 2,5% [jp_cpi_chung]. B�
 
 **Mới là đề xuất.** Mỹ xét nâng tổng thuế lên tối đa 15%. Đàm phán không vừa ý thì tới 20%, có thể chưa gồm thuế thường [jp15, jp16].
 
-**Giảm thuế thực phẩm.** Dự luật hạ thuế tiêu dùng với đồ ăn, đồ uống từ 8% xuống 1% trong hai năm, từ tháng 4/2027 [jp09]. Có tin Quốc hội đã thông qua ngày 14/12, chưa xác nhận [jp34]. IMF từng khuyên tránh giảm thuế này [jp08].
+**Giảm thuế thực phẩm.** Thuế tiêu dùng với đồ ăn, đồ uống xuống 1% từ 8%, trong hai năm từ tháng 4/2027 [jp09]. Quốc hội đã thông qua [jp47]. IMF từng khuyên tránh giảm thuế này [jp08].
 
-**Ngân sách 2027.** Có tin nội các dự kiến duyệt ngày 25/12 dự thảo 151,7 nghìn tỉ yên, vay mới 39,5 nghìn tỉ, chưa xác nhận [jp35].
+**Ngân sách 2027.** Ngày 25/12 nội các duyệt mức kỷ lục 151,66 nghìn tỉ yên [jp48]; còn phải qua Quốc hội. Vay mới 39,5 nghìn tỉ, chưa xác nhận [jp35].
 
 ## Rủi ro chính trị
 

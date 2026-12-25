@@ -212,14 +212,14 @@ class _Trang:
 
     def dung(self) -> str:
         cac_the = "".join(self._mot_the(ma) for ma in THE)
-        khac, ds_bai, ds_nuoc = self._bai_va_nuoc()
+        khac, ds_bai, ds_nganh, ds_nuoc = self._bai_nganh_nuoc()
         xang = self._trang_xang()
         phan = {
             **self._trang_chu(),
             **xang,
             "BAI": self._bai_gia_ca(),
             "CAC_THE": cac_the + khac,
-            "NGHIEN_CUU": self._nghien_cuu(ds_bai, ds_nuoc),
+            "NGHIEN_CUU": self._nghien_cuu(ds_bai, ds_nganh, ds_nuoc),
             "BAN_DO": self._ban_do(),
             "SO_THE": str(len(THE)),
             "SU_KIEN": self._su_kien(),
@@ -230,7 +230,7 @@ class _Trang:
             **self._du_bao(),
             "NGAY": viet_ngay(self.hom_nay),
         }
-        cac_cho = [cho for cho, _ in THE.values()] + [cho for cho, _ in ds_bai[1:] + ds_nuoc]
+        cac_cho = [cho for cho, _ in THE.values()] + [cho for cho, _ in ds_bai[1:] + ds_nganh + ds_nuoc]
         phan["MOI_V"] = json.dumps(cac_cho)[1:-1]
         phan["NGUON"] = json.dumps(self.nguon, ensure_ascii=False).replace("</", "<\\/")
         khuon = (self.goc / "trang" / "khuon.html").read_text("utf-8")
@@ -433,11 +433,12 @@ class _Trang:
             f'<section class="band soft"><div class="doc">{_muc(chu.khoi(than) + mo)}</div></section></main>'
         )
 
-    def _bai_va_nuoc(self) -> tuple[str, list, list]:
-        ra, ds_bai, ds_nuoc = "", [], []
+    def _bai_nganh_nuoc(self) -> tuple[str, list, list, list]:
+        ra, ds_bai, ds_nganh, ds_nuoc = "", [], [], []
+        noi = {"bai": ds_bai, "nganh": ds_nganh, "nuoc": ds_nuoc}
         tieu = (self.kho / "gia-xang-cpi" / "bai-gia-ca.md").read_text("utf-8").splitlines()[0]
         ds_bai.append(("bai-viet", tieu.removeprefix("# ")))
-        for tep in sorted(self.kho.glob("*/bai-*.md")) + sorted(self.kho.glob("*/nuoc-*.md")):
+        for tep in [t for dau in noi for t in sorted(self.kho.glob(f"*/{dau}-*.md"))]:
             if tep.name == "bai-gia-ca.md":
                 continue
             than, y, o = tep.read_text("utf-8"), {}, ""
@@ -450,7 +451,7 @@ class _Trang:
             than = re.sub(r"(?:Mã trong|Trong) ngoặc vuông(?:\([^)]*\)|[^.\n(])*\.", _THAY_MA, than)
             tieu = re.search(r"^# (.*)", than, re.M)[1]
             than = re.sub(r"\A\s*# .*\n", "", than)
-            (ds_nuoc if la_nuoc else ds_bai).append((tep.stem, y.get("ten") or tieu))
+            noi[tep.name.split("-")[0]].append((tep.stem, y.get("ten") or tieu))
             cap = f" · cập nhật {viet_ngay(y['cap_nhat'])}" if y else ""
             ra += (
                 f'<main id="v-{tep.stem}"><section class="band"><p class="mo">'
@@ -458,12 +459,14 @@ class _Trang:
                 f'<section class="band soft"><div class="doc">'
                 f"{_muc(_Chu(self, tep.parent.name).khoi(than))}</div></section></main>"
             )
-        return ra, ds_bai, ds_nuoc
+        return ra, ds_bai, ds_nganh, ds_nuoc
 
-    def _nghien_cuu(self, ds_bai: list, ds_nuoc: list) -> str:
+    def _nghien_cuu(self, ds_bai: list, ds_nganh: list, ds_nuoc: list) -> str:
         ds_bai = [*ds_bai, ("xang-2027", "Giá xăng từ 1/1/2027: ba khả năng, và ô tính tiền")]
         ra = ""
-        for ten, ds in (("Bài dài", ds_bai), ("Từng nước", ds_nuoc)):
+        for ten, ds in (("Bài dài", ds_bai), ("Từng ngành ở Việt Nam", ds_nganh), ("Từng nước", ds_nuoc)):
+            if not ds:
+                continue
             muc = "".join(f'<li><a href="#{cho}">{esc(t)}</a></li>' for cho, t in ds)
             ra += f'<section class="nhom"><h2>{ten}</h2><ul class="ds">{muc}</ul></section>'
         for ten, ds in NHOM_THE:

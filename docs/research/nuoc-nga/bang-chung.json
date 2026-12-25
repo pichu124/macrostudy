@@ -740,5 +740,47 @@
   "tep_van_ban": "",
   "ngay_lay": "2026-12-25",
   "trang_thai": "chi_thay_tom_tat"
+ },
+ {
+  "id": "ru54",
+  "khang_dinh": "EU thông qua gói trừng phạt Nga thứ 22",
+  "trich_nguyen_van": "European Union adopted its 22nd package ⁠of sanctions against Russia",
+  "dia_chi": "https://www.aljazeera.com/news/2026/12/17/russian-strikes-kill-8-in-ukraine-as-eu-responds-with-new-sanctions",
+  "nuoc": "EU, Nga",
+  "giai_doan": "17/12/2026",
+  "cach_lam": "Báo đưa tin",
+  "nguon_goc": "Al Jazeera",
+  "khong_chung_minh": "Không nêu từng mục trong gói",
+  "tep_van_ban": "van-ban/ru22-aj.txt",
+  "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "ru55",
+  "khang_dinh": "Nga cấm xuất khẩu xăng từ 1/8/2026 tới hết tháng 1/2027",
+  "trich_nguyen_van": "the temporary export ban will take effect on Aug. 1 and remain in force until the end of January 2027",
+  "dia_chi": "https://www.thestar.com.my/news/world/2026/07/31/russia-extends-full-gasoline-export-ban-until-jan-31",
+  "nuoc": "Nga",
+  "giai_doan": "7/2026",
+  "cach_lam": "Báo đưa tin",
+  "nguon_goc": "Tân Hoa Xã qua The Star",
+  "khong_chung_minh": "Không nói sau đó có kéo dài không",
+  "tep_van_ban": "van-ban/star-rufuel.txt",
+  "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "ru56",
+  "khang_dinh": "Nhà máy lọc dầu Nga trực tiếp xuất dầu diesel thì không bị cấm",
+  "trich_nguyen_van": "the restrictions will no longer apply to diesel fuel, marine fuel and gas oil exported from Russian territory by direct producers",
+  "dia_chi": "https://www.thestar.com.my/news/world/2026/07/31/russia-extends-full-gasoline-export-ban-until-jan-31",
+  "nuoc": "Nga",
+  "giai_doan": "7/2026",
+  "cach_lam": "Báo đưa tin",
+  "nguon_goc": "Tân Hoa Xã qua The Star",
+  "khong_chung_minh": "Không cho biết thực tế xuất được bao nhiêu",
+  "tep_van_ban": "van-ban/star-rufuel.txt",
+  "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
  }
 ]

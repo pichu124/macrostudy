@@ -19,15 +19,19 @@ chinh_sach:
   - {ten: Thuế vì dư thừa công suất, noi_dung: "Tới 35% với hàng Việt Nam, đã tính cả 12,5% đang thu; có thể tính mức 20% nếu ký được hiệp định", giai_doan: de_xuat, ngay: "2026-11-25", ma: [xuat-khau-my/e11, xuat-khau-my/e13]}
   - {ten: Thuế đồ gỗ tăng, noi_dung: "Ghế bọc nệm, tủ bếp, tủ nhà tắm: từ 25% lên 30% hoặc 50%. Mức cuối còn tùy đàm phán", giai_doan: da_ban_hanh, ngay: "2027-01-01", ma: [tieu-dung-nha-o-my/d42, tieu-dung-nha-o-my/d43, tieu-dung-nha-o-my/d44]}
   - {ten: Luật bỏ bớt thuế quan, noi_dung: "Đảng Dân chủ dự định trình ở Quốc hội mới. Chưa có dự luật", giai_doan: phat_tin_hieu, ngay: "2026-11", ma: [us04]}
+  - {ten: Thuế theo ngành Mục 232 mở rộng, noi_dung: "Pin mặt trời bị thu từ 4/12/2026. Robot, máy công nghiệp có tuyên bố ngày 28/10, chưa đọc được nội dung. Pin và bộ lưu điện đang bị điều tra", giai_doan: co_hieu_luc, ngay: "2026-12-04", ma: [us30, us29, us31]}
+  - {ten: Luật siết xuất khẩu chip sang Trung Quốc, noi_dung: "Quốc hội đã thông qua; ngày 24/12 ông Trump nói sẽ ký", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12-24", ma: [nuoc-trung-quoc/cn71, nuoc-trung-quoc/cn73]}
 rui_ro_chinh_tri:
-  - {ten: Tổng thống và Fed, noi_dung: "Ông Trump phản đối tăng lãi suất; Chủ tịch Fed nói Fed độc lập", giai_doan: leo_thang, ma: [us18, us19]}
+  - {ten: Tổng thống và Fed, noi_dung: "Ông Trump phản đối tăng lãi suất; Chủ tịch Fed nói Fed độc lập. Tháng 10 ông Trump lập ủy ban xét việc cách chức Thống đốc Fed Lisa Cook", giai_doan: leo_thang, ma: [us18, us19, us27, us28]}
   - {ten: Quốc hội mới và Nhà Trắng khác đảng, noi_dung: "Đảng Dân chủ nắm cả hai viện từ 3/1. Dễ giằng co về ngân sách, thuế và điều tra. Đọc qua một tờ báo Việt Nam dẫn nhiều hãng tin; tới 3/1 đảng Cộng hòa vẫn giữ hai viện", giai_doan: am_i, ma: [us01, us02, us22]}
   - {ten: Tòa án và thuế quan, noi_dung: "Tòa tối cao đã bỏ một nhóm thuế lớn; chính phủ dùng luật khác để thu lại", giai_doan: xay_ra, ma: [xuat-khau-my/e07, xuat-khau-my/e08, xuat-khau-my/e10]}
   - {ten: Xung đột với Iran, noi_dung: "Mỹ còn phong tỏa đường biển Iran; tàu qua eo Hormuz mới hồi một phần", giai_doan: xay_ra, ma: [gia-dau-the-gioi/b30, gia-dau-the-gioi/b27, gia-dau-the-gioi/b25]}
 moc_sap_toi:
   - {ngay: "2027-01-01", viec: "Thuế đồ gỗ tăng, nếu không hoãn tiếp", ma: [tieu-dung-nha-o-my/d42]}
+  - {ngay: "2027-01-01", viec: "Hạn ký hoặc phủ quyết luật siết xuất khẩu chip", ma: [nuoc-trung-quoc/cn71]}
   - {ngay: "2027-01-03", viec: "Quốc hội mới nhậm chức; ngày có thể đổi vì là chủ nhật", ma: [us03]}
   - {ngay: "2027-01-05", viec: "Hết hạn góp ý về thuế tới 35%", ma: [xuat-khau-my/e47]}
+  - {ngay: "2027-01-06", viec: "Hết hạn góp ý về điều tra pin và bộ lưu điện nhập khẩu", ma: [us31]}
   - {ngay: "2027-01-25", viec: "Bắt đầu điều trần về thuế này", ma: [xuat-khau-my/e14]}
   - {ngay: "2027-01-27", viec: "Fed họp xong lần đầu trong năm", ma: [fed-va-usd/f26]}
   - {ngay: "2027-03-17", viec: "Fed họp xong lần hai", ma: [fed-va-usd/f26]}
@@ -80,7 +84,7 @@ xem_lai_truoc: 2027-03-20
 
 **Ngân sách.** Nợ công là 40.810 tỷ USD [us08]. Các công ty môi giới trái phiếu dự báo năm tài khóa 2027 (tháng 10/2026 tới 9/2027) chi vượt thu khoảng 2.056 tỷ USD [us09]. Năm 2026 vượt khoảng 2.000 tỷ, chưa xác nhận [us10].
 
-**Thuế quan đã áp dụng.** Tháng 2, Tòa tối cao nói Tổng thống không được dùng luật khẩn cấp để đặt thuế [xuat-khau-my/e07]. Chính phủ chuyển sang luật thương mại: từ 24/7 hàng Việt Nam chịu thêm 12,5%, trừ danh mục miễn [xuat-khau-my/e10].
+**Thuế quan đã áp dụng.** Tháng 2, Tòa tối cao nói Tổng thống không được dùng luật khẩn cấp để đặt thuế [xuat-khau-my/e07]. Chính phủ chuyển sang luật thương mại: từ 24/7 hàng Việt Nam chịu thêm 12,5%, trừ danh mục miễn [xuat-khau-my/e10]. Tính tới 24/11, 138 trong khoảng 166 tỷ USD thu sai luật đã được trả lại cho bên nhập khẩu [us32]. Từ 4/12, polysilicon và một số hàng làm từ nó, như pin mặt trời, chịu thuế riêng thay cho khoản 12,5%; chưa rõ mức [us30].
 
 **Thuế quan mới đề xuất.** Tới 35% với hàng Việt Nam, đã tính cả 12,5% đang thu [xuat-khau-my/e11], hoặc 20% nếu có hiệp định [xuat-khau-my/e13].
 
@@ -90,7 +94,7 @@ xem_lai_truoc: 2027-03-20
 
 **Tiền cho chính phủ.** Luật ký ngày 12/12 cấp tiền cho hầu hết cơ quan tới 19/3/2027 [us07]. Hết hạn mà không có luật mới, nhiều cơ quan phải đóng cửa. Trần nợ (mức chính phủ được phép vay) có thể chạm trong nửa đầu 2027, chưa xác nhận, các nguồn nói khác nhau [us11].
 
-**Fed bị ép.** Ông Trump nói "không có lạm phát" và gọi việc tăng lãi suất là vô lý [us18]. Chủ tịch Fed đáp rằng Fed vẫn độc lập [us19].
+**Fed bị ép.** Ông Trump nói "không có lạm phát" và gọi việc tăng lãi suất là vô lý [us18]. Chủ tịch Fed đáp rằng Fed vẫn độc lập [us19]. Tháng 10 ông Trump lập ủy ban xét việc cách chức Thống đốc Fed Lisa Cook [us27]; hồi tháng 6 Tòa tối cao không cho cách chức trong lúc còn kiện [us28].
 
 **Tòa án.** Thuế 12,5% cũng bị nhiều bang và doanh nghiệp kiện, chưa thấy phán quyết, chưa xác nhận [us21].
 

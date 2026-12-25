@@ -12,7 +12,7 @@
 
 - **28/2:** Mỹ và Israel đánh Iran [gia-dau-the-gioi/b27]. Hormuz gần như đóng, trong tháng 3 khoảng 8,5 triệu thùng dầu thô mỗi ngày không xuất được [gia-dau-the-gioi/b20]. Giá từ khoảng 71 USD lên đỉnh 138 ngày 7/4 [gia-dau-the-gioi/g26, gia-dau-the-gioi/g26_dinh].
 - **Tháng 6:** có ngừng bắn, eo biển mở lại chốc lát, dầu kẹt tràn ra [gia-dau-the-gioi/b14]. Ngày 2/7 giá còn 68,5 USD, thấp hơn trước chiến sự [gia-dau-the-gioi/g26_day_sau].
-- **8/7:** ông Trump nói ngừng bắn đã kết thúc [gia-dau-the-gioi/b33]. Xung đột lan sang Biển Đỏ [gia-dau-the-gioi/b17], giá lên lại tới mùa thu.
+- **8/7:** ông Trump nói ngừng bắn đã kết thúc [gia-dau-the-gioi/b33]. Xung đột lan sang Biển Đỏ [gia-dau-the-gioi/b17], Houthi ở Yemen đánh Ả Rập Xê Út [gia-dau-the-gioi/b43], giá lên lại tới mùa thu.
 - **Từ cuối tháng 10:** giá rơi vì hy vọng có thỏa thuận [gia-dau-the-gioi/b22]. Ngày 24/12 là 87,99 USD, theo Finhay [td_brent_24_12].
 
 **Chưa xong, nhưng dầu đã đi vòng.** Giữa tháng 12, dầu qua Hormuz chỉ bằng 58% trước xung đột [gia-dau-the-gioi/b25]. Tính cả đường khác thì dầu ra khỏi vùng Vịnh đã gần bằng trước [gia-dau-the-gioi/b34], đổi lại cước và bảo hiểm tăng vọt [gia-dau-the-gioi/b23]. Tàu vẫn bị đánh ngoài khơi Iraq và UAE [gia-dau-the-gioi/b31]. Ngày 19/12 một tướng Iran nói sẽ phá phong tỏa của Mỹ, bước đầu là chặn mọi tàu [td06].

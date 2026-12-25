@@ -5,12 +5,12 @@ cap_nhat: 2026-12-25
 chi_so:
   - {ten: Tăng trưởng kinh tế, gia_tri: 10.7, don_vi: "% một năm", ky: "cả năm 2026, IMF dự báo tháng 10/2026; năm 2025 là 8,8", ma: [tw01]}
   - {ten: Lạm phát giá tiêu dùng, gia_tri: 2.0, don_vi: "% một năm", ky: "cả năm 2026, IMF dự báo; năm 2025 là 1,7", ma: [tw01]}
-  - {ten: Lãi suất chính sách của ngân hàng trung ương, gia_tri: 2.0, don_vi: "%/năm", ky: "từ đầu 2024 tới tháng 9/2026; tháng 12 có tin đã tăng, xem thân bài", ma: [tw02, tw03]}
+  - {ten: Lãi suất chính sách của ngân hàng trung ương, gia_tri: 2.125, don_vi: "%/năm", ky: "tháng 12/2026; từ đầu 2024 tới tháng 9/2026 là 2", ma: [tw61, tw02, tw03]}
   - {ten: Thất nghiệp, gia_tri: 3.4, don_vi: "%", ky: "cả năm 2026, IMF ước; năm 2025 cũng 3,4", ma: [tw01]}
   - {ten: Tỷ giá, gia_tri: 33.14, don_vi: "Đài tệ/USD", ky: "18/12/2026; cuối 2025 là 31,37, tức Đài tệ mất giá 5,3%", ma: [tw04, tw_twd_2026]}
   - {ten: Thặng dư với bên ngoài, gia_tri: 22.0, don_vi: "% quy mô kinh tế", ky: "cả năm 2026, IMF dự báo; năm 2025 là 20", ma: [tw01]}
 chinh_sach:
-  - {ten: Lãi suất, noi_dung: "Giữ 2% từ đầu 2024 tới tháng 9/2026; tháng 12 xem thân bài", giai_doan: co_hieu_luc, ngay: "2026-09-17", ma: [tw02, tw03]}
+  - {ten: Lãi suất, noi_dung: "Tăng lên 2,125% sau khi giữ 2% từ đầu 2024 tới tháng 9/2026", giai_doan: co_hieu_luc, ngay: "2026-12", ma: [tw61, tw02, tw03]}
   - {ten: Hiệp định thương mại đối ứng với Mỹ, noi_dung: "Đã ký; còn phải qua cơ quan lập pháp Đài Loan xem xét rồi mới có hiệu lực", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-02-12", ma: [tw21, tw22]}
   - {ten: Đầu tư chip sang Mỹ, noi_dung: "Các hãng cam kết ít nhất 250 tỷ USD; đổi lại được hứa ưu đãi về thuế chip. Mỹ đang thu 25% với một nhóm hẹp chip cao cấp", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-01-15", ma: [tw23, tw24, dien-tu-thep/e14]}
   - {ten: Thuế Mỹ 10% vì lao động cưỡng bức, noi_dung: "10% đã gộp thuế nhập khẩu thường, trừ danh mục miễn", giai_doan: co_hieu_luc, ngay: "2026-07-24", ma: [tw12, tw13]}
@@ -60,7 +60,7 @@ Trang thống kê và ngân hàng trung ương Đài Loan không mở được, 
 
 ## Chính sách đang làm gì
 
-- **Lãi suất.** Giữ 2% từ đầu 2024 [tw02], tháng 9 vẫn giữ [tw03]. Có tin ngày 17/12 đã tăng lên 2,125%, chưa xác nhận [tw51].
+- **Lãi suất.** Giữ 2% từ đầu 2024 [tw02], tháng 9 vẫn giữ [tw03]. Nay là 2,125% [tw61]; ngày tăng 17/12 chưa xác nhận [tw51].
 - **Thỏa thuận với Mỹ.** Hiệp định thương mại đã ký hồi tháng 2 [tw21], nhưng còn phải qua cơ quan lập pháp [tw22]. Các hãng cam kết đầu tư ít nhất 250 tỷ USD tại Mỹ [tw24], đổi lại được hứa ưu đãi về thuế chip [tw23]. Mỹ đã thu 25% với một nhóm hẹp chip cao cấp [dien-tu-thep/e14], có nhiều trường hợp miễn [dien-tu-thep/e52].
 - **Thuế Mỹ đang thu:** 10%, đã gộp thuế thường, trừ danh mục miễn [tw13].
 - **Thuế Mỹ mới đề xuất:** tới 15%, đã tính cả thuế thường và khoản đang thu [tw14]; tới 25% nếu tham vấn không đạt [tw15]. Điều trần từ 25/1/2027 [tw16]. Danh mục miễn dự kiến có bộ xử lý dùng cho máy chủ [tw17], chip [tw18] và điện thoại thông minh [tw19]. Vậy phần xuất khẩu quan trọng nhất có thể ít bị chạm.
@@ -71,7 +71,7 @@ Trang thống kê và ngân hàng trung ương Đài Loan không mở được, 
 
 **Mỹ: chưa rõ sẽ làm gì.** Tháng 5, một quan chức Mỹ nói tạm dừng gói vũ khí 14 tỷ USD cho Đài Loan [tw30]. Có tin tới giữa tháng 12 gói này vẫn chờ, chưa xác nhận [tw55].
 
-**Bên trong: hai phe giằng co.** Phe đối lập nắm cơ quan lập pháp và đã cắt ngân sách quốc phòng đặc biệt [tw29].
+**Bên trong: hai phe giằng co.** Phe đối lập nắm cơ quan lập pháp và đã cắt ngân sách quốc phòng đặc biệt [tw29]. Ở bầu cử địa phương cuối tháng 11, đảng cầm quyền thắng gấp đôi số nơi so với 2022 [tw62].
 
 ## Chạm tới Việt Nam thế nào
 

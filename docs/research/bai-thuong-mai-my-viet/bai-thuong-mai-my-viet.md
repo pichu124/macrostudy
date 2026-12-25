@@ -16,7 +16,7 @@
 
 **Tháng 7/2026: Mục 301.** Điều luật này để đáp lại cách làm của nước khác mà Mỹ coi là bất công. Lần này lý do là chưa chặn hàng làm bằng lao động cưỡng bức. Từ 24/7, hàng Việt Nam chịu thêm 12,5%, trừ danh sách miễn [xuat-khau-my/e10]. Trung Quốc cũng 12,5% [xuat-khau-my/e46]; Bangladesh, Ấn Độ, Indonesia chỉ 10% [xuat-khau-my/e43, xuat-khau-my/e44, xuat-khau-my/e45].
 
-**Song song: Mục 232.** Thuế theo ngành, lấy lý do an ninh quốc gia. Ghế bọc nệm, tủ bếp, tủ nhà tắm chịu 25% [xuat-khau-my/e17]. Hàng gỗ đã chịu thuế này thì không cộng thêm 12,5% [xuat-khau-my/e50]. Đồ gỗ ngoài danh sách đó vẫn chịu 12,5% [xuat-khau-my/e10].
+**Song song: Mục 232.** Thuế theo ngành, lấy lý do an ninh quốc gia. Ghế bọc nệm, tủ bếp, tủ nhà tắm chịu 25% [xuat-khau-my/e17]. Hàng gỗ đã chịu thuế này thì không cộng thêm 12,5% [xuat-khau-my/e50]. Đồ gỗ ngoài danh sách đó vẫn chịu 12,5% [xuat-khau-my/e10]. Từ 4/12/2026 thêm pin mặt trời, thay cho khoản 12,5% chứ không cộng chồng [nuoc-my/us30]; pin và bộ lưu điện mới bị điều tra [nuoc-my/us31].
 
 ## Vì sao vẫn tăng
 

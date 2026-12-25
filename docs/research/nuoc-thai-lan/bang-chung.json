@@ -684,5 +684,19 @@
   "tep_van_ban": "van-ban/xn_th51.txt",
   "ngay_lay": "2026-12-25",
   "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "th60",
+  "khang_dinh": "Tuyên bố chung Thái Lan–Mỹ mới là bước đầu; còn soạn văn bản và làm thủ tục trong nước rồi mới ký",
+  "trich_nguyen_van": "This joint statement is a preliminary step; both countries will now prepare the full legal text and follow their respective domestic procedures before the final agreement is signed.",
+  "dia_chi": "https://www.nationthailand.com/business/economy/40073614",
+  "nuoc": "Thái Lan",
+  "giai_doan": "11/2026",
+  "cach_lam": "Báo đưa tin",
+  "nguon_goc": "The Nation Thailand",
+  "khong_chung_minh": "Không nêu mức thuế cuối cùng",
+  "tep_van_ban": "van-ban/th-nation.txt",
+  "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
  }
 ]

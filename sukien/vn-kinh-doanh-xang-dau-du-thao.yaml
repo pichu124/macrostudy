@@ -3,10 +3,11 @@ loai: chinh_sach
 ten: 'Dự thảo nghị định kinh doanh xăng dầu: doanh nghiệp tự quyết giá theo công thức'
 ban_hanh: Chính phủ
 so_hieu: ''
-thay_doi: Bộ Công Thương đang lấy ý kiến, mới là dự thảo. Doanh nghiệp đầu mối có thể tự quyết giá bán
-  theo công thức, thay cho giá Nhà nước công bố định kỳ; dừng trích và chi Quỹ bình ổn khi nghị định có
-  hiệu lực. Chưa mở được bản dự thảo, chỉ đọc bài của LuatVietnam ngày 26/11/2026. Đến 25/12/2026 chưa
-  thấy ban hành. Nếu được ký thì phải đo lại tốc độ giá thế giới vào giá xăng trong nước
+thay_doi: Mới là dự thảo. Doanh nghiệp đầu mối có thể tự quyết giá bán theo công thức, thay cho giá Nhà nước công
+  bố định kỳ; dừng trích và chi Quỹ bình ổn khi nghị định có hiệu lực. Ngày 15/12/2026 Phó Thủ tướng Thường trực
+  yêu cầu Bộ Công Thương trình để ban hành trong tháng 12/2026 và nói Nhà nước vẫn phải có công cụ điều tiết giá.
+  Chưa mở được bản dự thảo. Đến 25/12/2026 chưa thấy ban hành. Nếu được ký thì phải đo lại tốc độ giá thế giới vào
+  giá xăng trong nước
 ngay_cong_bo: ''
 ngay_hieu_luc: ''
 ngay_het_han: ''
@@ -18,4 +19,6 @@ the:
 giai_doan: de_xuat
 bang_chung:
 - xang-dau-kinh-doanh-du-thao
+- xang-dau-kinh-doanh-hop-15-12
+- xang-dau-kinh-doanh-dieu-tiet
 thay_the_boi: null

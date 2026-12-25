@@ -572,5 +572,33 @@
   "tep_van_ban": "van-ban/xn_in36.txt",
   "ngay_lay": "2026-12-25",
   "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "in50",
+  "khang_dinh": "Al Jazeera: thỏa thuận có thể giữ thuế với hàng Ấn Độ ở mức trần 17%",
+  "trich_nguyen_van": "This agreement potentially caps the rate at 17 percent.",
+  "dia_chi": "https://www.aljazeera.com/features/2026/12/15/india-to-buy-500bn-of-us-goods-under-trade-deal-how-did-they-get-here",
+  "nuoc": "Ấn Độ, Mỹ",
+  "giai_doan": "12/2026",
+  "cach_lam": "Báo đưa tin",
+  "nguon_goc": "Al Jazeera",
+  "khong_chung_minh": "Tuyên bố chung không nêu mức này",
+  "tep_van_ban": "van-ban/in-aj1215.txt",
+  "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "in51",
+  "khang_dinh": "Thỏa thuận Ấn Độ–Mỹ cần vài tháng để ký và duyệt",
+  "trich_nguyen_van": "Officials said it will take a couple of months to be signed and domestically approved before it can come into effect.",
+  "dia_chi": "https://www.aljazeera.com/features/2026/12/15/india-to-buy-500bn-of-us-goods-under-trade-deal-how-did-they-get-here",
+  "nuoc": "Ấn Độ, Mỹ",
+  "giai_doan": "12/2026",
+  "cach_lam": "Báo đưa tin",
+  "nguon_goc": "Al Jazeera",
+  "khong_chung_minh": "Không có ngày cụ thể",
+  "tep_van_ban": "van-ban/in-aj1215.txt",
+  "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
  }
 ]

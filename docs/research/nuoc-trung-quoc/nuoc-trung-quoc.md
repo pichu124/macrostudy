@@ -5,24 +5,26 @@ cap_nhat: 2026-12-25
 chi_so:
   - {ten: Tăng trưởng kinh tế, gia_tri: 4.3, don_vi: "% so với cùng kỳ", ky: "quý 2/2026, số mới nhất mở được nguồn; cả năm 2025 là 5,0", ma: [cn01, cn02]}
   - {ten: Lạm phát giá tiêu dùng, gia_tri: 0.8, don_vi: "% so với cùng kỳ", ky: "tháng 8/2026, số mới nhất mở được nguồn; bình quân 2025 là 0,0", ma: [cn10, cn02]}
-  - {ten: Lãi suất chính sách của ngân hàng trung ương, gia_tri: 1.4, don_vi: "%/năm", ky: "tháng 9/2026, giữ nguyên", ma: [cn09]}
+  - {ten: "Lãi suất chính sách, loại qua đêm", gia_tri: 1.25, don_vi: "%/năm", ky: "từ 2/11/2026; trước đó là loại 7 ngày, 1,4%", ma: [cn74, cn09]}
   - {ten: Thất nghiệp thành thị, gia_tri: 5.2, don_vi: "%", ky: "năm 2025, số chính thức; IMF ước 2026 là 5,1", ma: [cn07, cn02]}
   - {ten: Tỷ giá, gia_tri: 6.703, don_vi: "nhân dân tệ/USD", ky: "18/12/2026; cuối 2025 là 6,9931, tức lên giá 4,3%", ma: [cn13, cny_len_gia_2026]}
   - {ten: Giá xuất xưởng, gia_tri: -0.9, don_vi: "% so với cùng kỳ", ky: "tháng 2/2026, tháng cuối của đợt giảm; số tháng 11/2026 ở thân bài, chưa xác nhận", ma: [ppi_2026_02, cn11]}
 chinh_sach:
-  - {ten: Giữ lãi suất thấp, noi_dung: "Giữ lãi suất chính sách 1,4%", giai_doan: co_hieu_luc, ngay: "2026-09", ma: [cn09]}
+  - {ten: Giữ lãi suất thấp, noi_dung: "Từ 2/11/2026 dùng lãi suất qua đêm 1,25% làm mốc chính, thay loại 7 ngày 1,4%", giai_doan: co_hieu_luc, ngay: "2026-11-02", ma: [cn74, cn09]}
   - {ten: Trợ lãi vay mua nhà đầu tiên, noi_dung: "Nhà nước trả thay một điểm phần trăm lãi vay, tối đa 5 năm. Chỉ cho nhà mới, tối đa 120 m2. Biết qua báo, chưa mở được văn bản gốc nên chưa xếp là đã ban hành", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-09", ma: [cn16]}
   - {ten: Kế hoạch năm năm lần thứ 15 (2026–2030), noi_dung: "Tiếp tục ưu tiên sản xuất và công nghệ cao, hứa tăng phần tiêu dùng của dân. Biết qua báo cáo của Bộ Tài chính Mỹ, chưa mở được toàn văn nên chưa xếp là có hiệu lực", giai_doan: thong_nhat_nguyen_tac, ngay: "2026", ma: [cn15]}
   - {ten: Gia hạn đình chiến thương mại Mỹ–Trung, noi_dung: "Kéo từ 10/1/2027 tới 10/7/2027. Hai bên đã báo, còn chờ thông báo thực hiện", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12-23", ma: [cn22, cn23]}
   - {ten: Thuế Mỹ 12,5% vì lao động cưỡng bức, noi_dung: "Mỹ thu thêm với hàng Trung Quốc, trừ danh mục miễn", giai_doan: co_hieu_luc, ngay: "2026-07-24", ma: [cn24]}
   - {ten: Thuế Mỹ vì dư thừa công suất, noi_dung: "Tới 20%, đã tính cả 12,5% đang thu, không cộng chồng; có thể tới 40% nếu đàm phán hỏng. Một số nhóm hàng chịu mức thấp hơn hoặc được miễn", giai_doan: de_xuat, ngay: "2026-11-25", ma: [cn25, cn26]}
   - {ten: Nhẹ thuế cho 30 tỷ USD hàng mỗi bên, noi_dung: "Hội đồng thương mại Mỹ–Trung khuyến nghị cho hàng không nhạy cảm", giai_doan: de_xuat, ngay: "2026-09", ma: [cn28]}
+  - {ten: Kiểm soát xuất khẩu phân bón, noi_dung: "Tới giữa tháng 8 đã cho xuất lại nhưng còn kiểm soát, theo một hiệp hội ở Malaysia", giai_doan: phat_tin_hieu, ngay: "2026-08", ma: [cn75]}
 rui_ro_chinh_tri:
   - {ten: Căng thẳng thương mại với Mỹ, noi_dung: "Đang đình chiến, nhưng thuế mới vẫn trên bàn", giai_doan: ha_nhiet, ma: [cn22, cn23, cn26]}
-  - {ten: Tranh chấp chip, noi_dung: "Quốc hội Mỹ thông qua luật siết xuất khẩu chip, chờ Tổng thống; Trung Quốc phản đối", giai_doan: leo_thang, ma: [cn30, cn31]}
-  - {ten: Đất hiếm, noi_dung: "Trung Quốc giữ quyền cấp phép xuất khẩu; Mỹ vẫn đòi làm đủ cam kết", giai_doan: am_i, ma: [cn29, cn30]}
+  - {ten: Tranh chấp chip, noi_dung: "Quốc hội Mỹ thông qua luật siết xuất khẩu chip; ngày 24/12 ông Trump nói sẽ ký. Trung Quốc dọa đáp trả", giai_doan: leo_thang, ma: [cn30, cn31, cn71, cn73]}
+  - {ten: Đất hiếm, noi_dung: "Trung Quốc giữ quyền cấp phép xuất khẩu; Mỹ vẫn đòi làm đủ cam kết. Có tin Trung Quốc cân nhắc siết thêm, có thể cấm hẳn", giai_doan: am_i, ma: [cn29, cn30, cn72]}
   - {ten: Đài Loan, noi_dung: "Cuối 2025 có tập trận bắn đạn thật; năm 2026 tàu Trung Quốc quanh đảo nhiều hơn, theo số của Đài Loan. Chưa thấy tập trận lớn mới cuối 2026", giai_doan: leo_thang, ma: [cn32, cn33, nuoc-dai-loan/tw25, nuoc-dai-loan/tw60]}
 moc_sap_toi:
+  - {ngay: "2027-01-01", viec: "Hạn để Tổng thống Mỹ ký hoặc phủ quyết luật siết xuất khẩu chip", ma: [cn71]}
   - {ngay: "2027-01-05", viec: "Hết hạn góp ý về thuế Mỹ vì dư thừa công suất", ma: [cn27]}
   - {ngay: "2027-01-25", viec: "Mỹ bắt đầu điều trần về thuế này", ma: [cn27]}
   - {ngay: "2027-03", viec: "Kỳ họp quốc hội, nơi thường công bố mục tiêu tăng trưởng; ngày cụ thể chưa có", ma: [cn46]}
@@ -71,7 +73,7 @@ Trang thống kê Trung Quốc không mở được; số chỉ thấy qua tìm 
 
 ## Chính sách đang làm gì
 
-Ngân hàng trung ương giữ lãi suất chính sách 1,4%, tính tới tháng 9 [cn09]. Nhà nước trả thay một điểm phần trăm lãi vay cho người lần đầu mua nhà mới cỡ vừa, tối đa 5 năm [cn16].
+Từ 2/11, ngân hàng trung ương lấy lãi suất qua đêm 1,25% làm mốc chính [cn74]; trước đó là loại 7 ngày, 1,4% [cn09]. Hai loại khác kỳ hạn, đừng so thẳng. Nhà nước trả thay một điểm phần trăm lãi vay cho người lần đầu mua nhà mới cỡ vừa, tối đa 5 năm [cn16].
 
 **Kế hoạch năm năm lần thứ 15 (2026–2030).** Bộ Tài chính Mỹ nhận xét kế hoạch lo làm ra thêm hàng hơn là gỡ lý do dân ít tiêu [cn15].
 
@@ -83,7 +85,9 @@ Ngân hàng trung ương giữ lãi suất chính sách 1,4%, tính tới tháng
 
 **Thuế.** Mỹ đang thu thêm 12,5% từ tháng 7 [cn24], chưa kể các thuế cũ. Mỹ *đề xuất* mức tới 20%, đã tính cả 12,5% đang thu [cn25]; hoặc tới 40% nếu thấy đàm phán không giải quyết được [cn26].
 
-**Đất hiếm và chip.** Trung Quốc cấp phép xuất đất hiếm, Mỹ siết chip [cn30]. Tháng 11, Mỹ vẫn đòi Trung Quốc làm đủ cam kết [cn29]. Luật siết chip mới đã qua Quốc hội Mỹ, chưa ký [cn31].
+**Đất hiếm và chip.** Trung Quốc cấp phép xuất đất hiếm, Mỹ siết chip [cn30]. Tháng 11, Mỹ vẫn đòi Trung Quốc làm đủ cam kết [cn29]. Luật siết chip mới đã qua Quốc hội Mỹ [cn31]; ngày 24/12 ông Trump nói sẽ ký [cn73], hạn là 1/1/2027 [cn71]. Reuters đưa tin Trung Quốc cân nhắc cấm hẳn xuất đất hiếm nếu luật có hiệu lực [cn72].
+
+**Phân bón.** Năm 2026 Trung Quốc siết xuất phân bón; tới giữa tháng 8 đã cho xuất lại, còn kiểm soát, theo một hiệp hội ở Malaysia [cn75]. Có tin axit sunfuric, một nguyên liệu làm phân bón, bị ngừng xuất ít nhất tới hết năm [cn76].
 
 **Đài Loan.** Cuối 2025 có tập trận bắn đạn thật [cn32]. Tháng 7/2026, Đài Loan đếm được 244 tàu Trung Quốc quanh đảo, cùng tháng năm trước là 58 [nuoc-dai-loan/tw25]. Mỹ hoãn gói vũ khí 14 tỷ USD [cn33].
 
@@ -107,7 +111,7 @@ Thuế làm Mỹ mua ít hơn từ Trung Quốc: đợt 2018–2019, thêm kho�
 
 ## Mốc sắp tới
 
-5/1/2027 hết hạn góp ý về thuế Mỹ; 25/1 điều trần [cn27]. Tháng 3: mục tiêu tăng trưởng. 10/7: hết đình chiến [cn22].
+1/1/2027: hạn để ông Trump ký hoặc phủ quyết luật siết chip [cn71]. 5/1 hết hạn góp ý về thuế Mỹ; 25/1 điều trần [cn27]. Tháng 3: mục tiêu tăng trưởng. 10/7: hết đình chiến [cn22].
 
 ## Dùng vào việc gì
 

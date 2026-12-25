@@ -95,7 +95,7 @@ const so=(x,n=0)=>x.toLocaleString('vi-VN',{minimumFractionDigits:n,maximumFract
 const ngay=s=>{const[y,m,d]=s.split('-');return d?`${+d}/${+m}/${y}`:`${+m}/${y}`};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 // chuyển phần theo địa chỉ
-const V=['hom-nay','lich','bai-viet','xang-2027','nghien-cuu','ban-do',{{MOI_V}},'su-kien','so-lieu','du-bao'],CON=/^(the|bai|nuoc|xang)-/;
+const V=['hom-nay','lich','bai-viet','xang-2027','nghien-cuu','ban-do',{{MOI_V}},'su-kien','so-lieu','du-bao'],CON=/^(the|bai|nganh|nuoc|xang)-/;
 const mo=cuon=>{const h=V.includes(location.hash.slice(1))?location.hash.slice(1):V[0];V.forEach(v=>$('v-'+v).hidden=v!==h);document.querySelectorAll('nav a').forEach(a=>(a.getAttribute('href')==='#'+h||(CON.test(h)&&a.getAttribute('href')==='#nghien-cuu'))?(a.setAttribute('aria-current','page'),a.scrollIntoView({block:'nearest',inline:'nearest'})):a.removeAttribute('aria-current'));if(cuon)scrollTo(0,0)};
 addEventListener('hashchange',()=>mo(1));mo();
 // nguồn

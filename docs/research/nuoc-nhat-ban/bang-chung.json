@@ -628,5 +628,33 @@
   "trang_thai": "da_mo_nguon",
   "khong_chung_minh": "Nhiều tài sản là quỹ hưu, không bán ra tiêu được",
   "tep_van_ban": "van-ban/imf_fd.txt"
+ },
+ {
+  "id": "jp47",
+  "khang_dinh": "Quốc hội Nhật đã thông qua luật hạ thuế đồ ăn, đồ uống từ 8% xuống 1%, từ tháng 4/2027",
+  "trich_nguyen_van": "parliament passed legislation reducing the consumption tax on food and drink from 8% to 1%, taking effect in April 2027.",
+  "dia_chi": "https://www.nationthailand.com/news/40074636",
+  "nuoc": "Nhật Bản",
+  "giai_doan": "12/2026",
+  "cach_lam": "Báo đưa tin",
+  "nguon_goc": "The Nation Thailand",
+  "khong_chung_minh": "Bài báo, chưa mở được văn bản luật",
+  "tep_van_ban": "van-ban/jp-nation.txt",
+  "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "jp48",
+  "khang_dinh": "Nội các Nhật duyệt ngân sách 2027 kỷ lục 151,66 nghìn tỉ yên",
+  "trich_nguyen_van": "cabinet approved a record 151.66 trillion yen ($936bn) budget for 2027",
+  "dia_chi": "https://www.aljazeera.com/news/2026/12/25/japan-boosts-five-year-spending-on-us-troops-to-record-10-25bn",
+  "nuoc": "Nhật Bản",
+  "giai_doan": "25/12/2026",
+  "cach_lam": "Báo đưa tin",
+  "nguon_goc": "Al Jazeera",
+  "khong_chung_minh": "Còn phải qua Quốc hội",
+  "tep_van_ban": "van-ban/jp-bud.txt",
+  "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
  }
 ]
