@@ -416,10 +416,12 @@ def test_ngay_hieu_luc_phai_co_trong_doan_trich(kho, chu, co_ngay):
 
 def test_ngay_nam_o_bang_chung_nao_da_mo_cung_duoc(kho):
     kho.ghi_su_kien(bang_chung=["ev-001", "ev-002"])
-    bang_chung_trich(kho, "Thuế giảm từ 1/7/2026", id="ev-002", **BAO)
+    chu = "Thuế giảm từ 1/7/2026 đến 1/2/2027"
+    bang_chung_trich(kho, chu, id="ev-002", **BAO)
     assert not kho.lenh("su-kien").dong("Nhắc, ")
-    kho.ghi_bang_chung(id="ev-002", doan_trich="Thuế giảm từ 1/7/2026", **BAO | HA)
-    assert len(kho.lenh("su-kien").dong("Nhắc, ")) == 1
+    kho.ghi_bang_chung(id="ev-002", doan_trich=chu, **BAO | HA)
+    [nhac] = kho.lenh("su-kien").dong("Nhắc, ")
+    assert "ngay_hieu_luc 2026-07-01 không có" in nhac and "ngay_het_han 2027-02-01 kh" in nhac
 
 
 @pytest.mark.parametrize("sua", [{"giai_doan": "de_xuat"}, {"ngay_hieu_luc": ""}])
@@ -430,12 +432,50 @@ def test_chua_ban_hanh_hay_chua_ghi_ngay_thi_khong_hoi_ngay(kho, sua):
 
 def test_co_hieu_luc_truoc_khi_cong_bo_thi_nhac(kho):
     bang_chung_trich(kho, f"{TRICH} từ 1/2/2026")
-    kho.ghi_su_kien(ngay_hieu_luc="2026-02-01", ngay_cong_bo="2026-02-01")
+    ngay = {"ngay_hieu_luc": "2026-02-01", "ngay_het_han": "", "sau_khi_het_han": ""}
+    kho.ghi_su_kien(**ngay, ngay_cong_bo="2026-02-01")
     assert not kho.lenh("su-kien").dong("Nhắc, ")
-    kho.ghi_su_kien(ngay_hieu_luc="2026-02-01", ngay_cong_bo="2026-12-20")
+    kho.ghi_su_kien(**ngay, ngay_cong_bo="2026-12-20")
     kq = kho.lenh("su-kien")
     [nhac] = kq.dong("Nhắc, ")
     assert "2026-02-01" in nhac and "ngay_cong_bo 2026-12-20" in nhac and kq.ma_thoat == 0
+
+
+# --- Luật mới thay luật cũ ---
+
+LUAT_MOI = {
+    "id": "vn-thue-moi", "ten": "Thuế mới", "so_hieu": "90/2026/NĐ-CP", "bang_chung": ["ev-moi"],
+    "ngay_hieu_luc": "2027-01-01", "ngay_het_han": "", "sau_khi_het_han": "",
+}  # fmt: skip
+
+
+def ghi_luat_moi(kho, trich, **sua):
+    kho.ghi_su_kien(**LUAT_MOI | sua)
+    bang_chung_trich(kho, trich, id="ev-moi", ngay_lay=kho.hom_nay.isoformat())
+
+
+def test_luat_moi_thay_luat_cu_ma_quen_sua_luat_cu_thi_thieu(kho):
+    """Câu "thay thế" chỉ nằm trong hồ sơ của luật mới."""
+    kho.da_chay("2026-12-27")
+    kho.ngay("2027-01-03")
+    trich = "Nghị định số 90/2026/NĐ-CP có hiệu lực từ ngày 01/01/2027 và thay thế"
+    ghi_luat_moi(kho, f"{trich} Nghị định số 80/2026/NĐ-CP", giai_doan="co_hieu_luc")
+    kq = kho.chay("tai", "su-kien", "ket-luan")
+    assert list(kq.lan_chay.thieu) == [MA_THIEU] and "thiếu 1 nguồn" in kq.ket_luan
+    assert "ev-moi" in kq.lan_chay.thieu[MA_THIEU]
+
+
+def test_van_ban_o_thay_the_boi_da_co_hieu_luc_thi_nhac(kho):
+    luat_cu = {"ngay_het_han": "", "sau_khi_het_han": "", "thay_the_boi": LUAT_MOI["id"]}
+    kho.ghi_su_kien(**luat_cu)
+    bang_chung_trich(kho, f"{TRICH} từ 1/7/2026")
+    trich = "Nghị định số 90/2026/NĐ-CP có hiệu lực từ ngày 01/01/2027"
+    ghi_luat_moi(kho, trich, giai_doan="da_ban_hanh")
+    assert not kho.da_chay("2026-12-27").dong("Nhắc, ")
+    kho.ngay("2027-01-03")
+    ghi_luat_moi(kho, trich, giai_doan="co_hieu_luc")
+    [nhac] = kho.chay("tai", "su-kien").dong("Nhắc, ")
+    assert nhac.startswith(f"Nhắc, {MA}: vn-thue-moi ghi ở thay_the_boi đã có hiệu lực")
 
 
 # --- Bằng chứng không đủ để gọi là luật ---
