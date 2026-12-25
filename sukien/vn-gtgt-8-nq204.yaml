@@ -1,0 +1,19 @@
+id: vn-gtgt-8-nq204
+loai: chinh_sach
+ten: Nghị quyết 204 của Quốc hội giảm thuế giá trị gia tăng
+ban_hanh: Quốc hội
+so_hieu: 204/2025/QH15
+thay_doi: Thuế giá trị gia tăng từ 10% xuống 8% với nhiều hàng hóa, dịch vụ
+ngay_cong_bo: ''
+ngay_hieu_luc: '2025-07-01'
+ngay_het_han: '2026-12-31'
+sau_khi_het_han: Trở lại 10% từ 1/1/2027, trừ khi có văn bản mới
+kenh: giá tiêu dùng
+the:
+- '3'
+- '13'
+giai_doan: co_hieu_luc
+bang_chung:
+- vn-gtgt-nq204-hieu-luc
+- vn-gtgt-tro-lai-10
+thay_the_boi: null
