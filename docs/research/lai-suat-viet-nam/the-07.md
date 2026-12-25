@@ -28,7 +28,7 @@ cau_hoi_mo:
   - Tách được chênh lệch vốn khỏi lãi suất điều hành không? Gộp cả hai thì phần của chênh lệch không còn rõ.
   - Chuỗi lãi suất gửi của IMF đo đúng kỳ hạn nào? Chưa tìm được định nghĩa chính thức.
   - Lãi suất thật bình quân từng kỳ hạn là bao nhiêu? Chỉ có khảo sát của báo.
-noi_toi: [vn-ls-cho-vay, vn-index-dinh-gia, usd-vnd]
+noi_toi: [vn-ls-cho-vay, vn-index-dinh-gia, usd-vnd, vn-trai-phieu-dn]
 xem_lai_truoc: 2027-03-31
 ---
 

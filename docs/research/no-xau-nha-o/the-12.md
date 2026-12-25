@@ -28,7 +28,7 @@ cau_hoi_mo:
   - Ở Việt Nam, lãi suất tăng 1 điểm thì số giao dịch giảm bao nhiêu? Chưa có chuỗi lãi vay mua nhà theo quý để đo.
   - Bao nhiêu phần sụt giảm 2026 là do lãi suất, bao nhiêu do hạn mức cho vay?
   - Ba luật mới làm nguồn cung nhiều lên hay ít đi trong năm đầu?
-noi_toi: []
+noi_toi: [vn-trai-phieu-dn]
 xem_lai_truoc: 2027-02-28
 ---
 
