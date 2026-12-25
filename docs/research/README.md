@@ -16,3 +16,4 @@ Mỗi thư mục là một nhóm thẻ dùng chung số liệu: `the-*.md` là t
 | `ho-gia-dinh-mam-non` | Thẻ 13 chi tiêu dịch vụ của hộ gia đình, thẻ 14 nhu cầu mầm non tư |
 | `ty-gia-usd-vnd` | Thẻ 6 tỷ giá USD/VND |
 | `no-xau-nha-o` | Thẻ 11 nợ xấu ngân hàng, thẻ 12 số nhà ở bán được |
+| `xuat-khau-my` | Thẻ 9 xuất khẩu Việt Nam sang Mỹ |

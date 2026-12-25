@@ -1,0 +1,5 @@
+nam,gdp_usd,nguon,dia_chi
+2022,413445230668.578,World Bank,https://api.worldbank.org/v2/country/VNM/indicator/NY.GDP.MKTP.CD?format=json&date=2022:2025
+2023,433805036898.465,World Bank,https://api.worldbank.org/v2/country/VNM/indicator/NY.GDP.MKTP.CD?format=json&date=2022:2025
+2024,476324572783.807,World Bank,https://api.worldbank.org/v2/country/VNM/indicator/NY.GDP.MKTP.CD?format=json&date=2022:2025
+2025,514697215171.937,World Bank,https://api.worldbank.org/v2/country/VNM/indicator/NY.GDP.MKTP.CD?format=json&date=2022:2025

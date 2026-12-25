@@ -1,0 +1,4252 @@
+{
+ "phuong_phap_sha256": "e5bf126ab88dfb3fccb0ec73ebceb928ee7205323b58ced18116ef35b34fa053",
+ "so": [
+  {
+   "id": "T1_P_chiu_thue",
+   "gia_tri": 12.2339,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu, gộp trị giá",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": -0.35,
+    "cao": 38.88,
+    "kieu": "bốc lại mặt hàng, 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_chiu_thue_tb",
+   "gia_tri": 21.0503,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu, trung bình mặt hàng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": 6.83,
+    "cao": 37.16,
+    "kieu": "95% giữa các mặt hàng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_chiu_thue_trung_vi",
+   "gia_tri": 13.864,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu, trung vị",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "4/17 mặt hàng âm"
+  },
+  {
+   "id": "T1_P_so_mat_hang_am",
+   "gia_tri": 4.0,
+   "don_vi": "trên 17 mặt hàng",
+   "cach": "đếm",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_may_tinh",
+   "gia_tri": 49.4042,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_dien_thoai",
+   "gia_tri": -22.1358,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_may_moc",
+   "gia_tri": 21.7699,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_nong_san_mien",
+   "gia_tri": -25.7905,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 4,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T2_P",
+   "gia_tri": 44.1406,
+   "don_vi": "% hàng chịu thuế so với điện thoại",
+   "cach": "ba lần hiệu",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 18,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T3_P",
+   "gia_tri": 91.878,
+   "don_vi": "% máy tính so với điện thoại",
+   "cach": "ba lần hiệu",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_chiu_thue_my",
+   "gia_tri": 22.3143,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_chiu_thue_khac",
+   "gia_tri": 8.9816,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_may_tinh_my",
+   "gia_tri": 139.7736,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_may_tinh_khac",
+   "gia_tri": 60.4865,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_dien_thoai_my",
+   "gia_tri": 13.5275,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_dien_thoai_khac",
+   "gia_tri": 45.802,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_may_moc_my",
+   "gia_tri": 27.6947,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_may_moc_khac",
+   "gia_tri": 4.8656,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_nong_san_mien_my",
+   "gia_tri": 4.3903,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_nong_san_mien_khac",
+   "gia_tri": 40.6697,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_det_may_my",
+   "gia_tri": 11.8488,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_det_may_khac",
+   "gia_tri": 3.3382,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_giay_my",
+   "gia_tri": 12.4904,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_giay_khac",
+   "gia_tri": 5.7793,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_go_my",
+   "gia_tri": 0.7118,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_go_khac",
+   "gia_tri": 20.2601,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_hai_san_my",
+   "gia_tri": 3.7319,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_hai_san_khac",
+   "gia_tri": 11.6168,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_do_choi_my",
+   "gia_tri": 237.9933,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P_do_choi_khac",
+   "gia_tri": 92.1312,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P1_chiu_thue",
+   "gia_tri": 17.407,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu, gộp trị giá",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": 3.21,
+    "cao": 66.03,
+    "kieu": "bốc lại mặt hàng, 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P1_chiu_thue_tb",
+   "gia_tri": 32.5098,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu, trung bình mặt hàng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": 7.42,
+    "cao": 63.46,
+    "kieu": "95% giữa các mặt hàng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P1_chiu_thue_trung_vi",
+   "gia_tri": 18.3667,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu, trung vị",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "4/17 mặt hàng âm"
+  },
+  {
+   "id": "T1_P1_so_mat_hang_am",
+   "gia_tri": 4.0,
+   "don_vi": "trên 17 mặt hàng",
+   "cach": "đếm",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P1_may_tinh",
+   "gia_tri": 44.2883,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P1_dien_thoai",
+   "gia_tri": 7.2909,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P1_may_moc",
+   "gia_tri": 25.4754,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P1_nong_san_mien",
+   "gia_tri": -35.8721,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 4,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T2_P1",
+   "gia_tri": 9.4286,
+   "don_vi": "% hàng chịu thuế so với điện thoại",
+   "cach": "ba lần hiệu",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 18,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T3_P1",
+   "gia_tri": 34.4833,
+   "don_vi": "% máy tính so với điện thoại",
+   "cach": "ba lần hiệu",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_chiu_thue_my",
+   "gia_tri": 24.7385,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_chiu_thue_khac",
+   "gia_tri": 6.2445,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_may_tinh_my",
+   "gia_tri": 81.0682,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_may_tinh_khac",
+   "gia_tri": 25.4906,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_dien_thoai_my",
+   "gia_tri": 8.4523,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_dien_thoai_khac",
+   "gia_tri": 1.0825,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_may_moc_my",
+   "gia_tri": 15.8963,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_may_moc_khac",
+   "gia_tri": -7.6343,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_nong_san_mien_my",
+   "gia_tri": 6.1762,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_nong_san_mien_khac",
+   "gia_tri": 65.5696,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_det_may_my",
+   "gia_tri": 15.376,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_det_may_khac",
+   "gia_tri": 8.7069,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_giay_my",
+   "gia_tri": 8.3041,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_giay_khac",
+   "gia_tri": 8.7956,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_go_my",
+   "gia_tri": 9.1923,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_go_khac",
+   "gia_tri": 15.5692,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_hai_san_my",
+   "gia_tri": 5.6516,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_hai_san_khac",
+   "gia_tri": 5.3883,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_do_choi_my",
+   "gia_tri": 267.8961,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_do_choi_khac",
+   "gia_tri": -3.0506,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-04..2025-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P2_chiu_thue",
+   "gia_tri": 16.3634,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu, gộp trị giá",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": 0.08,
+    "cao": 65.18,
+    "kieu": "bốc lại mặt hàng, 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P2_chiu_thue_tb",
+   "gia_tri": 19.0142,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu, trung bình mặt hàng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": -1.16,
+    "cao": 43.3,
+    "kieu": "95% giữa các mặt hàng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P2_chiu_thue_trung_vi",
+   "gia_tri": 9.0008,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu, trung vị",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "5/17 mặt hàng âm"
+  },
+  {
+   "id": "T1_P2_so_mat_hang_am",
+   "gia_tri": 5.0,
+   "don_vi": "trên 17 mặt hàng",
+   "cach": "đếm",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P2_may_tinh",
+   "gia_tri": 55.4599,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P2_dien_thoai",
+   "gia_tri": -20.4268,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P2_may_moc",
+   "gia_tri": 2.8101,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P2_nong_san_mien",
+   "gia_tri": -33.3817,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 4,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T2_P2",
+   "gia_tri": 46.2344,
+   "don_vi": "% hàng chịu thuế so với điện thoại",
+   "cach": "ba lần hiệu",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 18,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T3_P2",
+   "gia_tri": 95.3672,
+   "don_vi": "% máy tính so với điện thoại",
+   "cach": "ba lần hiệu",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_chiu_thue_my",
+   "gia_tri": 17.9601,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_chiu_thue_khac",
+   "gia_tri": 1.3722,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_may_tinh_my",
+   "gia_tri": 98.3562,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_may_tinh_khac",
+   "gia_tri": 27.5932,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_dien_thoai_my",
+   "gia_tri": 1.8463,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_dien_thoai_khac",
+   "gia_tri": 27.9908,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_may_moc_my",
+   "gia_tri": -0.6742,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_may_moc_khac",
+   "gia_tri": -3.3892,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_nong_san_mien_my",
+   "gia_tri": -11.496,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_nong_san_mien_khac",
+   "gia_tri": 32.8525,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_det_may_my",
+   "gia_tri": 5.1313,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_det_may_khac",
+   "gia_tri": -1.7098,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_giay_my",
+   "gia_tri": 6.4521,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_giay_khac",
+   "gia_tri": -1.336,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_go_my",
+   "gia_tri": -2.739,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_go_khac",
+   "gia_tri": 8.8301,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_hai_san_my",
+   "gia_tri": -0.909,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_hai_san_khac",
+   "gia_tri": 10.9022,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_do_choi_my",
+   "gia_tri": 291.6754,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P2_do_choi_khac",
+   "gia_tri": 23.6355,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2025-08..2025-12 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P3_chiu_thue",
+   "gia_tri": 10.6773,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu, gộp trị giá",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": -0.71,
+    "cao": 37.58,
+    "kieu": "bốc lại mặt hàng, 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P3_chiu_thue_tb",
+   "gia_tri": 22.1545,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu, trung bình mặt hàng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": 7.61,
+    "cao": 38.66,
+    "kieu": "95% giữa các mặt hàng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P3_chiu_thue_trung_vi",
+   "gia_tri": 17.2467,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu, trung vị",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "3/17 mặt hàng âm"
+  },
+  {
+   "id": "T1_P3_so_mat_hang_am",
+   "gia_tri": 3.0,
+   "don_vi": "trên 17 mặt hàng",
+   "cach": "đếm",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P3_may_tinh",
+   "gia_tri": 43.3517,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P3_dien_thoai",
+   "gia_tri": -6.0536,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P3_may_moc",
+   "gia_tri": 39.9684,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P3_nong_san_mien",
+   "gia_tri": -13.9021,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 4,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T2_P3",
+   "gia_tri": 17.8091,
+   "don_vi": "% hàng chịu thuế so với điện thoại",
+   "cach": "ba lần hiệu",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 18,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T3_P3",
+   "gia_tri": 52.5889,
+   "don_vi": "% máy tính so với điện thoại",
+   "cach": "ba lần hiệu",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_chiu_thue_my",
+   "gia_tri": 27.5031,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_chiu_thue_khac",
+   "gia_tri": 15.2026,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_may_tinh_my",
+   "gia_tri": 168.5137,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_may_tinh_khac",
+   "gia_tri": 87.3111,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_dien_thoai_my",
+   "gia_tri": 26.2313,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_dien_thoai_khac",
+   "gia_tri": 34.3653,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_may_moc_my",
+   "gia_tri": 53.7196,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_may_moc_khac",
+   "gia_tri": 9.8245,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_nong_san_mien_my",
+   "gia_tri": 21.9925,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_nong_san_mien_khac",
+   "gia_tri": 41.6904,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_det_may_my",
+   "gia_tri": 18.2854,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_det_may_khac",
+   "gia_tri": 10.3456,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_giay_my",
+   "gia_tri": 16.2422,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_giay_khac",
+   "gia_tri": 12.5419,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_go_my",
+   "gia_tri": 3.5587,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_go_khac",
+   "gia_tri": 28.4755,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_hai_san_my",
+   "gia_tri": 11.3861,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_hai_san_khac",
+   "gia_tri": 8.4706,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_do_choi_my",
+   "gia_tri": 224.1567,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P3_do_choi_khac",
+   "gia_tri": 127.1486,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-03..2026-07 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P4_chiu_thue",
+   "gia_tri": 5.3038,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu, gộp trị giá",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": -8.26,
+    "cao": 17.76,
+    "kieu": "bốc lại mặt hàng, 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P4_chiu_thue_tb",
+   "gia_tri": 18.321,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu, trung bình mặt hàng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": 4.45,
+    "cao": 34.03,
+    "kieu": "95% giữa các mặt hàng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P4_chiu_thue_trung_vi",
+   "gia_tri": 11.115,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu, trung vị",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "3/17 mặt hàng âm"
+  },
+  {
+   "id": "T1_P4_so_mat_hang_am",
+   "gia_tri": 3.0,
+   "don_vi": "trên 17 mặt hàng",
+   "cach": "đếm",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P4_may_tinh",
+   "gia_tri": 48.3975,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P4_dien_thoai",
+   "gia_tri": -28.7313,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P4_may_moc",
+   "gia_tri": 24.8944,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P4_nong_san_mien",
+   "gia_tri": -37.5873,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 4,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T2_P4",
+   "gia_tri": 47.756,
+   "don_vi": "% hàng chịu thuế so với điện thoại",
+   "cach": "ba lần hiệu",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 18,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T3_P4",
+   "gia_tri": 108.2225,
+   "don_vi": "% máy tính so với điện thoại",
+   "cach": "ba lần hiệu",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_chiu_thue_my",
+   "gia_tri": 17.9844,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_chiu_thue_khac",
+   "gia_tri": 12.0419,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_may_tinh_my",
+   "gia_tri": 193.4275,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_may_tinh_khac",
+   "gia_tri": 97.7308,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_dien_thoai_my",
+   "gia_tri": 55.4971,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_dien_thoai_khac",
+   "gia_tri": 118.1842,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_may_moc_my",
+   "gia_tri": 39.2871,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_may_moc_khac",
+   "gia_tri": 11.5239,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_nong_san_mien_my",
+   "gia_tri": -11.4663,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_nong_san_mien_khac",
+   "gia_tri": 41.852,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_det_may_my",
+   "gia_tri": 11.0262,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_det_may_khac",
+   "gia_tri": 0.3038,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_giay_my",
+   "gia_tri": 8.8492,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_giay_khac",
+   "gia_tri": 4.9605,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_go_my",
+   "gia_tri": -0.8363,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_go_khac",
+   "gia_tri": 30.9134,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_hai_san_my",
+   "gia_tri": -5.0472,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_hai_san_khac",
+   "gia_tri": 15.5992,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_do_choi_my",
+   "gia_tri": 158.8075,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P4_do_choi_khac",
+   "gia_tri": 174.8273,
+   "don_vi": "% so cùng tháng 2024, sang EU, Nhật, Hàn, Úc",
+   "cach": "so thẳng",
+   "ky": "2026-08..2026-09 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_det_may",
+   "gia_tri": 8.2357,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "8/2025-9/2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_giay",
+   "gia_tri": 6.3444,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "8/2025-9/2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_go",
+   "gia_tri": -16.255,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "8/2025-9/2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_hai_san",
+   "gia_tri": -7.0643,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "8/2025-9/2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_do_choi",
+   "gia_tri": 75.918,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "hai lần hiệu",
+   "ky": "8/2025-9/2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_bo_eu",
+   "gia_tri": 17.2095,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "bỏ một nước so sánh",
+   "ky": "8/2025-9/2026",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_bo_nhat",
+   "gia_tri": 13.4905,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "bỏ một nước so sánh",
+   "ky": "8/2025-9/2026",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_bo_han",
+   "gia_tri": 7.5884,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "bỏ một nước so sánh",
+   "ky": "8/2025-9/2026",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_bo_uc",
+   "gia_tri": 12.4539,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "bỏ một nước so sánh",
+   "ky": "8/2025-9/2026",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_bo_hang_det_may",
+   "gia_tri": 14.3213,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "bỏ một mặt hàng",
+   "ky": "8/2025-9/2026",
+   "n": 16,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_bo_hang_go",
+   "gia_tri": 18.3716,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "bỏ một mặt hàng",
+   "ky": "8/2025-9/2026",
+   "n": 16,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_bo_hang_giay",
+   "gia_tri": 13.2894,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "bỏ một mặt hàng",
+   "ky": "8/2025-9/2026",
+   "n": 16,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T1_P_goc_2023",
+   "gia_tri": 22.3585,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "gốc 2023 thay 2024",
+   "ky": "8/2025-9/2026",
+   "n": 17,
+   "khong_chac": {
+    "thap": 10.6,
+    "cao": 60.49,
+    "kieu": "bốc lại mặt hàng, 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G1_chiu_thue",
+   "gia_tri": 1.0092,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "ngày giả",
+   "ky": "8/2023-9/2024 so 2022",
+   "n": 17,
+   "khong_chac": {
+    "thap": -4.97,
+    "cao": 14.2,
+    "kieu": "bốc lại mặt hàng, 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G1_may_tinh",
+   "gia_tri": 4.526,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "ngày giả",
+   "ky": "8/2023-9/2024 so 2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G1_dien_thoai",
+   "gia_tri": -11.7223,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "ngày giả",
+   "ky": "8/2023-9/2024 so 2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G2_eu",
+   "gia_tri": 10.6592,
+   "don_vi": "% sang EU so với Nhật, Hàn, Úc",
+   "cach": "nước giả",
+   "ky": "8/2025-9/2026 so 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": 0.85,
+    "cao": 25.63,
+    "kieu": "bốc lại mặt hàng, 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T3_hoiquy_my",
+   "gia_tri": 0.7606,
+   "don_vi": "% xuất khẩu máy tính sang Mỹ / +1% đầu tư máy tính của Mỹ, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "2021Q1-2026Q3 (2021Q1..2026Q3)",
+   "n": 23,
+   "khong_chac": {
+    "thap": 0.539,
+    "cao": 0.983,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T3_hoiquy_nuoc_khac",
+   "gia_tri": 0.4862,
+   "don_vi": "% máy tính sang EU, Nhật, Hàn, Úc / +1% đầu tư máy tính của Mỹ",
+   "cach": "hồi quy, Newey-West",
+   "ky": "2021Q1-2026Q3 (2021Q1..2026Q3)",
+   "n": 23,
+   "khong_chac": {
+    "thap": 0.222,
+    "cao": 0.75,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T3_hoiquy_dien_thoai",
+   "gia_tri": 0.4273,
+   "don_vi": "% điện thoại sang Mỹ / +1% đầu tư máy tính của Mỹ",
+   "cach": "hồi quy, Newey-West",
+   "ky": "2021Q1-2026Q3 (2021Q1..2026Q3)",
+   "n": 23,
+   "khong_chac": {
+    "thap": -0.387,
+    "cao": 1.241,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T4_chinh",
+   "gia_tri": 1.574,
+   "don_vi": "% nhập từ Việt Nam / +1% tiêu dùng hàng hóa thật của Mỹ, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "2002Q1-2025Q1 (2002Q1..2025Q1)",
+   "n": 93,
+   "khong_chac": {
+    "thap": 0.694,
+    "cao": 2.455,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T4_toi_2019",
+   "gia_tri": 1.6861,
+   "don_vi": "% nhập từ Việt Nam / +1% tiêu dùng hàng hóa thật của Mỹ, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "2002Q1-2019Q4 (2002Q1..2019Q4)",
+   "n": 72,
+   "khong_chac": {
+    "thap": 0.109,
+    "cao": 3.263,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T4_tu_2010",
+   "gia_tri": 1.6373,
+   "don_vi": "% nhập từ Việt Nam / +1% tiêu dùng hàng hóa thật của Mỹ, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "2010Q1-2025Q1 (2010Q1..2025Q1)",
+   "n": 61,
+   "khong_chac": {
+    "thap": 0.675,
+    "cao": 2.6,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T4_bo_2008_2010",
+   "gia_tri": 1.3178,
+   "don_vi": "% nhập từ Việt Nam / +1% tiêu dùng hàng hóa thật của Mỹ, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "bỏ 2008-2010 (2002Q1..2025Q1)",
+   "n": 81,
+   "khong_chac": {
+    "thap": 0.052,
+    "cao": 2.583,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T4_tong_nhap_khau",
+   "gia_tri": 0.5449,
+   "don_vi": "% nhập từ Việt Nam / +1% tổng nhập khẩu của Mỹ, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "2002Q1-2025Q1 (2002Q1..2025Q1)",
+   "n": 93,
+   "khong_chac": {
+    "thap": 0.228,
+    "cao": 0.862,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G3_nay",
+   "gia_tri": 1.5379,
+   "don_vi": "% nhập từ Việt Nam / +1% tiêu dùng hàng hóa thật của Mỹ, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "2002Q1-2025Q1 (2002Q1..2025Q1)",
+   "n": 93,
+   "khong_chac": {
+    "thap": 0.661,
+    "cao": 2.415,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G3_nam_sau",
+   "gia_tri": 0.6495,
+   "don_vi": "% nhập từ Việt Nam / +1% tiêu dùng hàng hóa thật của Mỹ, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "2002Q1-2025Q1 (2002Q1..2025Q1)",
+   "n": 93,
+   "khong_chac": {
+    "thap": -1.537,
+    "cao": 2.836,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T4_dot_2009_vn",
+   "gia_tri": -5.8844,
+   "don_vi": "% nhập khẩu Mỹ từ Việt Nam, cả năm",
+   "cach": "so thẳng",
+   "ky": "2009",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T4_dot_2009_tieu_dung",
+   "gia_tri": -3.119,
+   "don_vi": "% tiêu dùng hàng hóa thật của Mỹ, cả năm",
+   "cach": "so thẳng",
+   "ky": "2009",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T4_dot_2023_vn",
+   "gia_tri": -10.2306,
+   "don_vi": "% nhập khẩu Mỹ từ Việt Nam, cả năm",
+   "cach": "so thẳng",
+   "ky": "2023",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T4_dot_2023_tieu_dung",
+   "gia_tri": 1.6939,
+   "don_vi": "% tiêu dùng hàng hóa thật của Mỹ, cả năm",
+   "cach": "so thẳng",
+   "ky": "2023",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tong_2024_9t",
+   "gia_tri": 88.1729,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tong_2026_9t",
+   "gia_tri": 140.0023,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tang",
+   "gia_tri": 58.7816,
+   "don_vi": "%",
+   "cach": "so thẳng",
+   "ky": "9 tháng 2026 so 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tang_2025_2026",
+   "gia_tri": 24.1614,
+   "don_vi": "%",
+   "cach": "so thẳng",
+   "ky": "9 tháng 2026 so 2025",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tong_2025",
+   "gia_tri": 153.1788,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "2025",
+   "n": 12,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tong_2024",
+   "gia_tri": 119.5015,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "2024",
+   "n": 12,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_gop_may_tinh",
+   "gia_tri": 54.7068,
+   "don_vi": "% của mức tăng sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2026 so 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tytrong_may_tinh",
+   "gia_tri": 32.6243,
+   "don_vi": "% xuất khẩu sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tytrong24_may_tinh",
+   "gia_tri": 19.6439,
+   "don_vi": "% xuất khẩu sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_ty_usd_may_tinh",
+   "gia_tri": 45.6748,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_ty_usd24_may_tinh",
+   "gia_tri": 17.3206,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_gop_dien_thoai",
+   "gia_tri": 2.8428,
+   "don_vi": "% của mức tăng sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2026 so 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tytrong_dien_thoai",
+   "gia_tri": 6.7746,
+   "don_vi": "% xuất khẩu sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tytrong24_dien_thoai",
+   "gia_tri": 9.0858,
+   "don_vi": "% xuất khẩu sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_ty_usd_dien_thoai",
+   "gia_tri": 9.4846,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_ty_usd24_dien_thoai",
+   "gia_tri": 8.0112,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_gop_may_moc",
+   "gia_tri": 14.2436,
+   "don_vi": "% của mức tăng sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2026 so 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tytrong_may_moc",
+   "gia_tri": 16.3341,
+   "don_vi": "% xuất khẩu sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tytrong24_may_moc",
+   "gia_tri": 17.5628,
+   "don_vi": "% xuất khẩu sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_ty_usd_may_moc",
+   "gia_tri": 22.868,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_ty_usd24_may_moc",
+   "gia_tri": 15.4857,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_gop_chiu_thue",
+   "gia_tri": 16.0294,
+   "don_vi": "% của mức tăng sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2026 so 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tytrong_chiu_thue",
+   "gia_tri": 29.6771,
+   "don_vi": "% xuất khẩu sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tytrong24_chiu_thue",
+   "gia_tri": 37.6994,
+   "don_vi": "% xuất khẩu sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_ty_usd_chiu_thue",
+   "gia_tri": 41.5486,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_ty_usd24_chiu_thue",
+   "gia_tri": 33.2407,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_gop_nong_san_mien",
+   "gia_tri": 0.3791,
+   "don_vi": "% của mức tăng sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2026 so 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tytrong_nong_san_mien",
+   "gia_tri": 1.1509,
+   "don_vi": "% xuất khẩu sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tytrong24_nong_san_mien",
+   "gia_tri": 1.6046,
+   "don_vi": "% xuất khẩu sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_ty_usd_nong_san_mien",
+   "gia_tri": 1.6113,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_ty_usd24_nong_san_mien",
+   "gia_tri": 1.4149,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_gop_det_may",
+   "gia_tri": 3.6825,
+   "don_vi": "% của mức tăng sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2026 so 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tytrong_det_may",
+   "gia_tri": 9.9452,
+   "don_vi": "% xuất khẩu sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tytrong24_det_may",
+   "gia_tri": 13.6265,
+   "don_vi": "% xuất khẩu sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_ty_usd_det_may",
+   "gia_tri": 13.9235,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_ty_usd24_det_may",
+   "gia_tri": 12.0149,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_gop_giay",
+   "gia_tri": 1.903,
+   "don_vi": "% của mức tăng sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2026 so 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tytrong_giay",
+   "gia_tri": 5.1134,
+   "don_vi": "% xuất khẩu sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tytrong24_giay",
+   "gia_tri": 7.0005,
+   "don_vi": "% xuất khẩu sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_ty_usd_giay",
+   "gia_tri": 7.1589,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_ty_usd24_giay",
+   "gia_tri": 6.1725,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_gop_go",
+   "gia_tri": 0.3667,
+   "don_vi": "% của mức tăng sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2026 so 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tytrong_go",
+   "gia_tri": 4.7734,
+   "don_vi": "% xuất khẩu sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tytrong24_go",
+   "gia_tri": 7.3637,
+   "don_vi": "% xuất khẩu sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_ty_usd_go",
+   "gia_tri": 6.6829,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_ty_usd24_go",
+   "gia_tri": 6.4928,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_gop_hai_san",
+   "gia_tri": 0.174,
+   "don_vi": "% của mức tăng sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2026 so 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tytrong_hai_san",
+   "gia_tri": 1.0184,
+   "don_vi": "% xuất khẩu sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_tytrong24_hai_san",
+   "gia_tri": 1.5148,
+   "don_vi": "% xuất khẩu sang Mỹ",
+   "cach": "chia phần",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_ty_usd_hai_san",
+   "gia_tri": 1.4258,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T5_ty_usd24_hai_san",
+   "gia_tri": 1.3356,
+   "don_vi": "tỷ USD",
+   "cach": "cộng",
+   "ky": "9 tháng 2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_P_bo_do_choi",
+   "gia_tri": 6.6488,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "thêm sau: bỏ đồ chơi",
+   "ky": "8/2025-9/2026 so cùng tháng 2024",
+   "n": 16,
+   "khong_chac": {
+    "thap": -2.73,
+    "cao": 19.73,
+    "kieu": "bốc lại mặt hàng, 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_P_bo_do_choi_go",
+   "gia_tri": 11.2574,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "thêm sau: bỏ đồ chơi và gỗ",
+   "ky": "8/2025-9/2026 so cùng tháng 2024",
+   "n": 15,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_P_thep",
+   "gia_tri": -13.1367,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "thêm sau: hàng Mục 232",
+   "ky": "8/2025-9/2026 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_P_thep_my",
+   "gia_tri": -39.1787,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "thêm sau",
+   "ky": "8/2025-9/2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_P_sp_thep",
+   "gia_tri": 19.9144,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "thêm sau: hàng Mục 232",
+   "ky": "8/2025-9/2026 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_P_sp_thep_my",
+   "gia_tri": 35.6502,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "thêm sau",
+   "ky": "8/2025-9/2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_P_xe_phu_tung",
+   "gia_tri": 1.2299,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "thêm sau: hàng Mục 232",
+   "ky": "8/2025-9/2026 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_P_xe_phu_tung_my",
+   "gia_tri": 25.1456,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "thêm sau",
+   "ky": "8/2025-9/2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_P_sp_cao_su",
+   "gia_tri": 56.5607,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "thêm sau: hàng Mục 232",
+   "ky": "8/2025-9/2026 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_P_sp_cao_su_my",
+   "gia_tri": 68.5728,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "thêm sau",
+   "ky": "8/2025-9/2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_P_day_dien",
+   "gia_tri": 73.8287,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "thêm sau: hàng Mục 232",
+   "ky": "8/2025-9/2026 so cùng tháng 2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_P_day_dien_my",
+   "gia_tri": 102.4736,
+   "don_vi": "% so cùng tháng 2024, sang Mỹ",
+   "cach": "thêm sau",
+   "ky": "8/2025-9/2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_ai_toi_2025",
+   "gia_tri": 0.984,
+   "don_vi": "% xuất khẩu máy tính sang Mỹ / +1% đầu tư máy tính của Mỹ, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "thêm sau (2021Q1..2025Q4)",
+   "n": 20,
+   "khong_chac": {
+    "thap": 0.856,
+    "cao": 1.112,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_ai_thuc",
+   "gia_tri": 0.859,
+   "don_vi": "% xuất khẩu máy tính sang Mỹ / +1% đầu tư máy tính của Mỹ (đã bỏ giá), 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "thêm sau (2021Q1..2026Q3)",
+   "n": 23,
+   "khong_chac": {
+    "thap": 0.695,
+    "cao": 1.023,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_ai_hai_bien_dau_tu",
+   "gia_tri": 0.7645,
+   "don_vi": "% xuất khẩu máy tính sang Mỹ / +1%, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "thêm sau (2021Q1..2026Q3)",
+   "n": 23,
+   "khong_chac": {
+    "thap": 0.536,
+    "cao": 0.993,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_ai_hai_bien_tieu_dung",
+   "gia_tri": -0.382,
+   "don_vi": "% xuất khẩu máy tính sang Mỹ / +1%, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "thêm sau (2021Q1..2026Q3)",
+   "n": 23,
+   "khong_chac": {
+    "thap": -0.866,
+    "cao": 0.102,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_nhu_cau_2021_2026",
+   "gia_tri": 1.7775,
+   "don_vi": "% xuất khẩu sang Mỹ (Việt Nam ghi) / +1% tiêu dùng hàng hóa thật của Mỹ",
+   "cach": "hồi quy, Newey-West",
+   "ky": "thêm sau (2021Q1..2026Q3)",
+   "n": 23,
+   "khong_chac": {
+    "thap": 0.599,
+    "cao": 2.956,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_tong_hai_bien_tieu_dung",
+   "gia_tri": 1.6607,
+   "don_vi": "% xuất khẩu sang Mỹ / +1%, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "thêm sau (2021Q1..2026Q3)",
+   "n": 23,
+   "khong_chac": {
+    "thap": 0.811,
+    "cao": 2.51,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_tong_hai_bien_dau_tu",
+   "gia_tri": 0.4909,
+   "don_vi": "% xuất khẩu sang Mỹ / +1%, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "thêm sau (2021Q1..2026Q3)",
+   "n": 23,
+   "khong_chac": {
+    "thap": 0.209,
+    "cao": 0.773,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_nhu_cau_hang_thue",
+   "gia_tri": 2.208,
+   "don_vi": "% hàng chịu thuế sang Mỹ / +1% tiêu dùng hàng hóa thật của Mỹ",
+   "cach": "hồi quy, Newey-West",
+   "ky": "thêm sau (2021Q1..2026Q3)",
+   "n": 23,
+   "khong_chac": {
+    "thap": 1.095,
+    "cao": 3.321,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_hien_nay_tieu_dung",
+   "gia_tri": 2.7557,
+   "don_vi": "% so cùng quý năm trước, Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026Q3",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_hien_nay_dau_tu_may_tinh",
+   "gia_tri": 73.5231,
+   "don_vi": "% so cùng quý năm trước, Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026Q3",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_hien_nay_may_tinh_my",
+   "gia_tri": 50.0999,
+   "don_vi": "% so cùng quý năm trước, máy tính sang Mỹ",
+   "cach": "so thẳng",
+   "ky": "2026Q3",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_2019_my_nhap_vn",
+   "gia_tri": 35.2016,
+   "don_vi": "% 2019 so 2018, Mỹ ghi",
+   "cach": "so thẳng",
+   "ky": "2019",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_2019_my_nhap_cn",
+   "gia_tri": -16.6019,
+   "don_vi": "% 2019 so 2018, Mỹ ghi",
+   "cach": "so thẳng",
+   "ky": "2019",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_chenh_ghi_2024",
+   "gia_tri": 14.2757,
+   "don_vi": "% Mỹ ghi cao hơn Việt Nam ghi",
+   "cach": "so hai nguồn",
+   "ky": "2024",
+   "n": 12,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_quy1_2025_chiu_thue",
+   "gia_tri": 10.9898,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "thêm sau: trước khi có thuế",
+   "ky": "1-3/2025 so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": 4.55,
+    "cao": 32.65,
+    "kieu": "bốc lại mặt hàng, 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2025-01",
+   "gia_tri": 10.0239,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2025-02",
+   "gia_tri": 12.4464,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2025-03",
+   "gia_tri": 11.2484,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2025-04",
+   "gia_tri": 10.8417,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2025-05",
+   "gia_tri": 25.4564,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2025-06",
+   "gia_tri": 19.9055,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2025-07",
+   "gia_tri": 14.4414,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2025-08",
+   "gia_tri": 12.4596,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2025-09",
+   "gia_tri": 18.1335,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2025-10",
+   "gia_tri": 21.6482,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2025-11",
+   "gia_tri": 12.8827,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2025-12",
+   "gia_tri": 17.8657,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2026-01",
+   "gia_tri": 10.971,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2026-02",
+   "gia_tri": 18.5619,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2026-03",
+   "gia_tri": 8.688,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2026-04",
+   "gia_tri": 7.6763,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2026-05",
+   "gia_tri": 9.9019,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2026-06",
+   "gia_tri": 16.5002,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2026-07",
+   "gia_tri": 10.4793,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2026-08",
+   "gia_tri": 7.7622,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_thang_2026-09",
+   "gia_tri": 3.7174,
+   "don_vi": "% sang Mỹ so với cùng hàng sang EU, Nhật, Hàn, Úc",
+   "cach": "từng tháng",
+   "ky": "so cùng tháng 2024",
+   "n": 17,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T7_nhap_may_tinh_trung_quoc_2024",
+   "gia_tri": 25.7396,
+   "don_vi": "tỷ USD, 9 tháng",
+   "cach": "cộng",
+   "ky": "2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T7_nhap_may_tinh_trung_quoc_2026",
+   "gia_tri": 69.6856,
+   "don_vi": "tỷ USD, 9 tháng",
+   "cach": "cộng",
+   "ky": "2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T7_nhap_may_tinh_han_2024",
+   "gia_tri": 23.4925,
+   "don_vi": "tỷ USD, 9 tháng",
+   "cach": "cộng",
+   "ky": "2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T7_nhap_may_tinh_han_2026",
+   "gia_tri": 50.6102,
+   "don_vi": "tỷ USD, 9 tháng",
+   "cach": "cộng",
+   "ky": "2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T7_xuat_may_tinh_my_2024",
+   "gia_tri": 17.3206,
+   "don_vi": "tỷ USD, 9 tháng",
+   "cach": "cộng",
+   "ky": "2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T7_xuat_may_tinh_my_2026",
+   "gia_tri": 45.6748,
+   "don_vi": "tỷ USD, 9 tháng",
+   "cach": "cộng",
+   "ky": "2026",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T7_my_nhap_vn_5t_2024",
+   "gia_tri": 50.446,
+   "don_vi": "tỷ USD, 5 tháng, Mỹ ghi",
+   "cach": "cộng",
+   "ky": "2024",
+   "n": 5,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T7_my_nhap_cn_5t_2024",
+   "gia_tri": 164.2963,
+   "don_vi": "tỷ USD, 5 tháng, Mỹ ghi",
+   "cach": "cộng",
+   "ky": "2024",
+   "n": 5,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T7_my_nhap_vn_5t_2025",
+   "gia_tri": 70.5221,
+   "don_vi": "tỷ USD, 5 tháng, Mỹ ghi",
+   "cach": "cộng",
+   "ky": "2025",
+   "n": 5,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T7_my_nhap_cn_5t_2025",
+   "gia_tri": 148.5302,
+   "don_vi": "tỷ USD, 5 tháng, Mỹ ghi",
+   "cach": "cộng",
+   "ky": "2025",
+   "n": 5,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T8_my_ghi_2024",
+   "gia_tri": 136.5612,
+   "don_vi": "tỷ USD, Mỹ ghi, gồm cước",
+   "cach": "cộng",
+   "ky": "2024",
+   "n": 12,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T4_bo_2008_2009",
+   "gia_tri": 1.3436,
+   "don_vi": "% nhập từ Việt Nam / +1% tiêu dùng hàng hóa thật của Mỹ, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "bỏ 2008-2009, đúng như phương pháp ghi (2002Q1..2025Q1)",
+   "n": 85,
+   "khong_chac": {
+    "thap": 0.124,
+    "cao": 2.563,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_bo_hai_cu_soc",
+   "gia_tri": 1.5342,
+   "don_vi": "% nhập từ Việt Nam / +1% tiêu dùng hàng hóa thật của Mỹ, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "thêm sau: bỏ 2008-2010 và 2020-2021 (2002Q1..2025Q1)",
+   "n": 73,
+   "khong_chac": {
+    "thap": -1.498,
+    "cao": 4.567,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_bo_hai_cu_soc_hep",
+   "gia_tri": 1.5916,
+   "don_vi": "% nhập từ Việt Nam / +1% tiêu dùng hàng hóa thật của Mỹ, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "thêm sau: bỏ 2008-2009 và 2020-2021 (2002Q1..2025Q1)",
+   "n": 77,
+   "khong_chac": {
+    "thap": -1.326,
+    "cao": 4.509,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_bo_2020_2021",
+   "gia_tri": 1.8534,
+   "don_vi": "% nhập từ Việt Nam / +1% tiêu dùng hàng hóa thật của Mỹ, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "thêm sau: bỏ 2020-2021 (2002Q1..2025Q1)",
+   "n": 85,
+   "khong_chac": {
+    "thap": 0.323,
+    "cao": 3.384,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_2010_2019",
+   "gia_tri": 0.9097,
+   "don_vi": "% nhập từ Việt Nam / +1% tiêu dùng hàng hóa thật của Mỹ, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "thêm sau: 2010-2019 (2010Q1..2019Q4)",
+   "n": 40,
+   "khong_chac": {
+    "thap": -1.893,
+    "cao": 3.712,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_r2_suc_mua",
+   "gia_tri": 0.0525,
+   "don_vi": "phần biến động được giải thích (0 tới 1)",
+   "cach": "R bình phương của T4_chinh",
+   "ky": "2002Q1-2025Q1",
+   "n": 93,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_ai_rieng_my",
+   "gia_tri": 0.2745,
+   "don_vi": "% máy tính sang Mỹ hơn sang nơi khác / +1% đầu tư máy tính của Mỹ, 4 quý",
+   "cach": "hồi quy, Newey-West",
+   "ky": "thêm sau (2021Q1..2026Q3)",
+   "n": 23,
+   "khong_chac": {
+    "thap": -0.087,
+    "cao": 0.636,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T4_chinh_95_thap",
+   "gia_tri": 0.694,
+   "don_vi": "% nhập từ Việt Nam / +1% tiêu dùng hàng hóa thật của Mỹ, 4 quý",
+   "cach": "đầu thap của khoảng 95% của T4_chinh",
+   "ky": "2002Q1-2025Q1 (2002Q1..2025Q1)",
+   "n": 93,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T4_chinh_95_cao",
+   "gia_tri": 2.455,
+   "don_vi": "% nhập từ Việt Nam / +1% tiêu dùng hàng hóa thật của Mỹ, 4 quý",
+   "cach": "đầu cao của khoảng 95% của T4_chinh",
+   "ky": "2002Q1-2025Q1 (2002Q1..2025Q1)",
+   "n": 93,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T3_hoiquy_my_95_thap",
+   "gia_tri": 0.539,
+   "don_vi": "% xuất khẩu máy tính sang Mỹ / +1% đầu tư máy tính của Mỹ, 4 quý",
+   "cach": "đầu thap của khoảng 95% của T3_hoiquy_my",
+   "ky": "2021Q1-2026Q3 (2021Q1..2026Q3)",
+   "n": 23,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "T3_hoiquy_my_95_cao",
+   "gia_tri": 0.983,
+   "don_vi": "% xuất khẩu máy tính sang Mỹ / +1% đầu tư máy tính của Mỹ, 4 quý",
+   "cach": "đầu cao của khoảng 95% của T3_hoiquy_my",
+   "ky": "2021Q1-2026Q3 (2021Q1..2026Q3)",
+   "n": 23,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_xk_my_gdp_2024",
+   "gia_tri": 25.0882,
+   "don_vi": "% GDP",
+   "cach": "xuất khẩu sang Mỹ (Việt Nam ghi) chia GDP của World Bank",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  }
+ ]
+}
