@@ -68,7 +68,7 @@ cau_hoi_mo:
   - Vốn đăng ký qua Singapore, Hồng Công, Luxembourg thật ra là của nước nào?
   - Tiền giải ngân năm 2027 có chậm lại sau các mức thuế 2025–2026 không?
   - Điện và giá đất làm mất bao nhiêu dự án?
-noi_toi: []
+noi_toi: [vn-dien-tu]
 xem_lai_truoc: 2027-02-28
 ---
 

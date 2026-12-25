@@ -1,0 +1,1493 @@
+{
+ "phuong_phap_sha256": "4f9af304f8fa101f2147484f25923b5fb39c6cb94ac35131d5507373710ab9d2",
+ "so": [
+  {
+   "id": "A1_chinh",
+   "gia_tri": 0.6211,
+   "don_vi": "% xuất khẩu điện tử + điện thoại / +1%",
+   "cach": "y/y theo xuất khẩu Hàn + Đài cùng quý",
+   "ky": "2019Q3–2026Q1",
+   "n": 25,
+   "khong_chac": {
+    "thap": 0.144,
+    "cao": 1.098,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A2_tru_the_gioi",
+   "gia_tri": 1.2388,
+   "don_vi": "% xuất khẩu điện tử + điện thoại / +1%",
+   "cach": "như A1, trừ xuất khẩu phần còn lại của thế giới",
+   "ky": "2019Q3–2025Q4",
+   "n": 24,
+   "khong_chac": {
+    "thap": 0.815,
+    "cao": 1.662,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A3_my_may_tinh",
+   "gia_tri": 0.5556,
+   "don_vi": "% xuất khẩu điện tử + điện thoại / +1%",
+   "cach": "theo tiền Mỹ đầu tư vào máy tính (BEA)",
+   "ky": "2019Q3–2026Q3",
+   "n": 27,
+   "khong_chac": {
+    "thap": 0.377,
+    "cao": 0.734,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A5_bo_2026",
+   "gia_tri": 0.6165,
+   "don_vi": "% xuất khẩu điện tử + điện thoại / +1%",
+   "cach": "như A1, bỏ 2026",
+   "ky": "2019Q3–2025Q4",
+   "n": 24,
+   "khong_chac": {
+    "thap": 0.038,
+    "cao": 1.195,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A6_truoc_2023",
+   "gia_tri": 0.2456,
+   "don_vi": "% xuất khẩu điện tử + điện thoại / +1%",
+   "cach": "như A1, tới 2022",
+   "ky": "2019Q3–2022Q4",
+   "n": 12,
+   "khong_chac": {
+    "thap": -0.266,
+    "cao": 0.758,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A6_tu_2023",
+   "gia_tri": 0.9656,
+   "don_vi": "% xuất khẩu điện tử + điện thoại / +1%",
+   "cach": "như A1, từ 2023",
+   "ky": "2023Q1–2026Q1",
+   "n": 13,
+   "khong_chac": {
+    "thap": 0.656,
+    "cao": 1.275,
+    "kieu": "95%, Newey–West 2"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_rieng_dien_tu",
+   "gia_tri": 0.5039,
+   "don_vi": "% xuất khẩu điện tử + điện thoại / +1%",
+   "cach": "riêng máy tính, linh kiện",
+   "ky": "2019Q3–2026Q1",
+   "n": 25,
+   "khong_chac": {
+    "thap": -0.172,
+    "cao": 1.18,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_rieng_dien_thoai",
+   "gia_tri": 0.6448,
+   "don_vi": "% xuất khẩu điện tử + điện thoại / +1%",
+   "cach": "riêng điện thoại",
+   "ky": "2018Q1–2026Q1",
+   "n": 29,
+   "khong_chac": {
+    "thap": 0.297,
+    "cao": 0.992,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_rieng_dai_loan",
+   "gia_tri": 0.6373,
+   "don_vi": "% xuất khẩu điện tử + điện thoại / +1%",
+   "cach": "theo riêng Đài Loan",
+   "ky": "2019Q3–2026Q1",
+   "n": 25,
+   "khong_chac": {
+    "thap": 0.398,
+    "cao": 0.877,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_rieng_han",
+   "gia_tri": 0.4625,
+   "don_vi": "% xuất khẩu điện tử + điện thoại / +1%",
+   "cach": "theo riêng Hàn Quốc",
+   "ky": "2019Q3–2026Q1",
+   "n": 25,
+   "khong_chac": {
+    "thap": -0.083,
+    "cao": 1.008,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_thu_det_may_1",
+   "gia_tri": 0.3551,
+   "don_vi": "% dệt may + giày / +1%",
+   "cach": "phép thử: dệt may, giày, như A1",
+   "ky": "2018Q1–2026Q1",
+   "n": 29,
+   "khong_chac": {
+    "thap": -0.107,
+    "cao": 0.817,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_thu_det_may_2",
+   "gia_tri": -0.057,
+   "don_vi": "% dệt may + giày / +1%",
+   "cach": "phép thử: dệt may, giày, như A2",
+   "ky": "2018Q1–2025Q4",
+   "n": 28,
+   "khong_chac": {
+    "thap": -0.783,
+    "cao": 0.669,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_thu_hai_quy_sau",
+   "gia_tri": 0.1728,
+   "don_vi": "% xuất khẩu điện tử + điện thoại / +1%",
+   "cach": "phép thử: Hàn + Đài hai quý sau, trừ quý này",
+   "ky": "2019Q3–2025Q3",
+   "n": 23,
+   "khong_chac": {
+    "thap": -0.102,
+    "cao": 0.447,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A3_thu_det_may",
+   "gia_tri": 0.1153,
+   "don_vi": "% dệt may + giày / +1%",
+   "cach": "phép thử: dệt may, giày theo đầu tư máy tính của Mỹ",
+   "ky": "2018Q1–2026Q3",
+   "n": 31,
+   "khong_chac": {
+    "thap": -0.231,
+    "cao": 0.462,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A4_nam_mach_tich_hop",
+   "gia_tri": 0.7942,
+   "don_vi": "% hàng điện tử Việt Nam / +1% mạch tích hợp toàn cầu",
+   "cach": "theo năm, WTO",
+   "ky": "2001–2024",
+   "n": 24,
+   "khong_chac": {
+    "thap": 0.359,
+    "cao": 1.229,
+    "kieu": "95%, Newey–West 2"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A4_thu_quan_ao",
+   "gia_tri": 0.3944,
+   "don_vi": "% quần áo Việt Nam / +1%",
+   "cach": "phép thử theo năm: quần áo",
+   "ky": "2001–2024",
+   "n": 24,
+   "khong_chac": {
+    "thap": 0.164,
+    "cao": 0.625,
+    "kieu": "95%, Newey–West 2"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A4_thai_lan",
+   "gia_tri": 0.6056,
+   "don_vi": "% hàng điện tử nước này / +1%",
+   "cach": "theo năm, nước khác",
+   "ky": "2001–2024",
+   "n": 24,
+   "khong_chac": {
+    "thap": 0.496,
+    "cao": 0.716,
+    "kieu": "95%, Newey–West 2"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A4_malaysia",
+   "gia_tri": 0.7617,
+   "don_vi": "% hàng điện tử nước này / +1%",
+   "cach": "theo năm, nước khác",
+   "ky": "2001–2024",
+   "n": 24,
+   "khong_chac": {
+    "thap": 0.599,
+    "cao": 0.924,
+    "kieu": "95%, Newey–West 2"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A4_philippines",
+   "gia_tri": 0.7516,
+   "don_vi": "% hàng điện tử nước này / +1%",
+   "cach": "theo năm, nước khác",
+   "ky": "2001–2024",
+   "n": 24,
+   "khong_chac": {
+    "thap": 0.323,
+    "cao": 1.18,
+    "kieu": "95%, Newey–West 2"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B1_dien_tu",
+   "gia_tri": 305.8233,
+   "don_vi": "điểm log ×100, Việt Nam so với bốn nước",
+   "cach": "WTO, trước và sau làn sóng nhà máy điện thoại",
+   "ky": "2005–2008 so với 2013–2016",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_thu_quan_ao",
+   "gia_tri": 110.8406,
+   "don_vi": "điểm log ×100, Việt Nam so với bốn nước",
+   "cach": "phép thử: quần áo",
+   "ky": "2005–2008 so với 2013–2016",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_thu_doi_truoc",
+   "gia_tri": 82.3253,
+   "don_vi": "điểm log ×100, Việt Nam so với bốn nước",
+   "cach": "phép thử: dời về trước làn sóng",
+   "ky": "2001–2004 so với 2005–2008",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_viet_nam_2008",
+   "gia_tri": 3.333,
+   "don_vi": "tỷ USD",
+   "cach": "WTO, hàng văn phòng và viễn thông",
+   "ky": "2008",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_viet_nam_2016",
+   "gia_tri": 54.95,
+   "don_vi": "tỷ USD",
+   "cach": "WTO, hàng văn phòng và viễn thông",
+   "ky": "2016",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_viet_nam_2024",
+   "gia_tri": 128.798,
+   "don_vi": "tỷ USD",
+   "cach": "WTO, hàng văn phòng và viễn thông",
+   "ky": "2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_thai_lan_2008",
+   "gia_tri": 32.544,
+   "don_vi": "tỷ USD",
+   "cach": "WTO, hàng văn phòng và viễn thông",
+   "ky": "2008",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_thai_lan_2016",
+   "gia_tri": 33.641,
+   "don_vi": "tỷ USD",
+   "cach": "WTO, hàng văn phòng và viễn thông",
+   "ky": "2016",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_thai_lan_2024",
+   "gia_tri": 53.257,
+   "don_vi": "tỷ USD",
+   "cach": "WTO, hàng văn phòng và viễn thông",
+   "ky": "2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_malaysia_2008",
+   "gia_tri": 67.695,
+   "don_vi": "tỷ USD",
+   "cach": "WTO, hàng văn phòng và viễn thông",
+   "ky": "2008",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_malaysia_2016",
+   "gia_tri": 57.617,
+   "don_vi": "tỷ USD",
+   "cach": "WTO, hàng văn phòng và viễn thông",
+   "ky": "2016",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_malaysia_2024",
+   "gia_tri": 121.242,
+   "don_vi": "tỷ USD",
+   "cach": "WTO, hàng văn phòng và viễn thông",
+   "ky": "2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_philippines_2008",
+   "gia_tri": 25.651,
+   "don_vi": "tỷ USD",
+   "cach": "WTO, hàng văn phòng và viễn thông",
+   "ky": "2008",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_philippines_2016",
+   "gia_tri": 25.383,
+   "don_vi": "tỷ USD",
+   "cach": "WTO, hàng văn phòng và viễn thông",
+   "ky": "2016",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_philippines_2024",
+   "gia_tri": 32.194,
+   "don_vi": "tỷ USD",
+   "cach": "WTO, hàng văn phòng và viễn thông",
+   "ky": "2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_indonesia_2008",
+   "gia_tri": 5.8,
+   "don_vi": "tỷ USD",
+   "cach": "WTO, hàng văn phòng và viễn thông",
+   "ky": "2008",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_indonesia_2016",
+   "gia_tri": 4.949,
+   "don_vi": "tỷ USD",
+   "cach": "WTO, hàng văn phòng và viễn thông",
+   "ky": "2016",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_indonesia_2024",
+   "gia_tri": 7.774,
+   "don_vi": "tỷ USD",
+   "cach": "WTO, hàng văn phòng và viễn thông",
+   "ky": "2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_nhap_tren_100_2018",
+   "gia_tri": 74.0616,
+   "don_vi": "USD nhập / 100 USD xuất, điện tử + điện thoại",
+   "cach": "Cục Thống kê",
+   "ky": "2018",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_nhap_tren_100_2020",
+   "gia_tri": 84.1856,
+   "don_vi": "USD nhập / 100 USD xuất, điện tử + điện thoại",
+   "cach": "Cục Thống kê",
+   "ky": "2020",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_nhap_tren_100_2021",
+   "gia_tri": 89.3959,
+   "don_vi": "USD nhập / 100 USD xuất, điện tử + điện thoại",
+   "cach": "Cục Thống kê",
+   "ky": "2021",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_nhap_tren_100_2022",
+   "gia_tri": 90.7333,
+   "don_vi": "USD nhập / 100 USD xuất, điện tử + điện thoại",
+   "cach": "Cục Thống kê",
+   "ky": "2022",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_nhap_tren_100_2023",
+   "gia_tri": 88.1505,
+   "don_vi": "USD nhập / 100 USD xuất, điện tử + điện thoại",
+   "cach": "Cục Thống kê",
+   "ky": "2023",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_nhap_tren_100_2024",
+   "gia_tri": 92.8693,
+   "don_vi": "USD nhập / 100 USD xuất, điện tử + điện thoại",
+   "cach": "Cục Thống kê",
+   "ky": "2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_nhap_tren_100_2025",
+   "gia_tri": 98.4782,
+   "don_vi": "USD nhập / 100 USD xuất, điện tử + điện thoại",
+   "cach": "Cục Thống kê",
+   "ky": "2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_nhap_tren_100_11t2026",
+   "gia_tri": 105.4971,
+   "don_vi": "USD nhập / 100 USD xuất, điện tử + điện thoại",
+   "cach": "Cục Thống kê, báo cáo 11 tháng; nhập điện tử 243,6 theo Thanh Niên dẫn Cục Thống kê",
+   "ky": "11 tháng 2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_xuat_2018",
+   "gia_tri": 78.398,
+   "don_vi": "tỷ USD",
+   "cach": "điện tử + điện thoại",
+   "ky": "2018",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_xuat_2024",
+   "gia_tri": 126.4759,
+   "don_vi": "tỷ USD",
+   "cach": "điện tử + điện thoại",
+   "ky": "2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_xuat_2025",
+   "gia_tri": 164.4582,
+   "don_vi": "tỷ USD",
+   "cach": "điện tử + điện thoại",
+   "ky": "2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_phan_11t2026",
+   "gia_tri": 42.6516,
+   "don_vi": "% tổng xuất khẩu",
+   "cach": "điện tử + điện thoại, báo cáo 11 tháng",
+   "ky": "11 tháng 2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_gop_tang_11t2026",
+   "gia_tri": 68.1614,
+   "don_vi": "% mức tăng xuất khẩu",
+   "cach": "điện tử + điện thoại góp",
+   "ky": "11 tháng 2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P1_chinh",
+   "gia_tri": 0.4215,
+   "don_vi": "% giá thép xuất khẩu / +1% quặng",
+   "cach": "giá bình quân thép xuất theo quặng sắt quý này + quý trước",
+   "ky": "2019Q3–2025Q2",
+   "n": 22,
+   "khong_chac": {
+    "thap": 0.005,
+    "cao": 0.838,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P1_truoc_2023",
+   "gia_tri": 0.2976,
+   "don_vi": "% giá thép xuất khẩu / +1% quặng",
+   "cach": "như P1, tới 2022",
+   "ky": "2019Q3–2022Q4",
+   "n": 12,
+   "khong_chac": {
+    "thap": -0.18,
+    "cao": 0.775,
+    "kieu": "95%, Newey–West 2"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P1_tu_2023",
+   "gia_tri": 0.285,
+   "don_vi": "% giá thép xuất khẩu / +1% quặng",
+   "cach": "như P1, từ 2023",
+   "ky": "2023Q1–2025Q2",
+   "n": 10,
+   "khong_chac": {
+    "thap": -0.224,
+    "cao": 0.794,
+    "kieu": "95%, Newey–West 2"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P2_theo_gia_nhap",
+   "gia_tri": 1.0261,
+   "don_vi": "% giá thép xuất khẩu / +1% giá thép nhập",
+   "cach": "theo giá bình quân thép nhập cùng quý",
+   "ky": "2021Q1–2026Q3",
+   "n": 23,
+   "khong_chac": {
+    "thap": 0.895,
+    "cao": 1.157,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P2_truoc_2023",
+   "gia_tri": 1.0973,
+   "don_vi": "% giá thép xuất khẩu / +1% giá thép nhập",
+   "cach": "như P2, tới 2022",
+   "ky": "2021Q1–2022Q4",
+   "n": 8,
+   "khong_chac": {
+    "thap": 0.926,
+    "cao": 1.269,
+    "kieu": "95%, Newey–West 2"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P2_tu_2023",
+   "gia_tri": 0.7467,
+   "don_vi": "% giá thép xuất khẩu / +1% giá thép nhập",
+   "cach": "như P2, từ 2023",
+   "ky": "2023Q1–2026Q3",
+   "n": 15,
+   "khong_chac": {
+    "thap": 0.411,
+    "cao": 1.082,
+    "kieu": "95%, Newey–West 2"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_thu_quang_sau",
+   "gia_tri": -0.3443,
+   "don_vi": "% giá thép xuất khẩu / +1% quặng",
+   "cach": "phép thử: quặng hai quý sau",
+   "ky": "2019Q3–2024Q4",
+   "n": 20,
+   "khong_chac": {
+    "thap": -0.695,
+    "cao": 0.006,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_thu_xi_mang",
+   "gia_tri": -0.0304,
+   "don_vi": "% giá xi măng, clanhke xuất / +1% quặng",
+   "cach": "phép thử: giá xi măng xuất khẩu",
+   "ky": "2021Q1–2025Q2",
+   "n": 18,
+   "khong_chac": {
+    "thap": -0.234,
+    "cao": 0.173,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P3_tuong_quan",
+   "gia_tri": 0.8048,
+   "don_vi": "hệ số tương quan",
+   "cach": "chỉ số giá vật liệu xây dựng với giá xuất thép, so cùng quý",
+   "ky": "2022Q2–2026Q3",
+   "n": 7,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P3_do_doc",
+   "gia_tri": 0.077,
+   "don_vi": "% giá vật liệu xây dựng / +1% giá thép xuất",
+   "cach": "hồi quy đơn, chỉ để xem",
+   "ky": null,
+   "n": 7,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_gia_xuat_2018Q1",
+   "gia_tri": 726.7969,
+   "don_vi": "USD/tấn",
+   "cach": "thép xuất khẩu, trị giá / tấn",
+   "ky": "2018Q1",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_gia_xuat_2020Q2",
+   "gia_tri": 510.2148,
+   "don_vi": "USD/tấn",
+   "cach": "thép xuất khẩu, trị giá / tấn",
+   "ky": "2020Q2",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_gia_xuat_2021Q2",
+   "gia_tri": 838.7393,
+   "don_vi": "USD/tấn",
+   "cach": "thép xuất khẩu, trị giá / tấn",
+   "ky": "2021Q2",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_gia_xuat_2021Q4",
+   "gia_tri": 1039.8111,
+   "don_vi": "USD/tấn",
+   "cach": "thép xuất khẩu, trị giá / tấn",
+   "ky": "2021Q4",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_gia_xuat_2022Q2",
+   "gia_tri": 1062.7998,
+   "don_vi": "USD/tấn",
+   "cach": "thép xuất khẩu, trị giá / tấn",
+   "ky": "2022Q2",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_gia_xuat_2023Q4",
+   "gia_tri": 709.9382,
+   "don_vi": "USD/tấn",
+   "cach": "thép xuất khẩu, trị giá / tấn",
+   "ky": "2023Q4",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_gia_xuat_2025Q3",
+   "gia_tri": 658.1534,
+   "don_vi": "USD/tấn",
+   "cach": "thép xuất khẩu, trị giá / tấn",
+   "ky": "2025Q3",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_gia_xuat_2025Q4",
+   "gia_tri": 671.3741,
+   "don_vi": "USD/tấn",
+   "cach": "thép xuất khẩu, trị giá / tấn",
+   "ky": "2025Q4",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_gia_xuat_2026Q1",
+   "gia_tri": 635.5927,
+   "don_vi": "USD/tấn",
+   "cach": "thép xuất khẩu, trị giá / tấn",
+   "ky": "2026Q1",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_gia_xuat_2026Q2",
+   "gia_tri": 700.5955,
+   "don_vi": "USD/tấn",
+   "cach": "thép xuất khẩu, trị giá / tấn",
+   "ky": "2026Q2",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "P_gia_xuat_2026Q3",
+   "gia_tri": 746.561,
+   "don_vi": "USD/tấn",
+   "cach": "thép xuất khẩu, trị giá / tấn",
+   "ky": "2026Q3",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q1_chinh",
+   "gia_tri": 1.6179,
+   "don_vi": "% sản lượng thép thanh / +1 điểm % tăng trưởng xây dựng",
+   "cach": "so cùng quý",
+   "ky": "2019Q3–2026Q3",
+   "n": 21,
+   "khong_chac": {
+    "thap": 0.399,
+    "cao": 2.837,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q2_von_ngan_sach",
+   "gia_tri": 0.0361,
+   "don_vi": "% sản lượng thép thanh / +1 điểm % vốn ngân sách",
+   "cach": "so cùng quý",
+   "ky": "2019Q3–2026Q3",
+   "n": 21,
+   "khong_chac": {
+    "thap": -0.58,
+    "cao": 0.652,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q3_bo_phong_toa",
+   "gia_tri": 2.7508,
+   "don_vi": "% sản lượng thép thanh / +1 điểm % tăng trưởng xây dựng",
+   "cach": "bỏ quý 3, 4/2021",
+   "ky": "2019Q3–2026Q3",
+   "n": 19,
+   "khong_chac": {
+    "thap": 0.856,
+    "cao": 4.645,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q3_von_bo_phong_toa",
+   "gia_tri": -0.3576,
+   "don_vi": "% sản lượng thép thanh / +1 điểm % vốn ngân sách",
+   "cach": "bỏ quý 3, 4/2021",
+   "ky": "2019Q3–2026Q3",
+   "n": 19,
+   "khong_chac": {
+    "thap": -1.305,
+    "cao": 0.589,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q4_truoc_2024",
+   "gia_tri": 1.7779,
+   "don_vi": "% sản lượng thép thanh / +1 điểm %",
+   "cach": "trước 2024",
+   "ky": "2019Q3–2023Q4",
+   "n": 12,
+   "khong_chac": {
+    "thap": 0.185,
+    "cao": 3.371,
+    "kieu": "95%, Newey–West 2"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q4_tu_2024",
+   "gia_tri": -0.7643,
+   "don_vi": "% sản lượng thép thanh / +1 điểm %",
+   "cach": "từ 2024",
+   "ky": "2024Q1–2026Q3",
+   "n": 9,
+   "khong_chac": {
+    "thap": -4.297,
+    "cao": 2.769,
+    "kieu": "95%, Newey–West 2"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q_xi_mang",
+   "gia_tri": 0.8397,
+   "don_vi": "% sản lượng xi măng / +1 điểm %",
+   "cach": "xi măng",
+   "ky": "2019Q3–2026Q3",
+   "n": 21,
+   "khong_chac": {
+    "thap": 0.602,
+    "cao": 1.077,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q_thep_can",
+   "gia_tri": 0.4787,
+   "don_vi": "% sản lượng thép cán / +1 điểm %",
+   "cach": "thép cán",
+   "ky": "2019Q3–2026Q3",
+   "n": 21,
+   "khong_chac": {
+    "thap": -0.481,
+    "cao": 1.438,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q_thu_dien_thoai",
+   "gia_tri": 0.3549,
+   "don_vi": "% sản lượng điện thoại / +1 điểm %",
+   "cach": "phép thử",
+   "ky": "2019Q3–2026Q3",
+   "n": 21,
+   "khong_chac": {
+    "thap": -0.348,
+    "cao": 1.058,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Q_thu_giay_da",
+   "gia_tri": 0.2499,
+   "don_vi": "% sản lượng giày da / +1 điểm %",
+   "cach": "phép thử",
+   "ky": "2019Q3–2026Q3",
+   "n": 21,
+   "khong_chac": {
+    "thap": -0.263,
+    "cao": 0.763,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R1_chinh",
+   "gia_tri": -75.765,
+   "don_vi": "điểm log ×100, lượng Trung Quốc / nơi khác",
+   "cach": "như G1_chinh của nhóm trung-quoc-viet-nam",
+   "ky": "2024-03–2025-02 so với 2025-08–2026-09",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R_thu_doi_mot_nam",
+   "gia_tri": -10.2192,
+   "don_vi": "điểm log ×100, lượng Trung Quốc / nơi khác",
+   "cach": "phép thử: dời một năm",
+   "ky": "2023-03–2024-02 so với 2024-08–2025-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R_phan_tq_truoc",
+   "gia_tri": 70.0284,
+   "don_vi": "% số tấn thép nhập",
+   "cach": "Trung Quốc trong các nước có trong biểu",
+   "ky": "2024-03–2025-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R_gia_tq_truoc",
+   "gia_tri": 625.6414,
+   "don_vi": "USD/tấn",
+   "cach": "thép nhập từ Trung Quốc",
+   "ky": "2024-03–2025-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R_gia_khac_truoc",
+   "gia_tri": 897.5994,
+   "don_vi": "USD/tấn",
+   "cach": "thép nhập từ nơi khác",
+   "ky": "2024-03–2025-02",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R_phan_tq_sau",
+   "gia_tri": 56.7022,
+   "don_vi": "% số tấn thép nhập",
+   "cach": "Trung Quốc trong các nước có trong biểu",
+   "ky": "2025-08–2026-09",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R_gia_tq_sau",
+   "gia_tri": 660.9594,
+   "don_vi": "USD/tấn",
+   "cach": "thép nhập từ Trung Quốc",
+   "ky": "2025-08–2026-09",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "R_gia_khac_sau",
+   "gia_tri": 805.9432,
+   "don_vi": "USD/tấn",
+   "cach": "thép nhập từ nơi khác",
+   "ky": "2025-08–2026-09",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_nhap_thep_2018",
+   "gia_tri": 13.5304,
+   "don_vi": "triệu tấn",
+   "cach": "Cục Thống kê",
+   "ky": "2018",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_xuat_thep_2018",
+   "gia_tri": 6.2647,
+   "don_vi": "triệu tấn",
+   "cach": "Cục Thống kê",
+   "ky": "2018",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_nhap_thep_2021",
+   "gia_tri": 12.313,
+   "don_vi": "triệu tấn",
+   "cach": "Cục Thống kê",
+   "ky": "2021",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_xuat_thep_2021",
+   "gia_tri": 13.0966,
+   "don_vi": "triệu tấn",
+   "cach": "Cục Thống kê",
+   "ky": "2021",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_nhap_thep_2024",
+   "gia_tri": 17.7139,
+   "don_vi": "triệu tấn",
+   "cach": "Cục Thống kê",
+   "ky": "2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_xuat_thep_2024",
+   "gia_tri": 12.6202,
+   "don_vi": "triệu tấn",
+   "cach": "Cục Thống kê",
+   "ky": "2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_nhap_thep_2025",
+   "gia_tri": 16.0917,
+   "don_vi": "triệu tấn",
+   "cach": "Cục Thống kê",
+   "ky": "2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_xuat_thep_2025",
+   "gia_tri": 10.0627,
+   "don_vi": "triệu tấn",
+   "cach": "Cục Thống kê",
+   "ky": "2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_gia_dien_tu_q3",
+   "gia_tri": -1.8972,
+   "don_vi": "% so cùng kỳ",
+   "cach": "chỉ số giá của Cục Thống kê",
+   "ky": "quý 3/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_gia_dien_tu_9t",
+   "gia_tri": -1.9344,
+   "don_vi": "% so cùng kỳ",
+   "cach": "chỉ số giá của Cục Thống kê",
+   "ky": "9 tháng 2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_gia_dien_thoai_q3",
+   "gia_tri": 31.8217,
+   "don_vi": "% so cùng kỳ",
+   "cach": "chỉ số giá của Cục Thống kê",
+   "ky": "quý 3/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_gia_dien_thoai_9t",
+   "gia_tri": 17.488,
+   "don_vi": "% so cùng kỳ",
+   "cach": "chỉ số giá của Cục Thống kê",
+   "ky": "9 tháng 2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_gia_thep_xuat_q3",
+   "gia_tri": 8.1167,
+   "don_vi": "% so cùng kỳ",
+   "cach": "chỉ số giá của Cục Thống kê",
+   "ky": "quý 3/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_gia_thep_xuat_9t",
+   "gia_tri": 2.3448,
+   "don_vi": "% so cùng kỳ",
+   "cach": "chỉ số giá của Cục Thống kê",
+   "ky": "9 tháng 2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_gia_thep_nhap_q3",
+   "gia_tri": 7.9976,
+   "don_vi": "% so cùng kỳ",
+   "cach": "chỉ số giá của Cục Thống kê",
+   "ky": "quý 3/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_gia_thep_nhap_9t",
+   "gia_tri": 1.9107,
+   "don_vi": "% so cùng kỳ",
+   "cach": "chỉ số giá của Cục Thống kê",
+   "ky": "9 tháng 2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_gia_dau_vao_xay_dung_q3",
+   "gia_tri": 5.1888,
+   "don_vi": "% so cùng kỳ",
+   "cach": "chỉ số giá của Cục Thống kê",
+   "ky": "quý 3/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_gia_dau_vao_xay_dung_9t",
+   "gia_tri": 3.7869,
+   "don_vi": "% so cùng kỳ",
+   "cach": "chỉ số giá của Cục Thống kê",
+   "ky": "9 tháng 2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_xuat_dien_tu_thoai_2023Q1",
+   "gia_tri": -9.4472,
+   "don_vi": "% so cùng quý",
+   "cach": "điện tử + điện thoại, Cục Thống kê",
+   "ky": "2023Q1",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_xuat_dien_tu_thoai_2026Q3",
+   "gia_tri": 56.0505,
+   "don_vi": "% so cùng quý",
+   "cach": "điện tử + điện thoại, Cục Thống kê",
+   "ky": "2026Q3",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_han_dai_2023Q1",
+   "gia_tri": -15.2354,
+   "don_vi": "% so cùng quý",
+   "cach": "xuất khẩu Hàn Quốc + Đài Loan, WTO",
+   "ky": "2023Q1",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_han_dai_2026Q1",
+   "gia_tri": 43.9894,
+   "don_vi": "% so cùng quý",
+   "cach": "xuất khẩu Hàn Quốc + Đài Loan, WTO",
+   "ky": "2026Q1",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_dien_tu_nam_2023",
+   "gia_tri": -17.1588,
+   "don_vi": "% so năm trước",
+   "cach": "hàng văn phòng, viễn thông, WTO",
+   "ky": "2023",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_chip_the_gioi_2023",
+   "gia_tri": -10.6201,
+   "don_vi": "% so năm trước",
+   "cach": "mạch tích hợp toàn cầu, WTO",
+   "ky": "2023",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_dien_tu_nam_2024",
+   "gia_tri": 11.7485,
+   "don_vi": "% so năm trước",
+   "cach": "hàng văn phòng, viễn thông, WTO",
+   "ky": "2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_chip_the_gioi_2024",
+   "gia_tri": 5.2854,
+   "don_vi": "% so năm trước",
+   "cach": "mạch tích hợp toàn cầu, WTO",
+   "ky": "2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_gap_viet_nam",
+   "gia_tri": 16.4866,
+   "don_vi": "lần",
+   "cach": "xuất khẩu hàng điện tử 2016 / 2008",
+   "ky": "2008–2016",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_gap_bon_nuoc",
+   "gia_tri": 0.9233,
+   "don_vi": "lần",
+   "cach": "Thái Lan, Malaysia, Philippines, Indonesia cộng lại, 2016 / 2008",
+   "ky": "2008–2016",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_vi_du_nha_thap",
+   "gia_tri": 1.0,
+   "don_vi": "% chi phí nhà",
+   "cach": "giả định thép chiếm 10% (e37), giá thép tăng 10%",
+   "ky": null,
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_vi_du_nha_cao",
+   "gia_tri": 1.5,
+   "don_vi": "% chi phí nhà",
+   "cach": "giả định thép chiếm 15% (e36), giá thép tăng 10%",
+   "ky": null,
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_thep_thanh_2024Q1",
+   "gia_tri": 28.581,
+   "don_vi": "% so cùng quý",
+   "cach": "sản lượng thép thanh, thép góc",
+   "ky": "2024Q1",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_thep_thanh_2024Q2",
+   "gia_tri": 39.8484,
+   "don_vi": "% so cùng quý",
+   "cach": "sản lượng thép thanh, thép góc",
+   "ky": "2024Q2",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_thep_thanh_2026Q3",
+   "gia_tri": 20.5505,
+   "don_vi": "% so cùng quý",
+   "cach": "sản lượng thép thanh, thép góc",
+   "ky": "2026Q3",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_xay_dung_2026Q3",
+   "gia_tri": 14.2161,
+   "don_vi": "% so cùng quý",
+   "cach": "tăng trưởng xây dựng, giá so sánh",
+   "ky": "2026Q3",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_quang_2021Q2",
+   "gia_tri": 198.9743,
+   "don_vi": "USD/tấn",
+   "cach": "quặng sắt, IMF",
+   "ky": "2021Q2",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_quang_2025Q2",
+   "gia_tri": 99.1162,
+   "don_vi": "USD/tấn",
+   "cach": "quặng sắt, IMF",
+   "ky": "2025Q2",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_khac_han_dai",
+   "gia_tri": 0.5906,
+   "don_vi": "% xuất khẩu hàng khác / +1%",
+   "cach": "mọi hàng trừ điện tử, điện thoại, theo Hàn + Đài; thêm sau khi soát",
+   "ky": "2021Q1–2026Q1",
+   "n": 21,
+   "khong_chac": {
+    "thap": 0.262,
+    "cao": 0.919,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_chenh_han_dai",
+   "gia_tri": 0.1395,
+   "don_vi": "chênh giữa điện tử và hàng khác / +1%",
+   "cach": "theo Hàn + Đài; thêm sau khi soát",
+   "ky": "2021Q1–2026Q1",
+   "n": 21,
+   "khong_chac": {
+    "thap": -0.385,
+    "cao": 0.663,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_khac_my_may_tinh",
+   "gia_tri": 0.2028,
+   "don_vi": "% xuất khẩu hàng khác / +1%",
+   "cach": "mọi hàng trừ điện tử, điện thoại, theo tiền Mỹ mua máy tính; thêm sau khi soát",
+   "ky": "2021Q1–2026Q3",
+   "n": 23,
+   "khong_chac": {
+    "thap": -0.09,
+    "cao": 0.495,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_chenh_my_may_tinh",
+   "gia_tri": 0.4065,
+   "don_vi": "chênh giữa điện tử và hàng khác / +1%",
+   "cach": "theo tiền Mỹ mua máy tính; thêm sau khi soát",
+   "ky": "2021Q1–2026Q3",
+   "n": 23,
+   "khong_chac": {
+    "thap": 0.163,
+    "cao": 0.649,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_P1_bo_2021",
+   "gia_tri": -0.1154,
+   "don_vi": "% giá thép xuất / +1% quặng",
+   "cach": "như P1, bỏ năm 2021; thêm sau khi soát",
+   "ky": "2019Q3–2025Q2",
+   "n": 18,
+   "khong_chac": {
+    "thap": -0.377,
+    "cao": 0.146,
+    "kieu": "95%, Newey–West 4"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_phan_tq_som",
+   "gia_tri": 54.6847,
+   "don_vi": "% số tấn thép nhập",
+   "cach": "Trung Quốc trong các nước có trong biểu; thêm sau khi soát",
+   "ky": "202508–202604",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_phan_tq_gan_day",
+   "gia_tri": 60.5953,
+   "don_vi": "% số tấn thép nhập",
+   "cach": "Trung Quốc trong các nước có trong biểu; thêm sau khi soát",
+   "ky": "202605–202609",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}

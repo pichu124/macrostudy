@@ -26,6 +26,8 @@ Mỗi thư mục là một nhóm thẻ dùng chung số liệu: `the-*.md` là t
 | `chi-phi-gia-thuc-pham` | Thẻ 18 chi phí của cơ sở nhỏ, thẻ 19 giá thực phẩm |
 | `lien-ngan-hang-trai-phieu` | Thẻ 26 lãi suất các ngân hàng vay nhau, thẻ 27 trái phiếu doanh nghiệp |
 | `cuoc-bien-fdi` | Thẻ 32 cước tàu biển, thẻ 33 vốn nước ngoài vào Việt Nam |
+| `tang-truong-ban-le` | Thẻ 28 tăng trưởng kinh tế Việt Nam, thẻ 29 bán lẻ |
+| `dien-tu-thep` | Thẻ 30 xuất khẩu điện tử, thẻ 31 thép và vật liệu xây nhà |
 | `bai-fed-usd` | Bài: vì sao Fed nâng lãi suất cuối 2026, và vì sao đó chưa đủ để giải thích đồng USD mạnh |
 | `bai-tien-ty-gia` | Bài: vì sao năm 2026 lãi suất trong nước cao mà tiền đồng không yếu đi |
 | `bai-thuong-mai-my-viet` | Bài: Mỹ đánh thuế nhiều đợt, vì sao hàng Việt Nam sang Mỹ vẫn tăng |

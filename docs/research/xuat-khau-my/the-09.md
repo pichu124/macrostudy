@@ -56,7 +56,7 @@ cau_hoi_mo:
   - Bỏ hai cú sốc 2008–2010 và 2020–2021 thì sức mua của người Mỹ còn kéo hàng Việt Nam bao nhiêu?
   - Trong máy tính xuất sang Mỹ, bao nhiêu là máy chủ, bao nhiêu là máy xách tay chuyển từ Trung Quốc sang?
   - Phần giá trị ở lại Việt Nam đổi ra sao từ khi máy tính tăng vọt?
-noi_toi: []
+noi_toi: [vn-gdp]
 xem_lai_truoc: 2027-02-28
 ---
 

@@ -1,0 +1,1234 @@
+{
+ "phuong_phap_sha256": "2df8d013bd76cf33ad8fcc977c76c55477b1d97dbb0421d1bbbf451ffb160311",
+ "so": [
+  {
+   "id": "28_A1",
+   "gia_tri": 0.111,
+   "don_vi": "điểm % tăng trưởng GRDP khi vốn tăng thêm bằng 1% GRDP",
+   "cach": "63 tỉnh: tăng GRDP thực theo phần tăng vốn khu vực Nhà nước (chia GRDP), có tỉnh và năm",
+   "ky": "2021-2024",
+   "n": 252,
+   "khong_chac": {
+    "thap": -0.07,
+    "cao": 0.291,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_A2",
+   "gia_tri": 0.152,
+   "don_vi": "điểm % tăng trưởng GRDP khi vốn tăng thêm bằng 1% GRDP",
+   "cach": "Như A1, không có cột tỉnh",
+   "ky": "2021-2024",
+   "n": 252,
+   "khong_chac": {
+    "thap": 0.012,
+    "cao": 0.292,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_A3",
+   "gia_tri": 0.052,
+   "don_vi": "điểm % tăng trưởng GRDP khi vốn tăng thêm bằng 1% GRDP",
+   "cach": "Như A1, bỏ 2021",
+   "ky": "2022-2024",
+   "n": 189,
+   "khong_chac": {
+    "thap": -0.183,
+    "cao": 0.287,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_A4",
+   "gia_tri": 0.069,
+   "don_vi": "điểm % tăng trưởng GRDP khi vốn tăng thêm bằng 1% GRDP",
+   "cach": "Như A1, bỏ 2021 và 2022",
+   "ky": "2023-2024",
+   "n": 126,
+   "khong_chac": {
+    "thap": -0.201,
+    "cao": 0.338,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_A5",
+   "gia_tri": 0.129,
+   "don_vi": "điểm % tăng trưởng GRDP khi vốn tăng thêm bằng 1% GRDP",
+   "cach": "Như A1, thêm vốn ngoài Nhà nước và vốn nước ngoài",
+   "ky": "2021-2024",
+   "n": 252,
+   "khong_chac": {
+    "thap": -0.06,
+    "cao": 0.318,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_A6",
+   "gia_tri": 0.041,
+   "don_vi": "điểm % tăng trưởng GRDP khi vốn tăng thêm bằng 1% GRDP",
+   "cach": "Như A1, thêm vốn năm trước; hệ số của năm nay",
+   "ky": "2022-2024",
+   "n": 189,
+   "khong_chac": {
+    "thap": -0.197,
+    "cao": 0.278,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_A6b",
+   "gia_tri": -0.034,
+   "don_vi": "điểm % tăng trưởng GRDP khi vốn tăng thêm bằng 1% GRDP",
+   "cach": "Như A6, hệ số của vốn năm trước",
+   "ky": "2022-2024",
+   "n": 189,
+   "khong_chac": {
+    "thap": -0.329,
+    "cao": 0.261,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_A7",
+   "gia_tri": 0.155,
+   "don_vi": "điểm % tăng trưởng GRDP khi vốn tăng thêm bằng 1% GRDP",
+   "cach": "Như A1, bỏ 5% giá trị ngoài cùng",
+   "ky": "2021-2024",
+   "n": 238,
+   "khong_chac": {
+    "thap": -0.087,
+    "cao": 0.397,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_Z1",
+   "gia_tri": 0.144,
+   "don_vi": "điểm % tăng trưởng GRDP khi vốn tăng thêm bằng 1% GRDP",
+   "cach": "Phép thử phải ra 0: vốn năm sau với tăng trưởng năm nay",
+   "ky": "2021-2023",
+   "n": 189,
+   "khong_chac": {
+    "thap": -0.027,
+    "cao": 0.315,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_Z2",
+   "gia_tri": -0.003,
+   "don_vi": "điểm % tăng trưởng GRDP khi vốn tăng thêm bằng 1% GRDP",
+   "cach": "Phép thử phải ra 0: vốn Nhà nước với tăng trưởng nông nghiệp",
+   "ky": "2021-2024",
+   "n": 252,
+   "khong_chac": {
+    "thap": -0.107,
+    "cao": 0.102,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_A9_tu_nhan",
+   "gia_tri": 0.091,
+   "don_vi": "điểm % tăng trưởng GRDP khi vốn tăng thêm bằng 1% GRDP",
+   "cach": "Đối chiếu: vốn ngoài Nhà nước thay cho vốn Nhà nước",
+   "ky": "2021-2024",
+   "n": 252,
+   "khong_chac": {
+    "thap": 0.027,
+    "cao": 0.156,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_A8",
+   "gia_tri": 0.298,
+   "don_vi": "điểm % tăng trưởng GRDP khi vốn tăng thêm bằng 1% GRDP",
+   "cach": "9 tháng 2026, các tỉnh có số: tăng GRDP theo vốn ngân sách tăng thêm (chia GRDP 2024)",
+   "ky": "9 tháng 2026",
+   "n": 21,
+   "khong_chac": {
+    "thap": -0.184,
+    "cao": 0.78,
+    "kieu": "khoảng 95%, sai số chịu được phương sai đổi, mẫu nhỏ"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_A8b",
+   "gia_tri": 0.365,
+   "don_vi": "điểm % tăng trưởng GRDP khi vốn tăng thêm bằng 1% GRDP",
+   "cach": "Như A8, thêm tăng trưởng năm 2024 của tỉnh",
+   "ky": "9 tháng 2026",
+   "n": 21,
+   "khong_chac": {
+    "thap": 0.009,
+    "cao": 0.72,
+    "kieu": "khoảng 95%, sai số chịu được phương sai đổi, mẫu nhỏ"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_A8c",
+   "gia_tri": 0.014,
+   "don_vi": "điểm % khi vốn tăng thêm 1%",
+   "cach": "Như A8 nhưng dùng % tăng của vốn",
+   "ky": "9 tháng 2026",
+   "n": 21,
+   "khong_chac": {
+    "thap": -0.004,
+    "cao": 0.032,
+    "kieu": "khoảng 95%, sai số chịu được phương sai đổi, mẫu nhỏ"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_A8z",
+   "gia_tri": -0.13,
+   "don_vi": "điểm % tăng trưởng GRDP khi vốn tăng thêm bằng 1% GRDP",
+   "cach": "Phép thử phải ra 0: tăng trưởng năm 2024 theo vốn tăng thêm năm 2026",
+   "ky": "2024 và 9 tháng 2026",
+   "n": 21,
+   "khong_chac": {
+    "thap": -0.554,
+    "cao": 0.294,
+    "kieu": "khoảng 95%, sai số chịu được phương sai đổi, mẫu nhỏ"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_ty_trong_xk",
+   "gia_tri": 98.244,
+   "don_vi": "% GDP",
+   "cach": "Xuất khẩu hàng hóa và dịch vụ chia GDP, giá hiện hành",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_ty_trong_nk",
+   "gia_tri": 92.092,
+   "don_vi": "% GDP",
+   "cach": "Nhập khẩu hàng hóa và dịch vụ chia GDP",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_B1_td",
+   "gia_tri": 5.326,
+   "don_vi": "điểm %",
+   "cach": "Tiêu dùng cuối cùng: tỷ trọng năm 2025 × mức tăng thực 9 tháng 2026",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "Gần đúng: tỷ trọng theo giá hiện hành, mức tăng theo giá 2020"
+  },
+  {
+   "id": "28_B1_tl",
+   "gia_tri": 5.507,
+   "don_vi": "điểm %",
+   "cach": "Tích lũy tài sản (gồm cả hàng tồn kho): tỷ trọng năm 2025 × mức tăng thực 9 tháng 2026",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "Gần đúng: tỷ trọng theo giá hiện hành, mức tăng theo giá 2020"
+  },
+  {
+   "id": "28_B1_xk",
+   "gia_tri": 20.916,
+   "don_vi": "điểm %",
+   "cach": "Xuất khẩu: tỷ trọng năm 2025 × mức tăng thực 9 tháng 2026",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "Gần đúng: tỷ trọng theo giá hiện hành, mức tăng theo giá 2020"
+  },
+  {
+   "id": "28_B1_nk",
+   "gia_tri": -25.04,
+   "don_vi": "điểm %",
+   "cach": "Nhập khẩu (trừ đi): tỷ trọng năm 2025 × mức tăng thực 9 tháng 2026",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "Gần đúng: tỷ trọng theo giá hiện hành, mức tăng theo giá 2020"
+  },
+  {
+   "id": "28_B1_rong",
+   "gia_tri": -4.124,
+   "don_vi": "điểm %",
+   "cach": "Xuất khẩu trừ nhập khẩu",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_B1_tong",
+   "gia_tri": 6.71,
+   "don_vi": "điểm %",
+   "cach": "Tổng bốn phần, để so với 9,01%",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_B2",
+   "gia_tri": 0.018,
+   "don_vi": "điểm % tăng GDP khi tăng xuất khẩu nhanh thêm 1 điểm %",
+   "cach": "Cả nước: đổi của tăng GDP theo đổi của tăng xuất khẩu thực",
+   "ky": "1991-2025",
+   "n": 35,
+   "khong_chac": {
+    "thap": -0.053,
+    "cao": 0.089,
+    "kieu": "khoảng 95%, sai số chịu được phương sai đổi, mẫu nhỏ"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_B2_bo_dich",
+   "gia_tri": 0.047,
+   "don_vi": "điểm % tăng GDP khi tăng xuất khẩu nhanh thêm 1 điểm %",
+   "cach": "Như B2, bỏ 2020-2022",
+   "ky": "bỏ 2020-2022",
+   "n": 32,
+   "khong_chac": {
+    "thap": 0.007,
+    "cao": 0.087,
+    "kieu": "khoảng 95%, sai số chịu được phương sai đổi, mẫu nhỏ"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_B2_2010",
+   "gia_tri": 0.011,
+   "don_vi": "điểm % tăng GDP khi tăng xuất khẩu nhanh thêm 1 điểm %",
+   "cach": "Như B2, từ 2010",
+   "ky": "2010-2025",
+   "n": 16,
+   "khong_chac": {
+    "thap": -0.18,
+    "cao": 0.202,
+    "kieu": "khoảng 95%, sai số chịu được phương sai đổi, mẫu nhỏ"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_B2_2010_bo_dich",
+   "gia_tri": 0.097,
+   "don_vi": "điểm % tăng GDP khi tăng xuất khẩu nhanh thêm 1 điểm %",
+   "cach": "Như B2, từ 2010, bỏ 2020-2022",
+   "ky": "2010-2025 bỏ dịch",
+   "n": 13,
+   "khong_chac": {
+    "thap": 0.007,
+    "cao": 0.186,
+    "kieu": "khoảng 95%, sai số chịu được phương sai đổi, mẫu nhỏ"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_B2z",
+   "gia_tri": -0.094,
+   "don_vi": "điểm % tăng GDP khi tăng xuất khẩu nhanh thêm 1 điểm %",
+   "cach": "Phép thử phải ra 0: xuất khẩu năm sau với GDP năm nay",
+   "ky": "1991-2024",
+   "n": 34,
+   "khong_chac": {
+    "thap": -0.188,
+    "cao": -0.0,
+    "kieu": "khoảng 95%, sai số chịu được phương sai đổi, mẫu nhỏ"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_C_gni",
+   "gia_tri": 97.201,
+   "don_vi": "% GDP",
+   "cach": "Tổng thu nhập quốc gia chia GDP",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_C_dan_so",
+   "gia_tri": 0.605,
+   "don_vi": "%",
+   "cach": "Dân số tăng",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_C_thu_nhap_thuc",
+   "gia_tri": 4.382,
+   "don_vi": "%",
+   "cach": "Thu nhập bình quân lao động +9,1%, CPI +4,52%",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_C_gdp_dau_nguoi",
+   "gia_tri": 8.355,
+   "don_vi": "%",
+   "cach": "GDP thực +9,01% trừ mức tăng dân số năm 2025",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_C_luong_thuc",
+   "gia_tri": 3.234,
+   "don_vi": "%",
+   "cach": "Thu nhập lao động làm công +7,9%, CPI +4,52%",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_C_ksms_thuc",
+   "gia_tri": 7.347,
+   "don_vi": "%",
+   "cach": "Thu nhập đầu người theo khảo sát +10,9%, CPI bình quân +3,31%",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_ty_le_nk_xk",
+   "gia_tri": 93.738,
+   "don_vi": "%",
+   "cach": "Nhập khẩu bằng bao nhiêu phần xuất khẩu, hàng hóa và dịch vụ",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_nguong_nk_xk",
+   "gia_tri": 78.301,
+   "don_vi": "%",
+   "cach": "Tỷ lệ nhập/xuất từ đó trở lên thì xuất khẩu ròng trừ bớt vào tăng trưởng",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_dtc_tran_2023",
+   "gia_tri": 1.137,
+   "don_vi": "% GDP năm trước",
+   "cach": "Vốn ngân sách tăng thêm chia GDP năm trước, chưa trừ giá, đất và hàng nhập: mức trần của phần góp trực tiếp",
+   "ky": "2023",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_dtc_tran_2024",
+   "gia_tri": 0.205,
+   "don_vi": "% GDP năm trước",
+   "cach": "Vốn ngân sách tăng thêm chia GDP năm trước, chưa trừ giá, đất và hàng nhập: mức trần của phần góp trực tiếp",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_dtc_tran_2025",
+   "gia_tri": 1.553,
+   "don_vi": "% GDP năm trước",
+   "cach": "Vốn ngân sách tăng thêm chia GDP năm trước, chưa trừ giá, đất và hàng nhập: mức trần của phần góp trực tiếp",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_D_gia_2022",
+   "gia_tri": 19.755,
+   "don_vi": "% của mức tăng",
+   "cach": "Phần do giá = [ln(1+có giá) − ln(1+trừ giá)] / ln(1+có giá)",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_D_giatang_2022",
+   "gia_tri": 3.633,
+   "don_vi": "%",
+   "cach": "Giá ngầm: mức tăng có giá chia mức tăng trừ giá",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_D_gia_2023",
+   "gia_tri": 25.172,
+   "don_vi": "% của mức tăng",
+   "cach": "Phần do giá = [ln(1+có giá) − ln(1+trừ giá)] / ln(1+có giá)",
+   "ky": "2023",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_D_giatang_2023",
+   "gia_tri": 2.334,
+   "don_vi": "%",
+   "cach": "Giá ngầm: mức tăng có giá chia mức tăng trừ giá",
+   "ky": "2023",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_D_gia_2024",
+   "gia_tri": 33.48,
+   "don_vi": "% của mức tăng",
+   "cach": "Phần do giá = [ln(1+có giá) − ln(1+trừ giá)] / ln(1+có giá)",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_D_giatang_2024",
+   "gia_tri": 2.927,
+   "don_vi": "%",
+   "cach": "Giá ngầm: mức tăng có giá chia mức tăng trừ giá",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_D_gia_2025",
+   "gia_tri": 26.315,
+   "don_vi": "% của mức tăng",
+   "cach": "Phần do giá = [ln(1+có giá) − ln(1+trừ giá)] / ln(1+có giá)",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_D_giatang_2025",
+   "gia_tri": 2.343,
+   "don_vi": "%",
+   "cach": "Giá ngầm: mức tăng có giá chia mức tăng trừ giá",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_D_gia_11T2026",
+   "gia_tri": 38.027,
+   "don_vi": "% của mức tăng",
+   "cach": "Phần do giá = [ln(1+có giá) − ln(1+trừ giá)] / ln(1+có giá)",
+   "ky": "11T2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_D_giatang_11T2026",
+   "gia_tri": 5.074,
+   "don_vi": "%",
+   "cach": "Giá ngầm: mức tăng có giá chia mức tăng trừ giá",
+   "ky": "11T2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_E1",
+   "gia_tri": 0.434,
+   "don_vi": "điểm % bán lẻ khi thu nhập tăng thêm 1%",
+   "cach": "63 tỉnh: % đổi tổng mức theo % đổi thu nhập đầu người, trừ giá, có tỉnh và năm",
+   "ky": "2021-2024",
+   "n": 245,
+   "khong_chac": {
+    "thap": 0.081,
+    "cao": 0.788,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "Bỏ dòng số in lỗi: đổi trên 50% hoặc CPI ngoài 98-108"
+  },
+  {
+   "id": "29_E1_hang",
+   "gia_tri": 0.634,
+   "don_vi": "điểm % bán lẻ khi thu nhập tăng thêm 1%",
+   "cach": "63 tỉnh: % đổi hàng hóa theo % đổi thu nhập đầu người, trừ giá, có tỉnh và năm",
+   "ky": "2021-2024",
+   "n": 247,
+   "khong_chac": {
+    "thap": 0.117,
+    "cao": 1.152,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "Bỏ dòng số in lỗi: đổi trên 50% hoặc CPI ngoài 98-108"
+  },
+  {
+   "id": "29_E1_an",
+   "gia_tri": 0.429,
+   "don_vi": "điểm % bán lẻ khi thu nhập tăng thêm 1%",
+   "cach": "63 tỉnh: % đổi lưu trú, ăn uống theo % đổi thu nhập đầu người, trừ giá, có tỉnh và năm",
+   "ky": "2021-2024",
+   "n": 219,
+   "khong_chac": {
+    "thap": -0.103,
+    "cao": 0.96,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "Bỏ dòng số in lỗi: đổi trên 50% hoặc CPI ngoài 98-108"
+  },
+  {
+   "id": "29_E1_du",
+   "gia_tri": 0.57,
+   "don_vi": "điểm % bán lẻ khi thu nhập tăng thêm 1%",
+   "cach": "Như E1, giữ cả dòng nghi in lỗi",
+   "ky": "2021-2024",
+   "n": 252,
+   "khong_chac": {
+    "thap": 0.149,
+    "cao": 0.991,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_E1_bo21",
+   "gia_tri": -0.092,
+   "don_vi": "điểm % bán lẻ khi thu nhập tăng thêm 1%",
+   "cach": "Như E1, bỏ 2021",
+   "ky": "2022-2024",
+   "n": 183,
+   "khong_chac": {
+    "thap": -0.677,
+    "cao": 0.492,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_E1_khong_tinh",
+   "gia_tri": 0.46,
+   "don_vi": "điểm % bán lẻ khi thu nhập tăng thêm 1%",
+   "cach": "Như E1, không có cột tỉnh",
+   "ky": "2021-2024",
+   "n": 245,
+   "khong_chac": {
+    "thap": 0.228,
+    "cao": 0.693,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_E1_danh_nghia",
+   "gia_tri": 0.342,
+   "don_vi": "điểm % bán lẻ khi thu nhập tăng thêm 1%",
+   "cach": "Như E1, không trừ giá",
+   "ky": "2021-2024",
+   "n": 243,
+   "khong_chac": {
+    "thap": -0.017,
+    "cao": 0.701,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_E1_hai_dau",
+   "gia_tri": 0.63,
+   "don_vi": "điểm % bán lẻ khi thu nhập tăng thêm 1%",
+   "cach": "63 tỉnh: đổi 2022-2024 của tổng mức theo thu nhập, không trừ giá",
+   "ky": "2022-2024",
+   "n": 63,
+   "khong_chac": {
+    "thap": 0.017,
+    "cao": 1.243,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_E1z",
+   "gia_tri": 0.119,
+   "don_vi": "điểm % bán lẻ khi thu nhập tăng thêm 1%",
+   "cach": "Phép thử phải ra 0: thu nhập năm sau với bán lẻ năm nay",
+   "ky": "2021-2023",
+   "n": 182,
+   "khong_chac": {
+    "thap": -0.828,
+    "cao": 1.066,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_E2",
+   "gia_tri": 0.141,
+   "don_vi": "điểm % tiêu dùng hộ khi thu nhập quốc gia tăng nhanh thêm 1 điểm %",
+   "cach": "Cả nước: đổi của tăng tiêu dùng hộ thực đầu người theo thu nhập quốc gia thực đầu người",
+   "ky": "1997-2025",
+   "n": 29,
+   "khong_chac": {
+    "thap": -0.098,
+    "cao": 0.38,
+    "kieu": "khoảng 95%, sai số chịu được phương sai đổi, mẫu nhỏ"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_E2_bo_dich",
+   "gia_tri": 0.014,
+   "don_vi": "điểm % tiêu dùng hộ khi thu nhập quốc gia tăng nhanh thêm 1 điểm %",
+   "cach": "Như E2, bỏ 2020-2022",
+   "ky": "bỏ 2020-2022",
+   "n": 26,
+   "khong_chac": {
+    "thap": -0.168,
+    "cao": 0.196,
+    "kieu": "khoảng 95%, sai số chịu được phương sai đổi, mẫu nhỏ"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_E2z",
+   "gia_tri": -0.03,
+   "don_vi": "điểm % tiêu dùng hộ khi thu nhập quốc gia tăng nhanh thêm 1 điểm %",
+   "cach": "Phép thử phải ra 0: thu nhập năm sau",
+   "ky": "đến 2024",
+   "n": 28,
+   "khong_chac": {
+    "thap": -0.217,
+    "cao": 0.157,
+    "kieu": "khoảng 95%, sai số chịu được phương sai đổi, mẫu nhỏ"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_F_tran_thap",
+   "gia_tri": 7.187,
+   "don_vi": "% phần tăng của tổng mức",
+   "cach": "Mức trần: toàn bộ phần thu thêm từ khách quốc tế quy đổi 26000 đồng, chia phần tăng tổng mức",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "Tỷ giá là giả định tròn để quy đổi"
+  },
+  {
+   "id": "29_F_tran_cao",
+   "gia_tri": 7.326,
+   "don_vi": "% phần tăng của tổng mức",
+   "cach": "Mức trần: toàn bộ phần thu thêm từ khách quốc tế quy đổi 26500 đồng, chia phần tăng tổng mức",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "Tỷ giá là giả định tròn để quy đổi"
+  },
+  {
+   "id": "29_F_ty_trong",
+   "gia_tri": 5.785,
+   "don_vi": "% tổng mức",
+   "cach": "Thu từ khách quốc tế quy 26.250 đồng chia tổng mức bán lẻ",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_F_giua",
+   "gia_tri": 5.946,
+   "don_vi": "% phần tăng của tổng mức",
+   "cach": "Như mức trần, bỏ khoản đi lại (210,4 trên 1.164,8 USD mỗi lượt, 2024) vì vận tải không nằm trong tổng mức bán lẻ",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_tang_0123_3th",
+   "gia_tri": -0.338,
+   "don_vi": "% lượng bán lẻ",
+   "cach": "Thuế 8% lên 10% ngày 1/1/2023, hàng hóa, 3 tháng sau trừ 3 tháng trước, đưa về cùng gốc",
+   "ky": "2023-01, so 2 năm thuế không đổi",
+   "n": 3,
+   "khong_chac": {
+    "thap": -0.653,
+    "cao": -0.023,
+    "kieu": "trừ năm so sánh cao nhất và thấp nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_tang_0123_3th_z",
+   "gia_tri": 0.63,
+   "don_vi": "điểm %",
+   "cach": "Phép thử phải nhỏ: độ lệch giữa các năm thuế không đổi",
+   "ky": "['2024-01', '2025-01']",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_giam_0723_3th",
+   "gia_tri": -3.09,
+   "don_vi": "% lượng bán lẻ",
+   "cach": "Thuế 10% xuống 8% ngày 1/7/2023, hàng hóa, 3 tháng sau trừ 3 tháng trước, đưa về cùng gốc",
+   "ky": "2023-07, so 3 năm thuế không đổi",
+   "n": 4,
+   "khong_chac": {
+    "thap": -4.15,
+    "cao": -1.881,
+    "kieu": "trừ năm so sánh cao nhất và thấp nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_giam_0723_3th_z",
+   "gia_tri": 2.27,
+   "don_vi": "điểm %",
+   "cach": "Phép thử phải nhỏ: độ lệch giữa các năm thuế không đổi",
+   "ky": "['2024-07', '2025-07', '2026-07']",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_tang_0123_3th_tho",
+   "gia_tri": 2.834,
+   "don_vi": "% lượng bán lẻ",
+   "cach": "Thuế 8% lên 10% ngày 1/1/2023, hàng hóa, 3 tháng sau trừ 3 tháng trước, số in thô",
+   "ky": "2023-01, so 3 năm thuế không đổi",
+   "n": 4,
+   "khong_chac": {
+    "thap": -0.903,
+    "cao": 7.535,
+    "kieu": "trừ năm so sánh cao nhất và thấp nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_tang_0123_3th_tho_z",
+   "gia_tri": 8.438,
+   "don_vi": "điểm %",
+   "cach": "Phép thử phải nhỏ: độ lệch giữa các năm thuế không đổi",
+   "ky": "['2024-01', '2025-01', '2026-01']",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_giam_0723_3th_tho",
+   "gia_tri": -3.09,
+   "don_vi": "% lượng bán lẻ",
+   "cach": "Thuế 10% xuống 8% ngày 1/7/2023, hàng hóa, 3 tháng sau trừ 3 tháng trước, số in thô",
+   "ky": "2023-07, so 3 năm thuế không đổi",
+   "n": 4,
+   "khong_chac": {
+    "thap": -4.15,
+    "cao": -1.881,
+    "kieu": "trừ năm so sánh cao nhất và thấp nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_giam_0723_3th_tho_z",
+   "gia_tri": 2.27,
+   "don_vi": "điểm %",
+   "cach": "Phép thử phải nhỏ: độ lệch giữa các năm thuế không đổi",
+   "ky": "['2024-07', '2025-07', '2026-07']",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_tang_0123_1th",
+   "gia_tri": -1.129,
+   "don_vi": "% lượng bán lẻ",
+   "cach": "Thuế 8% lên 10% ngày 1/1/2023, hàng hóa, 1 tháng sau trừ 1 tháng trước, đưa về cùng gốc",
+   "ky": "2023-01, so 2 năm thuế không đổi",
+   "n": 3,
+   "khong_chac": {
+    "thap": -1.216,
+    "cao": -1.041,
+    "kieu": "trừ năm so sánh cao nhất và thấp nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_tang_0123_1th_z",
+   "gia_tri": 0.175,
+   "don_vi": "điểm %",
+   "cach": "Phép thử phải nhỏ: độ lệch giữa các năm thuế không đổi",
+   "ky": "['2024-01', '2025-01']",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_giam_0723_1th",
+   "gia_tri": -0.701,
+   "don_vi": "% lượng bán lẻ",
+   "cach": "Thuế 10% xuống 8% ngày 1/7/2023, hàng hóa, 1 tháng sau trừ 1 tháng trước, đưa về cùng gốc",
+   "ky": "2023-07, so 3 năm thuế không đổi",
+   "n": 4,
+   "khong_chac": {
+    "thap": -1.332,
+    "cao": -0.225,
+    "kieu": "trừ năm so sánh cao nhất và thấp nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_giam_0723_1th_z",
+   "gia_tri": 1.107,
+   "don_vi": "điểm %",
+   "cach": "Phép thử phải nhỏ: độ lệch giữa các năm thuế không đổi",
+   "ky": "['2024-07', '2025-07', '2026-07']",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_tang_0123_1th_tho",
+   "gia_tri": 1.892,
+   "don_vi": "% lượng bán lẻ",
+   "cach": "Thuế 8% lên 10% ngày 1/1/2023, hàng hóa, 1 tháng sau trừ 1 tháng trước, số in thô",
+   "ky": "2023-01, so 3 năm thuế không đổi",
+   "n": 4,
+   "khong_chac": {
+    "thap": -1.768,
+    "cao": 7.658,
+    "kieu": "trừ năm so sánh cao nhất và thấp nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_tang_0123_1th_tho_z",
+   "gia_tri": 9.426,
+   "don_vi": "điểm %",
+   "cach": "Phép thử phải nhỏ: độ lệch giữa các năm thuế không đổi",
+   "ky": "['2024-01', '2025-01', '2026-01']",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_giam_0723_1th_tho",
+   "gia_tri": -0.701,
+   "don_vi": "% lượng bán lẻ",
+   "cach": "Thuế 10% xuống 8% ngày 1/7/2023, hàng hóa, 1 tháng sau trừ 1 tháng trước, số in thô",
+   "ky": "2023-07, so 3 năm thuế không đổi",
+   "n": 4,
+   "khong_chac": {
+    "thap": -1.332,
+    "cao": -0.225,
+    "kieu": "trừ năm so sánh cao nhất và thấp nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_giam_0723_1th_tho_z",
+   "gia_tri": 1.107,
+   "don_vi": "điểm %",
+   "cach": "Phép thử phải nhỏ: độ lệch giữa các năm thuế không đổi",
+   "ky": "['2024-07', '2025-07', '2026-07']",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_tang_0123_an_3th",
+   "gia_tri": -0.507,
+   "don_vi": "% lượng bán lẻ",
+   "cach": "Thuế 8% lên 10% ngày 1/1/2023, lưu trú, ăn uống, 3 tháng sau trừ 3 tháng trước, đưa về cùng gốc",
+   "ky": "2023-01, so 2 năm thuế không đổi",
+   "n": 3,
+   "khong_chac": {
+    "thap": -1.191,
+    "cao": 0.177,
+    "kieu": "trừ năm so sánh cao nhất và thấp nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_tang_0123_an_3th_z",
+   "gia_tri": 1.368,
+   "don_vi": "điểm %",
+   "cach": "Phép thử phải nhỏ: độ lệch giữa các năm thuế không đổi",
+   "ky": "['2024-01', '2025-01']",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_giam_0723_an_3th",
+   "gia_tri": 4.541,
+   "don_vi": "% lượng bán lẻ",
+   "cach": "Thuế 10% xuống 8% ngày 1/7/2023, lưu trú, ăn uống, 3 tháng sau trừ 3 tháng trước, đưa về cùng gốc",
+   "ky": "2023-07, so 3 năm thuế không đổi",
+   "n": 4,
+   "khong_chac": {
+    "thap": 1.894,
+    "cao": 5.962,
+    "kieu": "trừ năm so sánh cao nhất và thấp nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_giam_0723_an_3th_z",
+   "gia_tri": 4.068,
+   "don_vi": "điểm %",
+   "cach": "Phép thử phải nhỏ: độ lệch giữa các năm thuế không đổi",
+   "ky": "['2024-07', '2025-07', '2026-07']",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_tang_0123_an_3th_tho",
+   "gia_tri": 7.145,
+   "don_vi": "% lượng bán lẻ",
+   "cach": "Thuế 8% lên 10% ngày 1/1/2023, lưu trú, ăn uống, 3 tháng sau trừ 3 tháng trước, số in thô",
+   "ky": "2023-01, so 3 năm thuế không đổi",
+   "n": 4,
+   "khong_chac": {
+    "thap": 4.032,
+    "cao": 9.231,
+    "kieu": "trừ năm so sánh cao nhất và thấp nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_tang_0123_an_3th_tho_z",
+   "gia_tri": 5.199,
+   "don_vi": "điểm %",
+   "cach": "Phép thử phải nhỏ: độ lệch giữa các năm thuế không đổi",
+   "ky": "['2024-01', '2025-01', '2026-01']",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_giam_0723_an_3th_tho",
+   "gia_tri": 4.541,
+   "don_vi": "% lượng bán lẻ",
+   "cach": "Thuế 10% xuống 8% ngày 1/7/2023, lưu trú, ăn uống, 3 tháng sau trừ 3 tháng trước, số in thô",
+   "ky": "2023-07, so 3 năm thuế không đổi",
+   "n": 4,
+   "khong_chac": {
+    "thap": 1.894,
+    "cao": 5.962,
+    "kieu": "trừ năm so sánh cao nhất và thấp nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_giam_0723_an_3th_tho_z",
+   "gia_tri": 4.068,
+   "don_vi": "điểm %",
+   "cach": "Phép thử phải nhỏ: độ lệch giữa các năm thuế không đổi",
+   "ky": "['2024-07', '2025-07', '2026-07']",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_tang_0123_an_1th",
+   "gia_tri": 3.526,
+   "don_vi": "% lượng bán lẻ",
+   "cach": "Thuế 8% lên 10% ngày 1/1/2023, lưu trú, ăn uống, 1 tháng sau trừ 1 tháng trước, đưa về cùng gốc",
+   "ky": "2023-01, so 2 năm thuế không đổi",
+   "n": 3,
+   "khong_chac": {
+    "thap": 2.61,
+    "cao": 4.442,
+    "kieu": "trừ năm so sánh cao nhất và thấp nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_tang_0123_an_1th_z",
+   "gia_tri": 1.833,
+   "don_vi": "điểm %",
+   "cach": "Phép thử phải nhỏ: độ lệch giữa các năm thuế không đổi",
+   "ky": "['2024-01', '2025-01']",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_giam_0723_an_1th",
+   "gia_tri": 3.195,
+   "don_vi": "% lượng bán lẻ",
+   "cach": "Thuế 10% xuống 8% ngày 1/7/2023, lưu trú, ăn uống, 1 tháng sau trừ 1 tháng trước, đưa về cùng gốc",
+   "ky": "2023-07, so 3 năm thuế không đổi",
+   "n": 4,
+   "khong_chac": {
+    "thap": 2.654,
+    "cao": 4.125,
+    "kieu": "trừ năm so sánh cao nhất và thấp nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_giam_0723_an_1th_z",
+   "gia_tri": 1.471,
+   "don_vi": "điểm %",
+   "cach": "Phép thử phải nhỏ: độ lệch giữa các năm thuế không đổi",
+   "ky": "['2024-07', '2025-07', '2026-07']",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_tang_0123_an_1th_tho",
+   "gia_tri": 13.21,
+   "don_vi": "% lượng bán lẻ",
+   "cach": "Thuế 8% lên 10% ngày 1/1/2023, lưu trú, ăn uống, 1 tháng sau trừ 1 tháng trước, số in thô",
+   "ky": "2023-01, so 3 năm thuế không đổi",
+   "n": 4,
+   "khong_chac": {
+    "thap": 12.366,
+    "cao": 13.804,
+    "kieu": "trừ năm so sánh cao nhất và thấp nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_tang_0123_an_1th_tho_z",
+   "gia_tri": 1.438,
+   "don_vi": "điểm %",
+   "cach": "Phép thử phải nhỏ: độ lệch giữa các năm thuế không đổi",
+   "ky": "['2024-01', '2025-01', '2026-01']",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_giam_0723_an_1th_tho",
+   "gia_tri": 3.195,
+   "don_vi": "% lượng bán lẻ",
+   "cach": "Thuế 10% xuống 8% ngày 1/7/2023, lưu trú, ăn uống, 1 tháng sau trừ 1 tháng trước, số in thô",
+   "ky": "2023-07, so 3 năm thuế không đổi",
+   "n": 4,
+   "khong_chac": {
+    "thap": 2.654,
+    "cao": 4.125,
+    "kieu": "trừ năm so sánh cao nhất và thấp nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_G_giam_0723_an_1th_tho_z",
+   "gia_tri": 1.471,
+   "don_vi": "điểm %",
+   "cach": "Phép thử phải nhỏ: độ lệch giữa các năm thuế không đổi",
+   "ky": "['2024-07', '2025-07', '2026-07']",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_S_von_nam_nay",
+   "gia_tri": 0.197,
+   "don_vi": "điểm % tăng trưởng GRDP khi vốn tăng thêm bằng 1% GRDP",
+   "cach": "63 tỉnh, để vốn năm nay và năm sau cùng lúc; hệ số của vốn năm nay; thêm sau khi soát",
+   "ky": "2021-2023",
+   "n": 189,
+   "khong_chac": {
+    "thap": -0.126,
+    "cao": 0.52,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_S_von_nam_sau",
+   "gia_tri": 0.21,
+   "don_vi": "điểm % tăng trưởng GRDP khi vốn tăng thêm bằng 1% GRDP",
+   "cach": "63 tỉnh, để vốn năm nay và năm sau cùng lúc; hệ số của vốn năm sau; thêm sau khi soát",
+   "ky": "2021-2023",
+   "n": 189,
+   "khong_chac": {
+    "thap": 0.028,
+    "cao": 0.392,
+    "kieu": "khoảng 95%, sai số gộp theo tỉnh"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "28_S_gdp_moi_lao_dong",
+   "gia_tri": 7.611,
+   "don_vi": "%",
+   "cach": "GDP thực +9,01% trừ mức tăng số người có việc +1,3%; thêm sau khi soát",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_S_F_cao",
+   "gia_tri": 7.747,
+   "don_vi": "% phần tăng của tổng mức",
+   "cach": "Như 29_F_tran_cao, tính cả giá USD bình quân tăng 1,01%; thêm sau khi soát",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "29_S_F_giua",
+   "gia_tri": 6.288,
+   "don_vi": "% phần tăng của tổng mức",
+   "cach": "Như 29_F_giua, tính cả giá USD bình quân tăng 1,01%; thêm sau khi soát",
+   "ky": "9 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}
