@@ -1,0 +1,20 @@
+id: vn-luat-thue-33
+loai: chinh_sach
+ten: Luật số 33 sửa thuế thu nhập doanh nghiệp, thuế đất phi nông nghiệp, thuế thu nhập cá nhân
+ban_hanh: Quốc hội
+so_hieu: 33/2026/QH16
+thay_doi: Doanh nghiệp nhỏ và vừa được miễn thuế thu nhập 3 năm từ khi đăng ký lần đầu; miễn thuế phần thu nhập từ cung cấp suất ăn cho trường học; trường tư không vì lợi nhuận được miễn thuế thu nhập
+ngay_cong_bo: '2026-11-20'
+ngay_hieu_luc: '2027-01-01'
+ngay_het_han: ''
+sau_khi_het_han: ''
+kenh: thuế của doanh nghiệp và trường học
+the:
+- '13'
+- '14'
+giai_doan: da_ban_hanh
+bang_chung:
+- vn-luat-thue-33-so-hieu
+- vn-luat-thue-33-hieu-luc
+- vn-luat-thue-33-suat-an
+thay_the_boi: null
