@@ -1,0 +1,63 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "td_brent_24_12",
+   "don_vi": "USD/thùng",
+   "cach": "số trong kho, theo Finhay",
+   "ky": "2026-12-24",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "td_len_100",
+   "don_vi": "%",
+   "cach": "100 / 87,99 − 1",
+   "ky": "2026-12-24",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "td_e5_len_100_dong",
+   "don_vi": "đồng/lít",
+   "cach": "mức tăng Brent × 1.400 đồng cho mỗi 10%",
+   "ky": "giá và thuế tháng 12/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "td_e5_len_100_pct",
+   "don_vi": "%",
+   "cach": "mức tăng Brent × 7,9% cho mỗi 10%",
+   "ky": "giá và thuế tháng 12/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "td_diesel_len_100_pct",
+   "don_vi": "%",
+   "cach": "mức tăng Brent × 6,3% cho mỗi 10%",
+   "ky": "giá và thuế tháng 12/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "td_cpi_len_100",
+   "don_vi": "điểm % CPI",
+   "cach": "mức tăng xăng, diesel × 0,39 tới 0,47 điểm cho mỗi 10%; lấy giữa",
+   "ky": "giá và thuế tháng 12/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "td_ngay_toi_fed",
+   "gia_tri": 200,
+   "don_vi": "ngày",
+   "cach": "từ ngày nổ ra chiến sự tới lần Fed tăng đầu tiên",
+   "ky": "28/2 – 16/9/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}
