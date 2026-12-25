@@ -1,0 +1,2380 @@
+{
+ "phuong_phap_sha256": "e9a8ecc3f829d0f1528098fcd3c0a6bea20101a97451bfed7dee98f4d660d33a",
+ "so": [
+  {
+   "id": "C1_bien_do",
+   "gia_tri": 176.8096,
+   "don_vi": "% cước tuyến Á đắt lên hơn tuyến Mỹ",
+   "cach": "log(Á)−log(Mỹ), 1–3/2024 so 9–11/2023",
+   "ky": "9/2023–3/2024",
+   "n": 6,
+   "khong_chac": {
+    "thap": 80.498,
+    "cao": 324.512,
+    "kieu": "cộng trừ mức 95% của các tháng giả"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1_gia_95",
+   "gia_tri": 53.3588,
+   "don_vi": "%",
+   "cach": "95% trị tuyệt đối của cùng phép ở mọi tháng 2007–6/2023",
+   "ky": "2007–2023",
+   "n": 198,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1_ty_le_gia_lon_hon",
+   "gia_tri": 0.0,
+   "don_vi": "% số tháng giả",
+   "cach": "như trên",
+   "ky": "2007–2023",
+   "n": 198,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1_gia_95_bo_2020_23",
+   "gia_tri": 47.5364,
+   "don_vi": "%",
+   "cach": "bỏ 2020–2023",
+   "ky": "2007–2019",
+   "n": 156,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1b_bien_do",
+   "gia_tri": 240.381,
+   "don_vi": "% cước tuyến Á đắt lên hơn tuyến Mỹ",
+   "cach": "log(Á)−log(Mỹ), 1–3/2024 so 9–11/2023",
+   "ky": "9/2023–3/2024",
+   "n": 6,
+   "khong_chac": {
+    "thap": 72.1459,
+    "cao": 573.0294,
+    "kieu": "cộng trừ mức 95% của các tháng giả"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1b_gia_95",
+   "gia_tri": 97.7282,
+   "don_vi": "%",
+   "cach": "95% trị tuyệt đối của cùng phép ở mọi tháng 2007–6/2023",
+   "ky": "2007–2023",
+   "n": 198,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1b_ty_le_gia_lon_hon",
+   "gia_tri": 0.0,
+   "don_vi": "% số tháng giả",
+   "cach": "như trên",
+   "ky": "2007–2023",
+   "n": 198,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1b_gia_95_bo_2020_23",
+   "gia_tri": 77.4112,
+   "don_vi": "%",
+   "cach": "bỏ 2020–2023",
+   "ky": "2007–2019",
+   "n": 156,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1c_bien_do",
+   "gia_tri": 125.1112,
+   "don_vi": "% cước tuyến Á đắt lên hơn tuyến Mỹ",
+   "cach": "log(Á)−log(Mỹ), 1–3/2024 so 9–11/2023",
+   "ky": "9/2023–3/2024",
+   "n": 6,
+   "khong_chac": {
+    "thap": 45.2701,
+    "cao": 248.8332,
+    "kieu": "cộng trừ mức 95% của các tháng giả"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1c_gia_95",
+   "gia_tri": 54.9604,
+   "don_vi": "%",
+   "cach": "95% trị tuyệt đối của cùng phép ở mọi tháng 2007–6/2023",
+   "ky": "2007–2023",
+   "n": 198,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1c_ty_le_gia_lon_hon",
+   "gia_tri": 0.0,
+   "don_vi": "% số tháng giả",
+   "cach": "như trên",
+   "ky": "2007–2023",
+   "n": 198,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1c_gia_95_bo_2020_23",
+   "gia_tri": 56.1067,
+   "don_vi": "%",
+   "cach": "bỏ 2020–2023",
+   "ky": "2007–2019",
+   "n": 156,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1e_chau_phi_bien_do",
+   "gia_tri": 11.2653,
+   "don_vi": "% cước tuyến Á đắt lên hơn tuyến Mỹ",
+   "cach": "log(Á)−log(Mỹ), 1–3/2024 so 9–11/2023",
+   "ky": "9/2023–3/2024",
+   "n": 6,
+   "khong_chac": {
+    "thap": -9.539,
+    "cao": 36.8541,
+    "kieu": "cộng trừ mức 95% của các tháng giả"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1e_chau_phi_gia_95",
+   "gia_tri": 22.9981,
+   "don_vi": "%",
+   "cach": "95% trị tuyệt đối của cùng phép ở mọi tháng 2007–6/2023",
+   "ky": "2007–2023",
+   "n": 198,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1e_chau_phi_ty_le_gia_lon_hon",
+   "gia_tri": 23.7374,
+   "don_vi": "% số tháng giả",
+   "cach": "như trên",
+   "ky": "2007–2023",
+   "n": 198,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1e_chau_phi_gia_95_bo_2020_23",
+   "gia_tri": 19.668,
+   "don_vi": "%",
+   "cach": "bỏ 2020–2023",
+   "ky": "2007–2019",
+   "n": 156,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1d_6thang",
+   "gia_tri": 181.6294,
+   "don_vi": "%",
+   "cach": "1–6/2024 so 9–11/2023",
+   "ky": "2023–2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": 67.7685,
+    "cao": 372.7652,
+    "kieu": "mức 95% tháng giả"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_7_12_2024",
+   "gia_tri": 169.9644,
+   "don_vi": "%",
+   "cach": "7–12/2024 so 9–11/2023, nghĩ ra sau",
+   "ky": "2023–2024",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1_rieng_a_vao",
+   "gia_tri": 271.1238,
+   "don_vi": "% thay đổi của riêng tuyến",
+   "cach": "1–3/2024 so 9–11/2023",
+   "ky": "2023–2024",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_a_vao_4_6",
+   "gia_tri": 55.1906,
+   "don_vi": "%",
+   "cach": "4–6/2026 so 12/2025–2/2026",
+   "ky": "2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_a_vao_7_9",
+   "gia_tri": 90.8034,
+   "don_vi": "%",
+   "cach": "7–9/2026 so 12/2025–2/2026",
+   "ky": "2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1_rieng_a_ra",
+   "gia_tri": 140.189,
+   "don_vi": "% thay đổi của riêng tuyến",
+   "cach": "1–3/2024 so 9–11/2023",
+   "ky": "2023–2024",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_a_ra_4_6",
+   "gia_tri": 34.1959,
+   "don_vi": "%",
+   "cach": "4–6/2026 so 12/2025–2/2026",
+   "ky": "2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_a_ra_7_9",
+   "gia_tri": 114.6373,
+   "don_vi": "%",
+   "cach": "7–9/2026 so 12/2025–2/2026",
+   "ky": "2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1_rieng_my_vao",
+   "gia_tri": 9.0319,
+   "don_vi": "% thay đổi của riêng tuyến",
+   "cach": "1–3/2024 so 9–11/2023",
+   "ky": "2023–2024",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_my_vao_4_6",
+   "gia_tri": 12.4376,
+   "don_vi": "%",
+   "cach": "4–6/2026 so 12/2025–2/2026",
+   "ky": "2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_my_vao_7_9",
+   "gia_tri": 42.367,
+   "don_vi": "%",
+   "cach": "7–9/2026 so 12/2025–2/2026",
+   "ky": "2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1_rieng_my_ra",
+   "gia_tri": 6.6979,
+   "don_vi": "% thay đổi của riêng tuyến",
+   "cach": "1–3/2024 so 9–11/2023",
+   "ky": "2023–2024",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_my_ra_4_6",
+   "gia_tri": 39.2967,
+   "don_vi": "%",
+   "cach": "4–6/2026 so 12/2025–2/2026",
+   "ky": "2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_my_ra_7_9",
+   "gia_tri": 51.2134,
+   "don_vi": "%",
+   "cach": "7–9/2026 so 12/2025–2/2026",
+   "ky": "2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1_rieng_phi_vao",
+   "gia_tri": 3.1272,
+   "don_vi": "% thay đổi của riêng tuyến",
+   "cach": "1–3/2024 so 9–11/2023",
+   "ky": "2023–2024",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_phi_vao_4_6",
+   "gia_tri": 30.0845,
+   "don_vi": "%",
+   "cach": "4–6/2026 so 12/2025–2/2026",
+   "ky": "2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_phi_vao_7_9",
+   "gia_tri": 39.9929,
+   "don_vi": "%",
+   "cach": "7–9/2026 so 12/2025–2/2026",
+   "ky": "2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C1_rieng_phi_ra",
+   "gia_tri": 39.6546,
+   "don_vi": "% thay đổi của riêng tuyến",
+   "cach": "1–3/2024 so 9–11/2023",
+   "ky": "2023–2024",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_phi_ra_4_6",
+   "gia_tri": 21.6193,
+   "don_vi": "%",
+   "cach": "4–6/2026 so 12/2025–2/2026",
+   "ky": "2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_phi_ra_7_9",
+   "gia_tri": 23.9998,
+   "don_vi": "%",
+   "cach": "7–9/2026 so 12/2025–2/2026",
+   "ky": "2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_chung_7_9",
+   "gia_tri": 45.7094,
+   "don_vi": "%",
+   "cach": "cước tàu chợ chung, 7–9/2026 so 12/2025–2/2026",
+   "ky": "2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C2_hieu_7_9",
+   "gia_tri": 37.9259,
+   "don_vi": "%",
+   "cach": "châu Á trừ châu Mỹ",
+   "ky": "2026",
+   "n": 6,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_hien_nay_so_dinh",
+   "gia_tri": -29.5858,
+   "don_vi": "% so đỉnh",
+   "cach": "cước chung 9/2026 so tháng cao nhất từ 2006",
+   "ky": "2006–2026",
+   "n": 249,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "đỉnh: 2022-07"
+  },
+  {
+   "id": "C_dinh_so_2019",
+   "gia_tri": 2.7695,
+   "don_vi": "lần",
+   "cach": "đỉnh so trung bình 2019",
+   "ky": "2019–2022",
+   "n": 13,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_a_vao_8_2024_toi_10_2025",
+   "gia_tri": -74.4792,
+   "don_vi": "% cước châu Á vào Đức",
+   "cach": "2025-10 so 2024-08, nghĩ ra sau khi thấy số",
+   "ky": "2024-08–2025-10",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_a_vao_10_2023_toi_10_2025",
+   "gia_tri": 97.5806,
+   "don_vi": "% cước châu Á vào Đức",
+   "cach": "2025-10 so 2023-10, nghĩ ra sau khi thấy số",
+   "ky": "2023-10–2025-10",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_a_vao_8_2024_toi_9_2026",
+   "gia_tri": -35.1042,
+   "don_vi": "% cước châu Á vào Đức",
+   "cach": "2026-09 so 2024-08, nghĩ ra sau khi thấy số",
+   "ky": "2024-08–2026-09",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C3_cung_quy",
+   "gia_tri": 3.1617,
+   "don_vi": "% cước / +1% tiêu dùng hàng hóa Mỹ",
+   "cach": "hồi quy thay đổi 4 quý, trễ 0, Newey–West 4",
+   "ky": "2007-Q1–2026-Q3",
+   "n": 79,
+   "khong_chac": {
+    "thap": 1.5786,
+    "cao": 4.7448,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2=0.12"
+  },
+  {
+   "id": "C3_quy_truoc",
+   "gia_tri": 3.9085,
+   "don_vi": "% cước / +1% tiêu dùng hàng hóa Mỹ",
+   "cach": "hồi quy thay đổi 4 quý, trễ -1, Newey–West 4",
+   "ky": "2007-Q1–2026-Q3",
+   "n": 79,
+   "khong_chac": {
+    "thap": 1.9054,
+    "cao": 5.9116,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2=0.18"
+  },
+  {
+   "id": "C3_2quy_truoc",
+   "gia_tri": 3.7942,
+   "don_vi": "% cước / +1% tiêu dùng hàng hóa Mỹ",
+   "cach": "hồi quy thay đổi 4 quý, trễ -2, Newey–West 4",
+   "ky": "2007-Q1–2026-Q3",
+   "n": 79,
+   "khong_chac": {
+    "thap": 0.9503,
+    "cao": 6.6381,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2=0.17"
+  },
+  {
+   "id": "C3_gia_quy_sau",
+   "gia_tri": 2.133,
+   "don_vi": "% cước / +1% tiêu dùng hàng hóa Mỹ",
+   "cach": "hồi quy thay đổi 4 quý, trễ 1, Newey–West 4",
+   "ky": "2007-Q1–2026-Q2",
+   "n": 78,
+   "khong_chac": {
+    "thap": 0.5936,
+    "cao": 3.6724,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2=0.05"
+  },
+  {
+   "id": "C3_gia_2quy_sau",
+   "gia_tri": 1.0355,
+   "don_vi": "% cước / +1% tiêu dùng hàng hóa Mỹ",
+   "cach": "hồi quy thay đổi 4 quý, trễ 2, Newey–West 4",
+   "ky": "2007-Q1–2026-Q1",
+   "n": 77,
+   "khong_chac": {
+    "thap": -0.6279,
+    "cao": 2.6988,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2=0.01"
+  },
+  {
+   "id": "C3_bo_2020_22",
+   "gia_tri": 2.6352,
+   "don_vi": "% cước / +1% tiêu dùng hàng hóa Mỹ",
+   "cach": "hồi quy thay đổi 4 quý, trễ 0, Newey–West 4",
+   "ky": "2007-Q1–2026-Q3",
+   "n": 67,
+   "khong_chac": {
+    "thap": 0.0295,
+    "cao": 5.2408,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2=0.05"
+  },
+  {
+   "id": "C3_bo_2020_22_truoc",
+   "gia_tri": 2.36,
+   "don_vi": "% cước / +1% tiêu dùng hàng hóa Mỹ",
+   "cach": "hồi quy thay đổi 4 quý, trễ -1, Newey–West 4",
+   "ky": "2007-Q1–2026-Q3",
+   "n": 67,
+   "khong_chac": {
+    "thap": -0.7618,
+    "cao": 5.4817,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2=0.04"
+  },
+  {
+   "id": "C3_toi_2019",
+   "gia_tri": 2.2628,
+   "don_vi": "% cước / +1% tiêu dùng hàng hóa Mỹ",
+   "cach": "hồi quy thay đổi 4 quý, trễ 0, Newey–West 4",
+   "ky": "2007-Q1–2019-Q4",
+   "n": 52,
+   "khong_chac": {
+    "thap": -1.0487,
+    "cao": 5.5742,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2=0.05"
+  },
+  {
+   "id": "C4a_2021",
+   "gia_tri": 2.4801,
+   "don_vi": "% trị giá hàng nhập",
+   "cach": "phí vận tải và bảo hiểm / kim ngạch nhập, Cục Thống kê",
+   "ky": "2021",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4a_2022",
+   "gia_tri": 2.4955,
+   "don_vi": "% trị giá hàng nhập",
+   "cach": "phí vận tải và bảo hiểm / kim ngạch nhập, Cục Thống kê",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4a_2023",
+   "gia_tri": 3.1695,
+   "don_vi": "% trị giá hàng nhập",
+   "cach": "phí vận tải và bảo hiểm / kim ngạch nhập, Cục Thống kê",
+   "ky": "2023",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4a_2024",
+   "gia_tri": 3.17,
+   "don_vi": "% trị giá hàng nhập",
+   "cach": "phí vận tải và bảo hiểm / kim ngạch nhập, Cục Thống kê",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4a_2025",
+   "gia_tri": 3.1714,
+   "don_vi": "% trị giá hàng nhập",
+   "cach": "phí vận tải và bảo hiểm / kim ngạch nhập, Cục Thống kê",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4a_2026_quy1",
+   "gia_tri": 3.1603,
+   "don_vi": "% trị giá hàng nhập",
+   "cach": "phí vận tải và bảo hiểm / kim ngạch nhập, Cục Thống kê",
+   "ky": "2026_quy1",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4a_2026_6thang",
+   "gia_tri": 3.1677,
+   "don_vi": "% trị giá hàng nhập",
+   "cach": "phí vận tải và bảo hiểm / kim ngạch nhập, Cục Thống kê",
+   "ky": "2026_6thang",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4a_2026_9thang",
+   "gia_tri": 3.1716,
+   "don_vi": "% trị giá hàng nhập",
+   "cach": "phí vận tải và bảo hiểm / kim ngạch nhập, Cục Thống kê",
+   "ky": "2026_9thang",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4b_USA_0304",
+   "gia_tri": 8.5549,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "phi lê cá"
+  },
+  {
+   "id": "C4b_USA_0306",
+   "gia_tri": 5.5429,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "tôm"
+  },
+  {
+   "id": "C4b_USA_4011",
+   "gia_tri": 12.9834,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "lốp"
+  },
+  {
+   "id": "C4b_USA_4202",
+   "gia_tri": 4.6891,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "túi, va li"
+  },
+  {
+   "id": "C4b_USA_6109",
+   "gia_tri": 4.6844,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "áo thun"
+  },
+  {
+   "id": "C4b_USA_6110",
+   "gia_tri": 4.5697,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "áo len, nỉ"
+  },
+  {
+   "id": "C4b_USA_6203",
+   "gia_tri": 3.8076,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "quần nam"
+  },
+  {
+   "id": "C4b_USA_6204",
+   "gia_tri": 4.408,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "quần áo nữ"
+  },
+  {
+   "id": "C4b_USA_6403",
+   "gia_tri": 4.6426,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "giày da"
+  },
+  {
+   "id": "C4b_USA_6404",
+   "gia_tri": 4.7897,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "giày vải"
+  },
+  {
+   "id": "C4b_USA_8471",
+   "gia_tri": 2.0816,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "máy tính"
+  },
+  {
+   "id": "C4b_USA_8517",
+   "gia_tri": 1.3808,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "điện thoại"
+  },
+  {
+   "id": "C4b_USA_9401",
+   "gia_tri": 9.9336,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "ghế"
+  },
+  {
+   "id": "C4b_USA_9403",
+   "gia_tri": 16.3964,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "đồ nội thất"
+  },
+  {
+   "id": "C4b_USA_0901",
+   "gia_tri": 6.7222,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "cà phê"
+  },
+  {
+   "id": "C4b_USA_1006",
+   "gia_tri": 9.248,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "gạo"
+  },
+  {
+   "id": "C4b_DEU_0304",
+   "gia_tri": 6.7675,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "phi lê cá"
+  },
+  {
+   "id": "C4b_DEU_0306",
+   "gia_tri": 6.2187,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "tôm"
+  },
+  {
+   "id": "C4b_DEU_4011",
+   "gia_tri": 7.1055,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "lốp"
+  },
+  {
+   "id": "C4b_DEU_4202",
+   "gia_tri": 7.827,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "túi, va li"
+  },
+  {
+   "id": "C4b_DEU_6109",
+   "gia_tri": 6.0239,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "áo thun"
+  },
+  {
+   "id": "C4b_DEU_6110",
+   "gia_tri": 5.7267,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "áo len, nỉ"
+  },
+  {
+   "id": "C4b_DEU_6203",
+   "gia_tri": 5.9649,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "quần nam"
+  },
+  {
+   "id": "C4b_DEU_6204",
+   "gia_tri": 5.6251,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "quần áo nữ"
+  },
+  {
+   "id": "C4b_DEU_6403",
+   "gia_tri": 6.5469,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "giày da"
+  },
+  {
+   "id": "C4b_DEU_6404",
+   "gia_tri": 6.6571,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "giày vải"
+  },
+  {
+   "id": "C4b_DEU_8471",
+   "gia_tri": 4.6572,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "máy tính"
+  },
+  {
+   "id": "C4b_DEU_8517",
+   "gia_tri": 4.7283,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "điện thoại"
+  },
+  {
+   "id": "C4b_DEU_9401",
+   "gia_tri": 9.9614,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "ghế"
+  },
+  {
+   "id": "C4b_DEU_9403",
+   "gia_tri": 9.8809,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "đồ nội thất"
+  },
+  {
+   "id": "C4b_DEU_0901",
+   "gia_tri": 6.3967,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "cà phê"
+  },
+  {
+   "id": "C4b_DEU_1006",
+   "gia_tri": 8.9445,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "gạo"
+  },
+  {
+   "id": "C4b_JPN_0304",
+   "gia_tri": 6.3069,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "phi lê cá"
+  },
+  {
+   "id": "C4b_JPN_0306",
+   "gia_tri": 5.7553,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "tôm"
+  },
+  {
+   "id": "C4b_JPN_4011",
+   "gia_tri": 6.6335,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "lốp"
+  },
+  {
+   "id": "C4b_JPN_4202",
+   "gia_tri": 7.4276,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "túi, va li"
+  },
+  {
+   "id": "C4b_JPN_6109",
+   "gia_tri": 5.5627,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "áo thun"
+  },
+  {
+   "id": "C4b_JPN_6110",
+   "gia_tri": 5.2423,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "áo len, nỉ"
+  },
+  {
+   "id": "C4b_JPN_6203",
+   "gia_tri": 5.4846,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "quần nam"
+  },
+  {
+   "id": "C4b_JPN_6204",
+   "gia_tri": 5.1677,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "quần áo nữ"
+  },
+  {
+   "id": "C4b_JPN_6403",
+   "gia_tri": 6.0888,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "giày da"
+  },
+  {
+   "id": "C4b_JPN_6404",
+   "gia_tri": 6.201,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "giày vải"
+  },
+  {
+   "id": "C4b_JPN_8471",
+   "gia_tri": 4.2477,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "máy tính"
+  },
+  {
+   "id": "C4b_JPN_8517",
+   "gia_tri": 4.0945,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "điện thoại"
+  },
+  {
+   "id": "C4b_JPN_9401",
+   "gia_tri": 9.424,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "ghế"
+  },
+  {
+   "id": "C4b_JPN_9403",
+   "gia_tri": 9.1317,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "đồ nội thất"
+  },
+  {
+   "id": "C4b_JPN_0901",
+   "gia_tri": 5.9342,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "cà phê"
+  },
+  {
+   "id": "C4b_JPN_1006",
+   "gia_tri": 8.4946,
+   "don_vi": "% giá tới nơi",
+   "cach": "biên CIF–FOB của OECD, có phần ước bằng mô hình",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "gạo"
+  },
+  {
+   "id": "C4b_USA_trung_vi",
+   "gia_tri": 4.7394,
+   "don_vi": "% giá tới nơi",
+   "cach": "trung vị các mặt hàng đã chọn",
+   "ky": "2022",
+   "n": 16,
+   "khong_chac": {
+    "thap": 1.3808,
+    "cao": 16.3964,
+    "kieu": "thấp nhất–cao nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4b_DEU_trung_vi",
+   "gia_tri": 6.4718,
+   "don_vi": "% giá tới nơi",
+   "cach": "trung vị các mặt hàng đã chọn",
+   "ky": "2022",
+   "n": 16,
+   "khong_chac": {
+    "thap": 4.6572,
+    "cao": 9.9614,
+    "kieu": "thấp nhất–cao nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4b_JPN_trung_vi",
+   "gia_tri": 6.0115,
+   "don_vi": "% giá tới nơi",
+   "cach": "trung vị các mặt hàng đã chọn",
+   "ky": "2022",
+   "n": 16,
+   "khong_chac": {
+    "thap": 4.0945,
+    "cao": 9.424,
+    "kieu": "thấp nhất–cao nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4c_noi_that_cuoc_tang_50",
+   "gia_tri": 8.1982,
+   "don_vi": "% giá tới cảng Mỹ",
+   "cach": "biên CIF–FOB × 50%, nếu người mua trả hết",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4c_noi_that_cuoc_gap_doi",
+   "gia_tri": 16.3964,
+   "don_vi": "% giá tới cảng Mỹ",
+   "cach": "biên CIF–FOB × 100%",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4c_giay_vai_cuoc_tang_50",
+   "gia_tri": 2.3949,
+   "don_vi": "% giá tới cảng Mỹ",
+   "cach": "biên CIF–FOB × 50%, nếu người mua trả hết",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4c_giay_vai_cuoc_gap_doi",
+   "gia_tri": 4.7897,
+   "don_vi": "% giá tới cảng Mỹ",
+   "cach": "biên CIF–FOB × 100%",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4c_ao_thun_cuoc_tang_50",
+   "gia_tri": 2.3422,
+   "don_vi": "% giá tới cảng Mỹ",
+   "cach": "biên CIF–FOB × 50%, nếu người mua trả hết",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4c_ao_thun_cuoc_gap_doi",
+   "gia_tri": 4.6844,
+   "don_vi": "% giá tới cảng Mỹ",
+   "cach": "biên CIF–FOB × 100%",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4c_may_tinh_cuoc_tang_50",
+   "gia_tri": 1.0408,
+   "don_vi": "% giá tới cảng Mỹ",
+   "cach": "biên CIF–FOB × 50%, nếu người mua trả hết",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4c_may_tinh_cuoc_gap_doi",
+   "gia_tri": 2.0816,
+   "don_vi": "% giá tới cảng Mỹ",
+   "cach": "biên CIF–FOB × 100%",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C4c_nhap_cuoc_tang_50",
+   "gia_tri": 1.585,
+   "don_vi": "% giá hàng nhập",
+   "cach": "phần phí 3,17% × 50%",
+   "ky": "2023–2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F1_phan_tram_gdp",
+   "gia_tri": 0.0502,
+   "don_vi": "điểm % GDP",
+   "cach": "Việt Nam trừ trung bình 7 nước",
+   "ky": "2013–2024",
+   "n": 8,
+   "khong_chac": {
+    "thap": -0.744,
+    "cao": 0.8156,
+    "kieu": "khoảng của 7 nước giả"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "xếp: KHM 0.82 PHL 0.38 VNM 0.05 THA -0.00 IDN -0.08 IND -0.18 MYS -0.25 BGD -0.74"
+  },
+  {
+   "id": "F1_phan_tram_gdp_hang",
+   "gia_tri": 3.0,
+   "don_vi": "thứ hạng trong 8",
+   "cach": "như trên",
+   "ky": "",
+   "n": 8,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F1_phan_tram_gdp_tu_than",
+   "gia_tri": -0.0929,
+   "don_vi": "như trên",
+   "cach": "riêng Việt Nam",
+   "ky": "",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F1b_do_la_log",
+   "gia_tri": 22.5377,
+   "don_vi": "điểm log ×100",
+   "cach": "Việt Nam trừ trung bình 7 nước",
+   "ky": "2013–2024",
+   "n": 8,
+   "khong_chac": {
+    "thap": -66.4344,
+    "cao": 34.6448,
+    "kieu": "khoảng của 7 nước giả"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "xếp: KHM 34.64 THA 23.23 VNM 22.54 PHL 16.74 IDN 9.84 IND -13.29 MYS -27.27 BGD -66.43"
+  },
+  {
+   "id": "F1b_do_la_log_hang",
+   "gia_tri": 3.0,
+   "don_vi": "thứ hạng trong 8",
+   "cach": "như trên",
+   "ky": "",
+   "n": 8,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F1b_do_la_log_tu_than",
+   "gia_tri": 42.3467,
+   "don_vi": "như trên",
+   "cach": "riêng Việt Nam",
+   "ky": "",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F1c_bo_2020_21",
+   "gia_tri": 0.0978,
+   "don_vi": "điểm % GDP",
+   "cach": "Việt Nam trừ trung bình 7 nước",
+   "ky": "2013–2024",
+   "n": 8,
+   "khong_chac": {
+    "thap": -0.7192,
+    "cao": 0.6798,
+    "kieu": "khoảng của 7 nước giả"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "xếp: KHM 0.68 THA 0.35 PHL 0.35 VNM 0.10 IDN -0.05 MYS -0.34 IND -0.37 BGD -0.72"
+  },
+  {
+   "id": "F1c_bo_2020_21_hang",
+   "gia_tri": 4.0,
+   "don_vi": "thứ hạng trong 8",
+   "cach": "như trên",
+   "ky": "",
+   "n": 8,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F1c_bo_2020_21_tu_than",
+   "gia_tri": -0.0604,
+   "don_vi": "như trên",
+   "cach": "riêng Việt Nam",
+   "ky": "",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F1d_moc_gia_2013",
+   "gia_tri": -1.6839,
+   "don_vi": "điểm % GDP",
+   "cach": "Việt Nam trừ trung bình 7 nước",
+   "ky": "2008–2017",
+   "n": 8,
+   "khong_chac": {
+    "thap": -0.6902,
+    "cao": 1.5613,
+    "kieu": "khoảng của 7 nước giả"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "xếp: PHL 1.56 MYS 0.53 IDN 0.31 BGD 0.25 KHM 0.16 IND -0.44 THA -0.69 VNM -1.68"
+  },
+  {
+   "id": "F1d_moc_gia_2013_hang",
+   "gia_tri": 8.0,
+   "don_vi": "thứ hạng trong 8",
+   "cach": "như trên",
+   "ky": "",
+   "n": 8,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F1d_moc_gia_2013_tu_than",
+   "gia_tri": -1.58,
+   "don_vi": "như trên",
+   "cach": "riêng Việt Nam",
+   "ky": "",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_F1_do_la_moc_gia_2013",
+   "gia_tri": -22.5629,
+   "don_vi": "điểm log ×100",
+   "cach": "Việt Nam trừ trung bình 7 nước",
+   "ky": "2008–2017",
+   "n": 8,
+   "khong_chac": {
+    "thap": -63.4738,
+    "cao": 85.5684,
+    "kieu": "khoảng của 7 nước giả"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "xếp: PHL 85.57 MYS 50.79 BGD 16.97 KHM 3.52 VNM -22.56 IDN -29.13 IND -41.68 THA -63.47"
+  },
+  {
+   "id": "X_F1_do_la_moc_gia_2013_hang",
+   "gia_tri": 5.0,
+   "don_vi": "thứ hạng trong 8",
+   "cach": "như trên",
+   "ky": "",
+   "n": 8,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_F1_do_la_moc_gia_2013_tu_than",
+   "gia_tri": 31.1224,
+   "don_vi": "như trên",
+   "cach": "riêng Việt Nam",
+   "ky": "",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_vn_fdi_gdp_2017",
+   "gia_tri": 5.0115,
+   "don_vi": "% GDP",
+   "cach": "World Bank",
+   "ky": "2017",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_vn_fdi_gdp_2024",
+   "gia_tri": 4.2345,
+   "don_vi": "% GDP",
+   "cach": "World Bank",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_vn_fdi_gdp_2025",
+   "gia_tri": 4.2724,
+   "don_vi": "% GDP",
+   "cach": "World Bank",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F2_1995_cung_nam",
+   "gia_tri": 0.1986,
+   "don_vi": "% thực hiện / +1% đăng ký",
+   "cach": "hồi quy thay đổi log, có năm trước",
+   "ky": "1995–2025",
+   "n": 31,
+   "khong_chac": {
+    "thap": 0.0744,
+    "cao": 0.3228,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2=0.37"
+  },
+  {
+   "id": "F2_1995_nam_truoc",
+   "gia_tri": 0.1261,
+   "don_vi": "% thực hiện / +1% đăng ký năm trước",
+   "cach": "như trên",
+   "ky": "1995–2025",
+   "n": 31,
+   "khong_chac": {
+    "thap": -0.0295,
+    "cao": 0.2816,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F2_2010_cung_nam",
+   "gia_tri": 0.0381,
+   "don_vi": "% thực hiện / +1% đăng ký",
+   "cach": "hồi quy thay đổi log, có năm trước",
+   "ky": "2010–2025",
+   "n": 16,
+   "khong_chac": {
+    "thap": -0.1225,
+    "cao": 0.1987,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2=0.06"
+  },
+  {
+   "id": "F2_2010_nam_truoc",
+   "gia_tri": 0.0393,
+   "don_vi": "% thực hiện / +1% đăng ký năm trước",
+   "cach": "như trên",
+   "ky": "2010–2025",
+   "n": 16,
+   "khong_chac": {
+    "thap": -0.0672,
+    "cao": 0.1457,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F2_so_nam_nguoc",
+   "gia_tri": 7.0,
+   "don_vi": "năm trên 16",
+   "cach": "đăng ký và thực hiện đi ngược chiều",
+   "ky": "2010–2025",
+   "n": 16,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "[2010, 2012, 2014, 2018, 2021, 2022, 2024]"
+  },
+  {
+   "id": "F2_ty_le_2016_2025",
+   "gia_tri": 59.5289,
+   "don_vi": "% đăng ký",
+   "cach": "tổng thực hiện / tổng đăng ký, có góp vốn mua cổ phần",
+   "ky": "2016–2025",
+   "n": 10,
+   "khong_chac": {
+    "thap": 47.169,
+    "cao": 76.4677,
+    "kieu": "năm thấp nhất–cao nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F2_11t_2026",
+   "gia_tri": 46.1194,
+   "don_vi": "% đăng ký",
+   "cach": "như trên",
+   "ky": "11 tháng 2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F2_tang_2017_2025",
+   "gia_tri": 57.8286,
+   "don_vi": "%",
+   "cach": "thực hiện 2025 so 2017",
+   "ky": "2017–2025",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F2_thuc_hien_tang_2010_2017_nam",
+   "gia_tri": 6.8574,
+   "don_vi": "%/năm",
+   "cach": "vốn thực hiện",
+   "ky": "2010–2017",
+   "n": 8,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F2_thuc_hien_tang_2017_2025_nam",
+   "gia_tri": 5.8701,
+   "don_vi": "%/năm",
+   "cach": "vốn thực hiện",
+   "ky": "2017–2025",
+   "n": 9,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F3_tq_hk_2021",
+   "gia_tri": 21.8361,
+   "don_vi": "% vốn cấp mới",
+   "cach": "Trung Quốc cộng Hồng Công",
+   "ky": "2021",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F3_nhat_han_2021",
+   "gia_tri": 26.1639,
+   "don_vi": "% vốn cấp mới",
+   "cach": "Nhật cộng Hàn",
+   "ky": "2021",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F3_tq_hk_2022",
+   "gia_tri": 19.759,
+   "don_vi": "% vốn cấp mới",
+   "cach": "Trung Quốc cộng Hồng Công",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F3_nhat_han_2022",
+   "gia_tri": 36.2249,
+   "don_vi": "% vốn cấp mới",
+   "cach": "Nhật cộng Hàn",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F3_tq_hk_2023",
+   "gia_tri": 34.423,
+   "don_vi": "% vốn cấp mới",
+   "cach": "Trung Quốc cộng Hồng Công",
+   "ky": "2023",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F3_nhat_han_2023",
+   "gia_tri": 23.2789,
+   "don_vi": "% vốn cấp mới",
+   "cach": "Nhật cộng Hàn",
+   "ky": "2023",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F3_tq_hk_2024",
+   "gia_tri": 25.3928,
+   "don_vi": "% vốn cấp mới",
+   "cach": "Trung Quốc cộng Hồng Công",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F3_tq_hk_2025",
+   "gia_tri": 31.0046,
+   "don_vi": "% vốn cấp mới",
+   "cach": "Trung Quốc cộng Hồng Công",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F3_nhat_han_2025",
+   "gia_tri": 14.526,
+   "don_vi": "% vốn cấp mới",
+   "cach": "Nhật cộng Hàn",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F3_tq_hk_2026_11thang",
+   "gia_tri": 20.6078,
+   "don_vi": "% vốn cấp mới",
+   "cach": "Trung Quốc cộng Hồng Công",
+   "ky": "2026_11thang",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F3_nhat_han_2026_11thang",
+   "gia_tri": 24.0582,
+   "don_vi": "% vốn cấp mới",
+   "cach": "Nhật cộng Hàn",
+   "ky": "2026_11thang",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_my_gop",
+   "gia_tri": 107.859,
+   "don_vi": "mùa thu 2023 = 100",
+   "cach": "trung bình nhân hai chiều tuyến châu Mỹ; thêm sau khi soát",
+   "ky": "1–3/2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_a_gop",
+   "gia_tri": 298.563,
+   "don_vi": "mùa thu 2023 = 100",
+   "cach": "như trên, tuyến châu Á; thêm sau khi soát",
+   "ky": "1–3/2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_gap",
+   "gia_tri": 2.768,
+   "don_vi": "lần",
+   "cach": "tuyến châu Á chia tuyến châu Mỹ; thêm sau khi soát",
+   "ky": "1–3/2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_noi_that_2019",
+   "gia_tri": 12.378,
+   "don_vi": "% giá tới cảng Mỹ",
+   "cach": "biên cước, bảo hiểm của OECD; thêm sau khi soát",
+   "ky": "2019",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_noi_that_2019_tang_50",
+   "gia_tri": 6.189,
+   "don_vi": "%",
+   "cach": "cước tăng 50%, người mua chịu hết; thêm sau khi soát",
+   "ky": "2019",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_tq_hk_2025",
+   "gia_tri": 5.37,
+   "don_vi": "tỷ USD vốn cấp mới",
+   "cach": "Trung Quốc cộng Hồng Công; thêm sau khi soát",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_tq_hk_2026",
+   "gia_tri": 6.51,
+   "don_vi": "tỷ USD vốn cấp mới",
+   "cach": "như trên; thêm sau khi soát",
+   "ky": "11 tháng 2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": null
+   },
+   "dung_ket_noi": false
+  }
+ ]
+}

@@ -53,7 +53,7 @@ cau_hoi_mo:
   - Vì sao từ 2010 thu nhập và tiêu dùng theo quý gần như không còn đi cùng nhau?
   - Người Mỹ còn rút tiết kiệm được bao lâu?
   - Bao nhiêu phần mức chi thêm đến từ nhóm giàu?
-noi_toi: [vn-xuat-khau-my]
+noi_toi: [vn-xuat-khau-my, cuoc-bien]
 xem_lai_truoc: 2027-03-31
 ---
 
