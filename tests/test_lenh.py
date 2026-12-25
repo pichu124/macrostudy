@@ -43,6 +43,7 @@ from macrostudy.thuthap import MoiTruong
 
 GOC_THAT = Path(__file__).resolve().parents[1]
 CHU_NHAT = "2026-12-27"
+LAN_DAU = "LẦN ĐẦU, CHƯA CÓ GÌ ĐỂ SO"
 NSO = "https://www.nso.gov.vn/"
 BAI_CPI = f"{NSO}cpi-thang-11/"
 TIN_FED = "https://vidu.gov/tin.xml"
@@ -193,8 +194,16 @@ def trang_treasury(so, nam=2026):
 
 
 def trang_fed(url, cot, so):
-    dong = "".join(f"{ngay},{','.join(map(str, gia_tri))}\n" for ngay, gia_tri in so.items())
-    return {url: f'"Time Period",{",".join(cot)}\n{dong}'}
+    """`so` gồm {ngày ISO: các số, theo thứ tự của `cot`}."""
+
+    def chuoi_so(ma, thu_tu):
+        dong = "".join(
+            f'<frb:Obs OBS_STATUS="A" OBS_VALUE="{gia_tri[thu_tu]}" TIME_PERIOD="{ngay}" />'
+            for ngay, gia_tri in so.items()
+        )
+        return f'<kf:Series SERIES_NAME="{ma}">{dong}</kf:Series>'
+
+    return {url: "".join(chuoi_so(ma, thu_tu) for thu_tu, ma in enumerate(cot))}
 
 
 def trang_fed_trai_phieu(so):
@@ -436,7 +445,7 @@ def test_nguon_bat_buoc_bien_mat_khoi_cau_hinh(kho):
 
 def test_chay_hai_lan_trong_ngay_cho_cung_ket_luan(kho):
     a = kho.chay("tai", "su-kien", "ket-luan"); b = kho.chay("tai", "su-kien", "ket-luan")
-    assert a.ket_luan == b.ket_luan == "KHÔNG ĐỔI" and b.so_dong_them == 0
+    assert a.ket_luan == b.ket_luan == LAN_DAU and b.so_dong_them == 0
 
 def test_so_go_tay_bi_tu_choi(kho):
     muc = {"chuoi": "brent", "ky": "2026-12-24", "gia_tri": 80.0, "nguon": "finhay",
@@ -1063,7 +1072,7 @@ CU, MOI = "2026-12-10", "2026-12-24"
 def test_nguon_dau_qua_cu_thi_thu_nguon_ke(kho):
     kho.mang.trang |= trang_treasury({CU: (4.2, 4.5)}) | trang_fed_trai_phieu({MOI: (4.2, 4.6)})
     kq = kho.chay("tai", "su-kien", "ket-luan")
-    assert "us_10y" in kho.trang_thai().lay_duoc and kq.ket_luan == "KHÔNG ĐỔI"
+    assert "us_10y" in kho.trang_thai().lay_duoc and kq.ket_luan == LAN_DAU
     assert [(d.ky, d.nguon) for d in kho.doc("us_10y")] == [(CU, "treasury"), (MOI, "fed")]
     dong = kq.dong("us_10y")[0]
     assert f"kỳ mới nhất {MOI} từ fed, thêm 2 dòng" in dong
@@ -1167,7 +1176,7 @@ def test_mot_nguon_ma_so_bat_thuong_thi_dua_dong_de_chu_app_dong_y(kho_brent):
     assert "get_commodity_quote" in kho.lenh("can-nhap").dong("brent")[0]
     nhap, kq = ca_tuan(kho, brent("2026-12-25", 95.0))
     assert "chủ app đã đồng ý số này" in nhap.dong("brent")[0]
-    assert kq.ket_luan == "KHÔNG ĐỔI"
+    assert kq.ket_luan == LAN_DAU
     assert bo_ba(kho.doc("brent"))[1:] == [
         ("2026-12-25", 95.0, "finhay", "cho_xac_nhan"),
         ("2026-12-25", 95.0, "finhay", "nhan"),
@@ -1494,7 +1503,7 @@ def lam_theo_loi_in(kho, cong_cu):
 
 def test_phien_lam_theo_loi_in_khi_moi_nguon_deu_tot(kho):
     so_lan, kq = lam_theo_loi_in(kho, {})
-    assert set(so_lan.values()) == {1} and kq.ket_luan == "KHÔNG ĐỔI"
+    assert set(so_lan.values()) == {1} and kq.ket_luan == LAN_DAU
 
 
 CPI_KHAC_CHO = {"indicator": "vn-cpi-yoy", "date": "2026-11", "gia": 3.1}
@@ -1831,7 +1840,7 @@ def test_so_bat_thuong_co_he_so_thi_dong_y_theo_so_da_quy_doi(kho):
     _, kq = ca_tuan(kho, LS_FINHAY)
     assert "số thô 0,099 nhân 100" in kq.lan_chay.thieu["ls"]
     assert chep_dong_y(kho, kq.chu) == '- {ma: ls, ky: "2026-12-24", gia_tri: 9.9}'
-    assert ca_tuan(kho, LS_FINHAY)[1].ket_luan == "KHÔNG ĐỔI"
+    assert ca_tuan(kho, LS_FINHAY)[1].ket_luan == LAN_DAU
 
 
 GIA_BZ = {"symbol": "BZ", "date": "2026-12-24", "price": 77.5}
@@ -1943,7 +1952,9 @@ def test_tep_nhap_hong_hoac_trong_thi_bao(kho, noi_dung):
 
 def test_khong_co_tep_nhap_thi_bao(kho):
     kq = kho.lenh("nhap", "khong-co.json")
-    assert kq.ma_thoat == 1 and "khong-co.json" in kq.chu and "lỗi ngoài dự tính" not in kq.chu
+    assert kq.ma_thoat == 1 and "lỗi ngoài dự tính" not in kq.chu
+    # Gõ đúng tên mà đứng sai thư mục thì phải thấy được chương trình đã tìm ở đâu.
+    assert str(Path("khong-co.json").absolute()) in kq.chu and "thư mục gốc của repo" in kq.chu
 
 
 @pytest.mark.parametrize("cap", [("2026-12-23", 77.0), ("2026-12-24", 77.0)], ids=["ky", "so"])
@@ -2025,7 +2036,7 @@ def test_so_bat_thuong_duoc_nguon_thu_hai_xac_nhan_qua_nhap(kho):
         ("2026-11", 3.1, "nso", "nhan"),
     ]
     assert kho.doc("vn_cpi_yoy")[-1].ngay_lay == CHU_NHAT
-    assert kho.chay("su-kien", "ket-luan").ket_luan == "KHÔNG ĐỔI"
+    assert kho.chay("su-kien", "ket-luan").ket_luan == LAN_DAU
 
 
 def test_so_cho_tu_tuan_truoc_duoc_nhan_bang_dong_moi_cua_hom_nay(kho):
@@ -2483,7 +2494,7 @@ def test_muc_an_thi_bo_qua(kho):
         them_muc(kho, f"sukien/{ten}")
         them_muc(kho, f"bangchung/{ten}")
     kq = kho.chay("tai", "su-kien")
-    assert kq.ma_thoat == 0 and kho.lenh("ket-luan").ket_luan == "KHÔNG ĐỔI"
+    assert kq.ma_thoat == 0 and kho.lenh("ket-luan").ket_luan == LAN_DAU
 
 
 def test_co_thu_muc_con_thi_moi_lenh_van_chay(kho):
@@ -2510,7 +2521,7 @@ def test_su_kien_doc_duoc_ma_con_loi_dong_y_bo_thi_thieu(kho):
     assert kq.lan_chay.giai_doan == {"vn-thue-gia": "co_hieu_luc"}
     assert kq.ket_luan == "CHƯA ĐỦ DỮ LIỆU"
     kho.ghi_app(da_dong_y_bo=[])
-    assert kho.chay("su-kien", "ket-luan").ket_luan == "KHÔNG ĐỔI"
+    assert kho.chay("su-kien", "ket-luan").ket_luan == LAN_DAU
 
 
 # --- Bằng chứng nay không còn đủ cho giai đoạn của lần trước ---
@@ -2808,7 +2819,7 @@ def test_ket_luan_ghi_du_nhat_ky(kho):
         moc={"vn-thue-gia": "hiệu lực 2026-07-01, hết hạn 2027-02-01"},
         trang_da_mo=["quet:fed_fomc"],
     )
-    assert "KHÔNG ĐỔI" in kq.dong("KẾT LUẬN")[0]
+    assert LAN_DAU in kq.dong("KẾT LUẬN")[0]
 
 
 def test_chuoi_khong_bat_buoc_bi_thieu_chi_la_canh_bao(kho):
@@ -2818,7 +2829,7 @@ def test_chuoi_khong_bat_buoc_bi_thieu_chi_la_canh_bao(kho):
     )
     kho.chay("tai", "su-kien")
     kq = kho.lenh("ket-luan")
-    assert kq.ket_luan == "KHÔNG ĐỔI" and kq.lan_chay.thieu == {}
+    assert kq.ket_luan == LAN_DAU and kq.lan_chay.thieu == {}
     assert "Cảnh báo" in kq.dong("brent")[0] and "Cảnh báo" in kq.dong("us_2y")[0]
 
 
@@ -2936,7 +2947,7 @@ def test_tep_khong_doi_noi_dung_thi_khong_phai_chay_lai_su_kien(kho):
     kho.ghi_su_kien()
     kho.ghi_bang_chung()
     (kho.goc / "sukien/.DS_Store").write_text("tệp ẩn của máy, không phải sự kiện")
-    assert kho.lenh("ket-luan").ket_luan == "KHÔNG ĐỔI"
+    assert kho.lenh("ket-luan").ket_luan == LAN_DAU
 
 
 def test_su_kien_bien_mat_thi_tuan_nao_cung_thieu_cho_toi_khi_dong_y(kho):

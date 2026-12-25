@@ -1,6 +1,6 @@
 import json
 import os
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import date, timedelta
 from itertools import product
 
@@ -49,6 +49,13 @@ def lan_chay(**sua):
 
 def test_du_nguon_khong_thay_doi():
     assert ket_luan(lan_chay()) == "KHÔNG ĐỔI"
+
+def test_lan_dau_thi_noi_la_chua_co_gi_de_so():
+    """Chưa so với gì thì không được nói là không đổi."""
+    lan_dau = lan_chay(so_voi=None)
+    assert ket_luan(lan_dau) == "LẦN ĐẦU, CHƯA CÓ GÌ ĐỂ SO"
+    for sua in ({"hoan_tat": False}, {"thieu": {"brent": "403"}}, {"lay_duoc": ["brent"]}):
+        assert ket_luan(replace(lan_dau, **sua)) == "CHƯA ĐỦ DỮ LIỆU"
 
 def test_thieu_nguon_khong_bao_gio_la_khong_doi():
     assert ket_luan(lan_chay(thieu={"vn_cpi_yoy": "trang lỗi"})) == "CHƯA ĐỦ DỮ LIỆU"
@@ -107,6 +114,7 @@ def test_chi_mot_truong_hop_duoc_noi_khong_doi():
         "thieu": ({}, {"brent": "403"}, {"buoc:tai": "chưa chạy"}),
         "thay_doi": ([], [DOI_GIAI_DOAN]),
         "hoan_tat": (True, False),
+        "so_voi": ("2026-12-20", None),
     }
     khong_doi = []
     for gia_tri in product(*lua_chon.values()):

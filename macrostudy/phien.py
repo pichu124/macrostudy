@@ -65,7 +65,9 @@ def ket_luan(lc: LanChay) -> str:
     thieu = lc.thieu.keys() | (set(lc.bat_buoc) - set(lc.lay_duoc))
     if lc.thay_doi:
         return "CÓ THAY ĐỔI" + (f" (thiếu {len(thieu)} nguồn)" if thieu else "")
-    return "KHÔNG ĐỔI" if lc.hoan_tat and not thieu else "CHƯA ĐỦ DỮ LIỆU"
+    if thieu or not lc.hoan_tat:
+        return "CHƯA ĐỦ DỮ LIỆU"
+    return "KHÔNG ĐỔI" if lc.so_voi else "LẦN ĐẦU, CHƯA CÓ GÌ ĐỂ SO"
 
 
 # --- Nhật ký ---

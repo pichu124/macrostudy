@@ -1,7 +1,9 @@
 """Tải trang công khai. Không lấy được nội dung đúng thì luôn là ThieuNguon."""
 
+import io
 import time
 import unicodedata
+import zipfile
 from urllib.parse import urlsplit
 
 import requests
@@ -79,6 +81,11 @@ def lay(
 
 
 def _doc_chu(tra_loi: requests.Response) -> str:
+    if tra_loi.content.startswith(b"PK"):
+        # Tệp nén: số liệu ở tệp *_data.xml, các tệp khác chỉ mô tả khuôn dạng.
+        with zipfile.ZipFile(io.BytesIO(tra_loi.content)) as goi:
+            (ten,) = [t for t in goi.namelist() if t.endswith("_data.xml")]
+            return goi.read(ten).decode("utf-8")
     # Khi đầu trang không khai, `requests` đoán ISO-8859-1 và làm hỏng chữ Việt.
     if "charset=" not in tra_loi.headers.get("Content-Type", "").lower():
         tra_loi.encoding = "utf-8"

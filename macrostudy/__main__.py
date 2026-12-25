@@ -631,8 +631,8 @@ def _canh_bao_chua_cham(mt: MoiTruong) -> bool:
 
 def _viec_sau_ket_luan(chua_xong: list[str], con_cho_cham: bool) -> str:
     day_len = (
-        "commit mọi tệp đã đổi (dulieu, sukien, bangchung, dubao, lanchay, cauhinh)"
-        " rồi đẩy lên GitHub"
+        "commit mọi tệp đã đổi (dulieu, sukien, bangchung, dubao, lanchay; cauhinh chỉ khi chủ app"
+        " đã đồng ý) rồi đẩy lên GitHub"
     )
     can_chay = [*chua_xong, *(["cham"] if con_cho_cham else [])]
     if not can_chay:

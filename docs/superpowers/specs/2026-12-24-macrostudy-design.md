@@ -183,6 +183,7 @@ App viết dự đoán và ngày kiểm tra *trước* khi có kết quả, sau 
 
 - **CÓ THAY ĐỔI:** ít nhất một trong bốn thứ khác tuần trước: xác suất kịch bản, trạng thái một thẻ, giai đoạn một sự kiện, một kế hoạch. Có số liệu mới chưa phải là thay đổi. Nếu thiếu nguồn thì ghi kèm "thiếu N nguồn".
 - **KHÔNG ĐỔI:** không có thay đổi và mọi nguồn bắt buộc đã lấy được.
+- **LẦN ĐẦU, CHƯA CÓ GÌ ĐỂ SO:** như trên, nhưng chưa có lần chạy hoàn tất nào trước đó.
 - **CHƯA ĐỦ DỮ LIỆU:** không thấy thay đổi nhưng thiếu nguồn bắt buộc.
 
 Danh sách nguồn bắt buộc nằm trong tệp cấu hình. Bỏ một nguồn khỏi danh sách cần chủ app đồng ý, để app không lặng lẽ "mù" dần. Hôm sau, một tác vụ thứ hai kiểm tra lần chạy có hoàn tất không và báo nếu thiếu.

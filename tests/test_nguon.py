@@ -1,6 +1,8 @@
+import io
 import json
 import unicodedata
-from datetime import date
+import zipfile
+from datetime import date, timedelta
 from functools import partial
 from pathlib import Path
 
@@ -18,9 +20,8 @@ def mau(ten):
 
 
 MAU_TREASURY = mau("treasury.csv")
-MAU_H15 = mau("fed_h15.csv")
-MAU_LAI_SUAT = mau("fed_lai_suat.csv")
-MAU_H10 = mau("fed_h10.csv")
+MAU_H15 = mau("fed_h15.xml")  # số giả
+MAU_H10 = mau("fed_h10.xml")  # số giả
 MAU_NSO = mau("nso_cpi.html")
 MAU_NSO_TRANG_CHU = mau("nso_trang_chu.html")
 MAU_NSO_KHONG_THAY = mau("nso_khong_tim_thay.html")
@@ -65,10 +66,10 @@ def test_bls_het_luot():
 DUNG = [
     (treasury, MAU_TREASURY, "us_2y", [("2026-12-23", 4.86), ("2026-12-22", 4.85), ("2026-12-21", 4.86)]),
     (treasury, MAU_TREASURY, "us_10y", [("2026-12-23", 5.03), ("2026-12-22", 5.02), ("2026-12-21", 5.02)]),
-    (fed, MAU_H15, "us_2y", [("2026-12-22", 4.85), ("2026-12-21", 4.86), ("2026-12-18", 4.81)]),
-    (fed, MAU_H15, "us_10y", [("2026-12-22", 5.02), ("2026-12-21", 5.02), ("2026-12-18", 4.98)]),
-    (fed, MAU_LAI_SUAT, "us_ls_fed", [("2026-12-16", 4.14), ("2026-12-09", 3.89), ("2026-12-02", 3.88)]),
-    (fed, MAU_H10, "usd_index", [("2026-12-18", 125.8799), ("2026-12-17", 125.7824), ("2026-12-16", 126.1337)]),
+    (fed, MAU_H15, "us_2y", [("2026-12-22", 2.23), ("2026-12-21", 2.22), ("2026-12-18", 2.21)]),
+    (fed, MAU_H15, "us_10y", [("2026-12-22", 3.33), ("2026-12-21", 3.32), ("2026-12-18", 3.31)]),
+    (fed, MAU_H15, "us_ls_fed", [("2026-12-16", 1.36), ("2026-12-09", 1.12), ("2026-12-02", 1.11)]),
+    (fed, MAU_H10, "usd_index", [("2026-12-18", 111.3333), ("2026-12-17", 111.2222), ("2026-12-16", 111.1111)]),
     (nso, MAU_NSO, "vn_cpi_yoy", [("2026-11", 3.14)]),
     (nso, MAU_NSO, "vn_cpi_mom", [("2026-11", -1.41)]),
     (bls, MAU_BLS, "us_cpi_yoy", [("2026-11", 10.0), ("2026-09", 9.1)]),
@@ -104,7 +105,12 @@ def test_co_ky_sau_ngay_lay_thi_bao_thieu(nguon, noi_dung, ma, _):
 
 HAI_DONG_MOT_KY = [
     (treasury, 'Date,"10 Yr"\n12/23/2026,1.10\n12/22/2026,1.30\n12/23/2026,{}\n', "us_10y", "2026-12-23", "1.10", "1.20"),
-    (fed, '"Time Period","JRXWTFB_N.B"\n2026-12-18,1.10\n2026-12-18,{}\n', "usd_index", "2026-12-18", "1.10", "1.20"),
+    (
+        fed,
+        '<kf:Series SERIES_NAME="JRXWTFB_N.B"><frb:Obs OBS_STATUS="A" OBS_VALUE="1.10" TIME_PERIOD="2026-12-18" />'
+        '<frb:Obs OBS_STATUS="A" OBS_VALUE="{}" TIME_PERIOD="2026-12-18" /></kf:Series>',
+        "usd_index", "2026-12-18", "1.10", "1.20",
+    ),
     (
         bls,
         '{{"status":"REQUEST_SUCCEEDED","Results":{{"series":[{{"seriesID":"LNS14000000","data":['
@@ -130,7 +136,6 @@ def test_mot_ky_hai_so_khac_nhau_thi_bao_thieu(nguon, khuon, ma, ky, cu, moi):
         (bls, '{"status":"REQUEST_FAILED","message":[]}', "us_cpi_yoy", "BLS không xử lý yêu cầu"),
         (worldbank, MAU_WB, "us_gdp_nam", "số của nước hoặc chỉ số khác"),
         (treasury, 'Date,"2 Yr","10 Yr"\n12/23/2026,9.99,1.20,1.10\n', "us_10y", "lệch số ô"),
-        (fed, '"Time Period","JRXWTFB_N.B"\n2026-12-18,9.99,2.5\n', "usd_index", "lệch số ô"),
     ],
 )
 def test_ly_do_cu_the_den_duoc_nguoi_doc(nguon, noi_dung, ma, ly_do):
@@ -250,25 +255,45 @@ def test_treasury_qua_dau_nam_ma_tep_con_trong_thi_bao_thieu(gia_lap, lay, ma, t
 # --- fed ---
 
 
+def goi_nen(xml, ten="H10_data.xml"):
+    """Tệp nén như của Fed: có cả tệp mô tả khuôn dạng đứng trước tệp số liệu."""
+    tep = io.BytesIO()
+    with zipfile.ZipFile(tep, "w", zipfile.ZIP_DEFLATED) as goi:
+        goi.writestr("H10_H10.xsd", "<xs:schema />")
+        goi.writestr(ten, xml)
+        goi.writestr("H10_struct.xml", '<frb:Obs ghi_chu="tệp mô tả" />')
+    return tep.getvalue()
+
+
 def test_fed_lan_dau_tra_trang_rong_thi_thu_lai(gia_lap, lay):
-    gia_lap.tra(200, ""); gia_lap.tra(200, MAU_H10)
-    assert fed.lay_diem("usd_index", HOM_NAY, lay)[0].gia_tri == 125.8799
+    gia_lap.tra(200, ""); gia_lap.tra(200, goi_nen(MAU_H10))
+    assert fed.lay_diem("usd_index", HOM_NAY, lay)[0].gia_tri == 111.3333
 
 
-@pytest.mark.parametrize("trong", ["ND", ""])
-def test_fed_ngay_khong_co_so_thi_bo_dong(trong):
-    bang = MAU_H10.replace("125.8799", trong)
+@pytest.mark.parametrize("trang_thai", ["ND", "NA", "NC"])
+def test_fed_ngay_khong_co_so_thi_bo_dong(trang_thai):
+    """Fed ghi -9999 cho ngày nghỉ; đó không phải là một con số."""
+    bang = MAU_H10.replace('"A" OBS_VALUE="111.3333"', f'"{trang_thai}" OBS_VALUE="-9999"')
     assert fed.phan_tich(bang, "usd_index", NGAY)[0].ky == "2026-12-17"
 
 
-def test_fed_tim_cot_theo_ma():
-    bang = '"Time Period","B","JRXWTFB_N.B"\n2026-12-18,1.5,2.5\n'
-    assert cap(fed.phan_tich(bang, "usd_index", NGAY)) == [("2026-12-18", 2.5)]
+def test_fed_chi_lay_muoi_ky_moi_nhat():
+    """Tệp có số từ hàng chục năm trước; kho chỉ cần vài tuần gần đây."""
+    ky = [(date(2026, 11, 30) + timedelta(days=n)).isoformat() for n in range(15)]
+    dong = "".join(f'<frb:Obs OBS_STATUS="A" OBS_VALUE="1.5" TIME_PERIOD="{k}" />' for k in ky)
+    bang = f'<kf:Series SERIES_NAME="JRXWTFB_N.B">{dong}</kf:Series>'
+    assert [d.ky for d in fed.phan_tich(bang, "usd_index", NGAY)] == ky[:-11:-1]
 
 
 @pytest.mark.parametrize(
     "cu, moi",
-    [("JRXWTFB_N.B", "KHAC"), ("Time Period", "Period"), ("125.8799", "NC"), ("2026-12-18", "18/12/2026")],
+    [
+        ("JRXWTFB_N.B", "KHAC"),
+        ("</kf:Series>", ""),
+        ("OBS_VALUE", "VALUE"),
+        ("111.3333", "NC"),
+        ("2026-12-18", "18/12/2026"),
+    ],
 )
 def test_fed_khuon_la_thi_bao_thieu(cu, moi):
     with pytest.raises(ThieuNguon, match="không đọc được"):
@@ -276,21 +301,32 @@ def test_fed_khuon_la_thi_bao_thieu(cu, moi):
 
 
 @pytest.mark.parametrize(
-    "ma, rel, goi, bang, ky",
+    "ma, ban, bang, ky",
     [
-        ("us_2y", "H15", "bf17364827e38702b42a58cf8eaa3f78", MAU_H15, "2026-12-22"),
-        ("us_10y", "H15", "bf17364827e38702b42a58cf8eaa3f78", MAU_H15, "2026-12-22"),
-        ("us_ls_fed", "H15", "8e83f7f17c5cea4d190d85ae6737639f", MAU_LAI_SUAT, "2026-12-16"),
-        ("usd_index", "H10", "122e3bcb627e8e53f1bf72a1a09cfb81", MAU_H10, "2026-12-18"),
+        ("us_2y", "h15", MAU_H15, "2026-12-22"),
+        ("us_10y", "h15", MAU_H15, "2026-12-22"),
+        ("us_ls_fed", "h15", MAU_H15, "2026-12-16"),
+        ("usd_index", "h10", MAU_H10, "2026-12-18"),
     ],
 )
-def test_fed_lay_diem(gia_lap, lay, ma, rel, goi, bang, ky):
-    gia_lap.tra(200, bang, loai="application/octet-stream")
+def test_fed_lay_diem(gia_lap, lay, ma, ban, bang, ky):
+    """Địa chỉ mà Fed nói sẽ giữ sau khi bỏ datadownload/Output.aspx vào ngày 31/3/2027."""
+    gia_lap.tra(200, goi_nen(bang), loai="application/x-zip-compressed")
     assert fed.lay_diem(ma, HOM_NAY, lay)[0].ky == ky
     assert [y.url for y in gia_lap.yeu_cau] == [
-        f"https://www.federalreserve.gov/datadownload/Output.aspx?rel={rel}&series={goi}"
-        "&lastobs=10&from=&to=&filetype=csv&label=include&layout=seriescolumn&type=package"
+        f"https://www.federalreserve.gov/releases/{ban}/data/FRB_{ban}_xml.zip"
     ]
+
+
+@pytest.mark.parametrize(
+    "goi",
+    [b"PK\x03\x04hong", goi_nen(MAU_H10)[:-40], goi_nen(MAU_H10, "khac.xml")],
+    ids=["hong", "dut_giua_chung", "khong_co_tep_so_lieu"],
+)
+def test_fed_goi_nen_hong_thi_bao_thieu(gia_lap, lay, goi):
+    gia_lap.tra(200, goi)
+    with pytest.raises(ThieuNguon, match="không giải mã được"):
+        fed.lay_diem("usd_index", HOM_NAY, lay)
 
 
 # --- nso ---

@@ -133,7 +133,9 @@ def doc_danh_sach(
     try:
         noi_dung = json.loads(tep.read_bytes().decode("utf-8"), object_pairs_hook=moc_cap)
     except OSError as loi:
-        raise LoiKhuonMau(f"Không mở được tệp {tep.name}") from loi
+        raise LoiKhuonMau(
+            f"Không mở được tệp {tep.absolute()}. Hãy chạy ở thư mục gốc của repo"
+        ) from loi
     except LoiKhuonMau as loi:
         raise LoiKhuonMau(f"{tep.name}: {loi}") from loi
     except (ValueError, RecursionError) as loi:

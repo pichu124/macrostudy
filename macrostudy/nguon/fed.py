@@ -1,48 +1,48 @@
-"""Cục Dự trữ Liên bang Mỹ: lợi suất và lãi suất (H.15), chỉ số USD (H.10)."""
+"""Cục Dự trữ Liên bang Mỹ: lợi suất và lãi suất (H.15), chỉ số USD (H.10).
 
-import csv
+Đọc tệp XML nén ở trang của từng bản công bố. Địa chỉ CSV ngắn hơn (datadownload/Output.aspx)
+ngừng chạy ngày 31/3/2027; Fed chỉ sang tệp này để thay.
+"""
+
+import re
 from collections.abc import Iterator
 from datetime import date
 
 from macrostudy import tai
 from macrostudy.chuoi import Diem
-from macrostudy.nguon._chung import KhongDocDuoc, lap_diem
+from macrostudy.nguon._chung import lap_diem
 
-_GOI = (
-    "https://www.federalreserve.gov/datadownload/Output.aspx?rel={rel}&series={goi}"
-    "&lastobs=10&from=&to=&filetype=csv&label=include&layout=seriescolumn&type=package"
-)
-_LOI_SUAT = _GOI.format(rel="H15", goi="bf17364827e38702b42a58cf8eaa3f78")
+_TEP = "https://www.federalreserve.gov/releases/{ban}/data/FRB_{ban}_xml.zip"
 URL: dict[str, str] = {
-    "us_2y": _LOI_SUAT,
-    "us_10y": _LOI_SUAT,
+    "us_2y": _TEP.format(ban="h15"),
+    "us_10y": _TEP.format(ban="h15"),
     # Trung bình tuần; kỳ là ngày thứ Tư kết thúc tuần.
-    "us_ls_fed": _GOI.format(rel="H15", goi="8e83f7f17c5cea4d190d85ae6737639f"),
-    "usd_index": _GOI.format(rel="H10", goi="122e3bcb627e8e53f1bf72a1a09cfb81"),
+    "us_ls_fed": _TEP.format(ban="h15"),
+    "usd_index": _TEP.format(ban="h10"),
 }
-_COT = {
+_MA_FED = {
     "us_2y": "RIFLGFCY02_N.B",
     "us_10y": "RIFLGFCY10_N.B",
     "us_ls_fed": "RIFSPFF_N.WW",
     "usd_index": "JRXWTFB_N.B",
 }
-_DAU_BANG = "Time Period"
+_DAU_HIEU = "<frb:Obs "
+_SO_KY = 10  # tệp có số từ hàng chục năm trước, xếp cũ trước
 
 
 def phan_tich(noi_dung: str, ma: str, ngay_lay: str) -> list[Diem]:
-    return lap_diem("fed", URL[ma], _doc(noi_dung, _COT[ma]), ngay_lay)
+    return lap_diem("fed", URL[ma], _doc(noi_dung, _MA_FED[ma]), ngay_lay)
 
 
-def _doc(noi_dung: str, ma_cot: str) -> Iterator[tuple[str, float]]:
-    hang = [h for h in csv.reader(noi_dung.splitlines()) if h]
-    dau = [h[0] for h in hang].index(_DAU_BANG)
-    cot = hang[dau].index(ma_cot)
-    for h in hang[dau + 1 :]:
-        if len(h) != len(hang[dau]):
-            raise KhongDocDuoc("có dòng lệch số ô so với tiêu đề")
-        if h[cot].strip() not in ("", "ND"):
-            yield date.fromisoformat(h[0]).isoformat(), float(h[cot])
+def _doc(noi_dung: str, ma_fed: str) -> Iterator[tuple[str, float]]:
+    dau = noi_dung.index(f'SERIES_NAME="{ma_fed}"')
+    chuoi = noi_dung[dau : noi_dung.index("</kf:Series>", dau)]
+    for the in re.findall(r"<frb:Obs [^>]*>", chuoi)[-_SO_KY:]:
+        o = dict(re.findall(r'(\w+)="([^"]*)"', the))
+        # Ngày nghỉ có trạng thái khác A và số -9999.
+        if o["OBS_STATUS"] == "A":
+            yield date.fromisoformat(o["TIME_PERIOD"]).isoformat(), float(o["OBS_VALUE"])
 
 
 def lay_diem(ma: str, hom_nay: date, lay=tai.lay) -> list[Diem]:
-    return phan_tich(lay(URL[ma], dau_hieu=_DAU_BANG), ma, hom_nay.isoformat())
+    return phan_tich(lay(URL[ma], dau_hieu=_DAU_HIEU), ma, hom_nay.isoformat())

@@ -8,6 +8,7 @@ from test_lenh import (
     CHU_NHAT,
     DU_BAO,
     HA,
+    LAN_DAU,
     NSO,
     TRICH,
     bang_chung_trich,
@@ -45,7 +46,7 @@ LUAT_2 = {
 def test_van_ban_co_hieu_luc_giua_hai_lan_chay(kho):
     kho.ghi_su_kien(**SAP_CO_HIEU_LUC)
     kq = kho.da_chay("2026-12-27")
-    assert kq.dong(f"Mốc sắp tới, 2027-01-01: {MA}") and kq.ket_luan == "KHÔNG ĐỔI"
+    assert kq.dong(f"Mốc sắp tới, 2027-01-01: {MA}") and kq.ket_luan == LAN_DAU
 
     kho.ngay("2027-01-03")
     assert kho.chay("tai", "su-kien").ma_thoat == 1
@@ -123,7 +124,7 @@ def test_chua_ghi_ngay_hieu_luc_ma_chua_het_han_thi_khong_thieu(kho):
 def test_luat_het_han_ma_chua_ghi_ngay_hieu_luc_thi_khong_im_lang(kho):
     het_han = {"ngay_hieu_luc": "", "ngay_het_han": "2026-12-26", "sau_khi_het_han": "về lại 10%"}
     kho.ghi_su_kien(giai_doan="da_ban_hanh", **het_han)
-    assert kho.da_chay("2026-12-20").ket_luan == "KHÔNG ĐỔI"
+    assert kho.da_chay("2026-12-20").ket_luan == LAN_DAU
     assert kho.da_chay("2026-12-27").ket_luan == "CHƯA ĐỦ DỮ LIỆU"
 
     # Mới sửa giai đoạn thì vẫn thiếu, tuần sau cũng vậy.
@@ -1428,8 +1429,8 @@ def dong_cuoi(kq):
 
 
 DAY_LEN = (
-    "commit mọi tệp đã đổi (dulieu, sukien, bangchung, dubao, lanchay, cauhinh)"
-    " rồi đẩy lên GitHub"
+    "commit mọi tệp đã đổi (dulieu, sukien, bangchung, dubao, lanchay; cauhinh chỉ khi chủ app"
+    " đã đồng ý) rồi đẩy lên GitHub"
 )
 
 
@@ -1476,7 +1477,7 @@ def test_ket_luan_nhac_du_bao_toi_han_ma_chua_cham(kho_co_cpi):
     kho.ghi_so("vn_cpi_yoy", ("2026-12", 3.5, "2027-01-10", "nso", "nhan"))
     kq = kho.lenh("ket-luan")
     assert kq.dong("chưa chấm") == [canh_bao] and "chạy lại ket-luan" in dong_cuoi(kq)
-    assert kq.ma_thoat == 0 and kq.lan_chay.hoan_tat and kq.ket_luan == "KHÔNG ĐỔI"
+    assert kq.ma_thoat == 0 and kq.lan_chay.hoan_tat and kq.ket_luan == LAN_DAU
     kho.lenh("cham")
     assert not kho.lenh("ket-luan").dong("chưa chấm")
 
@@ -1486,7 +1487,7 @@ def test_so_du_bao_hong_thi_ket_luan_van_ghi_nhat_ky(kho):
     (kho.goc / "dubao").mkdir()
     (kho.goc / "dubao/dubao.jsonl").write_text("hỏng\n", "utf-8")
     kq = kho.lenh("ket-luan")
-    assert kq.lan_chay.hoan_tat and kq.ket_luan == "KHÔNG ĐỔI"
+    assert kq.lan_chay.hoan_tat and kq.ket_luan == LAN_DAU
     assert "dubao.jsonl dòng 1" in kq.dong("Cảnh báo: ")[0]
 
 

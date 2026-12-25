@@ -20,6 +20,7 @@ from test_lenh import (
     DOC_TIN_ROI_SU_KIEN,
     DU_BAO,
     GIA_BZ,
+    LAN_DAU,
     LAY_BRENT,
     NSO,
     TIN_FED,
@@ -115,7 +116,7 @@ def test_hai_nguon_trong_mot_tep_theo_thu_tu_nao_cung_nhu_nhau(kho, dao):
     hai = [ty_gia_finhay("2026-12-25", 26000), ty_gia_ssi("2026-12-25", 26700)]
     nhap, kq = ca_tuan(kho, *(hai[::-1] if dao else hai))
     assert "ssi ghi 26700 còn finhay ghi 26000, dùng số của finhay" in nhap.chu
-    assert kq.ket_luan == "KHÔNG ĐỔI"
+    assert kq.ket_luan == LAN_DAU
     assert so_dang_dung(kho, "usd_vnd") == ("2026-12-25", 26000, "finhay")
     kho.ngay("2027-01-03")
     _, kq = ca_tuan(kho, ty_gia_finhay("2027-01-01", 26600))
@@ -180,7 +181,7 @@ def test_nguon_thu_hai_im_lang_thi_tu_tuan_sau_co_dong_de_dong_y(kho_bls):
 def test_nguon_chinh_cong_bo_so_khac_han_so_du_phong_thi_tuan_sau_co_loi_ra(kho):
     """Số bị giữ nằm đúng ở kỳ mà nguồn dự phòng đã được nhận, không phải ở kỳ mới hơn."""
     kho.ghi_so("vn_cpi_yoy", ("2026-10", 3.0, "2026-11-08", "nso", "nhan"))
-    assert tuan_cpi(kho, "2026-12-20", finhay=("2026-11", 3.2))[2].ket_luan == "KHÔNG ĐỔI"
+    assert tuan_cpi(kho, "2026-12-20", finhay=("2026-11", 3.2))[2].ket_luan == LAN_DAU
     nso = ("5,20", 2026, 11)
     _, _, kq = tuan_cpi(kho, "2026-12-27", nso=nso)
     ly_do = kq.lan_chay.thieu["vn_cpi_yoy"]
@@ -270,7 +271,7 @@ def test_so_da_dong_y_bi_nguon_sua_thi_bao_thay_dong_cu(kho_brent):
     ly_do = kq.lan_chay.thieu["brent"]
     assert "THAY dòng cũ" in ly_do and '- {ma: brent, ky: "2026-12-25", gia_tri: 96.0}' in ly_do
     thay_dong_y(kho, kq.chu)
-    assert ca_tuan(kho, brent("2026-12-25", 96.0))[1].ket_luan == "KHÔNG ĐỔI"
+    assert ca_tuan(kho, brent("2026-12-25", 96.0))[1].ket_luan == LAN_DAU
 
 
 def test_so_da_dong_y_bi_sua_o_chuoi_co_hai_nguon_thi_cung_bao_thay(kho_bls):
@@ -301,7 +302,7 @@ def test_dong_y_so_o_dung_ky_dang_can_thi_nhap_lai_duoc_ngay(kho_bls):
     assert "lấy từ finhay" in kho.lenh("can-nhap").dong("us_that_nghiep")[0]
     kho.nhap([that_nghiep("2026-11", 5.2)])
     assert not kho.lenh("can-nhap").dong("us_that_nghiep")
-    assert kho.chay("su-kien", "ket-luan").ket_luan == "KHÔNG ĐỔI"
+    assert kho.chay("su-kien", "ket-luan").ket_luan == LAN_DAU
 
 
 # --- Nguồn chính sửa số của kỳ cũ ---
@@ -363,7 +364,7 @@ def test_dong_y_so_sua_lai_cua_ky_cu_thi_buoc_tai_nhan_ngay(kho_brent):
     assert "lấy từ finhay" in kho.lenh("can-nhap").dong("brent")[0]
     assert "đã ghi" in kho.nhap([brent("2027-01-01", 77.7)]).dong("Mục 1")[0]
     assert so_dang_dung(kho, "brent") == ("2027-01-01", 77.7, "finhay")
-    assert kho.chay("su-kien", "ket-luan").ket_luan == "KHÔNG ĐỔI"
+    assert kho.chay("su-kien", "ket-luan").ket_luan == LAN_DAU
 
 
 def test_dong_y_so_cu_khi_ky_moi_la_cua_nguon_kia_thi_van_con_luot_ghi(kho):
@@ -494,7 +495,7 @@ def test_so_cho_da_bi_vuot_qua_khong_giu_chuoi_o_muc_thieu(kho, gia_tri):
     )
     cong_cu = {("usd_vnd", "finhay"): ty_gia_finhay("2026-12-24", gia_tri)}
     so_lan, kq = lam_theo_loi_in(kho, cong_cu)
-    assert so_lan["usd_vnd", "finhay"] == 1 and kq.ket_luan == "KHÔNG ĐỔI"
+    assert so_lan["usd_vnd", "finhay"] == 1 and kq.ket_luan == LAN_DAU
     nhap = kho.nhap([cong_cu["usd_vnd", "finhay"]])
     assert ("còn chờ xác nhận" in nhap.dong("Mục 1")[0]) is (gia_tri == 28500)
 
@@ -569,7 +570,7 @@ def test_so_chua_chot_cua_hom_nay_khong_chan_ngay_giao_dich_cuoi(kho):
     cac_so = [("2026-12-25", 77.5), SO_CHUA_CHOT]
     assert kho.nhap([brent_nhieu_ngay("2026-12-25", 77.5, cac_so)]).ma_thoat == 0
     assert bo_ba(kho.doc("brent")) == [("2026-12-25", 77.5, "finhay", "nhan")]
-    assert kho.chay("su-kien", "ket-luan").ket_luan == "KHÔNG ĐỔI"
+    assert kho.chay("su-kien", "ket-luan").ket_luan == LAN_DAU
 
 
 @pytest.mark.parametrize("sai", [("2026-12-24", 77.0), SO_CHUA_CHOT], ids=["cu", "hom_nay"])
@@ -621,7 +622,7 @@ def test_so_hom_nay_dang_cho_duoc_dong_y_thi_nhap_lai_duoc(kho_brent):
     chep_dong_y(kho, kq.chu)
     cac_so = [("2026-12-25", 94.0), ("2026-12-28", 95.0)]
     nhap, kq = ca_tuan(kho, brent_nhieu_ngay("2026-12-28", 95.0, cac_so))
-    assert nhap.ma_thoat == 0 and kq.ket_luan == "KHÔNG ĐỔI"
+    assert nhap.ma_thoat == 0 and kq.ket_luan == LAN_DAU
 
 
 def test_nhap_lai_so_hom_nay_da_ghi_thi_khong_bi_chi_sang_ky_cu(kho):
@@ -721,7 +722,7 @@ def test_ky_moi_nhat_co_so_vo_ly_thi_nhan_ky_truoc_va_noi_ro(kho_chi_so):
     # Số vô lý của một ngày cũ hơn thì không cản gì, không cần nhắc.
     assert "2026-12-23" not in dong
     assert bo_ba(kho.doc("brent")) == [("2026-12-24", 1215, "finhay", "nhan")]
-    assert kho.chay("su-kien", "ket-luan").ket_luan == "KHÔNG ĐỔI"
+    assert kho.chay("su-kien", "ket-luan").ket_luan == LAN_DAU
 
 
 def test_ky_moi_nhat_co_ca_so_hop_ly_lan_vo_ly_thi_khong_bo_qua(kho_chi_so):
@@ -737,7 +738,7 @@ def test_nhap_so_vo_ly_o_ky_moi_nhat_thi_chi_sang_ky_dung_duoc(kho_chi_so):
     [dong] = kq.dong("TỪ CHỐI")
     assert "số vô lý" in dong and "hãy nhập kỳ 2026-12-24" in dong
     kho.nhap([brent_nhieu_ngay("2026-12-24", 1215, NGAY_NGHI_GHI_0)])
-    assert kho.chay("su-kien", "ket-luan").ket_luan == "KHÔNG ĐỔI"
+    assert kho.chay("su-kien", "ket-luan").ket_luan == LAN_DAU
 
 
 def test_so_vo_ly_ma_chi_con_so_hom_nay_thi_chi_sang_hom_nay(kho_chi_so):
@@ -800,7 +801,7 @@ def test_bang_lai_suat_chi_co_ngay_chu_nhat_thi_van_nhan(kho, nguon, cach, tra_v
     kho.ghi_mo_ta(mo_ta("ls", quyen={nguon: "chua_ro"}, cao=20, lay_qua={nguon: qua("x", **cach)}))
     kho.ghi_app(bat_buoc=["ls"])
     nhap, kq = ca_tuan(kho, muc_nhap("ls", CHU_NHAT, so_tho, tra_ve, nguon))
-    assert nhap.ma_thoat == 0 and kq.ket_luan == "KHÔNG ĐỔI"
+    assert nhap.ma_thoat == 0 and kq.ket_luan == LAN_DAU
     assert bo_ba(kho.doc("ls")) == [(CHU_NHAT, 9.9, nguon, "nhan")]
 
 
@@ -936,7 +937,7 @@ def test_dang_cho_so_cua_hom_nay_thi_nguon_kia_phai_dua_so_hom_nay(kho):
     [dong] = kho.nhap([ssi_hai_ngay("2026-12-25", cac_so)]).dong("TỪ CHỐI")
     assert "đang chờ" in dong and dong.endswith("hãy nhập kỳ 2026-12-28.")
     assert kho.nhap([ssi_hai_ngay("2026-12-28", cac_so)]).ma_thoat == 0
-    assert kho.chay("su-kien", "ket-luan").ket_luan == "KHÔNG ĐỔI"
+    assert kho.chay("su-kien", "ket-luan").ket_luan == LAN_DAU
 
 
 def test_so_hom_nay_cua_nguon_kia_khac_so_dang_cho_thi_van_duoc_nhap(kho):

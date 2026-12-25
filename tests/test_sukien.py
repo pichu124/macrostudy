@@ -469,6 +469,9 @@ def test_du_thao_khong_chan_hai_trang_luat_nhung_van_phai_co_nhan():
     assert ket_qua == ("co_hieu_luc", CHUA_DOI_CHIEU)
 
 
+MOT_TRANG_LUAT = "mới có một trang luật, cần trang cơ quan nhà nước hoặc trang luật thứ hai"
+
+
 def test_hai_trang_luat_thieu_so_hieu_trong_doan_trich_thi_noi_ro():
     sk = chinh_sach(giai_doan="co_hieu_luc")
     khong_so = replace(LUAT_2, doan_trich="thuế suất 8%")
@@ -476,11 +479,12 @@ def test_hai_trang_luat_thieu_so_hieu_trong_doan_trich_thi_noi_ro():
     assert giai_doan_cho_phep(sk, [LUAT_1, khong_so], HN) == ("de_xuat", nhan)
     ca_hai = [replace(LUAT_1, doan_trich="thuế suất 8%"), khong_so]
     assert giai_doan_cho_phep(sk, ca_hai, HN) == ("de_xuat", nhan)
-    # Chưa đủ hai trang đã mở thì cái thiếu là toàn văn, không phải đoạn trích.
+    # Mới mở một trang luật thì nói rõ cần thêm trang nào.
     bao = replace(BAO, nguon_goc="Báo khác", url=TRANG_KHAC)
     for them in ([], [replace(khong_so, trang_thai="chi_thay_tom_tat")], [LUAT_1], [bao]):
         ket_qua = giai_doan_cho_phep(sk, [LUAT_1, *them], HN)
-        assert ket_qua == ("de_xuat", "chưa có toàn văn")
+        assert ket_qua == ("de_xuat", MOT_TRANG_LUAT)
+    assert giai_doan_cho_phep(sk, [khong_so], HN) == ("de_xuat", "chưa có toàn văn")
 
 
 @pytest.mark.parametrize(

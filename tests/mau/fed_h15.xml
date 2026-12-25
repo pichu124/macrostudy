@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<message:MessageGroup xmlns:message="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message" xmlns:common="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/common" xmlns:frb="http://www.federalreserve.gov/structure/compact/common">
+  <message:Header>
+    <message:ID>H15</message:ID>
+    <message:Name>H.15 Selected Interest Rates</message:Name>
+  </message:Header>
+  <frb:DataSet id="H15" xmlns:kf="http://www.federalreserve.gov/structure/compact/H15_H15">
+    <kf:Series CURRENCY="NA" FREQ="19" INSTRUMENT="FF" MATURITY="O" SERIES_NAME="RIFSPFF_N.WW" UNIT="Percent:_Per_Year" UNIT_MULT="1">
+      <frb:Annotations>
+        <common:Annotation>
+          <common:AnnotationType>Short Description</common:AnnotationType>
+          <common:AnnotationText>Federal funds</common:AnnotationText>
+        </common:Annotation>
+      </frb:Annotations>
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="1.11" TIME_PERIOD="2026-12-02" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="1.12" TIME_PERIOD="2026-12-09" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="1.36" TIME_PERIOD="2026-12-16" />
+    </kf:Series>
+    <kf:Series CURRENCY="NA" FREQ="9" INSTRUMENT="TCMNOM" MATURITY="Y2" SERIES_NAME="RIFLGFCY02_N.B" UNIT="Percent:_Per_Year" UNIT_MULT="1">
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="2.21" TIME_PERIOD="2026-12-18" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="2.22" TIME_PERIOD="2026-12-21" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="2.23" TIME_PERIOD="2026-12-22" />
+    </kf:Series>
+    <kf:Series CURRENCY="NA" FREQ="9" INSTRUMENT="TCMNOM" MATURITY="Y10" SERIES_NAME="RIFLGFCY10_N.B" UNIT="Percent:_Per_Year" UNIT_MULT="1">
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="3.31" TIME_PERIOD="2026-12-18" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="3.32" TIME_PERIOD="2026-12-21" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="3.33" TIME_PERIOD="2026-12-22" />
+    </kf:Series>
+  </frb:DataSet>
+</message:MessageGroup>

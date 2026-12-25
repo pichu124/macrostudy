@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<message:MessageGroup xmlns:message="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message" xmlns:common="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/common" xmlns:frb="http://www.federalreserve.gov/structure/compact/common">
+  <frb:DataSet id="H10" xmlns:kf="http://www.federalreserve.gov/structure/compact/H10_H10">
+    <kf:Series CURRENCY="NA" FREQ="9" FX="BRD" SERIES_NAME="JRXWTFB_N.B" UNIT="Index:_1997_Jan_100" UNIT_MULT="1">
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="111.1111" TIME_PERIOD="2026-12-16" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="111.2222" TIME_PERIOD="2026-12-17" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="111.3333" TIME_PERIOD="2026-12-18" />
+    </kf:Series>
+    <kf:Series CURRENCY="NA" FREQ="9" FX="NA" SERIES_NAME="JRXWTFN_N.B" UNIT="Index:_1997_Jan_100" UNIT_MULT="1">
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="99.9999" TIME_PERIOD="2026-12-18" />
+    </kf:Series>
+  </frb:DataSet>
+</message:MessageGroup>

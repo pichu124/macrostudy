@@ -232,6 +232,10 @@ def giai_doan_cho_phep(sk: SuKien, bc: list[BangChung], hom_nay: date) -> tuple[
             thieu_van_ban = "toàn văn chưa nêu số hiệu"
         elif _co_hai_trang_luat(da_mo):
             thieu_van_ban = "đoạn trích trên trang luật chưa nêu số hiệu"
+        elif khop:
+            thieu_van_ban = (
+                "mới có một trang luật, cần trang cơ quan nhà nước hoặc trang luật thứ hai"
+            )
         else:
             thieu_van_ban = "chưa có toàn văn"
 

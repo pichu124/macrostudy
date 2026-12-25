@@ -43,6 +43,7 @@ Phiên kiểm tra sáng thứ Hai chỉ chạy `kiem-lan-chay`. Mã thoát 0: b�
 | `Nhắc`, `sự kiện ... tính là THIẾU` | Đọc lý do, sửa ngày, giai đoạn hoặc bằng chứng rồi chạy lại. Đã tới ngày hiệu lực và không bị hoãn thì đổi `da_ban_hanh` thành `co_hieu_luc`. Không sửa được hôm nay thì để thiếu. |
 | `Mốc sắp tới` | Tìm xem có văn bản mới thay thế, kéo dài hay hoãn không. Đưa mốc vào lời kết. |
 | `KẾT LUẬN ...: KHÔNG ĐỔI` | Đủ nguồn và không sự kiện nào đổi giai đoạn. Vẫn phải đọc các dòng `Lưu ý`. |
+| `LẦN ĐẦU, CHƯA CÓ GÌ ĐỂ SO` | Đủ nguồn, nhưng chưa có lần chạy nào trước đó. Kể tình hình đang có; không được nói là không đổi. |
 | `CÓ THAY ĐỔI`, `CHƯA ĐỦ DỮ LIỆU` | Kể rõ đổi gì, thiếu gì. Thiếu nguồn thì không được nói là không đổi. |
 | `KHÔNG GHI ĐƯỢC NHẬT KÝ`, `DỪNG` | Đọc lý do, làm theo. Không tự sửa mã; không qua được thì báo chủ app. |
 
@@ -50,14 +51,17 @@ Mã thoát: 0 là xong, 1 là có mục bị từ chối hoặc có lỗi, 2 là
 
 ## Quét chính sách và chính trị
 
-- Đọc sáu tệp `tam/quet/*.txt`, từ lần chạy trước tới nay. Chọn văn bản chạm tới giá xăng dầu, giá tiêu dùng, thuế, lãi suất, tỷ giá, xuất khẩu, lương, nhà đất, trường mầm non.
+- Đọc sáu tệp `tam/quet/*.txt`, từ lần chạy trước tới nay; lần đầu thì lùi 45 ngày hoặc tới hết danh sách. `federal_register.txt` là một dòng rất dài, xem bằng `python -m json.tool --no-ensure-ascii tam/quet/federal_register.txt`. Chọn văn bản chạm tới giá xăng dầu, giá tiêu dùng, thuế, lãi suất, tỷ giá, xuất khẩu, lương, nhà đất, trường mầm non.
+- Danh sách của Quốc hội có thể sót cả luật quan trọng. Luật và nghị quyết đánh số riêng: xếp số hiệu của từng loại, số nào bị nhảy thì tìm trên xaydungchinhsach.chinhphu.vn. Một luật và một nghị quyết có thể trùng số hiệu, nên `ten` và `doan_trich` phải nói rõ là loại nào.
 - Tìm thêm trên web: thuế quan Mỹ với Việt Nam, xung đột ở vùng dầu và tuyến vận chuyển dầu, thay đổi lãnh đạo. Rồi xem lại **từng** sự kiện đang có: đã ký chưa, đã đổi ngày chưa. Văn bản thường lên trang chính phủ trễ vài ngày, nên viết "chưa thấy", đừng viết "không có". Chương trình chỉ nhắc ngày hiệu lực và ngày hết hạn; hạn góp ý, ngày điều trần thì ghi trong `thay_doi` và tự xem.
+- Trang tải được: xaydungchinhsach.chinhphu.vn, luatvietnam.vn, ustr.gov, home.treasury.gov, www.federalreserve.gov. Các trang báo, trang tin vận tải biển và moit.gov.vn đang bị mạng chặn: thử một lần rồi thôi, bằng chứng để `chi_thay_tom_tat`, và nêu tên trang bị chặn trong lời kết.
+- Quyết định lãi suất của Fed và ngân hàng trung ương nước ngoài không có số hiệu: không ghi thành sự kiện, kể trong lời kết; `us_ls_fed` đã theo dõi lãi suất Fed. Quyết định có số hiệu của Ngân hàng Nhà nước Việt Nam thì ghi như mọi văn bản khác.
 - Lấy chữ của văn bản gốc vào `tam/`. WebFetch và kết quả tìm kiếm chỉ cho bản tóm tắt, không dùng để đối chiếu.
-  - PDF: `curl -sSL -o tam/x.pdf '<địa chỉ>' && pdftotext tam/x.pdf tam/x.txt` (đoạn trích nằm trong bảng thì thêm `-layout`). Ra tệp rỗng là bản chụp: tìm trang khác của cơ quan đó.
+  - PDF: `curl -sSL -o tam/x.pdf '<địa chỉ>' && pdftotext tam/x.pdf tam/x.txt` (đoạn trích nằm trong bảng thì thêm `-layout`). Ra tệp rỗng hoặc dưới 1 KB là bản chụp: tìm bản chữ trên xaydungchinhsach.chinhphu.vn trước, rồi mới tới luatvietnam.vn.
   - HTML: `curl -sSL --compressed -o tam/x.html '<địa chỉ>' && python -c "import sys; from pathlib import Path; from macrostudy.quet import de_doc; Path(sys.argv[2]).write_text(de_doc(Path(sys.argv[1]).read_bytes().decode('utf-8'), sys.argv[3]), 'utf-8')" tam/x.html tam/x.txt '<địa chỉ>'`. Địa chỉ luôn để trong nháy đơn.
-- Giai đoạn chính sách: `tin_don`, `phat_tin_hieu`, `de_xuat`, `thong_nhat_nguyen_tac`, `da_ban_hanh`, `co_hieu_luc`, `het_han`. Muốn từ `da_ban_hanh` trở lên phải có đoạn trích từ văn bản gốc chứa đúng số hiệu, và một đoạn chứa ngày hiệu lực. Văn bản khác chỉ nhắc tới số hiệu đó thì không tính.
+- Giai đoạn chính sách: `tin_don`, `phat_tin_hieu`, `de_xuat`, `thong_nhat_nguyen_tac`, `da_ban_hanh`, `co_hieu_luc`, `het_han`. Muốn từ `da_ban_hanh` trở lên phải có đoạn trích từ văn bản gốc chứa đúng số hiệu, và một đoạn chứa ngày hiệu lực. Văn bản khác chỉ nhắc tới số hiệu đó thì không tính. Một trang nhà nước là đủ; trang luật thì phải có hai trang khác nhau cùng nêu số hiệu.
 - `tam_ngung`, `bi_thay_the`: thêm trường `can_cu_thoi_ap_dung` là mã bằng chứng của văn bản **chấm dứt** luật; không phải chính luật đó, không phải đề xuất.
-- Giai đoạn chính trị: `am_i`, `leo_thang`, `xay_ra`, `ha_nhiet`, `ket_thuc`. Trên `am_i` phải mở được hai nguồn khác nhau cả tên lẫn trang. Đổi giai đoạn chính trị, tạm ngưng hay bị thay thế cần bằng chứng lấy sau lần chạy trước.
+- Giai đoạn chính trị: `am_i`, `leo_thang`, `xay_ra`, `ha_nhiet`, `ket_thuc`. Trên `am_i` phải mở được hai nguồn khác nhau cả tên lẫn trang; hai trang của hai cơ quan nhà nước cũng được. Đổi giai đoạn chính trị, tạm ngưng hay bị thay thế cần bằng chứng lấy sau lần chạy trước.
 - Văn bản sửa đổi, lùi ngày hay kéo dài là một sự kiện mới, nối bằng `thay_the_boi` ở sự kiện cũ.
 
 ## Khuôn tệp (nội dung dưới đây là bịa, chỉ để xem khuôn)
