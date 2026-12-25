@@ -1,0 +1,2348 @@
+{
+ "phuong_phap_sha256": "c2e14564ede8fcd1e6a732cba9538be92f534e0dac36ed60af810693c1a469ac",
+ "so": [
+  {
+   "id": "20A_chinh_fed",
+   "gia_tri": 0.218,
+   "don_vi": "điểm % GDP / +1 điểm lãi suất Fed trong 4 quý",
+   "cach": "vốn gián tiếp vào VN, % GDP quy năm; Newey-West 4",
+   "ky": "2007–2024",
+   "n": 72,
+   "khong_chac": {
+    "thap": -0.191,
+    "cao": 0.628,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20A_chinh_usd",
+   "gia_tri": -0.167,
+   "don_vi": "điểm % GDP / +1% USD trong 4 quý",
+   "cach": "vốn gián tiếp vào VN, % GDP quy năm; Newey-West 4",
+   "ky": "2007–2024",
+   "n": 72,
+   "khong_chac": {
+    "thap": -0.31,
+    "cao": -0.025,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20A_rieng_fed",
+   "gia_tri": 0.204,
+   "don_vi": "điểm % GDP / +1 điểm lãi suất Fed trong 4 quý",
+   "cach": "chỉ lãi suất Fed",
+   "ky": "2007–2024",
+   "n": 72,
+   "khong_chac": {
+    "thap": -0.293,
+    "cao": 0.701,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20A_rieng_usd",
+   "gia_tri": -0.166,
+   "don_vi": "điểm % GDP / +1% USD trong 4 quý",
+   "cach": "chỉ USD",
+   "ky": "2007–2024",
+   "n": 72,
+   "khong_chac": {
+    "thap": -0.303,
+    "cao": -0.03,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20A_bo_2007_2008_fed",
+   "gia_tri": 0.072,
+   "don_vi": "điểm % GDP / +1 điểm lãi suất Fed trong 4 quý",
+   "cach": "bỏ 2007–2008",
+   "ky": "2009–2024",
+   "n": 64,
+   "khong_chac": {
+    "thap": -0.13,
+    "cao": 0.274,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20A_bo_2007_2008_usd",
+   "gia_tri": -0.06,
+   "don_vi": "điểm % GDP / +1% USD trong 4 quý",
+   "cach": "bỏ 2007–2008",
+   "ky": "2009–2024",
+   "n": 64,
+   "khong_chac": {
+    "thap": -0.108,
+    "cao": -0.011,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20A_tu_2010_fed",
+   "gia_tri": 0.06,
+   "don_vi": "điểm % GDP / +1 điểm lãi suất Fed trong 4 quý",
+   "cach": "từ 2010",
+   "ky": "2010–2024",
+   "n": 60,
+   "khong_chac": {
+    "thap": -0.158,
+    "cao": 0.278,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20A_tu_2010_usd",
+   "gia_tri": -0.051,
+   "don_vi": "điểm % GDP / +1% USD trong 4 quý",
+   "cach": "từ 2010",
+   "ky": "2010–2024",
+   "n": 60,
+   "khong_chac": {
+    "thap": -0.105,
+    "cao": 0.003,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20A_rieng_co_phan_fed",
+   "gia_tri": 0.775,
+   "don_vi": "điểm % GDP / +1 điểm lãi suất Fed trong 4 quý",
+   "cach": "riêng vốn cổ phần",
+   "ky": "2007–2014",
+   "n": 32,
+   "khong_chac": {
+    "thap": 0.196,
+    "cao": 1.354,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20A_rieng_co_phan_usd",
+   "gia_tri": -0.228,
+   "don_vi": "điểm % GDP / +1% USD trong 4 quý",
+   "cach": "riêng vốn cổ phần",
+   "ky": "2007–2014",
+   "n": 32,
+   "khong_chac": {
+    "thap": -0.435,
+    "cao": -0.021,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z20_sau_fed",
+   "gia_tri": -0.688,
+   "don_vi": "điểm % GDP / +1 điểm lãi suất Fed trong 4 quý",
+   "cach": "phép thử: Fed và USD của 4 quý SAU",
+   "ky": "2007–2024",
+   "n": 72,
+   "khong_chac": {
+    "thap": -1.609,
+    "cao": 0.233,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z20_sau_usd",
+   "gia_tri": -0.005,
+   "don_vi": "điểm % GDP / +1% USD trong 4 quý",
+   "cach": "phép thử: Fed và USD của 4 quý SAU",
+   "ky": "2007–2024",
+   "n": 72,
+   "khong_chac": {
+    "thap": -0.121,
+    "cao": 0.11,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z20_dich_vong_fed",
+   "gia_tri": 0.161,
+   "don_vi": "tỷ lệ lần dịch vòng cho hệ số mạnh bằng số thật",
+   "cach": "dịch vòng từ 8 quý",
+   "ky": "2007–2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z20_dich_vong_usd",
+   "gia_tri": 0.0,
+   "don_vi": "tỷ lệ lần dịch vòng cho hệ số mạnh bằng số thật",
+   "cach": "dịch vòng từ 8 quý",
+   "ky": "2007–2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20B_nhieu_nuoc_fed",
+   "gia_tri": 0.072,
+   "don_vi": "điểm % GDP / +1 điểm lãi suất Fed trong 4 quý",
+   "cach": "vốn cổ phần vào nước mới nổi, cố định nước, sai số gộp theo quý (4 trễ)",
+   "ky": "2007–2025",
+   "n": 1590,
+   "khong_chac": {
+    "thap": -0.049,
+    "cao": 0.193,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "22 nước"
+  },
+  {
+   "id": "20B_nhieu_nuoc_usd",
+   "gia_tri": -0.005,
+   "don_vi": "điểm % GDP / +1% USD trong 4 quý",
+   "cach": "vốn cổ phần vào nước mới nổi, cố định nước, sai số gộp theo quý (4 trễ)",
+   "ky": "2007–2025",
+   "n": 1590,
+   "khong_chac": {
+    "thap": -0.018,
+    "cao": 0.007,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "22 nước"
+  },
+  {
+   "id": "20B_tu_2010_fed",
+   "gia_tri": 0.031,
+   "don_vi": "điểm % GDP / +1 điểm lãi suất Fed trong 4 quý",
+   "cach": "như trên, từ 2010",
+   "ky": "2010–2025",
+   "n": 1338,
+   "khong_chac": {
+    "thap": -0.088,
+    "cao": 0.15,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "22 nước"
+  },
+  {
+   "id": "20B_tu_2010_usd",
+   "gia_tri": -0.01,
+   "don_vi": "điểm % GDP / +1% USD trong 4 quý",
+   "cach": "như trên, từ 2010",
+   "ky": "2010–2025",
+   "n": 1338,
+   "khong_chac": {
+    "thap": -0.023,
+    "cao": 0.003,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "22 nước"
+  },
+  {
+   "id": "Z20B_sau_fed",
+   "gia_tri": 0.009,
+   "don_vi": "điểm % GDP / +1 điểm lãi suất Fed trong 4 quý",
+   "cach": "phép thử: 4 quý SAU",
+   "ky": "2007–2024",
+   "n": 1590,
+   "khong_chac": {
+    "thap": -0.069,
+    "cao": 0.087,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "22 nước"
+  },
+  {
+   "id": "Z20B_sau_usd",
+   "gia_tri": 0.002,
+   "don_vi": "điểm % GDP / +1% USD trong 4 quý",
+   "cach": "phép thử: 4 quý SAU",
+   "ky": "2007–2024",
+   "n": 1590,
+   "khong_chac": {
+    "thap": -0.023,
+    "cao": 0.027,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "22 nước"
+  },
+  {
+   "id": "20C_lang_gieng",
+   "gia_tri": 0.45,
+   "don_vi": "điểm % GDP / +1 điểm ở 6 nước",
+   "cach": "theo trung bình 6 nước châu Á",
+   "ky": "2007–2024",
+   "n": 72,
+   "khong_chac": {
+    "thap": -0.022,
+    "cao": 0.922,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20C_tuong_quan",
+   "gia_tri": 0.21,
+   "don_vi": "tương quan",
+   "cach": "6 nước châu Á",
+   "ky": "2007–2024",
+   "n": 72,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20C_tuong_quan_tu_2015",
+   "gia_tri": 0.111,
+   "don_vi": "tương quan",
+   "cach": "6 nước châu Á",
+   "ky": "2015–2024",
+   "n": 40,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_SA_2018",
+   "gia_tri": 1.99,
+   "don_vi": "tỷ USD vốn cổ phần vào",
+   "cach": "cộng 4 quý",
+   "ky": "2018",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_SA_2018_hon_nuoc_khac",
+   "gia_tri": 0.37,
+   "don_vi": "điểm % GDP so với trung vị nước khác",
+   "cach": "cộng 4 quý",
+   "ky": "2018",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_SA_2019",
+   "gia_tri": 22.47,
+   "don_vi": "tỷ USD vốn cổ phần vào",
+   "cach": "cộng 4 quý",
+   "ky": "2019",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_SA_2019_hon_nuoc_khac",
+   "gia_tri": 2.53,
+   "don_vi": "điểm % GDP so với trung vị nước khác",
+   "cach": "cộng 4 quý",
+   "ky": "2019",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_SA_2020",
+   "gia_tri": 5.72,
+   "don_vi": "tỷ USD vốn cổ phần vào",
+   "cach": "cộng 4 quý",
+   "ky": "2020",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_SA_2020_hon_nuoc_khac",
+   "gia_tri": 1.09,
+   "don_vi": "điểm % GDP so với trung vị nước khác",
+   "cach": "cộng 4 quý",
+   "ky": "2020",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_SA_2021",
+   "gia_tri": 4.77,
+   "don_vi": "tỷ USD vốn cổ phần vào",
+   "cach": "cộng 4 quý",
+   "ky": "2021",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_SA_2021_hon_nuoc_khac",
+   "gia_tri": 0.55,
+   "don_vi": "điểm % GDP so với trung vị nước khác",
+   "cach": "cộng 4 quý",
+   "ky": "2021",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_SA_2022",
+   "gia_tri": 10.8,
+   "don_vi": "tỷ USD vốn cổ phần vào",
+   "cach": "cộng 4 quý",
+   "ky": "2022",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_SA_2022_hon_nuoc_khac",
+   "gia_tri": 0.91,
+   "don_vi": "điểm % GDP so với trung vị nước khác",
+   "cach": "cộng 4 quý",
+   "ky": "2022",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_SA_2023",
+   "gia_tri": 4.22,
+   "don_vi": "tỷ USD vốn cổ phần vào",
+   "cach": "cộng 4 quý",
+   "ky": "2023",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_SA_2023_hon_nuoc_khac",
+   "gia_tri": 0.33,
+   "don_vi": "điểm % GDP so với trung vị nước khác",
+   "cach": "cộng 4 quý",
+   "ky": "2023",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_SA_2024",
+   "gia_tri": 6.25,
+   "don_vi": "tỷ USD vốn cổ phần vào",
+   "cach": "cộng 4 quý",
+   "ky": "2024",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_SA_2024_hon_nuoc_khac",
+   "gia_tri": 0.53,
+   "don_vi": "điểm % GDP so với trung vị nước khác",
+   "cach": "cộng 4 quý",
+   "ky": "2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2016",
+   "gia_tri": -0.03,
+   "don_vi": "tỷ USD vốn cổ phần vào",
+   "cach": "cộng 4 quý",
+   "ky": "2016",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2016_hon_nuoc_khac",
+   "gia_tri": -0.12,
+   "don_vi": "điểm % GDP so với trung vị nước khác",
+   "cach": "cộng 4 quý",
+   "ky": "2016",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2017",
+   "gia_tri": 0.41,
+   "don_vi": "tỷ USD vốn cổ phần vào",
+   "cach": "cộng 4 quý",
+   "ky": "2017",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2017_hon_nuoc_khac",
+   "gia_tri": 0.11,
+   "don_vi": "điểm % GDP so với trung vị nước khác",
+   "cach": "cộng 4 quý",
+   "ky": "2017",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2018",
+   "gia_tri": 0.41,
+   "don_vi": "tỷ USD vốn cổ phần vào",
+   "cach": "cộng 4 quý",
+   "ky": "2018",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2018_hon_nuoc_khac",
+   "gia_tri": 0.44,
+   "don_vi": "điểm % GDP so với trung vị nước khác",
+   "cach": "cộng 4 quý",
+   "ky": "2018",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2019",
+   "gia_tri": 0.17,
+   "don_vi": "tỷ USD vốn cổ phần vào",
+   "cach": "cộng 4 quý",
+   "ky": "2019",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2019_hon_nuoc_khac",
+   "gia_tri": 0.12,
+   "don_vi": "điểm % GDP so với trung vị nước khác",
+   "cach": "cộng 4 quý",
+   "ky": "2019",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2020",
+   "gia_tri": 0.24,
+   "don_vi": "tỷ USD vốn cổ phần vào",
+   "cach": "cộng 4 quý",
+   "ky": "2020",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2020_hon_nuoc_khac",
+   "gia_tri": 0.56,
+   "don_vi": "điểm % GDP so với trung vị nước khác",
+   "cach": "cộng 4 quý",
+   "ky": "2020",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2021",
+   "gia_tri": -1.95,
+   "don_vi": "tỷ USD vốn cổ phần vào",
+   "cach": "cộng 4 quý",
+   "ky": "2021",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2021_hon_nuoc_khac",
+   "gia_tri": -1.24,
+   "don_vi": "điểm % GDP so với trung vị nước khác",
+   "cach": "cộng 4 quý",
+   "ky": "2021",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2022",
+   "gia_tri": 1.21,
+   "don_vi": "tỷ USD vốn cổ phần vào",
+   "cach": "cộng 4 quý",
+   "ky": "2022",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2022_hon_nuoc_khac",
+   "gia_tri": 0.69,
+   "don_vi": "điểm % GDP so với trung vị nước khác",
+   "cach": "cộng 4 quý",
+   "ky": "2022",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2023",
+   "gia_tri": -0.37,
+   "don_vi": "tỷ USD vốn cổ phần vào",
+   "cach": "cộng 4 quý",
+   "ky": "2023",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2023_hon_nuoc_khac",
+   "gia_tri": -0.25,
+   "don_vi": "điểm % GDP so với trung vị nước khác",
+   "cach": "cộng 4 quý",
+   "ky": "2023",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2024",
+   "gia_tri": 0.37,
+   "don_vi": "tỷ USD vốn cổ phần vào",
+   "cach": "cộng 4 quý",
+   "ky": "2024",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2024_hon_nuoc_khac",
+   "gia_tri": 0.27,
+   "don_vi": "điểm % GDP so với trung vị nước khác",
+   "cach": "cộng 4 quý",
+   "ky": "2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2006",
+   "gia_tri": 1.3,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2006",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2007",
+   "gia_tri": 6.2,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2007",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2008",
+   "gia_tri": -0.6,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2008",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2009",
+   "gia_tri": -0.1,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2009",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2010",
+   "gia_tri": 2.4,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2010",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2011",
+   "gia_tri": 1.4,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2011",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2012",
+   "gia_tri": 1.3,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2012",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2013",
+   "gia_tri": 1.5,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2013",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2014",
+   "gia_tri": 0.1,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2014",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2015",
+   "gia_tri": -0.1,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2015",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2016",
+   "gia_tri": 0.2,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2016",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2017",
+   "gia_tri": 2.1,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2017",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2018",
+   "gia_tri": 3.0,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2018",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2019",
+   "gia_tri": 3.0,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2019",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2020",
+   "gia_tri": -1.3,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2020",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2021",
+   "gia_tri": 0.3,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2021",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2022",
+   "gia_tri": 1.5,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2022",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2023",
+   "gia_tri": -1.2,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2023",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2024",
+   "gia_tri": -5.7,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2025",
+   "gia_tri": -4.9,
+   "don_vi": "tỷ USD, dương là vào",
+   "cach": "vốn gián tiếp ròng, World Bank, đổi dấu",
+   "ky": "2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2023_2025",
+   "gia_tri": -11.8,
+   "don_vi": "tỷ USD",
+   "cach": "cộng ba năm",
+   "ky": "2023–2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20N_2016_2019",
+   "gia_tri": 8.3,
+   "don_vi": "tỷ USD",
+   "cach": "cộng bốn năm",
+   "ky": "2016–2019",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20E_tq_cung_ngay",
+   "don_vi": "tương quan mua ròng với % VN-Index",
+   "cach": "Finhay, ngày",
+   "ky": "2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_tq_hang_cung_ngay",
+   "don_vi": "tương quan hạng",
+   "cach": "Finhay, ngày",
+   "ky": "2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_tq_ngay_sau",
+   "don_vi": "tương quan mua ròng với % VN-Index",
+   "cach": "Finhay, ngày",
+   "ky": "2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_tq_hang_ngay_sau",
+   "don_vi": "tương quan hạng",
+   "cach": "Finhay, ngày",
+   "ky": "2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_tq_ngay_truoc",
+   "don_vi": "tương quan mua ròng với % VN-Index",
+   "cach": "Finhay, ngày",
+   "ky": "2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_tq_hang_ngay_truoc",
+   "don_vi": "tương quan hạng",
+   "cach": "Finhay, ngày",
+   "ky": "2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_ban_rong_2026",
+   "don_vi": "nghìn tỉ đồng, HOSE",
+   "cach": "Finhay, ngày",
+   "ky": "tới 24/12/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_ngay_ban_rong",
+   "don_vi": "% số ngày bán ròng",
+   "cach": "Finhay, ngày",
+   "ky": "2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_ngay_ban_ma_tang",
+   "don_vi": "% ngày bán ròng mà chỉ số tăng",
+   "cach": "Finhay, ngày",
+   "ky": "2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_ngay_mua_ma_tang",
+   "don_vi": "% ngày mua ròng mà chỉ số tăng",
+   "cach": "Finhay, ngày",
+   "ky": "2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_ty_trong",
+   "don_vi": "% khối lượng giao dịch",
+   "cach": "Finhay, ngày",
+   "ky": "2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_01",
+   "don_vi": "nghìn tỉ đồng mua ròng",
+   "cach": "Finhay, ngày",
+   "ky": "1/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_01_chi_so",
+   "don_vi": "% VN-Index",
+   "cach": "Finhay, ngày",
+   "ky": "1/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_02",
+   "don_vi": "nghìn tỉ đồng mua ròng",
+   "cach": "Finhay, ngày",
+   "ky": "2/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_02_chi_so",
+   "don_vi": "% VN-Index",
+   "cach": "Finhay, ngày",
+   "ky": "2/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_03",
+   "don_vi": "nghìn tỉ đồng mua ròng",
+   "cach": "Finhay, ngày",
+   "ky": "3/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_03_chi_so",
+   "don_vi": "% VN-Index",
+   "cach": "Finhay, ngày",
+   "ky": "3/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_04",
+   "don_vi": "nghìn tỉ đồng mua ròng",
+   "cach": "Finhay, ngày",
+   "ky": "4/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_04_chi_so",
+   "don_vi": "% VN-Index",
+   "cach": "Finhay, ngày",
+   "ky": "4/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_05",
+   "don_vi": "nghìn tỉ đồng mua ròng",
+   "cach": "Finhay, ngày",
+   "ky": "5/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_05_chi_so",
+   "don_vi": "% VN-Index",
+   "cach": "Finhay, ngày",
+   "ky": "5/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_06",
+   "don_vi": "nghìn tỉ đồng mua ròng",
+   "cach": "Finhay, ngày",
+   "ky": "6/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_06_chi_so",
+   "don_vi": "% VN-Index",
+   "cach": "Finhay, ngày",
+   "ky": "6/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_07",
+   "don_vi": "nghìn tỉ đồng mua ròng",
+   "cach": "Finhay, ngày",
+   "ky": "7/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_07_chi_so",
+   "don_vi": "% VN-Index",
+   "cach": "Finhay, ngày",
+   "ky": "7/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_08",
+   "don_vi": "nghìn tỉ đồng mua ròng",
+   "cach": "Finhay, ngày",
+   "ky": "8/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_08_chi_so",
+   "don_vi": "% VN-Index",
+   "cach": "Finhay, ngày",
+   "ky": "8/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_09",
+   "don_vi": "nghìn tỉ đồng mua ròng",
+   "cach": "Finhay, ngày",
+   "ky": "9/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_09_chi_so",
+   "don_vi": "% VN-Index",
+   "cach": "Finhay, ngày",
+   "ky": "9/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_10",
+   "don_vi": "nghìn tỉ đồng mua ròng",
+   "cach": "Finhay, ngày",
+   "ky": "10/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_10_chi_so",
+   "don_vi": "% VN-Index",
+   "cach": "Finhay, ngày",
+   "ky": "10/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_11",
+   "don_vi": "nghìn tỉ đồng mua ròng",
+   "cach": "Finhay, ngày",
+   "ky": "11/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_11_chi_so",
+   "don_vi": "% VN-Index",
+   "cach": "Finhay, ngày",
+   "ky": "11/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_12",
+   "don_vi": "nghìn tỉ đồng mua ròng",
+   "cach": "Finhay, ngày",
+   "ky": "12/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_thang_12_chi_so",
+   "don_vi": "% VN-Index",
+   "cach": "Finhay, ngày",
+   "ky": "12/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_sau_nang_hang",
+   "don_vi": "nghìn tỉ đồng mua ròng",
+   "cach": "Finhay, ngày",
+   "ky": "21/9–24/12/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_tuan_truoc_nang_hang",
+   "don_vi": "nghìn tỉ đồng mua ròng",
+   "cach": "Finhay, ngày",
+   "ky": "14–18/9/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "21A_chinh_ls",
+   "gia_tri": -3.149,
+   "don_vi": "% giá / +1 điểm lãi suất 10 năm",
+   "cach": "Δ12 tháng, Newey-West 12",
+   "ky": "1960–9/2026",
+   "n": 801,
+   "khong_chac": {
+    "thap": -5.366,
+    "cao": -0.931,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21A_chinh_ln",
+   "gia_tri": 0.188,
+   "don_vi": "% giá / +1% lợi nhuận",
+   "cach": "Δ12 tháng, Newey-West 12",
+   "ky": "1960–9/2026",
+   "n": 801,
+   "khong_chac": {
+    "thap": 0.08,
+    "cao": 0.295,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21A_1960_1999_ls",
+   "gia_tri": -3.779,
+   "don_vi": "% giá / +1 điểm lãi suất 10 năm",
+   "cach": "như trên",
+   "ky": "1960–1999",
+   "n": 480,
+   "khong_chac": {
+    "thap": -6.1,
+    "cao": -1.458,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21A_1960_1999_ln",
+   "gia_tri": -0.14,
+   "don_vi": "% giá / +1% lợi nhuận",
+   "cach": "như trên",
+   "ky": "1960–1999",
+   "n": 480,
+   "khong_chac": {
+    "thap": -0.388,
+    "cao": 0.107,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21A_2000_2020_ls",
+   "gia_tri": 6.812,
+   "don_vi": "% giá / +1 điểm lãi suất 10 năm",
+   "cach": "như trên",
+   "ky": "2000–2020",
+   "n": 252,
+   "khong_chac": {
+    "thap": 1.969,
+    "cao": 11.656,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21A_2000_2020_ln",
+   "gia_tri": 0.168,
+   "don_vi": "% giá / +1% lợi nhuận",
+   "cach": "như trên",
+   "ky": "2000–2020",
+   "n": 252,
+   "khong_chac": {
+    "thap": 0.078,
+    "cao": 0.257,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21A_2021_2026_ls",
+   "gia_tri": -11.245,
+   "don_vi": "% giá / +1 điểm lãi suất 10 năm",
+   "cach": "như trên",
+   "ky": "2021–2026",
+   "n": 69,
+   "khong_chac": {
+    "thap": -17.676,
+    "cao": -4.814,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21A_2021_2026_ln",
+   "gia_tri": 0.279,
+   "don_vi": "% giá / +1% lợi nhuận",
+   "cach": "như trên",
+   "ky": "2021–2026",
+   "n": 69,
+   "khong_chac": {
+    "thap": 0.154,
+    "cao": 0.405,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21A_ls_thuc_ls",
+   "gia_tri": 1.229,
+   "don_vi": "% giá / +1 điểm lãi suất 10 năm",
+   "cach": "lãi suất trừ CPI 12 tháng",
+   "ky": "1960–2026",
+   "n": 801,
+   "khong_chac": {
+    "thap": -0.355,
+    "cao": 2.812,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21A_ls_thuc_ln",
+   "gia_tri": 0.189,
+   "don_vi": "% giá / +1% lợi nhuận",
+   "cach": "lãi suất trừ CPI 12 tháng",
+   "ky": "1960–2026",
+   "n": 801,
+   "khong_chac": {
+    "thap": 0.082,
+    "cao": 0.295,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21A_bo_2008_2010_ls",
+   "gia_tri": -3.509,
+   "don_vi": "% giá / +1 điểm lãi suất 10 năm",
+   "cach": "bỏ 2008–2010",
+   "ky": "1960–2026",
+   "n": 765,
+   "khong_chac": {
+    "thap": -5.693,
+    "cao": -1.325,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21A_bo_2008_2010_ln",
+   "gia_tri": 0.175,
+   "don_vi": "% giá / +1% lợi nhuận",
+   "cach": "bỏ 2008–2010",
+   "ky": "1960–2026",
+   "n": 765,
+   "khong_chac": {
+    "thap": 0.016,
+    "cao": 0.335,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21A_pe10_ls",
+   "gia_tri": -3.001,
+   "don_vi": "% P/E bình quân 10 năm / +1 điểm",
+   "cach": "vế trái là giá chia lợi nhuận 10 năm",
+   "ky": "1960–2026",
+   "n": 801,
+   "khong_chac": {
+    "thap": -5.369,
+    "cao": -0.632,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21A_ln_sau_ls",
+   "gia_tri": -3.18,
+   "don_vi": "% giá / +1 điểm lãi suất 10 năm",
+   "cach": "thêm lợi nhuận 12 tháng sau",
+   "ky": "1960–9/2025",
+   "n": 789,
+   "khong_chac": {
+    "thap": -5.458,
+    "cao": -0.902,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21A_ln_sau_ln",
+   "gia_tri": 0.19,
+   "don_vi": "% giá / +1% lợi nhuận",
+   "cach": "thêm lợi nhuận 12 tháng sau",
+   "ky": "1960–9/2025",
+   "n": 789,
+   "khong_chac": {
+    "thap": 0.075,
+    "cao": 0.306,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21A_ln_nam_sau",
+   "gia_tri": 0.015,
+   "don_vi": "% giá / +1% lợi nhuận 12 tháng sau",
+   "cach": "giá hôm nay theo lợi nhuận năm sau",
+   "ky": "1960–9/2025",
+   "n": 789,
+   "khong_chac": {
+    "thap": -0.052,
+    "cao": 0.082,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z21_ls_sau",
+   "gia_tri": 1.531,
+   "don_vi": "% giá / +1 điểm lãi suất 10 năm",
+   "cach": "phép thử: lãi suất 12 tháng SAU",
+   "ky": "1960–9/2025",
+   "n": 792,
+   "khong_chac": {
+    "thap": -0.547,
+    "cao": 3.609,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z21_dich_vong_ls",
+   "gia_tri": 0.011,
+   "don_vi": "tỷ lệ lần dịch vòng cho hệ số mạnh bằng số thật",
+   "cach": "dịch vòng từ 24 tháng",
+   "ky": "1960–2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z21_dich_vong_ln",
+   "gia_tri": 0.0,
+   "don_vi": "tỷ lệ lần dịch vòng cho hệ số mạnh bằng số thật",
+   "cach": "dịch vòng từ 24 tháng",
+   "ky": "1960–2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21B_5nam_tu_1960",
+   "gia_tri": 0.306,
+   "don_vi": "% giá thực / +1% lợi nhuận thực",
+   "cach": "đổi 5 năm, Newey-West 60",
+   "ky": "1960–2026",
+   "n": 801,
+   "khong_chac": {
+    "thap": 0.188,
+    "cao": 0.424,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z21B_5nam_dich_vong",
+   "gia_tri": 0.0,
+   "don_vi": "tỷ lệ lần dịch vòng cho hệ số mạnh bằng số thật",
+   "cach": "dịch vòng",
+   "ky": "1960–2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21B_5nam_tu_1881",
+   "gia_tri": 0.418,
+   "don_vi": "% giá thực / +1% lợi nhuận thực",
+   "cach": "đổi 5 năm, Newey-West 60",
+   "ky": "1881–2026",
+   "n": 1749,
+   "khong_chac": {
+    "thap": 0.275,
+    "cao": 0.562,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21B_10nam_tu_1960",
+   "gia_tri": 0.458,
+   "don_vi": "% giá thực / +1% lợi nhuận thực",
+   "cach": "đổi 10 năm, Newey-West 120",
+   "ky": "1960–2026",
+   "n": 801,
+   "khong_chac": {
+    "thap": 0.197,
+    "cao": 0.72,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "Z21B_10nam_dich_vong",
+   "gia_tri": 0.0,
+   "don_vi": "tỷ lệ lần dịch vòng cho hệ số mạnh bằng số thật",
+   "cach": "dịch vòng",
+   "ky": "1960–2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21B_10nam_tu_1881",
+   "gia_tri": 0.556,
+   "don_vi": "% giá thực / +1% lợi nhuận thực",
+   "cach": "đổi 10 năm, Newey-West 120",
+   "ky": "1881–2026",
+   "n": 1749,
+   "khong_chac": {
+    "thap": 0.338,
+    "cao": 0.775,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21B_10nam_bo_2008_2010",
+   "gia_tri": 0.519,
+   "don_vi": "% giá thực / +1% lợi nhuận thực",
+   "cach": "bỏ các mốc dính lợi nhuận 2008–2010",
+   "ky": "1960–2026",
+   "n": 729,
+   "khong_chac": {
+    "thap": -0.217,
+    "cao": 1.255,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2026_9thang_gia",
+   "gia_tri": 11.9,
+   "don_vi": "%",
+   "cach": "2025-12 tới 2026-09, giá bình quân tháng",
+   "ky": "2026_9thang",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2026_9thang_ln",
+   "gia_tri": 25.3,
+   "don_vi": "%",
+   "cach": "lợi nhuận 12 tháng đã qua",
+   "ky": "2026_9thang",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2026_9thang_pe",
+   "gia_tri": -10.7,
+   "don_vi": "%",
+   "cach": "P/E",
+   "ky": "2026_9thang",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2026_9thang_pe_dau",
+   "gia_tri": 29.1,
+   "don_vi": "lần",
+   "cach": "P/E",
+   "ky": "2025-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2026_9thang_pe_cuoi",
+   "gia_tri": 26.0,
+   "don_vi": "lần",
+   "cach": "P/E",
+   "ky": "2026-09",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2026_9thang_ls",
+   "gia_tri": 0.85,
+   "don_vi": "điểm",
+   "cach": "lãi suất 10 năm",
+   "ky": "2026_9thang",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2022_gia",
+   "gia_tri": -16.3,
+   "don_vi": "%",
+   "cach": "2021-12 tới 2022-12, giá bình quân tháng",
+   "ky": "2022",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2022_ln",
+   "gia_tri": -12.7,
+   "don_vi": "%",
+   "cach": "lợi nhuận 12 tháng đã qua",
+   "ky": "2022",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2022_pe",
+   "gia_tri": -4.1,
+   "don_vi": "%",
+   "cach": "P/E",
+   "ky": "2022",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2022_pe_dau",
+   "gia_tri": 23.6,
+   "don_vi": "lần",
+   "cach": "P/E",
+   "ky": "2021-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2022_pe_cuoi",
+   "gia_tri": 22.6,
+   "don_vi": "lần",
+   "cach": "P/E",
+   "ky": "2022-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2022_ls",
+   "gia_tri": 2.15,
+   "don_vi": "điểm",
+   "cach": "lãi suất 10 năm",
+   "ky": "2022",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2020_gia",
+   "gia_tri": 16.3,
+   "don_vi": "%",
+   "cach": "2019-12 tới 2020-12, giá bình quân tháng",
+   "ky": "2020",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2020_ln",
+   "gia_tri": -32.5,
+   "don_vi": "%",
+   "cach": "lợi nhuận 12 tháng đã qua",
+   "ky": "2020",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2020_pe",
+   "gia_tri": 72.4,
+   "don_vi": "%",
+   "cach": "P/E",
+   "ky": "2020",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2020_pe_dau",
+   "gia_tri": 22.8,
+   "don_vi": "lần",
+   "cach": "P/E",
+   "ky": "2019-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2020_pe_cuoi",
+   "gia_tri": 39.3,
+   "don_vi": "lần",
+   "cach": "P/E",
+   "ky": "2020-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2020_ls",
+   "gia_tri": -0.93,
+   "don_vi": "điểm",
+   "cach": "lãi suất 10 năm",
+   "ky": "2020",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2010_2019_gia",
+   "gia_tri": 186.1,
+   "don_vi": "%",
+   "cach": "2009-12 tới 2019-12, giá bình quân tháng",
+   "ky": "2010_2019",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2010_2019_ln",
+   "gia_tri": 173.6,
+   "don_vi": "%",
+   "cach": "lợi nhuận 12 tháng đã qua",
+   "ky": "2010_2019",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2010_2019_pe",
+   "gia_tri": 4.6,
+   "don_vi": "%",
+   "cach": "P/E",
+   "ky": "2010_2019",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2010_2019_pe_dau",
+   "gia_tri": 21.8,
+   "don_vi": "lần",
+   "cach": "P/E",
+   "ky": "2009-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2010_2019_pe_cuoi",
+   "gia_tri": 22.8,
+   "don_vi": "lần",
+   "cach": "P/E",
+   "ky": "2019-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2010_2019_ls",
+   "gia_tri": -1.73,
+   "don_vi": "điểm",
+   "cach": "lãi suất 10 năm",
+   "ky": "2010_2019",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2000_2009_gia",
+   "gia_tri": -22.3,
+   "don_vi": "%",
+   "cach": "1999-12 tới 2009-12, giá bình quân tháng",
+   "ky": "2000_2009",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2000_2009_ln",
+   "gia_tri": 5.8,
+   "don_vi": "%",
+   "cach": "lợi nhuận 12 tháng đã qua",
+   "ky": "2000_2009",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2000_2009_pe",
+   "gia_tri": -26.5,
+   "don_vi": "%",
+   "cach": "P/E",
+   "ky": "2000_2009",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2000_2009_pe_dau",
+   "gia_tri": 29.7,
+   "don_vi": "lần",
+   "cach": "P/E",
+   "ky": "1999-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2000_2009_pe_cuoi",
+   "gia_tri": 21.8,
+   "don_vi": "lần",
+   "cach": "P/E",
+   "ky": "2009-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2000_2009_ls",
+   "gia_tri": -2.69,
+   "don_vi": "điểm",
+   "cach": "lãi suất 10 năm",
+   "ky": "2000_2009",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_1966_1981_gia",
+   "gia_tri": 35.0,
+   "don_vi": "%",
+   "cach": "1965-12 tới 1981-12, giá bình quân tháng",
+   "ky": "1966_1981",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_1966_1981_ln",
+   "gia_tri": 196.0,
+   "don_vi": "%",
+   "cach": "lợi nhuận 12 tháng đã qua",
+   "ky": "1966_1981",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_1966_1981_pe",
+   "gia_tri": -54.4,
+   "don_vi": "%",
+   "cach": "P/E",
+   "ky": "1966_1981",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_1966_1981_pe_dau",
+   "gia_tri": 17.7,
+   "don_vi": "lần",
+   "cach": "P/E",
+   "ky": "1965-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_1966_1981_pe_cuoi",
+   "gia_tri": 8.1,
+   "don_vi": "lần",
+   "cach": "P/E",
+   "ky": "1981-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_1966_1981_ls",
+   "gia_tri": 9.1,
+   "don_vi": "điểm",
+   "cach": "lãi suất 10 năm",
+   "ky": "1966_1981",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2023_2025_gia",
+   "gia_tri": 75.2,
+   "don_vi": "%",
+   "cach": "2022-12 tới 2025-12, giá bình quân tháng",
+   "ky": "2023_2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2023_2025_ln",
+   "gia_tri": 36.5,
+   "don_vi": "%",
+   "cach": "lợi nhuận 12 tháng đã qua",
+   "ky": "2023_2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2023_2025_pe",
+   "gia_tri": 28.3,
+   "don_vi": "%",
+   "cach": "P/E",
+   "ky": "2023_2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2023_2025_pe_dau",
+   "gia_tri": 22.6,
+   "don_vi": "lần",
+   "cach": "P/E",
+   "ky": "2022-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2023_2025_pe_cuoi",
+   "gia_tri": 29.1,
+   "don_vi": "lần",
+   "cach": "P/E",
+   "ky": "2025-12",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_2023_2025_ls",
+   "gia_tri": 0.52,
+   "don_vi": "điểm",
+   "cach": "lãi suất 10 năm",
+   "ky": "2023_2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_dinh_10_2026",
+   "gia_tri": 7727.0,
+   "don_vi": "điểm, bình quân tháng",
+   "cach": "tệp số",
+   "ky": "10/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_11_2026",
+   "gia_tri": 7390.0,
+   "don_vi": "điểm, bình quân tháng",
+   "cach": "tệp số",
+   "ky": "11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_10_11",
+   "gia_tri": -4.4,
+   "don_vi": "%",
+   "cach": "bình quân tháng",
+   "ky": "10→11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_11_2026_so_12_2025",
+   "gia_tri": 7.8,
+   "don_vi": "%",
+   "cach": "bình quân tháng",
+   "ky": "12/2025→11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_pe10_9_2026",
+   "gia_tri": 38.4,
+   "don_vi": "lần",
+   "cach": "giá chia lợi nhuận bình quân 10 năm",
+   "ky": "11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_pe10_dinh_1999",
+   "gia_tri": 44.2,
+   "don_vi": "lần",
+   "cach": "như trên",
+   "ky": "12/1999",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21C_pe10_trung_vi",
+   "gia_tri": 21.2,
+   "don_vi": "lần",
+   "cach": "trung vị",
+   "ky": "1960–2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21D_chinh",
+   "gia_tri": 1.202,
+   "don_vi": "% VN-Index / +1% S&P 500",
+   "cach": "Δ3 tháng, Newey-West 3",
+   "ky": "2001–2017",
+   "n": 194,
+   "khong_chac": {
+    "thap": 0.733,
+    "cao": 1.671,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21D_chinh_r2",
+   "gia_tri": 20.0,
+   "don_vi": "% mức lên xuống đi cùng S&P 500",
+   "cach": "R bình phương",
+   "ky": "2001–2017",
+   "n": 194,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21D_bo_2007_2009",
+   "gia_tri": 0.883,
+   "don_vi": "% VN-Index / +1% S&P 500",
+   "cach": "Δ3 tháng, Newey-West 3",
+   "ky": "2001–2017",
+   "n": 158,
+   "khong_chac": {
+    "thap": 0.141,
+    "cao": 1.626,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21D_bo_2007_2009_r2",
+   "gia_tri": 9.0,
+   "don_vi": "% mức lên xuống đi cùng S&P 500",
+   "cach": "R bình phương",
+   "ky": "2001–2017",
+   "n": 158,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21D_tu_2010",
+   "gia_tri": 0.567,
+   "don_vi": "% VN-Index / +1% S&P 500",
+   "cach": "Δ3 tháng, Newey-West 3",
+   "ky": "2001–2017",
+   "n": 88,
+   "khong_chac": {
+    "thap": 0.194,
+    "cao": 0.94,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21D_tu_2010_r2",
+   "gia_tri": 10.0,
+   "don_vi": "% mức lên xuống đi cùng S&P 500",
+   "cach": "R bình phương",
+   "ky": "2001–2017",
+   "n": 88,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21K_2017_2026",
+   "don_vi": "% VN-Index / +1% S&P 500",
+   "cach": "Finhay, Δ3 tháng",
+   "ky": "2017–2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "21K_r2",
+   "don_vi": "%",
+   "cach": "Finhay",
+   "ky": "2017–2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "H20_sp500",
+   "gia_tri": -0.008,
+   "don_vi": "điểm % GDP / +1% S&P 500 trong 4 quý",
+   "cach": "THÊM SAU: thêm S&P 500 vào 20A",
+   "ky": "2007–2024",
+   "n": 72,
+   "khong_chac": {
+    "thap": -0.048,
+    "cao": 0.032,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H20_usd_khi_co_sp500",
+   "gia_tri": -0.179,
+   "don_vi": "điểm % GDP / +1% USD trong 4 quý",
+   "cach": "THÊM SAU: thêm S&P 500 vào 20A",
+   "ky": "2007–2024",
+   "n": 72,
+   "khong_chac": {
+    "thap": -0.35,
+    "cao": -0.007,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20U_2025Q1",
+   "gia_tri": 5.8,
+   "don_vi": "% chỉ số USD rộng so cùng quý năm trước",
+   "cach": "Fed H.10, bình quân quý",
+   "ky": "2025Q1",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20U_2025Q4",
+   "gia_tri": -4.0,
+   "don_vi": "% chỉ số USD rộng so cùng quý năm trước",
+   "cach": "Fed H.10, bình quân quý",
+   "ky": "2025Q4",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20U_2026Q1",
+   "gia_tri": -6.7,
+   "don_vi": "% chỉ số USD rộng so cùng quý năm trước",
+   "cach": "Fed H.10, bình quân quý",
+   "ky": "2026Q1",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20U_2026Q2",
+   "gia_tri": -2.5,
+   "don_vi": "% chỉ số USD rộng so cùng quý năm trước",
+   "cach": "Fed H.10, bình quân quý",
+   "ky": "2026Q2",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20U_2026Q3",
+   "gia_tri": -0.6,
+   "don_vi": "% chỉ số USD rộng so cùng quý năm trước",
+   "cach": "Fed H.10, bình quân quý",
+   "ky": "2026Q3",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20U_2026Q4",
+   "gia_tri": 1.8,
+   "don_vi": "% chỉ số USD rộng so cùng quý năm trước",
+   "cach": "Fed H.10, bình quân quý",
+   "ky": "2026Q4",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2020_so_du_bao",
+   "gia_tri": 7.0,
+   "don_vi": "% của 3,5 tỉ USD IMF dự",
+   "cach": "chia",
+   "ky": "2020",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20D_KW_2021_so_du_bao",
+   "gia_tri": -56.0,
+   "don_vi": "% của 3,5 tỉ USD IMF dự",
+   "cach": "chia",
+   "ky": "2021",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20G_gdp_2025",
+   "gia_tri": 515.0,
+   "don_vi": "tỷ USD",
+   "cach": "GDP Việt Nam, World Bank",
+   "ky": "2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20G_usd5_20A_chinh_usd",
+   "gia_tri": -4.3,
+   "don_vi": "tỷ USD một năm khi USD +5%",
+   "cach": "hệ số nhân 5 nhân GDP 2025",
+   "ky": "quy đổi",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20G_usd5_20A_rieng_co_phan_usd",
+   "gia_tri": -5.9,
+   "don_vi": "tỷ USD một năm khi USD +5%",
+   "cach": "hệ số nhân 5 nhân GDP 2025",
+   "ky": "quy đổi",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20G_usd5_20A_tu_2010_usd",
+   "gia_tri": -1.3,
+   "don_vi": "tỷ USD một năm khi USD +5%",
+   "cach": "hệ số nhân 5 nhân GDP 2025",
+   "ky": "quy đổi",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20E_quy2",
+   "don_vi": "nghìn tỉ đồng mua ròng",
+   "cach": "Finhay, ngày",
+   "ky": "quy2",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_quy3",
+   "don_vi": "nghìn tỉ đồng mua ròng",
+   "cach": "Finhay, ngày",
+   "ky": "quy3",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_quy4",
+   "don_vi": "nghìn tỉ đồng mua ròng",
+   "cach": "Finhay, ngày",
+   "ky": "quy4",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_2026_chi_so",
+   "don_vi": "% VN-Index",
+   "cach": "Finhay, ngày",
+   "ky": "31/12/2025→24/12/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_dong_cua_cuoi",
+   "don_vi": "điểm",
+   "cach": "Finhay, ngày",
+   "ky": "24/12/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "20E_binh_quan_phien",
+   "don_vi": "tỉ đồng một phiên",
+   "cach": "Finhay, ngày",
+   "ky": "2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "21L_12_2025",
+   "gia_tri": 4.14,
+   "don_vi": "%",
+   "cach": "lãi suất 10 năm, bình quân tháng",
+   "ky": "12/2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "21L_9_2026",
+   "gia_tri": 4.99,
+   "don_vi": "%",
+   "cach": "lãi suất 10 năm",
+   "ky": "9/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "20S_tu_2015_usd",
+   "gia_tri": -0.013,
+   "don_vi": "điểm % GDP / +1% USD",
+   "cach": "như 20A, từ 2015",
+   "ky": "2015–2024",
+   "n": 40,
+   "dung_ket_noi": false,
+   "ghi_chu": "Thêm sau khi soát",
+   "khong_chac": {
+    "thap": -0.059,
+    "cao": 0.032,
+    "kieu": "95%"
+   }
+  },
+  {
+   "id": "20S_them_tre_usd",
+   "gia_tri": -0.02,
+   "don_vi": "điểm % GDP / +1% USD",
+   "cach": "như 20A, thêm vốn quý trước",
+   "ky": "2007–2024",
+   "n": 72,
+   "dung_ket_noi": false,
+   "ghi_chu": "Thêm sau khi soát",
+   "khong_chac": {
+    "thap": -0.063,
+    "cao": 0.024,
+    "kieu": "95%"
+   }
+  },
+  {
+   "id": "20S_hai_phien",
+   "don_vi": "nghìn tỉ đồng mua ròng",
+   "cach": "Finhay, cộng hai phiên 9/10 và 25/11/2026",
+   "ky": "2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "21S_tu_2023_ls",
+   "gia_tri": -3.7,
+   "don_vi": "% giá / +1 điểm lãi suất 10 năm",
+   "cach": "như 21A, từ 2023",
+   "ky": "2023–9/2026",
+   "n": 45,
+   "dung_ket_noi": false,
+   "ghi_chu": "Thêm sau khi soát",
+   "khong_chac": {
+    "thap": -9.11,
+    "cao": 1.711,
+    "kieu": "95%"
+   }
+  }
+ ]
+}

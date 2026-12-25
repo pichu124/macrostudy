@@ -81,6 +81,23 @@ NHOM_THE = [
                 "Định giá VN-Index",
                 "Lãi suất lên được cho là kéo giá cổ phiếu xuống, nhưng số Việt Nam ủng hộ rất yếu.",
             ),
+            (
+                "vn-von-ngoai",
+                "the-von-ngoai",
+                "Khối ngoại mua bán cổ phiếu",
+                "Khối ngoại bán ròng thì chỉ số chưa chắc giảm. Được nâng hạng cũng chưa chắc có tiền vào ròng.",
+            ),
+        ],
+    ),
+    (
+        "Kinh tế Mỹ",
+        [
+            (
+                "us-co-phieu",
+                "the-co-phieu-my",
+                "Giá cổ phiếu Mỹ",
+                "Năm 2026 lợi nhuận tăng nhanh hơn giá. Cổ phiếu Mỹ vẫn đắt so với lịch sử và dồn vào ít công ty.",
+            )
         ],
     ),
     (
@@ -122,6 +139,8 @@ TEN_QUAN_HE = {
     "vn-xuat-khau-my": ["thuế", "sức mua", "máy tính"],
     "mam-non-tu": ["số sinh", "miễn học phí"],
     "vn-index-dinh-gia": ["lãi suất", "lợi nhuận"],
+    "vn-von-ngoai": ["USD mạnh lên", "lãi suất Mỹ", "nâng hạng"],
+    "us-co-phieu": ["lãi suất dài hạn", "lợi nhuận"],
 }
 
 # (từ thẻ, tới thẻ) -> (chiều, bậc tin về hướng ghi ở thẻ đích)
@@ -132,6 +151,8 @@ MUI_TEN = {
     ("us-lai-suat-fed", "suc-manh-usd"): ("+", "vua"),
     ("us-lai-suat-fed", "usd-vnd"): ("+", "rat_thap"),
     ("suc-manh-usd", "usd-vnd"): ("+", "thap"),
+    ("us-lai-suat-fed", "vn-von-ngoai"): ("-", "rat_thap"),
+    ("suc-manh-usd", "vn-von-ngoai"): ("-", "thap"),
     ("usd-vnd", "vn-gia-xang"): ("+", "rat_thap"),
     ("vn-ls-tien-gui", "vn-ls-cho-vay"): ("+", "vua"),
     ("vn-ls-tien-gui", "vn-index-dinh-gia"): ("-", "rat_thap"),
