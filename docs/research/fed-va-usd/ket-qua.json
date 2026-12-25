@@ -1,0 +1,2548 @@
+{
+ "phuong_phap_sha256": "e9035edbaf73fac7faae1175b439731b417b6068507083760812318c585f621c",
+ "so": [
+  {
+   "id": "4A_lam_phat_truoc",
+   "gia_tri": 2.4412,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "hồi quy quý có quán tính, tác động khi đã chỉnh xong",
+   "ky": "1987Q3–2008Q3",
+   "n": 85,
+   "khong_chac": {
+    "thap": 0.8009,
+    "cao": 4.0815,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_that_nghiep_truoc",
+   "gia_tri": -1.8261,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "hồi quy quý có quán tính, tác động khi đã chỉnh xong",
+   "ky": "1987Q3–2008Q3",
+   "n": 85,
+   "khong_chac": {
+    "thap": -3.1513,
+    "cao": -0.5009,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_quan_tinh_truoc",
+   "gia_tri": 0.9006,
+   "don_vi": "phần lãi suất quý trước giữ lại",
+   "cach": "hồi quy quý có quán tính, tác động khi đã chỉnh xong",
+   "ky": "1987Q3–2008Q3",
+   "n": 85,
+   "khong_chac": {
+    "thap": 0.8133,
+    "cao": 0.9879,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_nua_duong_truoc",
+   "gia_tri": 6.6227,
+   "don_vi": "quý",
+   "cach": "ln(0,5)/ln(quán tính)",
+   "ky": "1987Q3–2008Q3",
+   "n": 85,
+   "khong_chac": {
+    "thap": 3.355,
+    "cao": 57.0087,
+    "kieu": "95% của quán tính; 999 nghĩa là không có chặn trên"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4B_lam_phat_truoc",
+   "gia_tri": 1.95,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "hồi quy quý không quán tính",
+   "ky": "1987Q3–2008Q3",
+   "n": 85,
+   "khong_chac": {
+    "thap": 1.2585,
+    "cao": 2.6414,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4B_that_nghiep_truoc",
+   "gia_tri": -1.0229,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "hồi quy quý không quán tính",
+   "ky": "1987Q3–2008Q3",
+   "n": 85,
+   "khong_chac": {
+    "thap": -1.3991,
+    "cao": -0.6466,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4C_lam_phat_truoc",
+   "gia_tri": 1.0517,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "thay đổi 4 quý theo thay đổi 4 quý",
+   "ky": "1987Q3–2008Q3",
+   "n": 85,
+   "khong_chac": {
+    "thap": 0.6131,
+    "cao": 1.4903,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4C_that_nghiep_truoc",
+   "gia_tri": -1.6762,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "thay đổi 4 quý theo thay đổi 4 quý",
+   "ky": "1987Q3–2008Q3",
+   "n": 85,
+   "khong_chac": {
+    "thap": -2.1129,
+    "cao": -1.2395,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_lam_phat_sau",
+   "gia_tri": 2.1684,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "hồi quy quý có quán tính, tác động khi đã chỉnh xong",
+   "ky": "2016Q2–2026Q2, bỏ quý chạm đáy",
+   "n": 32,
+   "khong_chac": {
+    "thap": 1.7313,
+    "cao": 2.6056,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_that_nghiep_sau",
+   "gia_tri": -2.2468,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "hồi quy quý có quán tính, tác động khi đã chỉnh xong",
+   "ky": "2016Q2–2026Q2, bỏ quý chạm đáy",
+   "n": 32,
+   "khong_chac": {
+    "thap": -3.5922,
+    "cao": -0.9013,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_quan_tinh_sau",
+   "gia_tri": 0.8324,
+   "don_vi": "phần lãi suất quý trước giữ lại",
+   "cach": "hồi quy quý có quán tính, tác động khi đã chỉnh xong",
+   "ky": "2016Q2–2026Q2, bỏ quý chạm đáy",
+   "n": 32,
+   "khong_chac": {
+    "thap": 0.8026,
+    "cao": 0.8623,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_nua_duong_sau",
+   "gia_tri": 3.7795,
+   "don_vi": "quý",
+   "cach": "ln(0,5)/ln(quán tính)",
+   "ky": "2016Q2–2026Q2, bỏ quý chạm đáy",
+   "n": 32,
+   "khong_chac": {
+    "thap": 3.1519,
+    "cao": 4.6782,
+    "kieu": "95% của quán tính; 999 nghĩa là không có chặn trên"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4B_lam_phat_sau",
+   "gia_tri": 0.7721,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "hồi quy quý không quán tính",
+   "ky": "2016Q1–2026Q2, bỏ quý chạm đáy",
+   "n": 34,
+   "khong_chac": {
+    "thap": -0.0491,
+    "cao": 1.5934,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4B_that_nghiep_sau",
+   "gia_tri": 0.8296,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "hồi quy quý không quán tính",
+   "ky": "2016Q1–2026Q2, bỏ quý chạm đáy",
+   "n": 34,
+   "khong_chac": {
+    "thap": -1.7345,
+    "cao": 3.3938,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4C_lam_phat_sau",
+   "gia_tri": -1.0842,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "thay đổi 4 quý theo thay đổi 4 quý",
+   "ky": "2017Q1–2026Q2, bỏ quý chạm đáy",
+   "n": 26,
+   "khong_chac": {
+    "thap": -1.4948,
+    "cao": -0.6737,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4C_that_nghiep_sau",
+   "gia_tri": -3.3058,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "thay đổi 4 quý theo thay đổi 4 quý",
+   "ky": "2017Q1–2026Q2, bỏ quý chạm đáy",
+   "n": 26,
+   "khong_chac": {
+    "thap": -5.2417,
+    "cao": -1.37,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_lam_phat_gop",
+   "gia_tri": 2.7614,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "hồi quy quý có quán tính, tác động khi đã chỉnh xong",
+   "ky": "1987Q3–2026Q2, bỏ quý chạm đáy",
+   "n": 118,
+   "khong_chac": {
+    "thap": 1.667,
+    "cao": 3.8558,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_that_nghiep_gop",
+   "gia_tri": -2.0498,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "hồi quy quý có quán tính, tác động khi đã chỉnh xong",
+   "ky": "1987Q3–2026Q2, bỏ quý chạm đáy",
+   "n": 118,
+   "khong_chac": {
+    "thap": -3.3663,
+    "cao": -0.7333,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_quan_tinh_gop",
+   "gia_tri": 0.8935,
+   "don_vi": "phần lãi suất quý trước giữ lại",
+   "cach": "hồi quy quý có quán tính, tác động khi đã chỉnh xong",
+   "ky": "1987Q3–2026Q2, bỏ quý chạm đáy",
+   "n": 118,
+   "khong_chac": {
+    "thap": 0.8478,
+    "cao": 0.9392,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_nua_duong_gop",
+   "gia_tri": 6.1543,
+   "don_vi": "quý",
+   "cach": "ln(0,5)/ln(quán tính)",
+   "ky": "1987Q3–2026Q2, bỏ quý chạm đáy",
+   "n": 118,
+   "khong_chac": {
+    "thap": 4.1981,
+    "cao": 11.0439,
+    "kieu": "95% của quán tính; 999 nghĩa là không có chặn trên"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4B_lam_phat_gop",
+   "gia_tri": 1.2502,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "hồi quy quý không quán tính",
+   "ky": "1987Q3–2026Q2, bỏ quý chạm đáy",
+   "n": 120,
+   "khong_chac": {
+    "thap": 0.0145,
+    "cao": 2.4859,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4B_that_nghiep_gop",
+   "gia_tri": -0.7165,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "hồi quy quý không quán tính",
+   "ky": "1987Q3–2026Q2, bỏ quý chạm đáy",
+   "n": 120,
+   "khong_chac": {
+    "thap": -1.3788,
+    "cao": -0.0542,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4C_lam_phat_gop",
+   "gia_tri": 0.0931,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "thay đổi 4 quý theo thay đổi 4 quý",
+   "ky": "1987Q3–2026Q2, bỏ quý chạm đáy",
+   "n": 112,
+   "khong_chac": {
+    "thap": -0.8724,
+    "cao": 1.0587,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4C_that_nghiep_gop",
+   "gia_tri": -1.7626,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "thay đổi 4 quý theo thay đổi 4 quý",
+   "ky": "1987Q3–2026Q2, bỏ quý chạm đáy",
+   "n": 112,
+   "khong_chac": {
+    "thap": -2.2405,
+    "cao": -1.2846,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_lam_phat_sau_ca_day",
+   "gia_tri": 2.011,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "hồi quy quý có quán tính, tác động khi đã chỉnh xong",
+   "ky": "2009Q1–2026Q2",
+   "n": 70,
+   "khong_chac": {
+    "thap": 0.5989,
+    "cao": 3.4231,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_that_nghiep_sau_ca_day",
+   "gia_tri": -0.6501,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "hồi quy quý có quán tính, tác động khi đã chỉnh xong",
+   "ky": "2009Q1–2026Q2",
+   "n": 70,
+   "khong_chac": {
+    "thap": -1.2913,
+    "cao": -0.009,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_quan_tinh_sau_ca_day",
+   "gia_tri": 0.9129,
+   "don_vi": "phần lãi suất quý trước giữ lại",
+   "cach": "hồi quy quý có quán tính, tác động khi đã chỉnh xong",
+   "ky": "2009Q1–2026Q2",
+   "n": 70,
+   "khong_chac": {
+    "thap": 0.8437,
+    "cao": 0.9822,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_nua_duong_sau_ca_day",
+   "gia_tri": 7.6099,
+   "don_vi": "quý",
+   "cach": "ln(0,5)/ln(quán tính)",
+   "ky": "2009Q1–2026Q2",
+   "n": 70,
+   "khong_chac": {
+    "thap": 4.0781,
+    "cao": 38.5673,
+    "kieu": "95% của quán tính; 999 nghĩa là không có chặn trên"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4B_lam_phat_sau_ca_day",
+   "gia_tri": 0.5044,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "hồi quy quý không quán tính",
+   "ky": "2009Q1–2026Q2",
+   "n": 70,
+   "khong_chac": {
+    "thap": -0.2961,
+    "cao": 1.3049,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4B_that_nghiep_sau_ca_day",
+   "gia_tri": -0.4392,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "hồi quy quý không quán tính",
+   "ky": "2009Q1–2026Q2",
+   "n": 70,
+   "khong_chac": {
+    "thap": -0.7603,
+    "cao": -0.1182,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4C_lam_phat_sau_ca_day",
+   "gia_tri": -0.3733,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "thay đổi 4 quý theo thay đổi 4 quý",
+   "ky": "2009Q1–2026Q2",
+   "n": 70,
+   "khong_chac": {
+    "thap": -0.7459,
+    "cao": -0.0006,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4C_that_nghiep_sau_ca_day",
+   "gia_tri": -0.5093,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "thay đổi 4 quý theo thay đổi 4 quý",
+   "ky": "2009Q1–2026Q2",
+   "n": 70,
+   "khong_chac": {
+    "thap": -0.7214,
+    "cao": -0.2972,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_lam_phat_gop_ca_day",
+   "gia_tri": 2.1064,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "hồi quy quý có quán tính, tác động khi đã chỉnh xong",
+   "ky": "1987Q3–2026Q2",
+   "n": 156,
+   "khong_chac": {
+    "thap": 0.6457,
+    "cao": 3.5671,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_that_nghiep_gop_ca_day",
+   "gia_tri": -1.2485,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "hồi quy quý có quán tính, tác động khi đã chỉnh xong",
+   "ky": "1987Q3–2026Q2",
+   "n": 156,
+   "khong_chac": {
+    "thap": -2.0993,
+    "cao": -0.3977,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_quan_tinh_gop_ca_day",
+   "gia_tri": 0.9237,
+   "don_vi": "phần lãi suất quý trước giữ lại",
+   "cach": "hồi quy quý có quán tính, tác động khi đã chỉnh xong",
+   "ky": "1987Q3–2026Q2",
+   "n": 156,
+   "khong_chac": {
+    "thap": 0.877,
+    "cao": 0.9705,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4A_nua_duong_gop_ca_day",
+   "gia_tri": 8.7353,
+   "don_vi": "quý",
+   "cach": "ln(0,5)/ln(quán tính)",
+   "ky": "1987Q3–2026Q2",
+   "n": 156,
+   "khong_chac": {
+    "thap": 5.2792,
+    "cao": 23.1298,
+    "kieu": "95% của quán tính; 999 nghĩa là không có chặn trên"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4B_lam_phat_gop_ca_day",
+   "gia_tri": 1.0355,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "hồi quy quý không quán tính",
+   "ky": "1987Q3–2026Q2",
+   "n": 156,
+   "khong_chac": {
+    "thap": -0.1909,
+    "cao": 2.262,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4B_that_nghiep_gop_ca_day",
+   "gia_tri": -0.7705,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "hồi quy quý không quán tính",
+   "ky": "1987Q3–2026Q2",
+   "n": 156,
+   "khong_chac": {
+    "thap": -1.0814,
+    "cao": -0.4596,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4C_lam_phat_gop_ca_day",
+   "gia_tri": -0.163,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "thay đổi 4 quý theo thay đổi 4 quý",
+   "ky": "1987Q3–2026Q2",
+   "n": 156,
+   "khong_chac": {
+    "thap": -0.7009,
+    "cao": 0.3749,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4C_that_nghiep_gop_ca_day",
+   "gia_tri": -0.7199,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "thay đổi 4 quý theo thay đổi 4 quý",
+   "ky": "1987Q3–2026Q2",
+   "n": 156,
+   "khong_chac": {
+    "thap": -1.1061,
+    "cao": -0.3337,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_gia_dich_vong_A_lam_phat_truoc",
+   "gia_tri": -1.2727,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "chuỗi nguyên nhân dịch vòng 20 quý trở lên; trung vị",
+   "ky": "1987Q3–2008Q3",
+   "n": 46,
+   "khong_chac": {
+    "thap": -16.2567,
+    "cao": 11.2779,
+    "kieu": "95% các lần dịch"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "hệ số thật 2.44, TRONG khoảng; tỷ lệ dịch vòng mạnh bằng hoặc hơn: 0.565"
+  },
+  {
+   "id": "4_gia_dich_vong_A_that_nghiep_truoc",
+   "gia_tri": -1.0004,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "chuỗi nguyên nhân dịch vòng 20 quý trở lên; trung vị",
+   "ky": "1987Q3–2008Q3",
+   "n": 46,
+   "khong_chac": {
+    "thap": -22.3818,
+    "cao": 5.2658,
+    "kieu": "95% các lần dịch"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "hệ số thật -1.83, TRONG khoảng; tỷ lệ dịch vòng mạnh bằng hoặc hơn: 0.500"
+  },
+  {
+   "id": "4_gia_dich_vong_C_lam_phat_truoc",
+   "gia_tri": -0.1851,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "chuỗi nguyên nhân dịch vòng 20 quý trở lên; trung vị",
+   "ky": "1987Q3–2008Q3",
+   "n": 46,
+   "khong_chac": {
+    "thap": -1.1322,
+    "cao": 0.7152,
+    "kieu": "95% các lần dịch"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "hệ số thật 1.05, ngoài khoảng; tỷ lệ dịch vòng mạnh bằng hoặc hơn: 0.065"
+  },
+  {
+   "id": "4_gia_dich_vong_C_that_nghiep_truoc",
+   "gia_tri": 0.0899,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "chuỗi nguyên nhân dịch vòng 20 quý trở lên; trung vị",
+   "ky": "1987Q3–2008Q3",
+   "n": 46,
+   "khong_chac": {
+    "thap": -1.1479,
+    "cao": 1.0648,
+    "kieu": "95% các lần dịch"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "hệ số thật -1.68, ngoài khoảng; tỷ lệ dịch vòng mạnh bằng hoặc hơn: 0.000"
+  },
+  {
+   "id": "4_gia_dich_vong_A_lam_phat_gop",
+   "gia_tri": -0.4491,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "chuỗi nguyên nhân dịch vòng 20 quý trở lên; trung vị",
+   "ky": "1987Q3–2026Q2",
+   "n": 117,
+   "khong_chac": {
+    "thap": -4.741,
+    "cao": 8.3113,
+    "kieu": "95% các lần dịch"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "hệ số thật 2.76, TRONG khoảng; tỷ lệ dịch vòng mạnh bằng hoặc hơn: 0.291"
+  },
+  {
+   "id": "4_gia_dich_vong_A_that_nghiep_gop",
+   "gia_tri": 0.0512,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "chuỗi nguyên nhân dịch vòng 20 quý trở lên; trung vị",
+   "ky": "1987Q3–2026Q2",
+   "n": 117,
+   "khong_chac": {
+    "thap": -1.9231,
+    "cao": 1.8191,
+    "kieu": "95% các lần dịch"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "hệ số thật -2.05, ngoài khoảng; tỷ lệ dịch vòng mạnh bằng hoặc hơn: 0.051"
+  },
+  {
+   "id": "4_gia_dich_vong_C_lam_phat_gop",
+   "gia_tri": -0.0537,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "chuỗi nguyên nhân dịch vòng 20 quý trở lên; trung vị",
+   "ky": "1987Q3–2026Q2",
+   "n": 117,
+   "khong_chac": {
+    "thap": -0.5262,
+    "cao": 0.4837,
+    "kieu": "95% các lần dịch"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "hệ số thật 0.09, TRONG khoảng; tỷ lệ dịch vòng mạnh bằng hoặc hơn: 0.786"
+  },
+  {
+   "id": "4_gia_dich_vong_C_that_nghiep_gop",
+   "gia_tri": -0.0704,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "chuỗi nguyên nhân dịch vòng 20 quý trở lên; trung vị",
+   "ky": "1987Q3–2026Q2",
+   "n": 117,
+   "khong_chac": {
+    "thap": -0.389,
+    "cao": 0.4856,
+    "kieu": "95% các lần dịch"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "hệ số thật -1.76, ngoài khoảng; tỷ lệ dịch vòng mạnh bằng hoặc hơn: 0.000"
+  },
+  {
+   "id": "4_ngoai_mau_tat_ca",
+   "gia_tri": 1.1772,
+   "don_vi": "lần sai số của câu \"giữ nguyên\"",
+   "cach": "đoán lãi suất 4 quý sau, chỉ dùng số tới lúc đó (số đã sửa)",
+   "ky": "gốc đoán 2000Q1–2025Q2",
+   "n": 102,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "sai số mô hình 1.80 điểm, giữ nguyên 1.53 điểm"
+  },
+  {
+   "id": "4_ngoai_mau_truoc_2009",
+   "gia_tri": 1.3731,
+   "don_vi": "lần sai số của câu \"giữ nguyên\"",
+   "cach": "đoán lãi suất 4 quý sau, chỉ dùng số tới lúc đó (số đã sửa)",
+   "ky": "gốc đoán 2000Q1–2007Q4",
+   "n": 32,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "sai số mô hình 2.74 điểm, giữ nguyên 1.99 điểm"
+  },
+  {
+   "id": "4_ngoai_mau_2008_2021",
+   "gia_tri": 1.2152,
+   "don_vi": "lần sai số của câu \"giữ nguyên\"",
+   "cach": "đoán lãi suất 4 quý sau, chỉ dùng số tới lúc đó (số đã sửa)",
+   "ky": "gốc đoán 2008Q1–2020Q4",
+   "n": 52,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "sai số mô hình 1.03 điểm, giữ nguyên 0.85 điểm"
+  },
+  {
+   "id": "4_ngoai_mau_tu_2021",
+   "gia_tri": 0.6822,
+   "don_vi": "lần sai số của câu \"giữ nguyên\"",
+   "cach": "đoán lãi suất 4 quý sau, chỉ dùng số tới lúc đó (số đã sửa)",
+   "ky": "gốc đoán 2021Q1–2025Q2",
+   "n": 18,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "sai số mô hình 1.37 điểm, giữ nguyên 2.01 điểm"
+  },
+  {
+   "id": "4_ngoai_mau_goc_2021Q1",
+   "gia_tri": 0.3843,
+   "don_vi": "%",
+   "cach": "lãi suất 4 quý sau theo mô hình",
+   "ky": "2021Q1",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lúc đó 0.08, thật sau 4 quý 0.12"
+  },
+  {
+   "id": "4_ngoai_mau_goc_2021Q4",
+   "gia_tri": 1.2465,
+   "don_vi": "%",
+   "cach": "lãi suất 4 quý sau theo mô hình",
+   "ky": "2021Q4",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lúc đó 0.08, thật sau 4 quý 3.65"
+  },
+  {
+   "id": "4T_2009Q3_r2_goc",
+   "gia_tri": -2.0481,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 2.0, hệ số thất nghiệp 1",
+   "ky": "2009Q3",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 0.15; lạm phát lõi 0.67; thất nghiệp 9.64, bình thường 5.59"
+  },
+  {
+   "id": "4T_2009Q3_r2_nang_viec_lam",
+   "gia_tri": -6.0965,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 2.0, hệ số thất nghiệp 2",
+   "ky": "2009Q3",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 0.15; lạm phát lõi 0.67; thất nghiệp 9.64, bình thường 5.59"
+  },
+  {
+   "id": "4T_2009Q3_r14_goc",
+   "gia_tri": -2.6481,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 1.4, hệ số thất nghiệp 1",
+   "ky": "2009Q3",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 0.15; lạm phát lõi 0.67; thất nghiệp 9.64, bình thường 5.59"
+  },
+  {
+   "id": "4T_2009Q3_r14_nang_viec_lam",
+   "gia_tri": -6.6965,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 1.4, hệ số thất nghiệp 2",
+   "ky": "2009Q3",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 0.15; lạm phát lõi 0.67; thất nghiệp 9.64, bình thường 5.59"
+  },
+  {
+   "id": "4T_2021Q2_r2_goc",
+   "gia_tri": 4.1839,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 2.0, hệ số thất nghiệp 1",
+   "ky": "2021Q2",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 0.07; lạm phát lõi 3.43; thất nghiệp 5.96, bình thường 4.00"
+  },
+  {
+   "id": "4T_2021Q2_r2_nang_viec_lam",
+   "gia_tri": 2.2238,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 2.0, hệ số thất nghiệp 2",
+   "ky": "2021Q2",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 0.07; lạm phát lõi 3.43; thất nghiệp 5.96, bình thường 4.00"
+  },
+  {
+   "id": "4T_2021Q2_r14_goc",
+   "gia_tri": 3.5839,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 1.4, hệ số thất nghiệp 1",
+   "ky": "2021Q2",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 0.07; lạm phát lõi 3.43; thất nghiệp 5.96, bình thường 4.00"
+  },
+  {
+   "id": "4T_2021Q2_r14_nang_viec_lam",
+   "gia_tri": 1.6238,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 1.4, hệ số thất nghiệp 2",
+   "ky": "2021Q2",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 0.07; lạm phát lõi 3.43; thất nghiệp 5.96, bình thường 4.00"
+  },
+  {
+   "id": "4T_2021Q4_r2_goc",
+   "gia_tri": 7.9059,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 2.0, hệ số thất nghiệp 1",
+   "ky": "2021Q4",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 0.08; lạm phát lõi 4.75; thất nghiệp 4.22, bình thường 4.00"
+  },
+  {
+   "id": "4T_2021Q4_r2_nang_viec_lam",
+   "gia_tri": 7.6843,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 2.0, hệ số thất nghiệp 2",
+   "ky": "2021Q4",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 0.08; lạm phát lõi 4.75; thất nghiệp 4.22, bình thường 4.00"
+  },
+  {
+   "id": "4T_2021Q4_r14_goc",
+   "gia_tri": 7.3059,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 1.4, hệ số thất nghiệp 1",
+   "ky": "2021Q4",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 0.08; lạm phát lõi 4.75; thất nghiệp 4.22, bình thường 4.00"
+  },
+  {
+   "id": "4T_2021Q4_r14_nang_viec_lam",
+   "gia_tri": 7.0843,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 1.4, hệ số thất nghiệp 2",
+   "ky": "2021Q4",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 0.08; lạm phát lõi 4.75; thất nghiệp 4.22, bình thường 4.00"
+  },
+  {
+   "id": "4T_2022Q4_r2_goc",
+   "gia_tri": 9.3126,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 2.0, hệ số thất nghiệp 1",
+   "ky": "2022Q4",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 3.65; lạm phát lõi 5.29; thất nghiệp 3.62, bình thường 4.00"
+  },
+  {
+   "id": "4T_2022Q4_r2_nang_viec_lam",
+   "gia_tri": 9.6936,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 2.0, hệ số thất nghiệp 2",
+   "ky": "2022Q4",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 3.65; lạm phát lõi 5.29; thất nghiệp 3.62, bình thường 4.00"
+  },
+  {
+   "id": "4T_2022Q4_r14_goc",
+   "gia_tri": 8.7126,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 1.4, hệ số thất nghiệp 1",
+   "ky": "2022Q4",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 3.65; lạm phát lõi 5.29; thất nghiệp 3.62, bình thường 4.00"
+  },
+  {
+   "id": "4T_2022Q4_r14_nang_viec_lam",
+   "gia_tri": 9.0936,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 1.4, hệ số thất nghiệp 2",
+   "ky": "2022Q4",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 3.65; lạm phát lõi 5.29; thất nghiệp 3.62, bình thường 4.00"
+  },
+  {
+   "id": "4T_2026Q2_r2_goc",
+   "gia_tri": 5.5689,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 2.0, hệ số thất nghiệp 1",
+   "ky": "2026Q2",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 3.63; lạm phát lõi 3.10; thất nghiệp 4.27, bình thường 4.20"
+  },
+  {
+   "id": "4T_2026Q2_r2_nang_viec_lam",
+   "gia_tri": 5.4945,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 2.0, hệ số thất nghiệp 2",
+   "ky": "2026Q2",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 3.63; lạm phát lõi 3.10; thất nghiệp 4.27, bình thường 4.20"
+  },
+  {
+   "id": "4T_2026Q2_r14_goc",
+   "gia_tri": 4.9689,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 1.4, hệ số thất nghiệp 1",
+   "ky": "2026Q2",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 3.63; lạm phát lõi 3.10; thất nghiệp 4.27, bình thường 4.20"
+  },
+  {
+   "id": "4T_2026Q2_r14_nang_viec_lam",
+   "gia_tri": 4.8945,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, lãi suất thực trung tính 1.4, hệ số thất nghiệp 2",
+   "ky": "2026Q2",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "lãi suất thật 3.63; lạm phát lõi 3.10; thất nghiệp 4.27, bình thường 4.20"
+  },
+  {
+   "id": "4T_2026Q4_r2_goc",
+   "gia_tri": 6.05,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, số dự báo trung vị của Fed 9/12/2026, lãi suất thực trung tính 2.0, hệ số thất nghiệp 1",
+   "ky": "2026Q4",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "giữa biên độ thật 4,125"
+  },
+  {
+   "id": "4T_2026Q4_r2_nang_viec_lam",
+   "gia_tri": 6.15,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, số dự báo trung vị của Fed 9/12/2026, lãi suất thực trung tính 2.0, hệ số thất nghiệp 2",
+   "ky": "2026Q4",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "giữa biên độ thật 4,125"
+  },
+  {
+   "id": "4T_2026Q4_r14_goc",
+   "gia_tri": 5.45,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, số dự báo trung vị của Fed 9/12/2026, lãi suất thực trung tính 1.4, hệ số thất nghiệp 1",
+   "ky": "2026Q4",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "giữa biên độ thật 4,125"
+  },
+  {
+   "id": "4T_2026Q4_r14_nang_viec_lam",
+   "gia_tri": 5.55,
+   "don_vi": "%",
+   "cach": "công thức kiểu Taylor, số dự báo trung vị của Fed 9/12/2026, lãi suất thực trung tính 1.4, hệ số thất nghiệp 2",
+   "ky": "2026Q4",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "giữa biên độ thật 4,125"
+  },
+  {
+   "id": "4_thang_loi_vuot_2_5_nam_2021",
+   "gia_tri": 11.0,
+   "don_vi": "tháng",
+   "cach": "từ 2021-04 (PCE lõi 12 tháng trên 2,5%) tới 3/2022 (lần tăng đầu)",
+   "ky": "2021–2022",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_pce_loi_2020-10",
+   "gia_tri": 1.4217,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA",
+   "ky": "2020-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_pce_2020-10",
+   "gia_tri": 1.1875,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA",
+   "ky": "2020-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_pce_loi_2021-12",
+   "gia_tri": 5.0842,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA",
+   "ky": "2021-12",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_pce_2021-12",
+   "gia_tri": 6.0445,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA",
+   "ky": "2021-12",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_pce_loi_2022-03",
+   "gia_tri": 5.5603,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA",
+   "ky": "2022-03",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_pce_2022-03",
+   "gia_tri": 6.9203,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA",
+   "ky": "2022-03",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_pce_loi_2025-10",
+   "gia_tri": 2.7048,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA",
+   "ky": "2025-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_pce_2025-10",
+   "gia_tri": 2.6574,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA",
+   "ky": "2025-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_pce_loi_2026-01",
+   "gia_tri": 2.938,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA",
+   "ky": "2026-01",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_pce_2026-01",
+   "gia_tri": 2.7284,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA",
+   "ky": "2026-01",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_pce_loi_2026-03",
+   "gia_tri": 3.1052,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA",
+   "ky": "2026-03",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_pce_2026-03",
+   "gia_tri": 3.3654,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA",
+   "ky": "2026-03",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_pce_loi_2026-06",
+   "gia_tri": 3.0412,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA",
+   "ky": "2026-06",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_pce_2026-06",
+   "gia_tri": 3.453,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA",
+   "ky": "2026-06",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_pce_loi_2026-08",
+   "gia_tri": 3.0471,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA",
+   "ky": "2026-08",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_pce_2026-08",
+   "gia_tri": 3.4552,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA",
+   "ky": "2026-08",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_pce_loi_2026-10",
+   "gia_tri": 3.2611,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA",
+   "ky": "2026-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4_pce_2026-10",
+   "gia_tri": 3.8446,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA",
+   "ky": "2026-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5E_chinh",
+   "gia_tri": 4.4344,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "ngày họp Fed, OLS, lợi suất 2 năm Mỹ",
+   "ky": "1/2006–12/2026",
+   "n": 166,
+   "khong_chac": {
+    "thap": 2.9877,
+    "cao": 5.8811,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0000; R2=0.26"
+  },
+  {
+   "id": "5E2_bo_khung_hoang",
+   "gia_tri": 3.8489,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "như E, bỏ 8/2008–6/2009 và 2020",
+   "ky": "1/2006–12/2026",
+   "n": 151,
+   "khong_chac": {
+    "thap": 2.664,
+    "cao": 5.0339,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0000; R2=0.22"
+  },
+  {
+   "id": "5E3_huber",
+   "gia_tri": 3.8757,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "như E, hồi quy Huber",
+   "ky": "1/2006–12/2026",
+   "n": 166,
+   "khong_chac": {
+    "thap": 2.7976,
+    "cao": 4.9538,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0000; R2=nan"
+  },
+  {
+   "id": "5E4_chenh_lech_euro",
+   "gia_tri": 3.3853,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "như E, trừ thay đổi lợi suất 2 năm euro",
+   "ky": "1/2006–12/2026",
+   "n": 163,
+   "khong_chac": {
+    "thap": 1.6199,
+    "cao": 5.1507,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0002; R2=0.15"
+  },
+  {
+   "id": "5E5_nuoc_giau",
+   "gia_tri": 5.8245,
+   "don_vi": "% USD so với nước giàu / +1 điểm lãi suất",
+   "cach": "như E, chỉ số các nước giàu",
+   "ky": "1/2006–12/2026",
+   "n": 166,
+   "khong_chac": {
+    "thap": 3.6848,
+    "cao": 7.9642,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0000; R2=0.26"
+  },
+  {
+   "id": "5E_2006_2014",
+   "gia_tri": 4.6573,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "ngày họp Fed, OLS",
+   "ky": "2006–2014",
+   "n": 72,
+   "khong_chac": {
+    "thap": 1.4925,
+    "cao": 7.8221,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0045; R2=0.23"
+  },
+  {
+   "id": "5E_2015_2021",
+   "gia_tri": 7.387,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "ngày họp Fed, OLS",
+   "ky": "2015–2021",
+   "n": 54,
+   "khong_chac": {
+    "thap": 3.4628,
+    "cao": 11.3112,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0004; R2=0.32"
+  },
+  {
+   "id": "5E_2022_2026",
+   "gia_tri": 3.3997,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "ngày họp Fed, OLS",
+   "ky": "2022–2026",
+   "n": 40,
+   "khong_chac": {
+    "thap": 2.0875,
+    "cao": 4.7119,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0000; R2=0.39"
+  },
+  {
+   "id": "5_gia_truoc_hop",
+   "gia_tri": -0.0845,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "USD trước ngày họp theo lợi suất ngày họp; phải bằng 0",
+   "ky": "1/2006–12/2026",
+   "n": 166,
+   "khong_chac": {
+    "thap": -0.6382,
+    "cao": 0.4692,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.7636; R2=0.00"
+  },
+  {
+   "id": "5_ngay_thuong",
+   "gia_tri": 0.1448,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "như E, thứ Ba và thứ Tư không họp; chỉ để so",
+   "ky": "1/2006–12/2026",
+   "n": 1989,
+   "khong_chac": {
+    "thap": -0.2333,
+    "cao": 0.523,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.4527; R2=0.00"
+  },
+  {
+   "id": "5_ngay_thuong_2025_2026",
+   "gia_tri": -0.9706,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "như trên",
+   "ky": "2025–12/2026",
+   "n": 186,
+   "khong_chac": {
+    "thap": -2.3175,
+    "cao": 0.3763,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.1568; R2=0.02"
+  },
+  {
+   "id": "5M_chinh",
+   "gia_tri": 3.1718,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "thay đổi trong tháng, chênh lệch 2 năm Mỹ − euro",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": {
+    "thap": 1.4997,
+    "cao": 4.8438,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0002; R2=0.12"
+  },
+  {
+   "id": "5M2_binh_quan",
+   "gia_tri": 2.6393,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "như M, số bình quân tháng",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": {
+    "thap": 0.7283,
+    "cao": 4.5502,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0070; R2=0.10"
+  },
+  {
+   "id": "5M3_ro_10_nen_kinh_te",
+   "gia_tri": 1.1184,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "như M2, lãi suất 3 tháng so với rổ 10 nền kinh tế",
+   "ky": "2006-02–2026-02",
+   "n": 240,
+   "khong_chac": {
+    "thap": 0.0467,
+    "cao": 2.19,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0409; R2=0.03"
+  },
+  {
+   "id": "5M4_12_thang",
+   "gia_tri": 3.1357,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "thay đổi 12 tháng, chồng nhau",
+   "ky": "2007-01–2026-11",
+   "n": 239,
+   "khong_chac": {
+    "thap": 1.4479,
+    "cao": 4.8236,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0003; R2=0.22"
+  },
+  {
+   "id": "5M_2006_2014",
+   "gia_tri": 4.1112,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "như M",
+   "ky": "2006–2014",
+   "n": 107,
+   "khong_chac": {
+    "thap": 2.0675,
+    "cao": 6.155,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0001; R2=0.19"
+  },
+  {
+   "id": "5M2_2006_2014",
+   "gia_tri": 4.2405,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "như M2",
+   "ky": "2006–2014",
+   "n": 107,
+   "khong_chac": {
+    "thap": 2.3003,
+    "cao": 6.1807,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0000; R2=0.23"
+  },
+  {
+   "id": "5M_2015_2021",
+   "gia_tri": 0.0343,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "như M",
+   "ky": "2015–2021",
+   "n": 84,
+   "khong_chac": {
+    "thap": -3.8741,
+    "cao": 3.9428,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.9861; R2=0.00"
+  },
+  {
+   "id": "5M2_2015_2021",
+   "gia_tri": -0.3283,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "như M2",
+   "ky": "2015–2021",
+   "n": 84,
+   "khong_chac": {
+    "thap": -4.4695,
+    "cao": 3.813,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.8751; R2=0.00"
+  },
+  {
+   "id": "5M_2022_2024",
+   "gia_tri": 4.2485,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "như M",
+   "ky": "2022–2024",
+   "n": 36,
+   "khong_chac": {
+    "thap": 2.2034,
+    "cao": 6.2935,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0002; R2=0.29"
+  },
+  {
+   "id": "5M2_2022_2024",
+   "gia_tri": 2.9744,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "như M2",
+   "ky": "2022–2024",
+   "n": 36,
+   "khong_chac": {
+    "thap": 1.2747,
+    "cao": 4.6741,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.0011; R2=0.24"
+  },
+  {
+   "id": "5M_2025_2026",
+   "gia_tri": 2.9432,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "như M",
+   "ky": "2025–2026",
+   "n": 23,
+   "khong_chac": {
+    "thap": -1.2232,
+    "cao": 7.1097,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.1566; R2=0.10"
+  },
+  {
+   "id": "5M2_2025_2026",
+   "gia_tri": 0.7504,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "như M2",
+   "ky": "2025–2026",
+   "n": 23,
+   "khong_chac": {
+    "thap": -2.8266,
+    "cao": 4.3274,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.6671; R2=0.01"
+  },
+  {
+   "id": "5_gia_thang_sau",
+   "gia_tri": -0.6939,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "hệ số của thay đổi chênh lệch tháng sau; phải bằng 0",
+   "ky": "2006-02–2026-11",
+   "n": 249,
+   "khong_chac": {
+    "thap": -2.0001,
+    "cao": 0.6123,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "p=0.2964; R2=nan"
+  },
+  {
+   "id": "5_cung_chieu_tat_ca",
+   "gia_tri": 70.1493,
+   "don_vi": "% số tháng",
+   "cach": "tháng chênh lệch đổi từ 0,1 điểm",
+   "ky": "2006-02–2026-11",
+   "n": 134,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5_cung_chieu_tu_2025",
+   "gia_tri": 73.3333,
+   "don_vi": "% số tháng",
+   "cach": "tháng chênh lệch đổi từ 0,1 điểm",
+   "ky": "2025-01–2026-11",
+   "n": 15,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5_ngoai_mau",
+   "gia_tri": 0.8847,
+   "don_vi": "lần sai số của câu \"USD đứng yên\"",
+   "cach": "ước tới 12/2021, đoán từng tháng 2022–11/2026 khi đã biết chênh lệch",
+   "ky": "2022-01–2026-11",
+   "n": 59,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "cộng dồn đoán 5.6%, thật 7.6%"
+  },
+  {
+   "id": "5K_4_2025_usd",
+   "gia_tri": -3.0385,
+   "don_vi": "%",
+   "cach": "USD rộng, 2025-04-01 tới 2025-04-30",
+   "ky": "1–30/4/2025",
+   "n": 22,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_4_2025_2y",
+   "gia_tri": -0.27,
+   "don_vi": "điểm",
+   "cach": "lợi suất 2 năm Mỹ",
+   "ky": "1–30/4/2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_4_2025_10y",
+   "gia_tri": 0.0,
+   "don_vi": "điểm",
+   "cach": "lợi suất 10 năm Mỹ",
+   "ky": "1–30/4/2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_4_2025_chenh_lech",
+   "gia_tri": 0.0252,
+   "don_vi": "điểm",
+   "cach": "chênh lệch 2 năm Mỹ − euro, 2025-04-01 tới 2025-04-30",
+   "ky": "1–30/4/2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_4_11_4_2025_usd",
+   "gia_tri": -1.428,
+   "don_vi": "%",
+   "cach": "USD rộng, 2025-04-04 tới 2025-04-11",
+   "ky": "4–11/4/2025",
+   "n": 6,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_4_11_4_2025_2y",
+   "gia_tri": 0.28,
+   "don_vi": "điểm",
+   "cach": "lợi suất 2 năm Mỹ",
+   "ky": "4–11/4/2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_4_11_4_2025_10y",
+   "gia_tri": 0.47,
+   "don_vi": "điểm",
+   "cach": "lợi suất 10 năm Mỹ",
+   "ky": "4–11/4/2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_4_11_4_2025_chenh_lech",
+   "gia_tri": 0.3715,
+   "don_vi": "điểm",
+   "cach": "chênh lệch 2 năm Mỹ − euro, 2025-04-04 tới 2025-04-11",
+   "ky": "4–11/4/2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_2025_usd",
+   "gia_tri": -7.3732,
+   "don_vi": "%",
+   "cach": "USD rộng, 2024-12-31 tới 2025-12-31",
+   "ky": "31/12/2024–31/12/2025",
+   "n": 251,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_2025_2y",
+   "gia_tri": -0.78,
+   "don_vi": "điểm",
+   "cach": "lợi suất 2 năm Mỹ",
+   "ky": "31/12/2024–31/12/2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_2025_10y",
+   "gia_tri": -0.4,
+   "don_vi": "điểm",
+   "cach": "lợi suất 10 năm Mỹ",
+   "ky": "31/12/2024–31/12/2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_2025_chenh_lech",
+   "gia_tri": -0.8808,
+   "don_vi": "điểm",
+   "cach": "chênh lệch 2 năm Mỹ − euro, 2025-01-02 tới 2025-12-31",
+   "ky": "31/12/2024–31/12/2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_2026_usd",
+   "gia_tri": 5.1228,
+   "don_vi": "%",
+   "cach": "USD rộng, 2025-12-31 tới 2026-12-18",
+   "ky": "31/12/2025–mới nhất",
+   "n": 243,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_2026_2y",
+   "gia_tri": 1.38,
+   "don_vi": "điểm",
+   "cach": "lợi suất 2 năm Mỹ",
+   "ky": "31/12/2025–mới nhất",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_2026_10y",
+   "gia_tri": 0.84,
+   "don_vi": "điểm",
+   "cach": "lợi suất 10 năm Mỹ",
+   "ky": "31/12/2025–mới nhất",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_2026_chenh_lech",
+   "gia_tri": 0.4439,
+   "don_vi": "điểm",
+   "cach": "chênh lệch 2 năm Mỹ − euro, 2025-12-31 tới 2026-12-10",
+   "ky": "31/12/2025–mới nhất",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_tu_9_2026_usd",
+   "gia_tri": 5.8862,
+   "don_vi": "%",
+   "cach": "USD rộng, 2026-09-15 tới 2026-12-18",
+   "ky": "15/9/2026–mới nhất",
+   "n": 66,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_tu_9_2026_2y",
+   "gia_tri": 0.18,
+   "don_vi": "điểm",
+   "cach": "lợi suất 2 năm Mỹ",
+   "ky": "15/9/2026–mới nhất",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_tu_9_2026_10y",
+   "gia_tri": 0.02,
+   "don_vi": "điểm",
+   "cach": "lợi suất 10 năm Mỹ",
+   "ky": "15/9/2026–mới nhất",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_tu_9_2026_chenh_lech",
+   "gia_tri": 0.3233,
+   "don_vi": "điểm",
+   "cach": "chênh lệch 2 năm Mỹ − euro, 2026-09-15 tới 2026-12-10",
+   "ky": "15/9/2026–mới nhất",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_usd_moi_nhat",
+   "gia_tri": 125.8799,
+   "don_vi": "điểm chỉ số, 1/2006=100",
+   "cach": "H.10",
+   "ky": "2026-12-18",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_usd_cao_nhat",
+   "gia_tri": 130.0413,
+   "don_vi": "điểm chỉ số",
+   "cach": "H.10",
+   "ky": "2025-01-13",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5K_chenh_lech_moi_nhat",
+   "gia_tri": 1.8054,
+   "don_vi": "điểm",
+   "cach": "Mỹ trừ euro, 2 năm",
+   "ky": "2026-12-10",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4P_C_tre4_lam_phat_truoc",
+   "gia_tri": 0.1811,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "thay đổi 4 quý theo thay đổi 4 quý của năm trước đó",
+   "ky": "1988Q1–2008Q3",
+   "n": 83,
+   "khong_chac": {
+    "thap": -0.9992,
+    "cao": 1.3615,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_C_tre4_that_nghiep_truoc",
+   "gia_tri": -1.2323,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "thay đổi 4 quý theo thay đổi 4 quý của năm trước đó",
+   "ky": "1988Q1–2008Q3",
+   "n": 83,
+   "khong_chac": {
+    "thap": -1.7928,
+    "cao": -0.6719,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_C_tre4_lam_phat_sau",
+   "gia_tri": 0.1521,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "thay đổi 4 quý theo thay đổi 4 quý của năm trước đó",
+   "ky": "2017Q1–2026Q2",
+   "n": 26,
+   "khong_chac": {
+    "thap": -0.2058,
+    "cao": 0.5099,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_C_tre4_that_nghiep_sau",
+   "gia_tri": -1.8915,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "thay đổi 4 quý theo thay đổi 4 quý của năm trước đó",
+   "ky": "2017Q1–2026Q2",
+   "n": 26,
+   "khong_chac": {
+    "thap": -2.302,
+    "cao": -1.481,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_C_tre4_lam_phat_gop",
+   "gia_tri": 0.2536,
+   "don_vi": "điểm lãi suất Fed / +1 điểm lạm phát lõi",
+   "cach": "thay đổi 4 quý theo thay đổi 4 quý của năm trước đó",
+   "ky": "1988Q1–2026Q2",
+   "n": 110,
+   "khong_chac": {
+    "thap": -0.3118,
+    "cao": 0.8191,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_C_tre4_that_nghiep_gop",
+   "gia_tri": -1.4041,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "thay đổi 4 quý theo thay đổi 4 quý của năm trước đó",
+   "ky": "1988Q1–2026Q2",
+   "n": 110,
+   "khong_chac": {
+    "thap": -1.9373,
+    "cao": -0.8709,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_dich_vong_ngan_han_lam_phat_truoc",
+   "gia_tri": -0.0242,
+   "don_vi": "điểm lãi suất ngay trong quý",
+   "cach": "dịch vòng, hệ số ngắn hạn cách A; trung vị",
+   "ky": "1987Q3–2008Q3",
+   "n": 46,
+   "khong_chac": {
+    "thap": -0.3579,
+    "cao": 0.1483,
+    "kieu": "95% các lần dịch"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả; hệ số thật 0.243, ngoài khoảng; tỷ lệ mạnh bằng hoặc hơn 0.217"
+  },
+  {
+   "id": "4P_dich_vong_ngan_han_that_nghiep_truoc",
+   "gia_tri": -0.0081,
+   "don_vi": "điểm lãi suất ngay trong quý",
+   "cach": "dịch vòng, hệ số ngắn hạn cách A; trung vị",
+   "ky": "1987Q3–2008Q3",
+   "n": 46,
+   "khong_chac": {
+    "thap": -0.2312,
+    "cao": 0.261,
+    "kieu": "95% các lần dịch"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả; hệ số thật -0.181, TRONG khoảng; tỷ lệ mạnh bằng hoặc hơn 0.261"
+  },
+  {
+   "id": "4P_dich_vong_ngan_han_lam_phat_gop",
+   "gia_tri": -0.0188,
+   "don_vi": "điểm lãi suất ngay trong quý",
+   "cach": "dịch vòng, hệ số ngắn hạn cách A; trung vị",
+   "ky": "1987Q3–2026Q2",
+   "n": 113,
+   "khong_chac": {
+    "thap": -0.2223,
+    "cao": 0.1674,
+    "kieu": "95% các lần dịch"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả; hệ số thật 0.300, ngoài khoảng; tỷ lệ mạnh bằng hoặc hơn 0.000"
+  },
+  {
+   "id": "4P_dich_vong_ngan_han_that_nghiep_gop",
+   "gia_tri": 0.0153,
+   "don_vi": "điểm lãi suất ngay trong quý",
+   "cach": "dịch vòng, hệ số ngắn hạn cách A; trung vị",
+   "ky": "1987Q3–2026Q2",
+   "n": 113,
+   "khong_chac": {
+    "thap": -0.1173,
+    "cao": 0.1561,
+    "kieu": "95% các lần dịch"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả; hệ số thật -0.217, ngoài khoảng; tỷ lệ mạnh bằng hoặc hơn 0.000"
+  },
+  {
+   "id": "4P_lan_tang_dau_1994Q1_loi",
+   "gia_tri": 2.3062,
+   "don_vi": "%",
+   "cach": "lạm phát PCE lõi 4 quý ở quý tăng lần đầu",
+   "ky": "1994Q1",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_lan_tang_dau_1994Q1_that_nghiep",
+   "gia_tri": 6.4964,
+   "don_vi": "%",
+   "cach": "thất nghiệp",
+   "ky": "1994Q1",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_lan_tang_dau_1999Q2_loi",
+   "gia_tri": 1.2787,
+   "don_vi": "%",
+   "cach": "lạm phát PCE lõi 4 quý ở quý tăng lần đầu",
+   "ky": "1999Q2",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_lan_tang_dau_1999Q2_that_nghiep",
+   "gia_tri": 4.2453,
+   "don_vi": "%",
+   "cach": "thất nghiệp",
+   "ky": "1999Q2",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_lan_tang_dau_2004Q2_loi",
+   "gia_tri": 2.0432,
+   "don_vi": "%",
+   "cach": "lạm phát PCE lõi 4 quý ở quý tăng lần đầu",
+   "ky": "2004Q2",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_lan_tang_dau_2004Q2_that_nghiep",
+   "gia_tri": 5.6032,
+   "don_vi": "%",
+   "cach": "thất nghiệp",
+   "ky": "2004Q2",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_lan_tang_dau_2015Q4_loi",
+   "gia_tri": 1.1895,
+   "don_vi": "%",
+   "cach": "lạm phát PCE lõi 4 quý ở quý tăng lần đầu",
+   "ky": "2015Q4",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_lan_tang_dau_2015Q4_that_nghiep",
+   "gia_tri": 5.0553,
+   "don_vi": "%",
+   "cach": "thất nghiệp",
+   "ky": "2015Q4",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_lan_tang_dau_2022Q1_loi",
+   "gia_tri": 5.486,
+   "don_vi": "%",
+   "cach": "lạm phát PCE lõi 4 quý ở quý tăng lần đầu",
+   "ky": "2022Q1",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_lan_tang_dau_2022Q1_that_nghiep",
+   "gia_tri": 3.897,
+   "don_vi": "%",
+   "cach": "thất nghiệp",
+   "ky": "2022Q1",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "5P_tu_9_2026_5M",
+   "gia_tri": 1.0254,
+   "don_vi": "% USD rộng",
+   "cach": "hệ số 5M_chinh nhân thay đổi chênh lệch 0.3233",
+   "ky": "15/9/2026–mới nhất",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả; USD thật 5.9%, tỷ lệ giải thích 17%"
+  },
+  {
+   "id": "5P_tu_9_2026_5E4",
+   "gia_tri": 1.0945,
+   "don_vi": "% USD rộng",
+   "cach": "hệ số 5E4_chenh_lech_euro nhân thay đổi chênh lệch 0.3233",
+   "ky": "15/9/2026–mới nhất",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả; USD thật 5.9%, tỷ lệ giải thích 19%"
+  },
+  {
+   "id": "5P_2025_5M",
+   "gia_tri": -2.7937,
+   "don_vi": "% USD rộng",
+   "cach": "hệ số 5M_chinh nhân thay đổi chênh lệch -0.8808",
+   "ky": "31/12/2024–31/12/2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả; USD thật -7.4%, tỷ lệ giải thích 38%"
+  },
+  {
+   "id": "5P_2025_5E4",
+   "gia_tri": -2.9818,
+   "don_vi": "% USD rộng",
+   "cach": "hệ số 5E4_chenh_lech_euro nhân thay đổi chênh lệch -0.8808",
+   "ky": "31/12/2024–31/12/2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả; USD thật -7.4%, tỷ lệ giải thích 40%"
+  },
+  {
+   "id": "5P_4_11_4_2025_5M",
+   "gia_tri": 1.1783,
+   "don_vi": "% USD rộng",
+   "cach": "hệ số 5M_chinh nhân thay đổi chênh lệch 0.3715",
+   "ky": "4–11/4/2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả; USD thật -1.4%, tỷ lệ giải thích -83%"
+  },
+  {
+   "id": "5P_4_11_4_2025_5E4",
+   "gia_tri": 1.2576,
+   "don_vi": "% USD rộng",
+   "cach": "hệ số 5E4_chenh_lech_euro nhân thay đổi chênh lệch 0.3715",
+   "ky": "4–11/4/2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả; USD thật -1.4%, tỷ lệ giải thích -88%"
+  },
+  {
+   "id": "5P_usd_15_9_toi_8_12_2026",
+   "gia_tri": 4.9245,
+   "don_vi": "%",
+   "cach": "USD rộng",
+   "ky": "15/9–8/12/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_A_sau_4_quy_lam_phat_truoc",
+   "gia_tri": 0.8353,
+   "don_vi": "điểm lãi suất Fed sau 4 quý / +1 điểm",
+   "cach": "cách A, phần đã đi được sau 4 quý",
+   "ky": "1987Q3–2008Q3",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_A_sau_4_quy_that_nghiep_truoc",
+   "gia_tri": -0.6248,
+   "don_vi": "điểm lãi suất Fed sau 4 quý / +1 điểm",
+   "cach": "cách A, phần đã đi được sau 4 quý",
+   "ky": "1987Q3–2008Q3",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_A_sau_4_quy_lam_phat_gop",
+   "gia_tri": 1.0014,
+   "don_vi": "điểm lãi suất Fed sau 4 quý / +1 điểm",
+   "cach": "cách A, phần đã đi được sau 4 quý",
+   "ky": "1987Q3–2026Q2, bỏ quý chạm đáy",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "4P_A_sau_4_quy_that_nghiep_gop",
+   "gia_tri": -0.7434,
+   "don_vi": "điểm lãi suất Fed sau 4 quý / +1 điểm",
+   "cach": "cách A, phần đã đi được sau 4 quý",
+   "ky": "1987Q3–2026Q2, bỏ quý chạm đáy",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "5P_usd_15_9_toi_10_12_2026",
+   "gia_tri": 5.317,
+   "don_vi": "%",
+   "cach": "USD rộng, đúng khung ngày của chênh lệch lãi suất",
+   "ky": "15/9–10/12/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả; hệ số M giải thích 19%"
+  },
+  {
+   "id": "5P_usd_thap_nhat_2026",
+   "gia_tri": 117.4396,
+   "don_vi": "điểm chỉ số",
+   "cach": "H.10",
+   "ky": "2026-01-29",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "so với đỉnh 13/1/2025: -9.7%"
+  },
+  {
+   "id": "5P_lech_2025",
+   "gia_tri": -4.5795,
+   "don_vi": "% USD rộng",
+   "cach": "phần chênh lệch lãi suất không giải thích được, hệ số M",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "5P_10y_moi_nhat",
+   "gia_tri": 5.02,
+   "don_vi": "%",
+   "cach": "H.15",
+   "ky": "2026-12-22",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5P_2y_moi_nhat",
+   "gia_tri": 4.85,
+   "don_vi": "%",
+   "cach": "H.15",
+   "ky": "2026-12-22",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4P_ls_that_2009Q3",
+   "gia_tri": 0.1546,
+   "don_vi": "%",
+   "cach": "lãi suất Fed bình quân quý",
+   "ky": "2009Q3",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4P_ls_that_2021Q4",
+   "gia_tri": 0.0795,
+   "don_vi": "%",
+   "cach": "lãi suất Fed bình quân quý",
+   "ky": "2021Q4",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4P_ls_that_2026Q2",
+   "gia_tri": 3.6313,
+   "don_vi": "%",
+   "cach": "lãi suất Fed bình quân quý",
+   "ky": "2026Q2",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4P_that_nghiep_2025Q1",
+   "gia_tri": 4.2152,
+   "don_vi": "%",
+   "cach": "thất nghiệp bình quân quý",
+   "ky": "2025Q1",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4P_that_nghiep_2025Q4",
+   "gia_tri": 4.5134,
+   "don_vi": "%",
+   "cach": "thất nghiệp bình quân quý",
+   "ky": "2025Q4",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4P_that_nghiep_2026Q2",
+   "gia_tri": 4.2744,
+   "don_vi": "%",
+   "cach": "thất nghiệp bình quân quý",
+   "ky": "2026Q2",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5P_ngay_9_12_2026_usd",
+   "gia_tri": 0.5169,
+   "don_vi": "% USD rộng",
+   "cach": "từ trưa 9/12 tới trưa 10/12",
+   "ky": "9/12/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "5P_ngay_9_12_2026_2y",
+   "gia_tri": -0.05,
+   "don_vi": "điểm",
+   "cach": "lợi suất 2 năm Mỹ",
+   "ky": "9/12/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "nghĩ ra sau khi thấy kết quả"
+  },
+  {
+   "id": "5P_R2_E",
+   "gia_tri": 26.0,
+   "don_vi": "% biến động USD giải thích được",
+   "cach": "R2 của 5E_chinh",
+   "ky": "1/2006–12/2026",
+   "n": 166,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "5P_R2_M",
+   "gia_tri": 12.0,
+   "don_vi": "% biến động USD giải thích được",
+   "cach": "R2 của 5M_chinh",
+   "ky": "2006-02–2026-11",
+   "n": 250,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "4P_A_that_nghiep_gop_95_thap",
+   "gia_tri": -3.3663,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "đầu dưới khoảng sai số 95% của 4A_that_nghiep_gop",
+   "ky": "1987Q3–2026Q2, bỏ quý chạm đáy",
+   "n": 118,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chép từ khoảng đã tính; dùng làm khoảng mức độ thay cho khoảng giữa các cách tính"
+  },
+  {
+   "id": "4P_A_that_nghiep_gop_95_cao",
+   "gia_tri": -0.7333,
+   "don_vi": "điểm lãi suất Fed / +1 điểm thất nghiệp",
+   "cach": "đầu trên khoảng sai số 95% của 4A_that_nghiep_gop",
+   "ky": "1987Q3–2026Q2, bỏ quý chạm đáy",
+   "n": 118,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chép từ khoảng đã tính; dùng làm khoảng mức độ thay cho khoảng giữa các cách tính"
+  },
+  {
+   "id": "5P_E_95_thap",
+   "gia_tri": 2.9877,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "đầu dưới khoảng sai số 95% của 5E_chinh",
+   "ky": "1/2006–12/2026",
+   "n": 166,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chép từ khoảng đã tính; dùng làm khoảng mức độ thay cho khoảng giữa các cách tính"
+  },
+  {
+   "id": "5P_E_95_cao",
+   "gia_tri": 5.8811,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "đầu trên khoảng sai số 95% của 5E_chinh",
+   "ky": "1/2006–12/2026",
+   "n": 166,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chép từ khoảng đã tính; dùng làm khoảng mức độ thay cho khoảng giữa các cách tính"
+  },
+  {
+   "id": "4P_nua_duong_gop_95_thap",
+   "gia_tri": 4.1981,
+   "don_vi": "quý",
+   "cach": "đầu dưới khoảng sai số 95% của 4A_nua_duong_gop",
+   "ky": "1987Q3–2026Q2, bỏ quý chạm đáy",
+   "n": 118,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chép từ khoảng đã tính; dùng làm khoảng mức độ thay cho khoảng giữa các cách tính"
+  },
+  {
+   "id": "4P_nua_duong_gop_95_cao",
+   "gia_tri": 11.0439,
+   "don_vi": "quý",
+   "cach": "đầu trên khoảng sai số 95% của 4A_nua_duong_gop",
+   "ky": "1987Q3–2026Q2, bỏ quý chạm đáy",
+   "n": 118,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chép từ khoảng đã tính; dùng làm khoảng mức độ thay cho khoảng giữa các cách tính"
+  },
+  {
+   "id": "5P_khung_khop_ngay_thuong_my_2y",
+   "gia_tri": 0.6926,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "thứ Ba, thứ Tư không họp; USD từ trưa hôm trước tới trưa hôm sau, lãi suất cuối hôm trước tới cuối hôm đó; Newey–West 2 trễ",
+   "ky": "1/2006–12/2026",
+   "n": 1989,
+   "khong_chac": {
+    "thap": 0.0325,
+    "cao": 1.3528,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi người soát độc lập chỉ ra; người soát nghĩ ra sau khi thấy kết quả; R2=0.00"
+  },
+  {
+   "id": "5P_khung_khop_ngay_thuong_my_2y_2025_2026",
+   "gia_tri": 0.5076,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "thứ Ba, thứ Tư không họp; USD từ trưa hôm trước tới trưa hôm sau, lãi suất cuối hôm trước tới cuối hôm đó; Newey–West 2 trễ",
+   "ky": "2025–12/2026",
+   "n": 186,
+   "khong_chac": {
+    "thap": -1.4889,
+    "cao": 2.5042,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi người soát độc lập chỉ ra; người soát nghĩ ra sau khi thấy kết quả; R2=0.00"
+  },
+  {
+   "id": "5P_khung_khop_ngay_thuong_chenh_euro",
+   "gia_tri": 1.0677,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "thứ Ba, thứ Tư không họp; USD từ trưa hôm trước tới trưa hôm sau, lãi suất cuối hôm trước tới cuối hôm đó; Newey–West 2 trễ",
+   "ky": "1/2006–12/2026",
+   "n": 1975,
+   "khong_chac": {
+    "thap": 0.4111,
+    "cao": 1.7242,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi người soát độc lập chỉ ra; người soát nghĩ ra sau khi thấy kết quả; R2=0.01"
+  },
+  {
+   "id": "5P_khung_khop_ngay_thuong_chenh_euro_2025_2026",
+   "gia_tri": -0.5192,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "thứ Ba, thứ Tư không họp; USD từ trưa hôm trước tới trưa hôm sau, lãi suất cuối hôm trước tới cuối hôm đó; Newey–West 2 trễ",
+   "ky": "2025–12/2026",
+   "n": 184,
+   "khong_chac": {
+    "thap": -2.427,
+    "cao": 1.3886,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi người soát độc lập chỉ ra; người soát nghĩ ra sau khi thấy kết quả; R2=0.00"
+  },
+  {
+   "id": "5P_khung_khop_ngay_hop_my_2y",
+   "gia_tri": 4.7518,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "ngày họp Fed; USD từ trưa hôm trước tới trưa hôm sau, lãi suất cuối hôm trước tới cuối hôm đó; Newey–West 2 trễ",
+   "ky": "1/2006–12/2026",
+   "n": 166,
+   "khong_chac": {
+    "thap": 2.806,
+    "cao": 6.6976,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi người soát độc lập chỉ ra; người soát nghĩ ra sau khi thấy kết quả; R2=0.23"
+  },
+  {
+   "id": "5P_khung_khop_ngay_hop_my_2y_2025_2026",
+   "gia_tri": 3.8116,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "ngày họp Fed; USD từ trưa hôm trước tới trưa hôm sau, lãi suất cuối hôm trước tới cuối hôm đó; Newey–West 2 trễ",
+   "ky": "2025–12/2026",
+   "n": 16,
+   "khong_chac": {
+    "thap": 0.4909,
+    "cao": 7.1324,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi người soát độc lập chỉ ra; người soát nghĩ ra sau khi thấy kết quả; R2=0.31"
+  },
+  {
+   "id": "5P_khung_khop_ngay_hop_chenh_euro",
+   "gia_tri": 4.4064,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "ngày họp Fed; USD từ trưa hôm trước tới trưa hôm sau, lãi suất cuối hôm trước tới cuối hôm đó; Newey–West 2 trễ",
+   "ky": "1/2006–12/2026",
+   "n": 163,
+   "khong_chac": {
+    "thap": 2.7757,
+    "cao": 6.0371,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi người soát độc lập chỉ ra; người soát nghĩ ra sau khi thấy kết quả; R2=0.23"
+  },
+  {
+   "id": "5P_khung_khop_ngay_hop_chenh_euro_2025_2026",
+   "gia_tri": 4.6738,
+   "don_vi": "% USD rộng / +1 điểm lãi suất",
+   "cach": "ngày họp Fed; USD từ trưa hôm trước tới trưa hôm sau, lãi suất cuối hôm trước tới cuối hôm đó; Newey–West 2 trễ",
+   "ky": "2025–12/2026",
+   "n": 16,
+   "khong_chac": {
+    "thap": 1.964,
+    "cao": 7.3837,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi người soát độc lập chỉ ra; người soát nghĩ ra sau khi thấy kết quả; R2=0.47"
+  }
+ ]
+}
