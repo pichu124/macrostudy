@@ -36,7 +36,7 @@ Mỗi việc: viết, chạy bộ kiểm tự động, người khác mở lại
 - [x] **Việc 4.** Soát chéo 14 thẻ: số trùng nhau, chuỗi tác động khớp, không thẻ nào nói ngược thẻ khác mà không giải thích.
 - [x] **Việc 5.** Bốn bài còn lại (tiền tệ và tỷ giá; thương mại Mỹ–Việt; lạm phát Mỹ, Fed và đồng USD; hộ gia đình và mầm non). Chỉ dùng thẻ đã nhận. Bài giá cả đã có.
 - [x] **Việc 6.** Ba trang nước: Trung Quốc, khu vực đồng euro, Nhật Bản.
-- [ ] **Việc 7.** Cập nhật trang riêng tư của chủ app sau mỗi đợt.
+- [x] **Việc 7.** Cập nhật trang riêng tư của chủ app sau mỗi đợt.
 
 ## Khi nào nhận một thẻ
 
