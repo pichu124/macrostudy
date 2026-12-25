@@ -1,18 +1,36 @@
 id: vn-mam-non-nd443
 loai: chinh_sach
-ten: Nghị định 443 sửa chính sách phát triển giáo dục mầm non
+ten: Nâng hỗ trợ ăn trưa cho trẻ mẫu giáo, mở rộng hỗ trợ ở trường mầm non tư
 ban_hanh: Chính phủ
 so_hieu: 443/2026/NĐ-CP
-thay_doi: Hỗ trợ ăn trưa cho trẻ mẫu giáo thuộc diện chính sách từ 160.000 lên 360.000 đồng/tháng, tối đa 9 tháng một năm học
+thay_doi: 'Hai mức được nâng, tính từ tháng 1/2027: tiền ăn trưa cho trẻ mẫu giáo thuộc diện chính sách
+  từ 160.000 lên 360.000 đồng mỗi tháng; tiền trả người nấu ăn ở trường công vùng khó khăn từ ít nhất
+  2.400.000 lên ít nhất 3.900.000 đồng mỗi tháng cho 45 trẻ. Phần còn lại từ 1/2/2027. Ở trường tư, mức
+  không đổi: trẻ là con người lao động được ít nhất 160.000 đồng/tháng, giáo viên dạy lớp có từ 30% trẻ
+  thuộc diện đó được ít nhất 800.000. Điểm mới là phạm vi: trước chỉ tính người lao động ở khu công nghiệp,
+  nay thêm các xã được tỉnh xác định là nơi có nhiều lao động. Tiền ăn trưa, tiền người nấu ăn và khoản
+  160.000 đồng đều tính không quá 9 tháng một năm học. Mức cụ thể do từng tỉnh quyết định'
 ngay_cong_bo: '2026-12-15'
 ngay_hieu_luc: '2027-02-01'
 ngay_het_han: ''
 sau_khi_het_han: ''
-kenh: trường mầm non, chi tiêu của gia đình có con nhỏ
+kenh: chi phí và nguồn thu của trường mầm non
 the:
 - '14'
 giai_doan: da_ban_hanh
 bang_chung:
+- mam-non-443-muc
+- mam-non-443-hieu-luc
+- mam-non-443-tu-thang-1
+- mam-non-443-giao-vien
+- mam-non-443-truong-tu
+- mam-non-443-tre-truong-tu
+- mam-non-443-cap-duong
+- mam-non-cap-duong-cu
+- mam-non-443-nhieu-lao-dong
+- mam-non-giao-vien-cu
+- mam-non-khu-cong-nghiep-cu
 - vn-mam-non-nd443-hieu-luc
 - vn-mam-non-nd443-muc-ho-tro
+- mam-non-443-toi-da-9-thang
 thay_the_boi: null

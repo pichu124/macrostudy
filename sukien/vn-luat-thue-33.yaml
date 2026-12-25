@@ -1,20 +1,32 @@
 id: vn-luat-thue-33
 loai: chinh_sach
-ten: Luật số 33 sửa thuế thu nhập doanh nghiệp, thuế đất phi nông nghiệp, thuế thu nhập cá nhân
+ten: Luật sửa thuế thu nhập doanh nghiệp, thuế đất phi nông nghiệp và thuế thu nhập cá nhân
 ban_hanh: Quốc hội
 so_hieu: 33/2026/QH16
-thay_doi: Doanh nghiệp nhỏ và vừa được miễn thuế thu nhập 3 năm từ khi đăng ký lần đầu; miễn thuế phần thu nhập từ cung cấp suất ăn cho trường học; trường tư không vì lợi nhuận được miễn thuế thu nhập
-ngay_cong_bo: '2026-11-20'
-ngay_hieu_luc: '2027-01-01'
-ngay_het_han: ''
-sau_khi_het_han: ''
-kenh: thuế của doanh nghiệp và trường học
-the:
-- '13'
-- '14'
+thay_doi: >-
+  Từ 1/1/2027, miễn thuế thu nhập cho phần thu nhập từ cung cấp suất ăn cho trường học, bệnh viện; miễn thuế thu nhập doanh nghiệp cho
+  trường tư hoạt động không vì lợi nhuận; thêm đất dùng cho giáo dục vào danh mục miễn thuế đất phi nông nghiệp. Doanh thu không quá
+  10 tỷ đồng một năm thì được chọn cách tính thuế đơn giản. Miễn thuế 3 năm cho doanh nghiệp nhỏ và vừa mới lập là giữ chính sách đã
+  có từ Nghị quyết 198/2025/QH15, không phải ưu đãi mới. Từ 1/7/2027 đất bỏ hoang chịu thuế 0,2%. Từ 1/1/2028 mới dùng bảng giá
+  đất theo chu kỳ 3 năm
+ngay_cong_bo: "2026-11-20"
+ngay_hieu_luc: "2027-01-01"
+ngay_het_han: ""
+sau_khi_het_han: ""
+kenh: lợi nhuận sau thuế của doanh nghiệp nhỏ và hộ kinh doanh, chi phí giữ đất
+the: ["12", "13", "14"]
 giai_doan: da_ban_hanh
 bang_chung:
-- vn-luat-thue-33-so-hieu
-- vn-luat-thue-33-hieu-luc
-- vn-luat-thue-33-suat-an
+  - luat-33-2026-chinh-phu
+  - luat-33-2026-so-hieu
+  - luat-33-2026-hieu-luc
+  - luat-33-2026-mien-3-nam
+  - luat-33-2026-dat-bo-hoang
+  - luat-33-2026-suat-an
+  - luat-33-2026-truong-tu
+  - luat-33-2026-dat-truong-hoc
+  - nghi-quyet-198-2025-mien-3-nam
+  - vn-luat-thue-33-so-hieu
+  - vn-luat-thue-33-hieu-luc
+  - vn-luat-thue-33-suat-an
 thay_the_boi: null

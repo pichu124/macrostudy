@@ -1,19 +1,31 @@
 id: us-301-nang-luc-du-thua
 loai: chinh_sach
-ten: Đề xuất thuế Mục 301 của Mỹ với Việt Nam vì dư thừa công suất
-ban_hanh: USTR
+ten: Đề xuất thuế Mục 301 của Mỹ với hàng Việt Nam vì dư thừa công suất
+ban_hanh: Office of the United States Trade Representative
 so_hieu: ''
-thay_doi: Đề xuất thuế tối đa 35%, có thể còn 20% nếu có hiệp định thương mại. Hạn đăng ký điều trần 5/1/2027, điều trần từ 25/1/2027
+thay_doi: 'Mỹ kết luận Việt Nam gây dư thừa công suất và đề xuất thuế bổ sung tối đa 35%, đã trừ thuế
+  Mục 301 đang có, với mọi hàng Việt Nam trừ danh mục miễn. Có thể tính theo mức 20% nếu hai nước đạt
+  hiệp định thương mại đối ứng. USTR gọi là đã đạt thỏa thuận tại hội nghị G20; nhưng theo Bộ Ngoại giao,
+  ngày 14/12/2026 hai nước mới ký tuyên bố chung kết thúc đàm phán, còn hiệp định thì chưa ký (sự kiện
+  us-vn-hiep-dinh-doi-ung). Chưa có mức thuế cuối cùng. Mốc cần xem: 5/1/2027 hết hạn góp ý và hết hạn
+  đăng ký phát biểu tại phiên điều trần; từ 25/1/2027 điều trần; sau đó Mỹ mới quyết định.'
 ngay_cong_bo: '2026-11-25'
 ngay_hieu_luc: ''
 ngay_het_han: ''
 sau_khi_het_han: ''
-kenh: xuất khẩu sang Mỹ
+kenh: giá hàng Việt Nam bán ở Mỹ, đơn hàng xuất khẩu, vốn đầu tư vào nhà máy xuất khẩu, tỷ giá
 the:
-- '9'
 - '6'
+- '9'
 giai_doan: de_xuat
 bang_chung:
+- us-301-cong-suat-de-xuat-35
+- us-301-cong-suat-ngay-cong-bo
+- us-301-cong-suat-muc-20
+- us-301-cong-suat-lich
+- us-301-cong-suat-g20
+- us-301-cong-suat-g20-chua-xong
+- us-301-cong-suat-tuyen-bo-chung
 - us-301-nang-luc-muc-thue
 - us-301-nang-luc-dieu-tran
 thay_the_boi: null

@@ -1,19 +1,32 @@
 id: hormuz-phong-toa
 loai: chinh_tri
-ten: Mỹ phong tỏa đường biển của Iran, tàu dầu gặp nạn ở eo Hormuz
+ten: 'Xung đột Mỹ, Israel với Iran: phong tỏa đường biển, tàu dầu bị đánh ở Hormuz và vùng Vịnh'
 ban_hanh: ''
 so_hieu: ''
-thay_doi: Tàu dầu bị cháy, nổ; Iran và Mỹ nói trái nhau về nguyên nhân
-ngay_cong_bo: ''
+thay_doi: Xung đột bắt đầu ngày 28/2/2026 và chưa dứt. Đến 8/12/2026 Bộ Tài chính Mỹ vẫn nói Iran đang
+  bị phong tỏa đường biển. Ở eo Hormuz, ngày 16/12 Iran nói bốn tàu dầu bốc cháy do nổ khi chuyển tải
+  hoặc trúng thủy lôi, còn quân đội Mỹ ngày 13/12 nói các tuyến chính đã sạch thủy lôi. Ngày 23/12/2026
+  Thanh Niên đưa tin ít nhất bốn tàu dầu bị tấn công ngoài khơi Iraq và UAE; ngày 24/12 là ông Trump nói
+  chưa có kế hoạch đánh Iran, giá dầu giảm trở lại. Thông báo giá xăng ngày 24/12 của Bộ Công Thương cũng
+  nêu các vụ tấn công này. Hai tin của Reuters chỉ thấy bản tóm tắt, chưa mở được bài gốc
+ngay_cong_bo: '2026-02-28'
 ngay_hieu_luc: ''
 ngay_het_han: ''
 sau_khi_het_han: ''
-kenh: giá dầu thế giới, giá xăng dầu
+kenh: giá dầu, giá xăng dầu trong nước, cước vận tải biển
 the:
 - '1'
 - '2'
 giai_doan: xay_ra
 bang_chung:
+- trung-dong-chinh-phu-3-2026
+- trung-dong-bo-tai-chinh-my-8-12
+- trung-dong-tau-dau-22-12
+- trung-dong-dau-23-12
+- trung-dong-bo-cong-thuong-24-12
+- trung-dong-thanh-nien-23-12
+- trung-dong-thanh-nien-24-12
 - hormuz-tau-dau-chay
 - hormuz-my-phong-toa
+- hormuz-thuy-loi-trai-nguoc
 thay_the_boi: null

@@ -1,19 +1,36 @@
 id: vn-xang-dau-nq43
 loai: chinh_sach
-ten: Nghị quyết 43 của Chính phủ kéo dài ưu đãi thuế xăng dầu
+ten: Ưu đãi thuế xăng dầu quý 4 năm 2026
 ban_hanh: Chính phủ
 so_hieu: 43/2026/NQ-CP
-thay_doi: Kéo dài thuế nhập khẩu ưu đãi, thuế bảo vệ môi trường 0 đồng và không phải nộp thuế giá trị gia tăng với xăng dầu
+thay_doi: Đến hết 31/12/2026, xăng dầu không phải nộp thuế giá trị gia tăng, thuế bảo vệ môi trường là
+  0 đồng/lít, thuế nhập khẩu ưu đãi 0%. Chính phủ tự rút ngắn hoặc kéo dài được, không phải chờ Quốc hội.
 ngay_cong_bo: '2026-09-30'
 ngay_hieu_luc: '2026-10-01'
 ngay_het_han: '2026-12-31'
-sau_khi_het_han: Các ưu đãi này hết, trừ khi có văn bản mới; Bộ Tài chính đang đề xuất hai phương án
-kenh: giá xăng dầu, giá tiêu dùng
+sau_khi_het_han: 'Nếu không ký văn bản mới, từ 1/1/2027: thuế giá trị gia tăng 10%; thuế bảo vệ môi trường
+  xăng 4.000, diesel 2.000, dầu hỏa 1.000, mazut 2.000 đồng/lít; thuế nhập khẩu ưu đãi về biểu của Nghị
+  định 26/2023, tức xăng 10%, các loại dầu 7%. Riêng thuế tiêu thụ đặc biệt của xăng vẫn 0% đến hết 31/3/2027,
+  theo Nghị quyết 45/2026/NQ-CP (sự kiện vn-xang-nq45). Đề xuất đang bàn nằm ở sự kiện vn-xang-dau-du-thao-2027'
+kenh: giá xăng dầu bán lẻ, giá tiêu dùng, chi phí vận tải
 the:
 - '2'
 - '3'
 giai_doan: co_hieu_luc
 bang_chung:
+- xang-dau-nq43-so-hieu
+- xang-dau-nq43-hieu-luc
+- xang-dau-nq43-chinh-phu-tu-keo-dai
+- xang-dau-bvmt-0-dong
+- xang-dau-khong-thu-vat
+- xang-dau-nhap-khau-xang
+- xang-dau-nhap-khau-dau
+- xang-dau-nhap-khau-het-han
+- xang-dau-bvmt-tu-2027
+- xang-dau-bieu-bvmt
+- xang-dau-bieu-bvmt-dau
+- xang-ttdb-0-den-31-3-2027
+- vat-10-theo-luat-48
 - vn-xang-nq43-so-hieu
 - vn-xang-nq43-thoi-han
 thay_the_boi: null

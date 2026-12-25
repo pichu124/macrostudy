@@ -1,19 +1,29 @@
 id: vn-gtgt-8-nq204
 loai: chinh_sach
-ten: Nghị quyết 204 của Quốc hội giảm thuế giá trị gia tăng
+ten: Thuế giá trị gia tăng 8% (giảm 2 điểm phần trăm) hết hạn cuối năm 2026
 ban_hanh: Quốc hội
 so_hieu: 204/2025/QH15
-thay_doi: Thuế giá trị gia tăng từ 10% xuống 8% với nhiều hàng hóa, dịch vụ
-ngay_cong_bo: ''
-ngay_hieu_luc: '2025-07-01'
-ngay_het_han: '2026-12-31'
-sau_khi_het_han: Trở lại 10% từ 1/1/2027, trừ khi có văn bản mới
-kenh: giá tiêu dùng
-the:
-- '3'
-- '13'
+thay_doi: >-
+  Hàng hóa, dịch vụ thông thường đang chịu 8% thay vì 10%, đến hết 31/12/2026. Không giảm cho viễn
+  thông, tài chính, ngân hàng, chứng khoán, bảo hiểm, bất động sản, kim loại, khai khoáng (trừ
+  than), hàng chịu thuế tiêu thụ đặc biệt (trừ xăng).
+ngay_cong_bo: "2025-06-17"
+ngay_hieu_luc: "2025-07-01"
+ngay_het_han: "2026-12-31"
+sau_khi_het_han: >-
+  Từ 1/1/2027 trở lại 10% theo Luật 48/2024/QH15, trừ khi có văn bản mới. Ngày 22/12/2026 Bộ Tài chính trả lời hiệp hội doanh
+  nghiệp châu Âu (công văn 20931/BTC-CST) là sẽ thu 10% từ ngày đó. Đến 25/12/2026 chưa thấy văn bản nào kéo dài mức 8%
+kenh: giá bán lẻ, sức mua của hộ gia đình, thu ngân sách
+the: ["3", "13"]
 giai_doan: co_hieu_luc
 bang_chung:
-- vn-gtgt-nq204-hieu-luc
-- vn-gtgt-tro-lai-10
+  - vat8-nghi-quyet-204
+  - vat8-pham-vi
+  - vat8-nghi-dinh-174
+  - vat-10-theo-luat-48
+  - vat-10-cong-van-20931
+  - vat-10-tu-1-1-2027
+  - thue-het-han-nghi-quyet-418
+  - vn-gtgt-nq204-hieu-luc
+  - vn-gtgt-tro-lai-10
 thay_the_boi: null

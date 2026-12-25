@@ -1,17 +1,21 @@
 id: us-301-so-huu-tri-tue
 loai: chinh_sach
-ten: Mỹ điều tra Mục 301 về sở hữu trí tuệ của Việt Nam
-ban_hanh: USTR
+ten: Mỹ điều tra Việt Nam theo Mục 301 về sở hữu trí tuệ
+ban_hanh: Office of the United States Trade Representative
 so_hieu: ''
-thay_doi: Kéo dài điều tra thêm ba tháng, chưa có mức thuế nào
-ngay_cong_bo: '2026-11-10'
+thay_doi: Mở điều tra ngày 29/5/2026. Mỹ đề nghị kết luận là xử lý được theo Mục 301, nhưng chưa đề xuất
+  thuế hay biện pháp nào, nên chỉ ghi là phát tín hiệu. Thông báo đăng ngày 10/11/2026 kéo dài thêm ba
+  tháng. Tính từ ngày mở, sáu tháng theo luật Mỹ cộng ba tháng thì hạn kết luận rơi vào cuối tháng 2/2027.
+ngay_cong_bo: '2026-05-29'
 ngay_hieu_luc: ''
 ngay_het_han: ''
 sau_khi_het_han: ''
-kenh: xuất khẩu sang Mỹ
+kenh: có thể thêm thuế với hàng Việt Nam vào Mỹ, đơn hàng xuất khẩu
 the:
 - '9'
 giai_doan: phat_tin_hieu
 bang_chung:
+- us-301-shtt-mo-dieu-tra
+- us-301-shtt-de-nghi-ket-luan
 - us-301-so-huu-tri-tue-gia-han
 thay_the_boi: null

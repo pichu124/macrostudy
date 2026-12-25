@@ -1,0 +1,22 @@
+id: vn-mam-non-dinh-muc-2026
+loai: chinh_sach
+ten: Định mức số giáo viên ở trường mầm non
+ban_hanh: Bộ Giáo dục và Đào tạo
+so_hieu: 100/2026/TT-BGDĐT
+thay_doi: >-
+  Trường công được bố trí 2,2 giáo viên cho một lớp mẫu giáo 25, 30 hoặc 35 trẻ tùy tuổi, và 2,5 giáo viên cho một nhóm trẻ dưới 3
+  tuổi. Trường tư được dùng định mức này để xác định số người làm việc. Thông tư cũng áp dụng cho trường phổ thông. Chưa so với
+  định mức cũ
+ngay_cong_bo: "2026-11-30"
+ngay_hieu_luc: "2026-11-30"
+ngay_het_han: ""
+sau_khi_het_han: ""
+kenh: số giáo viên cần thuê và chi phí tiền lương của trường mầm non
+the: ["14"]
+giai_doan: co_hieu_luc
+bang_chung:
+  - mam-non-tt100-so-hieu
+  - mam-non-tt100-lop-mau-giao
+  - mam-non-tt100-hieu-luc
+  - mam-non-tt100-truong-tu
+thay_the_boi: null

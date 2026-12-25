@@ -1,0 +1,24 @@
+id: vn-giam-30-thue-tndn
+loai: chinh_sach
+ten: Giảm 30% thuế thu nhập doanh nghiệp cho nơi có doanh thu không quá 10 tỷ đồng
+ban_hanh: Quốc hội
+so_hieu: 43/2026/QH16
+thay_doi: >-
+  Giảm 30% số thuế thu nhập doanh nghiệp phải nộp của kỳ tính thuế 2026 và 2027, nếu doanh thu mỗi
+  năm không quá 10 tỷ đồng. Cá nhân kinh doanh trong cùng ngưỡng cũng được giảm 30% thuế thu nhập cá
+  nhân. Văn bản không ghi ngày hết hiệu lực mà giới hạn bằng kỳ tính thuế, nên để trống ngày hết
+  hạn; năm 2028 sẽ không còn được giảm, trừ khi có văn bản mới. Khác với Nghị quyết 43/2026/NQ-CP về
+  xăng dầu, chỉ trùng số.
+ngay_cong_bo: "2026-08-24"
+ngay_hieu_luc: "2026-08-24"
+ngay_het_han: ""
+sau_khi_het_han: ""
+kenh: lợi nhuận sau thuế của doanh nghiệp nhỏ và hộ kinh doanh, thu ngân sách
+the: ["13", "14"]
+giai_doan: co_hieu_luc
+bang_chung:
+  - thue-tndn-30-nq43-qh16
+  - thue-tndn-30-muc-giam
+  - thue-tndn-30-doanh-thu
+  - thue-tndn-30-nd398
+thay_the_boi: null

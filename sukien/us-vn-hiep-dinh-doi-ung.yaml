@@ -3,7 +3,9 @@ loai: chinh_sach
 ten: Hiệp định Thương mại đối ứng Việt Nam và Mỹ
 ban_hanh: Việt Nam và Mỹ
 so_hieu: ''
-thay_doi: Ký tuyên bố chung ngày 14/12/2026 xác nhận cơ bản xong đàm phán; chưa thấy ký hiệp định
+thay_doi: Ngày 14/12/2026 hai nước ký tuyên bố chung, cơ bản kết thúc đàm phán; đến 25/12/2026 chưa thấy
+  ký hiệp định. Nếu đạt hiệp định, Mỹ có thể tính mức 20% thay cho mức tối đa 35% đang đề xuất ở sự kiện
+  us-301-nang-luc-du-thua
 ngay_cong_bo: '2026-12-14'
 ngay_hieu_luc: ''
 ngay_het_han: ''
@@ -15,4 +17,6 @@ the:
 giai_doan: thong_nhat_nguyen_tac
 bang_chung:
 - us-vn-tuyen-bo-chung-art
+- us-301-cong-suat-tuyen-bo-chung
+- us-301-cong-suat-muc-20
 thay_the_boi: null

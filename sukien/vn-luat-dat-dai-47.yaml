@@ -1,17 +1,17 @@
 id: vn-luat-dat-dai-47
 loai: chinh_sach
-ten: Luật Đất đai số 47
+ten: Luật Đất đai mới
 ban_hanh: Quốc hội
 so_hieu: 47/2026/QH16
-thay_doi: Luật Đất đai mới
-ngay_cong_bo: '2026-11-21'
-ngay_hieu_luc: '2027-07-01'
-ngay_het_han: ''
-sau_khi_het_han: ''
-kenh: nhà đất
-the:
-- '12'
+thay_doi: Thay Luật Đất đai 2024. Mới đọc trang giới thiệu của Chính phủ, chưa đọc hết toàn văn (bản đăng là ảnh chụp)
+ngay_cong_bo: "2026-11-21"
+ngay_hieu_luc: "2027-07-01"
+ngay_het_han: ""
+sau_khi_het_han: ""
+kenh: giá nhà đất, chi phí dự án nhà ở
+the: ["12"]
 giai_doan: da_ban_hanh
 bang_chung:
-- vn-luat-dat-dai-47-hieu-luc
+  - luat-dat-dai-47-2026-hieu-luc
+  - vn-luat-dat-dai-47-hieu-luc
 thay_the_boi: null

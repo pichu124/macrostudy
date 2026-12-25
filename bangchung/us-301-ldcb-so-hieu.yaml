@@ -2,10 +2,10 @@ id: us-301-ldcb-so-hieu
 url: https://www.federalregister.gov/api/v1/documents/2026-15181.json
 ngay_lay: '2026-12-25'
 khang_dinh: Văn bản Mỹ số 91 FR 47318 áp thuế Mục 301 vì hàng lao động cưỡng bức
-doan_trich: 'citation: 91 FR 47318'
+doan_trich: '"citation":"91 FR 47318"'
 loai: toan_van_co_quan
-nguon_goc: USTR
+nguon_goc: Office of the United States Trade Representative
 trang_thai: da_mo_nguon
-ma_van_ban: 24e330bb7fd75b6c563195901f40698d475f69066ea616d762e2177b84157256
-ma_doan_trich: 9e503b0bad9b35c68ebeffd04fe73938e678cc0bde0c004eaf19a33273904758
+ma_van_ban: 257c45962feb8692ccc0f18f98e365c6d4aa285ecb2fc3e36fd626ff3486ee58
+ma_doan_trich: a931da5a9f69acb02d4c39839d4b44cf4c1b6b09ceeac82b5095c78c4b689287
 du_thao: ''

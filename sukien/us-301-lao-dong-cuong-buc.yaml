@@ -1,18 +1,23 @@
 id: us-301-lao-dong-cuong-buc
 loai: chinh_sach
-ten: Thuế Mục 301 của Mỹ vì hàng lao động cưỡng bức
-ban_hanh: USTR
+ten: Thuế Mục 301 của Mỹ vì hàng làm bằng lao động cưỡng bức, áp với 60 nền kinh tế
+ban_hanh: Office of the United States Trade Representative
 so_hieu: 91 FR 47318
-thay_doi: Thêm thuế với hàng của 60 nền kinh tế, mức 10% hoặc 12,5%, có danh mục miễn; theo tin tìm được thì Việt Nam chịu 12,5%
-ngay_cong_bo: '2026-07-28'
+thay_doi: Hàng Việt Nam vào Mỹ chịu thêm 12,5%, trừ các mặt hàng ở phụ lục. Mức 10% dành cho nước có hoặc
+  đã cam kết lệnh cấm nhập hàng làm bằng lao động cưỡng bức. Mỹ có hạ mức của Việt Nam hay không sau tuyên
+  bố chung ngày 14/12/2026 (sự kiện us-vn-hiep-dinh-doi-ung) thì chưa thấy văn bản nào.
+ngay_cong_bo: '2026-07-23'
 ngay_hieu_luc: '2026-07-24'
 ngay_het_han: ''
 sau_khi_het_han: ''
-kenh: xuất khẩu sang Mỹ
+kenh: giá hàng Việt Nam bán ở Mỹ, đơn hàng xuất khẩu
 the:
 - '9'
 giai_doan: co_hieu_luc
 bang_chung:
+- us-301-ldcb-muc-viet-nam
+- us-301-ldcb-ngay
+- us-301-ldcb-muc-10
 - us-301-ldcb-so-hieu
 - us-301-ldcb-hieu-luc
 - us-301-ldcb-muc-thue
