@@ -18,6 +18,9 @@ Mỗi thư mục là một nhóm thẻ dùng chung số liệu: `the-*.md` là t
 | `no-xau-nha-o` | Thẻ 11 nợ xấu ngân hàng, thẻ 12 số nhà ở bán được |
 | `xuat-khau-my` | Thẻ 9 xuất khẩu Việt Nam sang Mỹ |
 | `vn-index` | Thẻ 10 định giá VN-Index |
+| `bai-fed-usd` | Bài: vì sao Fed nâng lãi suất cuối 2026, và vì sao đó chưa đủ để giải thích đồng USD mạnh |
+| `bai-tien-ty-gia` | Bài: vì sao năm 2026 lãi suất trong nước cao mà tiền đồng không yếu đi |
+| `bai-gia-dinh-mam-non` | Bài: đầu 2027 thuế, lương, trợ cấp chạm tới gia đình và trường mầm non tư thế nào |
 | `nuoc-trung-quoc` | Trang nước Trung Quốc: đang ở đâu, chính sách, rủi ro chính trị, chạm tới Việt Nam và Mỹ thế nào |
 | `nuoc-khu-vuc-euro` | Trang nước khu vực đồng euro |
 | `nuoc-nhat-ban` | Trang nước Nhật Bản |

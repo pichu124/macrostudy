@@ -1,0 +1,57 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "tt_hoan_doi",
+   "gia_tri": 13,
+   "don_vi": "tỷ USD",
+   "cach": "7 đợt × 1 + 3 đợt × 2, từ tt03",
+   "ky": "2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "cộng dồn, không phải số còn lại một lúc"
+  },
+  {
+   "id": "tt_uob_2027",
+   "gia_tri": 2.1,
+   "don_vi": "%",
+   "cach": "dự báo UOB hai quý cuối 2027 (tt10) so giá bán Vietcombank 25/12/2026 (ty-gia-usd-vnd/t26)",
+   "ky": "2026-12-25 – cuối 2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "hai loại giá hơi khác nhau"
+  },
+  {
+   "id": "tt_myr",
+   "gia_tri": 0.0,
+   "don_vi": "%",
+   "cach": "ringgit Malaysia so với USD, bình quân tháng, từ ty-gia-usd-vnd/du-lieu/thang.csv (Fed H.10)",
+   "ky": "12/2025 tới 11/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "tt_cny",
+   "gia_tri": 5.6,
+   "don_vi": "%",
+   "cach": "nhân dân tệ so với USD, bình quân tháng, từ ty-gia-usd-vnd/du-lieu/thang.csv (Fed H.10)",
+   "ky": "12/2025 tới 11/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "tt_bat_lai",
+   "gia_tri": 2.1,
+   "don_vi": "%",
+   "cach": "hai giá bán USD nêu trong bài ty-gia-usd-vnd/t25; bài đó viết khoảng 2,5%",
+   "ky": "11/2026 tới 18/12/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}

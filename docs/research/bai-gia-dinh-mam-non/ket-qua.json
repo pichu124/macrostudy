@@ -1,0 +1,203 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "gd_luong_vung_1",
+   "gia_tri": 7.3,
+   "don_vi": "% tăng",
+   "cach": "5700/5310 nghìn đồng (gd12)",
+   "ky": "từ 1/1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "gd_luong_vung_2",
+   "gia_tri": 7.4,
+   "don_vi": "% tăng",
+   "cach": "5080/4730 nghìn đồng (gd12)",
+   "ky": "từ 1/1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "gd_luong_vung_3",
+   "gia_tri": 7.5,
+   "don_vi": "% tăng",
+   "cach": "4450/4140 nghìn đồng (gd12)",
+   "ky": "từ 1/1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "gd_luong_vung_4",
+   "gia_tri": 9.2,
+   "don_vi": "% tăng",
+   "cach": "4040/3700 nghìn đồng (gd12)",
+   "ky": "từ 1/1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "gd_lop_30_tre",
+   "gia_tri": 858,
+   "don_vi": "nghìn đồng/lớp/tháng",
+   "cach": "2,2 giáo viên (gd32) × 390 nghìn đồng (gd12)",
+   "ky": "từ 1/1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "ví dụ: vùng I, mọi giáo viên hưởng đúng mức sàn; chưa kể bảo hiểm"
+  },
+  {
+   "id": "gd_moi_tre",
+   "gia_tri": 28.6,
+   "don_vi": "nghìn đồng/trẻ/tháng",
+   "cach": "như trên, chia 30 trẻ",
+   "ky": "từ 1/1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "ví dụ"
+  },
+  {
+   "id": "gd_tnld_10tr",
+   "gia_tri": 20.0,
+   "don_vi": "nghìn đồng/tháng",
+   "cach": "10 triệu đồng × (0,5% − 0,3%) (gd33, gd34)",
+   "ky": "1/2–31/12/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "ví dụ"
+  },
+  {
+   "id": "gd_gtgt_5tr",
+   "gia_tri": 92.6,
+   "don_vi": "nghìn đồng/tháng",
+   "cach": "5 triệu đồng đã gồm thuế 8%, đổi sang 10%, chuyển hết sang khách",
+   "ky": "từ 1/1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "ví dụ"
+  },
+  {
+   "id": "gd_xang_30l_phuong_an_1",
+   "gia_tri": 56,
+   "don_vi": "nghìn đồng/tháng",
+   "cach": "30 lít E10 × 1863 đồng (gia-xang-cpi, 3A_2027_e10_*)",
+   "ky": "từ 1/1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "ví dụ; giá thế giới đứng yên"
+  },
+  {
+   "id": "gd_xang_30l_phuong_an_2",
+   "gia_tri": 86,
+   "don_vi": "nghìn đồng/tháng",
+   "cach": "30 lít E10 × 2853 đồng (gia-xang-cpi, 3A_2027_e10_*)",
+   "ky": "từ 1/1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "ví dụ; giá thế giới đứng yên"
+  },
+  {
+   "id": "gd_xang_30l_het_han",
+   "gia_tri": 175,
+   "don_vi": "nghìn đồng/tháng",
+   "cach": "30 lít E10 × 5823 đồng (gia-xang-cpi, 3A_2027_e10_*)",
+   "ky": "từ 1/1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "ví dụ; giá thế giới đứng yên"
+  },
+  {
+   "id": "gd_xang_30l_het_han_nk_toi_da",
+   "gia_tri": 223,
+   "don_vi": "nghìn đồng/tháng",
+   "cach": "30 lít E10 × 7422.49792 đồng (gia-xang-cpi, 3A_2027_e10_*)",
+   "ky": "từ 1/1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "ví dụ; giá thế giới đứng yên"
+  },
+  {
+   "id": "gd_thue_24tr",
+   "gia_tri": 1.2,
+   "don_vi": "triệu đồng/năm",
+   "cach": "24 triệu đồng (gd04) × 5% (gd06)",
+   "ky": "kỳ tính thuế 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "bậc thuế thấp nhất, trừ đủ 24 triệu"
+  },
+  {
+   "id": "gd_giam_tru_1_con",
+   "gia_tri": 21.7,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "15,5 + 6,2 triệu đồng (gd05)",
+   "ky": "từ kỳ tính thuế 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "một người nộp thuế, một người phụ thuộc"
+  },
+  {
+   "id": "gd_ho_tro_160_nam",
+   "gia_tri": 1440,
+   "don_vi": "nghìn đồng/năm học",
+   "cach": "160 nghìn đồng × 9 tháng (h44)",
+   "ky": "từ 1/2/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "gd_hcm_7_tre",
+   "gia_tri": 1995,
+   "don_vi": "trẻ, nhiều nhất",
+   "cach": "285 nhóm × 7 trẻ (gd09)",
+   "ky": "8/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "mức trần nếu nhóm nào cũng đủ và không quá 7 trẻ"
+  },
+  {
+   "id": "gd_hcm_7_tre_pct",
+   "gia_tri": 0.4,
+   "don_vi": "% trẻ đang học ở TP.HCM",
+   "cach": "1.995 / 469.393 (h40)",
+   "ky": "2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "hai mốc cách nhau ba tháng"
+  },
+  {
+   "id": "gd_an_trua_them",
+   "gia_tri": 200,
+   "don_vi": "nghìn đồng/tháng",
+   "cach": "360 − 160 (gd26)",
+   "ky": "từ tháng 1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  }
+ ]
+}

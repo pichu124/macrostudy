@@ -1,0 +1,365 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "F_usd_2025_truoc_khi_giam",
+   "gia_tri": -7.8457,
+   "don_vi": "% chỉ số USD rộng",
+   "cach": "cuối kỳ chia đầu kỳ, Fed H.10",
+   "ky": "2024-12-31 tới 2025-09-16",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_usd_2025_sau_khi_giam",
+   "gia_tri": 0.5127,
+   "don_vi": "% chỉ số USD rộng",
+   "cach": "cuối kỳ chia đầu kỳ, Fed H.10",
+   "ky": "2025-09-16 tới 2025-12-31",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_usd_thang_3_2026",
+   "gia_tri": 2.7267,
+   "don_vi": "% chỉ số USD rộng",
+   "cach": "cuối kỳ chia đầu kỳ, Fed H.10",
+   "ky": "2026-02-27 tới 2026-03-31",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_usd_he_2026",
+   "gia_tri": -1.6891,
+   "don_vi": "% chỉ số USD rộng",
+   "cach": "cuối kỳ chia đầu kỳ, Fed H.10",
+   "ky": "2026-06-30 tới 2026-09-15",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_my2y_he_2026",
+   "gia_tri": 0.53,
+   "don_vi": "điểm",
+   "cach": "lợi suất 2 năm Mỹ, H.15, cuối trừ đầu",
+   "ky": "2026-06-30 tới 2026-09-15",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_euro2y_he_2026",
+   "gia_tri": 0.7117,
+   "don_vi": "điểm",
+   "cach": "lợi suất 2 năm khu vực euro (trái phiếu hạng AAA), ECB, cuối trừ đầu",
+   "ky": "2026-06-30 tới 2026-09-15",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_chenh_he_2026",
+   "gia_tri": -0.1817,
+   "don_vi": "điểm",
+   "cach": "thay đổi Mỹ trừ thay đổi euro, 2 năm",
+   "ky": "2026-06-30 tới 2026-09-15",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_my2y_thu_2026",
+   "gia_tri": 0.11,
+   "don_vi": "điểm",
+   "cach": "lợi suất 2 năm Mỹ, H.15, cuối trừ đầu",
+   "ky": "2026-09-15 tới 2026-12-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_euro2y_thu_2026",
+   "gia_tri": -0.2133,
+   "don_vi": "điểm",
+   "cach": "lợi suất 2 năm khu vực euro (trái phiếu hạng AAA), ECB, cuối trừ đầu",
+   "ky": "2026-09-15 tới 2026-12-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_chenh_thu_2026",
+   "gia_tri": 0.3233,
+   "don_vi": "điểm",
+   "cach": "thay đổi Mỹ trừ thay đổi euro, 2 năm",
+   "ky": "2026-09-15 tới 2026-12-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_my2y_tu_8_9",
+   "gia_tri": 0.39,
+   "don_vi": "điểm",
+   "cach": "lợi suất 2 năm Mỹ, H.15, cuối trừ đầu",
+   "ky": "2026-09-08 tới 2026-12-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_euro2y_tu_8_9",
+   "gia_tri": 0.0548,
+   "don_vi": "điểm",
+   "cach": "lợi suất 2 năm khu vực euro (trái phiếu hạng AAA), ECB, cuối trừ đầu",
+   "ky": "2026-09-08 tới 2026-12-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_usd_ngay_16_9",
+   "gia_tri": 0.3602,
+   "don_vi": "% chỉ số USD rộng",
+   "cach": "cuối kỳ chia đầu kỳ, Fed H.10",
+   "ky": "2026-09-16 tới 2026-09-17",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_usd_ngay_9_12",
+   "gia_tri": 0.5182,
+   "don_vi": "% chỉ số USD rộng",
+   "cach": "cuối kỳ chia đầu kỳ, Fed H.10",
+   "ky": "2026-12-09 tới 2026-12-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_usd_hai_ngay_tang",
+   "gia_tri": 0.8784,
+   "don_vi": "%",
+   "cach": "cộng hai ngày Fed tăng lãi suất",
+   "ky": "16/9 và 9/12/2026, trưa hôm đó tới trưa hôm sau",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_my2y_ngay_16_9",
+   "gia_tri": 0.07,
+   "don_vi": "điểm",
+   "cach": "lợi suất 2 năm Mỹ, H.15, cuối trừ đầu",
+   "ky": "2026-09-15 tới 2026-09-16",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_my2y_ngay_9_12",
+   "gia_tri": -0.05,
+   "don_vi": "điểm",
+   "cach": "lợi suất 2 năm Mỹ, H.15, cuối trừ đầu",
+   "ky": "2026-12-08 tới 2026-12-09",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_usd_can_thiep_yen",
+   "gia_tri": -0.8989,
+   "don_vi": "% chỉ số USD rộng",
+   "cach": "cuối kỳ chia đầu kỳ, Fed H.10",
+   "ky": "2026-07-29 tới 2026-07-31",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_usd_so_dinh_2025",
+   "gia_tri": -3.2001,
+   "don_vi": "% chỉ số USD rộng",
+   "cach": "cuối kỳ chia đầu kỳ, Fed H.10",
+   "ky": "2025-01-13 tới 2026-12-18",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_usd_so_cuoi_2024",
+   "gia_tri": -2.6281,
+   "don_vi": "% chỉ số USD rộng",
+   "cach": "cuối kỳ chia đầu kỳ, Fed H.10",
+   "ky": "2024-12-31 tới 2026-12-18",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_my10y_27_2",
+   "gia_tri": 3.97,
+   "don_vi": "%",
+   "cach": "lợi suất 10 năm Mỹ, H.15",
+   "ky": "2026-02-27",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_my10y_15_9",
+   "gia_tri": 5.0,
+   "don_vi": "%",
+   "cach": "lợi suất 10 năm Mỹ, H.15",
+   "ky": "2026-09-15",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_my10y_22_12",
+   "gia_tri": 5.02,
+   "don_vi": "%",
+   "cach": "lợi suất 10 năm Mỹ, H.15",
+   "ky": "2026-12-22",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_my10y_dinh",
+   "gia_tri": 5.31,
+   "don_vi": "%",
+   "cach": "mức cao nhất năm 2026, H.15",
+   "ky": "2026-10-05",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_pce_2026-02",
+   "gia_tri": 2.8011,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA qua DBnomics, số đã sửa",
+   "ky": "2026-02",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_pce_loi_2026-02",
+   "gia_tri": 2.9592,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA qua DBnomics, số đã sửa",
+   "ky": "2026-02",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_pce_2026-05",
+   "gia_tri": 3.8233,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA qua DBnomics, số đã sửa",
+   "ky": "2026-05",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_pce_loi_2026-05",
+   "gia_tri": 3.1617,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA qua DBnomics, số đã sửa",
+   "ky": "2026-05",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_pce_2026-10",
+   "gia_tri": 3.8446,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA qua DBnomics, số đã sửa",
+   "ky": "2026-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_pce_loi_2026-10",
+   "gia_tri": 3.2611,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA qua DBnomics, số đã sửa",
+   "ky": "2026-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_cpi_loi_2025-09",
+   "gia_tri": 3.0,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "chép từ dulieu/us_cpi_loi_yoy.csv, BLS",
+   "ky": "2025-09",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_cpi_loi_2026-05",
+   "gia_tri": 2.9,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "chép từ dulieu/us_cpi_loi_yoy.csv, BLS",
+   "ky": "2026-05",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_cpi_loi_2026-08",
+   "gia_tri": 2.4,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "chép từ dulieu/us_cpi_loi_yoy.csv, BLS",
+   "ky": "2026-08",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_cpi_loi_2026-11",
+   "gia_tri": 2.9,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "chép từ dulieu/us_cpi_loi_yoy.csv, BLS",
+   "ky": "2026-11",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_pce_loi_2025-09",
+   "gia_tri": 2.8171,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA qua DBnomics, số đã sửa",
+   "ky": "2025-09",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_pce_loi_2026-08",
+   "gia_tri": 3.0471,
+   "don_vi": "% so với 12 tháng trước",
+   "cach": "BEA qua DBnomics, số đã sửa",
+   "ky": "2026-08",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}
