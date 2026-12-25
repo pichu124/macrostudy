@@ -15,3 +15,4 @@ Mỗi thư mục là một nhóm thẻ dùng chung số liệu: `the-*.md` là t
 | `lai-suat-viet-nam` | Thẻ 7 lãi suất tiền gửi, thẻ 8 lãi suất cho vay |
 | `ho-gia-dinh-mam-non` | Thẻ 13 chi tiêu dịch vụ của hộ gia đình, thẻ 14 nhu cầu mầm non tư |
 | `ty-gia-usd-vnd` | Thẻ 6 tỷ giá USD/VND |
+| `no-xau-nha-o` | Thẻ 11 nợ xấu ngân hàng, thẻ 12 số nhà ở bán được |

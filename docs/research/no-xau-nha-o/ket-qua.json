@@ -1,0 +1,1430 @@
+{
+ "phuong_phap_sha256": "bcf2a8b0f6da210ab2d34b753026035bf8d6883724524ca08996353386ceafb6",
+ "so": [
+  {
+   "id": "a1-h1",
+   "gia_tri": 0.622,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Hồi quy nhiều nước, hiệu ứng nước và năm, sai số gom theo nước. Nợ xấu 1 năm sau. 141 nước.",
+   "ky": "2004-2023",
+   "n": 1784,
+   "khong_chac": {
+    "thap": 0.361,
+    "cao": 0.883,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a1-h2",
+   "gia_tri": 1.089,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Hồi quy nhiều nước, hiệu ứng nước và năm, sai số gom theo nước. Nợ xấu 2 năm sau. 141 nước.",
+   "ky": "2004-2022",
+   "n": 1653,
+   "khong_chac": {
+    "thap": 0.598,
+    "cao": 1.581,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a1-h3",
+   "gia_tri": 1.309,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Hồi quy nhiều nước, hiệu ứng nước và năm, sai số gom theo nước. Nợ xấu 3 năm sau. 141 nước.",
+   "ky": "2004-2021",
+   "n": 1525,
+   "khong_chac": {
+    "thap": 0.7,
+    "cao": 1.919,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a1-h4",
+   "gia_tri": 1.696,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Hồi quy nhiều nước, hiệu ứng nước và năm, sai số gom theo nước. Nợ xấu 4 năm sau. 141 nước.",
+   "ky": "2004-2020",
+   "n": 1394,
+   "khong_chac": {
+    "thap": 0.946,
+    "cao": 2.446,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a1-h5",
+   "gia_tri": 1.907,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Hồi quy nhiều nước, hiệu ứng nước và năm, sai số gom theo nước. Nợ xấu 5 năm sau. 140 nước.",
+   "ky": "2004-2019",
+   "n": 1265,
+   "khong_chac": {
+    "thap": 1.094,
+    "cao": 2.72,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a1-gia",
+   "gia_tri": -0.836,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Hồi quy nhiều nước, hiệu ứng nước và năm, sai số gom theo nước. Phép thử phải ra số không: nợ xấu đổi trước đợt tín dụng. 140 nước.",
+   "ky": "2006-2024",
+   "n": 1350,
+   "khong_chac": {
+    "thap": -1.25,
+    "cao": -0.423,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a1-moinoi-h1",
+   "gia_tri": 0.628,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Như a1, bỏ nước thu nhập cao. Nợ xấu 1 năm sau. 89 nước.",
+   "ky": "2005-2023",
+   "n": 1098,
+   "khong_chac": {
+    "thap": 0.399,
+    "cao": 0.857,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a1-moinoi-h2",
+   "gia_tri": 0.931,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Như a1, bỏ nước thu nhập cao. Nợ xấu 2 năm sau. 89 nước.",
+   "ky": "2005-2022",
+   "n": 1016,
+   "khong_chac": {
+    "thap": 0.568,
+    "cao": 1.293,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a1-moinoi-h3",
+   "gia_tri": 1.124,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Như a1, bỏ nước thu nhập cao. Nợ xấu 3 năm sau. 89 nước.",
+   "ky": "2005-2021",
+   "n": 934,
+   "khong_chac": {
+    "thap": 0.619,
+    "cao": 1.629,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a1-moinoi-h4",
+   "gia_tri": 1.317,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Như a1, bỏ nước thu nhập cao. Nợ xấu 4 năm sau. 89 nước.",
+   "ky": "2005-2020",
+   "n": 848,
+   "khong_chac": {
+    "thap": 0.612,
+    "cao": 2.021,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a1-moinoi-h5",
+   "gia_tri": 1.444,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Như a1, bỏ nước thu nhập cao. Nợ xấu 5 năm sau. 89 nước.",
+   "ky": "2005-2019",
+   "n": 764,
+   "khong_chac": {
+    "thap": 0.623,
+    "cao": 2.265,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a1-moinoi-gia",
+   "gia_tri": -1.083,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Như a1, bỏ nước thu nhập cao. Phép thử phải ra số không: nợ xấu đổi trước đợt tín dụng. 89 nước.",
+   "ky": "2008-2024",
+   "n": 836,
+   "khong_chac": {
+    "thap": -1.679,
+    "cao": -0.487,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a1-bo0508-h1",
+   "gia_tri": 0.646,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Như a1, bỏ t = 2005-2008. Nợ xấu 1 năm sau. 140 nước.",
+   "ky": "2004-2023",
+   "n": 1680,
+   "khong_chac": {
+    "thap": 0.351,
+    "cao": 0.941,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a1-bo0508-h2",
+   "gia_tri": 1.128,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Như a1, bỏ t = 2005-2008. Nợ xấu 2 năm sau. 140 nước.",
+   "ky": "2004-2022",
+   "n": 1549,
+   "khong_chac": {
+    "thap": 0.56,
+    "cao": 1.697,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a1-bo0508-h3",
+   "gia_tri": 1.306,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Như a1, bỏ t = 2005-2008. Nợ xấu 3 năm sau. 140 nước.",
+   "ky": "2004-2021",
+   "n": 1418,
+   "khong_chac": {
+    "thap": 0.591,
+    "cao": 2.022,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a1-bo0508-h4",
+   "gia_tri": 1.62,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Như a1, bỏ t = 2005-2008. Nợ xấu 4 năm sau. 140 nước.",
+   "ky": "2004-2020",
+   "n": 1288,
+   "khong_chac": {
+    "thap": 0.758,
+    "cao": 2.481,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a1-bo0508-h5",
+   "gia_tri": 1.788,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Như a1, bỏ t = 2005-2008. Nợ xấu 5 năm sau. 139 nước.",
+   "ky": "2004-2019",
+   "n": 1159,
+   "khong_chac": {
+    "thap": 0.88,
+    "cao": 2.697,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a1-bo0508-gia",
+   "gia_tri": -0.842,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Như a1, bỏ t = 2005-2008. Phép thử phải ra số không: nợ xấu đổi trước đợt tín dụng. 140 nước.",
+   "ky": "2009-2024",
+   "n": 1346,
+   "khong_chac": {
+    "thap": -1.256,
+    "cao": -0.427,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a1-them-h1",
+   "gia_tri": 0.145,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Như a1, thêm hai biến: mức nợ xấu năm t và thay đổi nợ xấu trước đợt tín dụng. Nợ xấu 1 năm sau. 140 nước.",
+   "ky": "2006-2023",
+   "n": 1186,
+   "khong_chac": {
+    "thap": -0.004,
+    "cao": 0.294,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "Làm thêm sau khi đã thấy kết quả."
+  },
+  {
+   "id": "a1-them-h2",
+   "gia_tri": 0.206,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Như a1, thêm hai biến: mức nợ xấu năm t và thay đổi nợ xấu trước đợt tín dụng. Nợ xấu 2 năm sau. 136 nước.",
+   "ky": "2006-2022",
+   "n": 1057,
+   "khong_chac": {
+    "thap": -0.111,
+    "cao": 0.522,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "Làm thêm sau khi đã thấy kết quả."
+  },
+  {
+   "id": "a1-them-h3",
+   "gia_tri": 0.435,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Như a1, thêm hai biến: mức nợ xấu năm t và thay đổi nợ xấu trước đợt tín dụng. Nợ xấu 3 năm sau. 128 nước.",
+   "ky": "2006-2021",
+   "n": 926,
+   "khong_chac": {
+    "thap": -0.121,
+    "cao": 0.991,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "Làm thêm sau khi đã thấy kết quả."
+  },
+  {
+   "id": "a1-them-h4",
+   "gia_tri": 0.307,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Như a1, thêm hai biến: mức nợ xấu năm t và thay đổi nợ xấu trước đợt tín dụng. Nợ xấu 4 năm sau. 117 nước.",
+   "ky": "2006-2020",
+   "n": 797,
+   "khong_chac": {
+    "thap": -0.139,
+    "cao": 0.754,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "Làm thêm sau khi đã thấy kết quả."
+  },
+  {
+   "id": "a1-them-h5",
+   "gia_tri": 0.341,
+   "don_vi": "điểm % nợ xấu cho mỗi +10 điểm tín dụng/GDP trong 3 năm",
+   "cach": "Như a1, thêm hai biến: mức nợ xấu năm t và thay đổi nợ xấu trước đợt tín dụng. Nợ xấu 5 năm sau. 114 nước.",
+   "ky": "2006-2019",
+   "n": 687,
+   "khong_chac": {
+    "thap": -0.088,
+    "cao": 0.77,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "Làm thêm sau khi đã thấy kết quả."
+  },
+  {
+   "id": "a2-nhao-h1",
+   "gia_tri": -0.007,
+   "don_vi": "điểm % nợ xấu cho mỗi +1 điểm tỷ trọng vay bất động sản trong 3 năm",
+   "cach": "Như a1, biến giải thích là đổi 3 năm của FSRR_PT. Nợ xấu 1 năm sau. 115 nước.",
+   "ky": "2006-2023",
+   "n": 1132,
+   "khong_chac": {
+    "thap": -0.037,
+    "cao": 0.023,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a2-nhao-h2",
+   "gia_tri": -0.012,
+   "don_vi": "điểm % nợ xấu cho mỗi +1 điểm tỷ trọng vay bất động sản trong 3 năm",
+   "cach": "Như a1, biến giải thích là đổi 3 năm của FSRR_PT. Nợ xấu 2 năm sau. 113 nước.",
+   "ky": "2006-2022",
+   "n": 1013,
+   "khong_chac": {
+    "thap": -0.063,
+    "cao": 0.04,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a2-nhao-h3",
+   "gia_tri": -0.002,
+   "don_vi": "điểm % nợ xấu cho mỗi +1 điểm tỷ trọng vay bất động sản trong 3 năm",
+   "cach": "Như a1, biến giải thích là đổi 3 năm của FSRR_PT. Nợ xấu 3 năm sau. 108 nước.",
+   "ky": "2006-2021",
+   "n": 896,
+   "khong_chac": {
+    "thap": -0.081,
+    "cao": 0.076,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a2-nhao-h4",
+   "gia_tri": -0.038,
+   "don_vi": "điểm % nợ xấu cho mỗi +1 điểm tỷ trọng vay bất động sản trong 3 năm",
+   "cach": "Như a1, biến giải thích là đổi 3 năm của FSRR_PT. Nợ xấu 4 năm sau. 105 nước.",
+   "ky": "2006-2020",
+   "n": 788,
+   "khong_chac": {
+    "thap": -0.127,
+    "cao": 0.051,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a2-nhao-h5",
+   "gia_tri": -0.083,
+   "don_vi": "điểm % nợ xấu cho mỗi +1 điểm tỷ trọng vay bất động sản trong 3 năm",
+   "cach": "Như a1, biến giải thích là đổi 3 năm của FSRR_PT. Nợ xấu 5 năm sau. 97 nước.",
+   "ky": "2006-2019",
+   "n": 680,
+   "khong_chac": {
+    "thap": -0.198,
+    "cao": 0.032,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a2-nhao-gia",
+   "gia_tri": 0.019,
+   "don_vi": "điểm % nợ xấu cho mỗi +1 điểm tỷ trọng vay bất động sản trong 3 năm",
+   "cach": "Như a1, biến giải thích là đổi 3 năm của FSRR_PT. Phép thử phải ra số không: nợ xấu đổi trước đợt tín dụng. 112 nước.",
+   "ky": "2008-2024",
+   "n": 1037,
+   "khong_chac": {
+    "thap": -0.094,
+    "cao": 0.131,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a2-thuongmai-h1",
+   "gia_tri": -0.01,
+   "don_vi": "điểm % nợ xấu cho mỗi +1 điểm tỷ trọng vay bất động sản trong 3 năm",
+   "cach": "Như a1, biến giải thích là đổi 3 năm của FSCR_PT. Nợ xấu 1 năm sau. 105 nước.",
+   "ky": "2008-2023",
+   "n": 950,
+   "khong_chac": {
+    "thap": -0.073,
+    "cao": 0.053,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a2-thuongmai-h2",
+   "gia_tri": -0.064,
+   "don_vi": "điểm % nợ xấu cho mỗi +1 điểm tỷ trọng vay bất động sản trong 3 năm",
+   "cach": "Như a1, biến giải thích là đổi 3 năm của FSCR_PT. Nợ xấu 2 năm sau. 104 nước.",
+   "ky": "2008-2022",
+   "n": 846,
+   "khong_chac": {
+    "thap": -0.161,
+    "cao": 0.032,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a2-thuongmai-h3",
+   "gia_tri": -0.017,
+   "don_vi": "điểm % nợ xấu cho mỗi +1 điểm tỷ trọng vay bất động sản trong 3 năm",
+   "cach": "Như a1, biến giải thích là đổi 3 năm của FSCR_PT. Nợ xấu 3 năm sau. 96 nước.",
+   "ky": "2008-2021",
+   "n": 736,
+   "khong_chac": {
+    "thap": -0.136,
+    "cao": 0.103,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a2-thuongmai-h4",
+   "gia_tri": -0.078,
+   "don_vi": "điểm % nợ xấu cho mỗi +1 điểm tỷ trọng vay bất động sản trong 3 năm",
+   "cach": "Như a1, biến giải thích là đổi 3 năm của FSCR_PT. Nợ xấu 4 năm sau. 90 nước.",
+   "ky": "2008-2020",
+   "n": 635,
+   "khong_chac": {
+    "thap": -0.253,
+    "cao": 0.097,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a2-thuongmai-h5",
+   "gia_tri": -0.134,
+   "don_vi": "điểm % nợ xấu cho mỗi +1 điểm tỷ trọng vay bất động sản trong 3 năm",
+   "cach": "Như a1, biến giải thích là đổi 3 năm của FSCR_PT. Nợ xấu 5 năm sau. 82 nước.",
+   "ky": "2008-2019",
+   "n": 542,
+   "khong_chac": {
+    "thap": -0.364,
+    "cao": 0.095,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "a2-thuongmai-gia",
+   "gia_tri": -0.077,
+   "don_vi": "điểm % nợ xấu cho mỗi +1 điểm tỷ trọng vay bất động sản trong 3 năm",
+   "cach": "Như a1, biến giải thích là đổi 3 năm của FSCR_PT. Phép thử phải ra số không: nợ xấu đổi trước đợt tín dụng. 103 nước.",
+   "ky": "2009-2024",
+   "n": 882,
+   "khong_chac": {
+    "thap": -0.171,
+    "cao": 0.018,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-ban-k0",
+   "gia_tri": -10.962,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Số nhà bán so cùng kỳ, lãi suất đổi 0 quý trước; 12 nước; hiệu ứng nuoc; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 419,
+   "khong_chac": {
+    "thap": -14.355,
+    "cao": -7.569,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-ban-k1",
+   "gia_tri": -10.585,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Số nhà bán so cùng kỳ, lãi suất đổi 1 quý trước; 12 nước; hiệu ứng nuoc; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 416,
+   "khong_chac": {
+    "thap": -13.862,
+    "cao": -7.309,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-ban-k2",
+   "gia_tri": -8.341,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Số nhà bán so cùng kỳ, lãi suất đổi 2 quý trước; 12 nước; hiệu ứng nuoc; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 413,
+   "khong_chac": {
+    "thap": -12.089,
+    "cao": -4.594,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-ban-k3",
+   "gia_tri": -5.079,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Số nhà bán so cùng kỳ, lãi suất đổi 3 quý trước; 12 nước; hiệu ứng nuoc; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 410,
+   "khong_chac": {
+    "thap": -8.78,
+    "cao": -1.378,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-ban-k4",
+   "gia_tri": -1.574,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Số nhà bán so cùng kỳ, lãi suất đổi 4 quý trước; 12 nước; hiệu ứng nuoc; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 407,
+   "khong_chac": {
+    "thap": -5.032,
+    "cao": 1.884,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-ban-k5",
+   "gia_tri": 1.972,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Số nhà bán so cùng kỳ, lãi suất đổi 5 quý trước; 12 nước; hiệu ứng nuoc; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 404,
+   "khong_chac": {
+    "thap": -1.17,
+    "cao": 5.115,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-ban-k6",
+   "gia_tri": 4.751,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Số nhà bán so cùng kỳ, lãi suất đổi 6 quý trước; 12 nước; hiệu ứng nuoc; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 404,
+   "khong_chac": {
+    "thap": 1.82,
+    "cao": 7.683,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-ban-gia-nam-sau",
+   "gia_tri": -0.218,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Số nhà bán so cùng kỳ, phép thử phải ra số không: lãi suất năm sau; 12 nước; hiệu ứng nuoc; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 427,
+   "khong_chac": {
+    "thap": -5.089,
+    "cao": 4.653,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-quy-ban-k0",
+   "gia_tri": -7.212,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Số nhà bán so cùng kỳ, lãi suất đổi 0 quý trước; 12 nước; hiệu ứng nuoc và quy; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 419,
+   "khong_chac": {
+    "thap": -10.336,
+    "cao": -4.087,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-quy-ban-k1",
+   "gia_tri": -7.677,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Số nhà bán so cùng kỳ, lãi suất đổi 1 quý trước; 12 nước; hiệu ứng nuoc và quy; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 416,
+   "khong_chac": {
+    "thap": -10.569,
+    "cao": -4.784,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-quy-ban-k2",
+   "gia_tri": -6.095,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Số nhà bán so cùng kỳ, lãi suất đổi 2 quý trước; 12 nước; hiệu ứng nuoc và quy; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 413,
+   "khong_chac": {
+    "thap": -9.264,
+    "cao": -2.927,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-quy-ban-k3",
+   "gia_tri": -2.665,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Số nhà bán so cùng kỳ, lãi suất đổi 3 quý trước; 12 nước; hiệu ứng nuoc và quy; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 410,
+   "khong_chac": {
+    "thap": -6.044,
+    "cao": 0.714,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-quy-ban-k4",
+   "gia_tri": 1.2,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Số nhà bán so cùng kỳ, lãi suất đổi 4 quý trước; 12 nước; hiệu ứng nuoc và quy; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 407,
+   "khong_chac": {
+    "thap": -2.185,
+    "cao": 4.585,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-quy-ban-k5",
+   "gia_tri": 4.648,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Số nhà bán so cùng kỳ, lãi suất đổi 5 quý trước; 12 nước; hiệu ứng nuoc và quy; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 404,
+   "khong_chac": {
+    "thap": 1.334,
+    "cao": 7.962,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-quy-ban-k6",
+   "gia_tri": 7.13,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Số nhà bán so cùng kỳ, lãi suất đổi 6 quý trước; 12 nước; hiệu ứng nuoc và quy; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 404,
+   "khong_chac": {
+    "thap": 3.634,
+    "cao": 10.627,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-quy-ban-gia-nam-sau",
+   "gia_tri": 2.22,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Số nhà bán so cùng kỳ, phép thử phải ra số không: lãi suất năm sau; 12 nước; hiệu ứng nuoc và quy; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 427,
+   "khong_chac": {
+    "thap": -2.965,
+    "cao": 7.405,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-gia-k0",
+   "gia_tri": -0.519,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Giá nhà so cùng kỳ, lãi suất đổi 0 quý trước; 12 nước; hiệu ứng nuoc; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 419,
+   "khong_chac": {
+    "thap": -1.578,
+    "cao": 0.54,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-gia-k1",
+   "gia_tri": -1.162,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Giá nhà so cùng kỳ, lãi suất đổi 1 quý trước; 12 nước; hiệu ứng nuoc; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 416,
+   "khong_chac": {
+    "thap": -2.005,
+    "cao": -0.318,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-gia-k2",
+   "gia_tri": -1.456,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Giá nhà so cùng kỳ, lãi suất đổi 2 quý trước; 12 nước; hiệu ứng nuoc; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 413,
+   "khong_chac": {
+    "thap": -2.197,
+    "cao": -0.714,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-gia-k3",
+   "gia_tri": -1.425,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Giá nhà so cùng kỳ, lãi suất đổi 3 quý trước; 12 nước; hiệu ứng nuoc; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 410,
+   "khong_chac": {
+    "thap": -2.213,
+    "cao": -0.637,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-gia-k4",
+   "gia_tri": -1.145,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Giá nhà so cùng kỳ, lãi suất đổi 4 quý trước; 12 nước; hiệu ứng nuoc; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 407,
+   "khong_chac": {
+    "thap": -1.975,
+    "cao": -0.315,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-gia-k5",
+   "gia_tri": -0.665,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Giá nhà so cùng kỳ, lãi suất đổi 5 quý trước; 12 nước; hiệu ứng nuoc; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 404,
+   "khong_chac": {
+    "thap": -1.63,
+    "cao": 0.301,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-gia-k6",
+   "gia_tri": -0.076,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Giá nhà so cùng kỳ, lãi suất đổi 6 quý trước; 12 nước; hiệu ứng nuoc; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 404,
+   "khong_chac": {
+    "thap": -1.329,
+    "cao": 1.176,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-gia-gia-nam-sau",
+   "gia_tri": 2.011,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Giá nhà so cùng kỳ, phép thử phải ra số không: lãi suất năm sau; 12 nước; hiệu ứng nuoc; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 427,
+   "khong_chac": {
+    "thap": 1.322,
+    "cao": 2.7,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-quy-gia-k0",
+   "gia_tri": 0.114,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Giá nhà so cùng kỳ, lãi suất đổi 0 quý trước; 12 nước; hiệu ứng nuoc và quy; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 419,
+   "khong_chac": {
+    "thap": -1.072,
+    "cao": 1.301,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-quy-gia-k1",
+   "gia_tri": -0.37,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Giá nhà so cùng kỳ, lãi suất đổi 1 quý trước; 12 nước; hiệu ứng nuoc và quy; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 416,
+   "khong_chac": {
+    "thap": -1.597,
+    "cao": 0.857,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-quy-gia-k2",
+   "gia_tri": -0.757,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Giá nhà so cùng kỳ, lãi suất đổi 2 quý trước; 12 nước; hiệu ứng nuoc và quy; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 413,
+   "khong_chac": {
+    "thap": -1.797,
+    "cao": 0.283,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-quy-gia-k3",
+   "gia_tri": -0.914,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Giá nhà so cùng kỳ, lãi suất đổi 3 quý trước; 12 nước; hiệu ứng nuoc và quy; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 410,
+   "khong_chac": {
+    "thap": -1.724,
+    "cao": -0.104,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-quy-gia-k4",
+   "gia_tri": -0.858,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Giá nhà so cùng kỳ, lãi suất đổi 4 quý trước; 12 nước; hiệu ứng nuoc và quy; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 407,
+   "khong_chac": {
+    "thap": -1.565,
+    "cao": -0.151,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-quy-gia-k5",
+   "gia_tri": -0.651,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Giá nhà so cùng kỳ, lãi suất đổi 5 quý trước; 12 nước; hiệu ứng nuoc và quy; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 404,
+   "khong_chac": {
+    "thap": -1.48,
+    "cao": 0.178,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-quy-gia-k6",
+   "gia_tri": -0.258,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Giá nhà so cùng kỳ, lãi suất đổi 6 quý trước; 12 nước; hiệu ứng nuoc và quy; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 404,
+   "khong_chac": {
+    "thap": -1.498,
+    "cao": 0.981,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b1-quy-gia-gia-nam-sau",
+   "gia_tri": 0.222,
+   "don_vi": "% so cùng kỳ cho mỗi +1 điểm lãi suất vay mua nhà",
+   "cach": "Giá nhà so cùng kỳ, phép thử phải ra số không: lãi suất năm sau; 12 nước; hiệu ứng nuoc và quy; bỏ 2020-2021; sai số gom theo nước và quý.",
+   "ky": "2006-2025",
+   "n": 427,
+   "khong_chac": {
+    "thap": -0.493,
+    "cao": 0.936,
+    "kieu": "khoảng 95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b2-giam-ban",
+   "gia_tri": -25.4,
+   "don_vi": "%",
+   "cach": "Trung vị các nước: tổng 4 quý số nhà bán, từ đỉnh (2021-2022) tới đáy trong 8 quý sau.",
+   "ky": "2021-2024",
+   "n": 11,
+   "khong_chac": {
+    "thap": -38.4,
+    "cao": -3.1,
+    "kieu": "nước thấp nhất và cao nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b2-giam-gia",
+   "gia_tri": -1.7,
+   "don_vi": "%",
+   "cach": "Trung vị các nước: giá nhà danh nghĩa, từ đỉnh tới đáy trong 8 quý sau.",
+   "ky": "2021-2024",
+   "n": 11,
+   "khong_chac": {
+    "thap": -10.5,
+    "cao": 0.0,
+    "kieu": "nước thấp nhất và cao nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b2-cach-day",
+   "gia_tri": 0.0,
+   "don_vi": "quý (dương: số bán chạm đáy trước giá)",
+   "cach": "Đáy giá trừ đáy số bán, chỉ các nước có cả hai cùng giảm.",
+   "ky": "2021-2024",
+   "n": 8,
+   "khong_chac": {
+    "thap": -5.0,
+    "cao": 3.0,
+    "kieu": "nước thấp nhất và cao nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b2-cach-dinh",
+   "gia_tri": 3.0,
+   "don_vi": "quý (dương: số bán quay đầu trước giá)",
+   "cach": "Đỉnh giá trừ đỉnh số bán.",
+   "ky": "2021-2024",
+   "n": 11,
+   "khong_chac": {
+    "thap": 0.0,
+    "cao": 6.0,
+    "kieu": "nước thấp nhất và cao nhất"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b2-so-nuoc-truoc",
+   "gia_tri": 10.0,
+   "don_vi": "nước",
+   "cach": "Số nước mà số bán quay đầu trước giá.",
+   "ky": "2021-2024",
+   "n": 11,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b2-so-nuoc-day-truoc",
+   "gia_tri": 4.0,
+   "don_vi": "nước",
+   "cach": "Số nước mà số bán chạm đáy trước giá, trong các nước cả hai cùng giảm.",
+   "ky": "2021-2024",
+   "n": 8,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b2-so-nuoc-gia-khong-giam",
+   "gia_tri": 3.0,
+   "don_vi": "nước",
+   "cach": "Số nước giá nhà không giảm dù số bán giảm.",
+   "ky": "2021-2024",
+   "n": 11,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "b2-them-cach-day",
+   "gia_tri": -1.0,
+   "don_vi": "quý (dương: số bán chạm đáy trước giá)",
+   "cach": "Như b2-cach-day nhưng tìm đáy trong 12 quý.",
+   "ky": "2021-2025",
+   "n": 8,
+   "khong_chac": {
+    "thap": -5.0,
+    "cao": 6.0,
+    "kieu": "nước thấp nhất và cao nhất"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "Làm thêm sau khi đã thấy kết quả."
+  },
+  {
+   "id": "b2-them-so-nuoc-day-truoc",
+   "gia_tri": 1.0,
+   "don_vi": "nước",
+   "cach": "Như b2-so-nuoc-day-truoc, đáy trong 12 quý.",
+   "ky": "2021-2025",
+   "n": 8,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "Làm thêm sau khi đã thấy kết quả."
+  },
+  {
+   "id": "c-gd-2023q1",
+   "gia_tri": 91.9,
+   "don_vi": "%",
+   "cach": "Giao dịch căn hộ và nhà ở riêng lẻ so cùng quý năm trước, tính từ bảng vn-giao-dich-quy.csv.",
+   "ky": "2023Q1",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-gd-2023q2",
+   "gia_tri": -57.0,
+   "don_vi": "%",
+   "cach": "Giao dịch căn hộ và nhà ở riêng lẻ so cùng quý năm trước, tính từ bảng vn-giao-dich-quy.csv.",
+   "ky": "2023Q2",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-gd-2023q3",
+   "gia_tri": -41.7,
+   "don_vi": "%",
+   "cach": "Giao dịch căn hộ và nhà ở riêng lẻ so cùng quý năm trước, tính từ bảng vn-giao-dich-quy.csv.",
+   "ky": "2023Q3",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-gd-2024q1",
+   "gia_tri": -8.1,
+   "don_vi": "%",
+   "cach": "Giao dịch căn hộ và nhà ở riêng lẻ so cùng quý năm trước, tính từ bảng vn-giao-dich-quy.csv.",
+   "ky": "2024Q1",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-gd-2024q2",
+   "gia_tri": -12.9,
+   "don_vi": "%",
+   "cach": "Giao dịch căn hộ và nhà ở riêng lẻ so cùng quý năm trước, tính từ bảng vn-giao-dich-quy.csv.",
+   "ky": "2024Q2",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-gd-2024q3",
+   "gia_tri": 29.2,
+   "don_vi": "%",
+   "cach": "Giao dịch căn hộ và nhà ở riêng lẻ so cùng quý năm trước, tính từ bảng vn-giao-dich-quy.csv.",
+   "ky": "2024Q3",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-gd-2025q1",
+   "gia_tri": -6.3,
+   "don_vi": "%",
+   "cach": "Giao dịch căn hộ và nhà ở riêng lẻ so cùng quý năm trước, tính từ bảng vn-giao-dich-quy.csv.",
+   "ky": "2025Q1",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-gd-2025q2",
+   "gia_tri": 33.1,
+   "don_vi": "%",
+   "cach": "Giao dịch căn hộ và nhà ở riêng lẻ so cùng quý năm trước, tính từ bảng vn-giao-dich-quy.csv.",
+   "ky": "2025Q2",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-gd-2026q1",
+   "gia_tri": -8.1,
+   "don_vi": "%",
+   "cach": "Giao dịch căn hộ và nhà ở riêng lẻ so cùng quý năm trước, tính từ bảng vn-giao-dich-quy.csv.",
+   "ky": "2026Q1",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-gd-2026q2",
+   "gia_tri": -22.9,
+   "don_vi": "%",
+   "cach": "Giao dịch căn hộ và nhà ở riêng lẻ so cùng quý năm trước, tính từ bảng vn-giao-dich-quy.csv.",
+   "ky": "2026Q2",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-gd-2023-2022",
+   "gia_tri": -41.7,
+   "don_vi": "%",
+   "cach": "Quý 3/2023 so quý 3/2022.",
+   "ky": "2022Q3-2023Q3",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-mua-nha-2025",
+   "gia_tri": 2.58,
+   "don_vi": "triệu tỷ đồng",
+   "cach": "Tổng dư nợ bất động sản trừ phần kinh doanh, 31/12/2025.",
+   "ky": "31/12/2025",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-no-xau-bds-2024",
+   "gia_tri": 2.31,
+   "don_vi": "%",
+   "cach": "Nợ xấu bất động sản 80.515 tỷ chia dư nợ suy ra từ 4,74 triệu tỷ và mức tăng 36,24%.",
+   "ky": "31/12/2024",
+   "n": 3,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "Hai nguồn khác nhau, phạm vi có thể lệch."
+  },
+  {
+   "id": "c-kd-2026-08",
+   "gia_tri": 20.1,
+   "don_vi": "%",
+   "cach": "Dư nợ kinh doanh bất động sản 31/8/2026 so 31/12/2025.",
+   "ky": "31/12/2025-31/8/2026",
+   "n": 2,
+   "khong_chac": {
+    "thap": 19.8,
+    "cao": 20.4,
+    "kieu": "do làm tròn số gốc"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "Hai số cùng tên gọi \"dư nợ tín dụng đối với hoạt động kinh doanh bất động sản\" nhưng ở hai văn bản khác nhau; không văn bản nào nêu định nghĩa."
+  },
+  {
+   "id": "c-mua-nha-2026-08",
+   "gia_tri": 2.2,
+   "don_vi": "%",
+   "cach": "Phần còn lại (tổng trừ kinh doanh) 31/8/2026 so 31/12/2025.",
+   "ky": "31/12/2025-31/8/2026",
+   "n": 4,
+   "khong_chac": {
+    "thap": 1.6,
+    "cao": 2.8,
+    "kieu": "do làm tròn số gốc"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "Kết quả tìm kiếm nêu +1,02%, ngoài khoảng làm tròn; phạm vi tổng dư nợ có thể lệch."
+  },
+  {
+   "id": "c-tyle-noxau-bds-2024",
+   "gia_tri": -9.6,
+   "don_vi": "%",
+   "cach": "Tỷ lệ nợ xấu bất động sản cuối 2024 so cuối 2023: nợ xấu +9,2% chia dư nợ +20,79%, cùng một nguồn (n09).",
+   "ky": "2023-2024",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "Đổi tương đối của tỷ lệ, không phải điểm phần trăm."
+  },
+  {
+   "id": "c-noxau-2008",
+   "gia_tri": 2.15,
+   "don_vi": "% tổng dư nợ",
+   "cach": "World Bank FB.AST.NPER.ZS, Việt Nam.",
+   "ky": "2008",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-noxau-2010",
+   "gia_tri": 2.09,
+   "don_vi": "% tổng dư nợ",
+   "cach": "World Bank FB.AST.NPER.ZS, Việt Nam.",
+   "ky": "2010",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-noxau-2012",
+   "gia_tri": 3.44,
+   "don_vi": "% tổng dư nợ",
+   "cach": "World Bank FB.AST.NPER.ZS, Việt Nam.",
+   "ky": "2012",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-noxau-2014",
+   "gia_tri": 3.5,
+   "don_vi": "% tổng dư nợ",
+   "cach": "World Bank FB.AST.NPER.ZS, Việt Nam.",
+   "ky": "2014",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-noxau-2021",
+   "gia_tri": 1.6,
+   "don_vi": "% tổng dư nợ",
+   "cach": "World Bank FB.AST.NPER.ZS, Việt Nam.",
+   "ky": "2021",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-noxau-2022",
+   "gia_tri": 2.32,
+   "don_vi": "% tổng dư nợ",
+   "cach": "World Bank FB.AST.NPER.ZS, Việt Nam.",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-noxau-2023",
+   "gia_tri": 5.41,
+   "don_vi": "% tổng dư nợ",
+   "cach": "World Bank FB.AST.NPER.ZS, Việt Nam.",
+   "ky": "2023",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-noxau-2024",
+   "gia_tri": 4.85,
+   "don_vi": "% tổng dư nợ",
+   "cach": "World Bank FB.AST.NPER.ZS, Việt Nam.",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "c-tindung-2006-2010",
+   "gia_tri": 25.0,
+   "don_vi": "điểm % GDP",
+   "cach": "World Bank FS.AST.PRVT.GD.ZS, Việt Nam.",
+   "ky": "2006-2010",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "không tính"
+   },
+   "dung_ket_noi": false
+  }
+ ]
+}
