@@ -44,7 +44,7 @@ moc:
   - {ngay: "2027-11-17", viec: Fed họp xong lần cuối trong năm, cham: "Cuộc họp cuối tháng 10 không quyết định lãi suất, nên đây là quyết định cuối của năm 2027.", ai: [dau-tu], chac: da_mo, nguon: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"}
 # Ngày lấy từ sukien/; ở đây chỉ thêm câu "chạm tới".
 su_kien:
-  vn-hai-quan-tmdt-nd417: {ai: [gia-dinh, kinh-doanh], cham: "Đồ mua từ nước ngoài qua sàn, đơn từ 1 triệu đồng trở xuống, không phải chịu thuế nhập khẩu; thuế giá trị gia tăng tính riêng. Đang có đề xuất hạ ngưỡng còn 100.000 đồng."}
+  vn-hai-quan-tmdt-nd417: {ai: [gia-dinh, kinh-doanh], cham: "Đồ mua từ nước ngoài qua sàn, đơn từ 1 triệu đồng trở xuống, vẫn không phải chịu thuế nhập khẩu như hiện nay, nay thêm mức tối đa 48 triệu đồng một năm; thuế giá trị gia tăng tính riêng. Đang có đề xuất hạ ngưỡng còn 100.000 đồng."}
   vn-gtgt-8-nq204: {ai: [gia-dinh, kinh-doanh], cham: "Hàng đang chịu thuế 8% sẽ chịu 10%. Nơi bán hàng cần đổi mức thuế trên hóa đơn và bảng giá."}
   vn-xang-dau-nq43: {ai: [gia-dinh, kinh-doanh], cham: "Xăng dầu đắt lên nếu không có văn bản mới. Quãng tăng xem ở trang giá xăng 2027."}
   vn-xang-nq45: {ai: [gia-dinh, kinh-doanh], cham: "Xăng có thể đắt thêm một lần nữa khi thuế tiêu thụ đặc biệt trở lại."}

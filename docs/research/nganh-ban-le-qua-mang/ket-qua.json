@@ -1,0 +1,181 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "BL_A_gia_dinh",
+   "gia_tri": 60,
+   "don_vi": "nghìn đồng",
+   "cach": "GIẢ ĐỊNH giá vốn 60, gói hàng 3; thuế 1,5% theo bl21",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "giả định tự đặt, không phải số đo"
+  },
+  {
+   "id": "BL_A_phi_co_ban",
+   "gia_tri": 11.0,
+   "don_vi": "nghìn đồng",
+   "cach": "100 − 60 − 3 − 24,5 (bl07) − 1,5 (bl21)",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "giả định tự đặt, không phải số đo"
+  },
+  {
+   "id": "BL_A_da_gom_thue",
+   "gia_tri": 12.5,
+   "don_vi": "nghìn đồng",
+   "cach": "100 − 60 − 3 − 24,5, nếu 24,5% đã gồm thuế",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "giả định tự đặt, không phải số đo"
+  },
+  {
+   "id": "BL_A_phi_cao",
+   "gia_tri": 2.8,
+   "don_vi": "nghìn đồng",
+   "cach": "100 − 60 − 3 − (35,2 − 1) (bl08, đã gồm thuế; bỏ 1% phí hiển thị được hoãn, bl06)",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "giả định tự đặt, không phải số đo"
+  },
+  {
+   "id": "BL_B_gia_dinh",
+   "gia_tri": 160,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "GIẢ ĐỊNH thu 200, tiền hàng 160 gồm thuế 8%, thuê 15, khoản khác 5, một người làm lương tối thiểu vùng I",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "giả định tự đặt, không phải số đo"
+  },
+  {
+   "id": "BL_B_2026",
+   "gia_tri": 12.68,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "200 − 160 − 15 − 5 − 5,31 − 0,8% × 200 − 4,9/12",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "giả định tự đặt, không phải số đo"
+  },
+  {
+   "id": "BL_B_2027",
+   "gia_tri": 8.93,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "như trên; tiền hàng × 1,10/1,08; lương 5,70; thuế 1%",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "giả định tự đặt, không phải số đo"
+  },
+  {
+   "id": "BL_B_them_hang",
+   "gia_tri": 2.96,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "160 × (1,10/1,08 − 1)",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "giả định tự đặt, không phải số đo"
+  },
+  {
+   "id": "BL_B_them_luong",
+   "gia_tri": 0.39,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "5,70 − 5,31",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "giả định tự đặt, không phải số đo"
+  },
+  {
+   "id": "BL_B_them_thue",
+   "gia_tri": 0.4,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "200 × (1% − 0,8%)",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "giả định tự đặt, không phải số đo"
+  },
+  {
+   "id": "BL_B_mat",
+   "gia_tri": 3.75,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "còn lại 2026 − còn lại 2027",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "giả định tự đặt, không phải số đo"
+  },
+  {
+   "id": "BL_B_mat_pct",
+   "gia_tri": 29.59,
+   "don_vi": "%",
+   "cach": "phần mất / còn lại 2026",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "giả định tự đặt, không phải số đo"
+  },
+  {
+   "id": "BL_B_tang_gia",
+   "gia_tri": 1.9,
+   "don_vi": "%",
+   "cach": "mức tăng giá bán để bù đủ, lượng bán không đổi",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "giả định tự đặt, không phải số đo"
+  },
+  {
+   "id": "BL_B_ty_le_thue",
+   "gia_tri": 0.8,
+   "don_vi": "% doanh thu",
+   "cach": "1% × (1 − 20%) (bl21, bl23)",
+   "ky": "tới 31/12/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "BL_C_ty_trong",
+   "gia_tri": 0.11,
+   "don_vi": "%",
+   "cach": "6.267,9 tỷ (trung-quoc-viet-nam/c44) / 5.522,6 nghìn tỷ (bl01)",
+   "ky": "11 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "chỉ một sàn, hai nguồn khác cách đếm"
+  },
+  {
+   "id": "BL_C_moi_mon",
+   "gia_tri": 118.71,
+   "don_vi": "nghìn đồng",
+   "cach": "6.267,9 tỷ / 52,8 triệu lượt (trung-quoc-viet-nam/c44)",
+   "ky": "11 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "một sàn"
+  }
+ ]
+}

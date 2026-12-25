@@ -1,0 +1,105 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "vt_lit",
+   "gia_tri": 3120,
+   "don_vi": "lít/tháng",
+   "cach": "8.000 km (giả định) × 0,39 lít/km",
+   "ky": "ví dụ, đầu 2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "vt_dau_nay",
+   "gia_tri": 69.8,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "vt_lit × 22.357 đồng",
+   "ky": "giá 24/12/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "vt_tang_thue",
+   "gia_tri": 7.5,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "vt_lit × 2.400 đồng (mức tăng Bộ Tài chính ước, mới đề xuất)",
+   "ky": "ví dụ, đầu 2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "vt_soc",
+   "gia_tri": 82.7,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "vt_lit × (45.780 − 19.279) đồng",
+   "ky": "cuối tháng 2 tới 6/4/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "vt_gap",
+   "gia_tri": 11.0,
+   "don_vi": "lần",
+   "cach": "(45.780 − 19.279) / 2.400",
+   "ky": "2026 so với đề xuất 2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "vt_pt_dau",
+   "gia_tri": 10.7,
+   "don_vi": "%",
+   "cach": "2.400 / 22.357",
+   "ky": "ví dụ, đầu 2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "vt_pt_thap",
+   "gia_tri": 3.2,
+   "don_vi": "% chi phí",
+   "cach": "2.400 / 22.357 × 30%, nhiên liệu chiếm 30% giá thành",
+   "ky": "ví dụ, đầu 2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "vt_pt_cao",
+   "gia_tri": 4.3,
+   "don_vi": "% chi phí",
+   "cach": "2.400 / 22.357 × 40%, nhiên liệu chiếm 40% giá thành",
+   "ky": "ví dụ, đầu 2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "vt_ship",
+   "gia_tri": 99,
+   "don_vi": "nghìn đồng/tháng",
+   "cach": "100 km × 26 ngày × 2 lít/100 km (đều là giả định) × 1.900 đồng",
+   "ky": "ví dụ, đầu 2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "vt_duong_bo",
+   "gia_tri": 75.7,
+   "don_vi": "%",
+   "cach": "2.409,8 / 3.184,8 triệu tấn (vt01, vt02)",
+   "ky": "11 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}

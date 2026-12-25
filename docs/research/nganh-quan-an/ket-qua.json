@@ -1,0 +1,185 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "qa_gtgt_2026",
+   "gia_tri": 48.0,
+   "don_vi": "triệu đồng/năm",
+   "cach": "2.000 × 3% × (1 − 20%); qa14, qa17",
+   "ky": "2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "qa_gtgt_2027",
+   "gia_tri": 60.0,
+   "don_vi": "triệu đồng/năm",
+   "cach": "2.000 × 3%; qa14",
+   "ky": "2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "qa_tncn",
+   "gia_tri": 10.5,
+   "don_vi": "triệu đồng/năm",
+   "cach": "(2.000 − 1.000) × 1,5% × (1 − 30%); qa12, qa15, qa18",
+   "ky": "2026 và 2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "qa_tong_2026",
+   "gia_tri": 58.5,
+   "don_vi": "triệu đồng/năm",
+   "cach": "qa_gtgt_2026 + qa_tncn",
+   "ky": "2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "qa_tong_2027",
+   "gia_tri": 70.5,
+   "don_vi": "triệu đồng/năm",
+   "cach": "qa_gtgt_2027 + qa_tncn",
+   "ky": "2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "qa_them",
+   "gia_tri": 12.0,
+   "don_vi": "triệu đồng/năm",
+   "cach": "qa_gtgt_2027 − qa_gtgt_2026",
+   "ky": "2027 so 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "qa_lai_hoa",
+   "gia_tri": 100.0,
+   "don_vi": "triệu đồng/năm",
+   "cach": "Mức lãi mà hai cách tính thuế thu nhập bằng nhau: (2.000 − 1.000) × 1,5% ÷ 15%; giảm 30% áp dụng như nhau; qa15, qa19",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "qa_suat_con",
+   "gia_tri": 16250,
+   "don_vi": "đồng/suất",
+   "cach": "50.000 × (1 − 37,5% − 20% − 10%); giữa các khoảng của chi-phi-gia-thuc-pham/p46",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "qa_suat_app",
+   "gia_tri": 3750,
+   "don_vi": "đồng/suất",
+   "cach": "qa_suat_con − 50.000 × 25%; qa08",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "qa_gia_app",
+   "gia_tri": 66700.0,
+   "don_vi": "đồng/suất",
+   "cach": "Giá trên ứng dụng để sau khi trừ 25% còn đúng 50.000: 50.000 ÷ 0,75, chưa tính thuế, hộp",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "qa_bia",
+   "gia_tri": 3.0,
+   "don_vi": "%",
+   "cach": "Giá đã có thuế tiêu thụ đặc biệt: (100+70) ÷ (100+65) − 1; giá trước thuế giữ nguyên",
+   "ky": "2027 so 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "qa_nuoc_ngot",
+   "gia_tri": 10.0,
+   "don_vi": "%",
+   "cach": "Giá đã gồm mọi thuế: 1,08 (tiêu thụ đặc biệt) × 1,10 (giá trị gia tăng 2027) ÷ 1,08 (giá trị gia tăng 2026) − 1",
+   "ky": "2027 so 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "qa_bh",
+   "gia_tri": 84,
+   "don_vi": "nghìn đồng/người/tháng",
+   "cach": "(5.700.000 − 5.310.000) × 21,5%; gd12 và p58; chưa trừ mức đóng tai nạn lao động giảm từ 1/2/2027",
+   "ky": "2027 so 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "qa_dt_quan",
+   "gia_tri": 219,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "432.700 tỷ ÷ 329.200 điểm ÷ 6 tháng; ho-gia-dinh-mam-non/h08 và qa01",
+   "ky": "6 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "qa_dt_quan_doi",
+   "gia_tri": -2.9,
+   "don_vi": "%",
+   "cach": "1,0655 ÷ (329,2 ÷ 299,9) − 1; dùng số điểm bán cuối kỳ nên chỉ gần đúng",
+   "ky": "6 tháng 2026 so cùng kỳ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "qa_dt_quan_doi_bq",
+   "gia_tri": 0.7,
+   "don_vi": "%",
+   "cach": "như trên nhưng chia theo số quán bình quân đầu và cuối kỳ; nửa đầu 2025 số quán giảm 7,1%, nửa đầu 2026 giảm 0,1%",
+   "ky": "6 tháng 2026 so cùng kỳ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "qa_bh_2",
+   "gia_tri": 72,
+   "don_vi": "nghìn đồng/người/tháng",
+   "cach": "5.700.000 × 21,3% − 5.310.000 × 21,5%; quỹ tai nạn lao động từ 0,5% xuống 0,3%, 1/2 tới 31/12/2027",
+   "ky": "2027 so 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "qa_them_pct",
+   "gia_tri": 0.6,
+   "don_vi": "% doanh thu",
+   "cach": "3% − 3% × 80%; qa14, qa17",
+   "ky": "2027 so 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}

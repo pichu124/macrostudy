@@ -104,7 +104,7 @@ xem_lai_truoc: 2027-03-20
 | **1/2/2027** | Nơi thuê người đóng quỹ tai nạn lao động 0,3% thay cho 0,5%, tới hết năm [bai-gia-dinh-mam-non/gd33] | Chủ thuê người |
 | **1/3/2027** | Thêm ngày nghỉ lễ 27/7 [vn30, vn31]. Ngày 24/11 đã nghỉ từ 2026 [vn39] | Người đi làm, chủ thuê người |
 | | Luật Bảo hiểm xã hội sửa thủ tục, sổ và vài chế độ [vn32]. Quyền đóng một lần khi thiếu tối đa 6 tháng đã có từ trước, nay giữ lại [vn33] | Người đóng bảo hiểm |
-| | Đơn hàng nước ngoài qua sàn từ 1 triệu đồng trở xuống miễn thuế nhập khẩu, thuế giá trị gia tăng tính riêng [vn51]; đang có đề xuất hạ ngưỡng còn 100.000 đồng, chưa ký [vn52] | Người mua, người bán qua mạng |
+| | Đơn hàng nước ngoài qua sàn từ 1 triệu đồng trở xuống vẫn miễn thuế nhập khẩu như hiện nay [trung-quoc-viet-nam/c52], thuế giá trị gia tăng tính riêng [vn51]; đang có đề xuất hạ ngưỡng còn 100.000 đồng, chưa ký [vn52] | Người mua, người bán qua mạng |
 | | Luật Chứng khoán sửa đổi [vn53]: dễ bán cổ phiếu lần đầu hơn [vn54] | Nhà đầu tư |
 | | Ô tô điện chạy pin được miễn lệ phí trước bạ lần đầu tới hết 2030, nối tiếp quy định cũ [vn62] | Người mua xe |
 | **1/7/2027** | Ba luật nhà đất mới [vn34, vn35, vn36]. Nhà ở xã hội sau 5 năm chỉ bán lại được cho người đủ diện mua [bai-nha-dat/nd04]; chủ đầu tư không được thu tiền giữ chỗ sớm [bai-nha-dat/nd01] | Người mua bán nhà |

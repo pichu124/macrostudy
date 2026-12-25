@@ -712,5 +712,19 @@
   "tep_van_ban": "van-ban/c20b.txt",
   "ngay_lay": "2026-12-25",
   "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "c52",
+  "khang_dinh": "Hiện nay hàng nhập từ 1 triệu đồng trở xuống đã được miễn thuế nhập khẩu; dự thảo hạ còn 100.000 đồng",
+  "trich_nguyen_van": "Mức này thấp hơn nhiều so với quy định hiện hành là từ 1 triệu đồng trở xuống hoặc số thuế phải nộp từ 100.000 đồng trở xuống mới được miễn thuế",
+  "dia_chi": "https://thanhnien.vn/siet-thue-nhap-khau-hang-gia-tri-nho-la-can-thiet-18526091020562733.htm",
+  "nuoc": "Việt Nam",
+  "giai_doan": "dự thảo, 9/2026",
+  "cach_lam": "báo đọc dự thảo nghị định",
+  "nguon_goc": "Báo Thanh Niên",
+  "khong_chung_minh": "dự thảo sẽ được ký",
+  "tep_van_ban": "van-ban/tn_siet.txt",
+  "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
  }
 ]

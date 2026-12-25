@@ -104,7 +104,7 @@ Riêng máy tính và linh kiện góp 59% phần tăng thêm [H_may_tinh_gop]. 
 ## Mốc sắp tới
 
 - **Từ 25/1/2027:** Mỹ điều trần về Trung Quốc [c45].
-- **1/3/2027, đã ký:** hàng mua qua sàn từ 1 triệu đồng một đơn trở xuống được miễn thuế **nhập khẩu**, tối đa 48 triệu đồng một người mỗi năm [c40, c47]. Thuế giá trị gia tăng thì hết miễn cho hàng chuyển phát nhanh từ 18/2/2025 [c42].
+- **1/3/2027, đã ký:** hàng mua qua sàn từ 1 triệu đồng một đơn trở xuống được miễn thuế **nhập khẩu**, tối đa 48 triệu đồng một người mỗi năm [c40, c47]. Mức 1 triệu không mới, hiện đã miễn như vậy [c52]. Thuế giá trị gia tăng thì hết miễn cho hàng chuyển phát nhanh từ 18/2/2025 [c42].
 - **Mới là đề xuất:** Bộ Tài chính muốn hạ mức miễn xuống 100.000 đồng [c43].
 - **Mới điều tra, chưa có thuế:** hạt nhựa PET Trung Quốc [c39]. Ván sợi gỗ thì đã có thuế từ 19/1/2026 [c38].
 

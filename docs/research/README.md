@@ -1,6 +1,6 @@
 # Kho nghiên cứu
 
-Mỗi thư mục là một nhóm thẻ dùng chung số liệu: `the-*.md` là thẻ, `bai-*.md` là bài chuyên đề, `bang-chung.json` là nguồn kèm trích đoạn, `phuong-phap.md` là cách đo ghi trước khi tính, `tinh/` là mã, `ket-qua.json` là mọi kết quả đã chạy, `cham-diem.md` là lý do chấm bậc tin cậy.
+Mỗi thư mục là một nhóm thẻ dùng chung số liệu: `the-*.md` là thẻ, `bai-*.md` là bài chuyên đề, `nganh-*.md` là bài về từng ngành ở Việt Nam, `bang-chung.json` là nguồn kèm trích đoạn, `phuong-phap.md` là cách đo ghi trước khi tính, `tinh/` là mã, `ket-qua.json` là mọi kết quả đã chạy, `cham-diem.md` là lý do chấm bậc tin cậy.
 
 - Mã trong ngoặc vuông ở thẻ trỏ tới `bang-chung.json` hoặc `ket-qua.json`.
 - `da_mo_nguon`: đã đọc trang gốc. `chi_thay_tom_tat`: mới thấy qua kết quả tìm kiếm, không tính vào độ tin cậy.
@@ -48,6 +48,9 @@ Mỗi thư mục là một nhóm thẻ dùng chung số liệu: `the-*.md` là t
 | `nuoc-an-do` | Trang nước Ấn Độ: điện thoại, dệt may, gạo, dầu Nga |
 | `nuoc-nga` | Trang nước Nga: dầu khí, chiến sự, trừng phạt, phân bón, du khách |
 | `nuoc-dai-loan` | Trang nước Đài Loan: chip và máy chủ, thuế Mỹ, eo biển, vốn và lao động với Việt Nam |
+| `nganh-quan-an` | Ngành quán ăn, quán nước ở Việt Nam: chi phí, thuế 2027, dấu hiệu nên theo dõi |
+| `nganh-ban-le-qua-mang` | Ngành bán lẻ và bán hàng qua mạng: phí sàn, thuế hộ kinh doanh, hàng nước ngoài giá rẻ |
+| `nganh-van-tai-kho` | Ngành vận tải, kho bãi: giá dầu, thuế trên dầu, vùng phát thải thấp, phí cao tốc |
 | `kich-ban` | Nguồn và phép đếm riêng cho `kichban/` và `buctranh/`: dự báo của IMF, tần suất dầu lên xuống trong quá khứ |
 
 ## Đọc cho đúng
