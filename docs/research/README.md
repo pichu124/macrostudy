@@ -17,3 +17,4 @@ Mỗi thư mục là một nhóm thẻ dùng chung số liệu: `the-*.md` là t
 | `ty-gia-usd-vnd` | Thẻ 6 tỷ giá USD/VND |
 | `no-xau-nha-o` | Thẻ 11 nợ xấu ngân hàng, thẻ 12 số nhà ở bán được |
 | `xuat-khau-my` | Thẻ 9 xuất khẩu Việt Nam sang Mỹ |
+| `vn-index` | Thẻ 10 định giá VN-Index |

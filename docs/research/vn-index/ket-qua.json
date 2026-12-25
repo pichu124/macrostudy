@@ -1,0 +1,899 @@
+{
+ "phuong_phap_sha256": "267453ad4523fe148addbc77d81819749dd1d80a15df1a618545706e054777fc",
+ "so": [
+  {
+   "id": "10A_chinh",
+   "gia_tri": -3.75,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "hồi quy Δ12 tháng ln(chỉ số) theo Δ lãi suất gửi, Newey-West 12",
+   "ky": "12/2001–4/2017",
+   "n": 183,
+   "khong_chac": {
+    "thap": -8.21,
+    "cao": 0.71,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10A_3thang",
+   "gia_tri": 0.191,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "hồi quy Δ3 tháng ln(chỉ số) theo Δ lãi suất gửi, Newey-West 3",
+   "ky": "2001–2017",
+   "n": 192,
+   "khong_chac": {
+    "thap": -4.86,
+    "cao": 5.24,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10A_6thang",
+   "gia_tri": -1.082,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "hồi quy Δ6 tháng ln(chỉ số) theo Δ lãi suất gửi, Newey-West 6",
+   "ky": "2001–2017",
+   "n": 189,
+   "khong_chac": {
+    "thap": -6.87,
+    "cao": 4.7,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10A_bo_2006_2009",
+   "gia_tri": -2.036,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "hồi quy Δ12 tháng ln(chỉ số) theo Δ lãi suất gửi, Newey-West 12",
+   "ky": "bỏ 2006–2009",
+   "n": 135,
+   "khong_chac": {
+    "thap": -5.91,
+    "cao": 1.83,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10A_them_lam_phat",
+   "gia_tri": 0.531,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "hồi quy Δ12 tháng ln(chỉ số) theo Δ lãi suất gửi, Newey-West 12",
+   "ky": "2001–2017",
+   "n": 183,
+   "khong_chac": {
+    "thap": -5.99,
+    "cao": 7.05,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10A_tu_2010",
+   "gia_tri": -0.376,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "hồi quy Δ12 tháng ln(chỉ số) theo Δ lãi suất gửi, Newey-West 12",
+   "ky": "2010–2017",
+   "n": 88,
+   "khong_chac": {
+    "thap": -3.48,
+    "cao": 2.73,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi thấy kết quả"
+  },
+  {
+   "id": "Z3_lai_suat_12_thang_sau",
+   "gia_tri": 5.991,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "hồi quy Δ12 tháng ln(chỉ số) theo Δ lãi suất gửi, Newey-West 12",
+   "ky": "2001–2017",
+   "n": 183,
+   "khong_chac": {
+    "thap": 3.03,
+    "cao": 8.95,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10B_viet_nam_nam",
+   "gia_tri": -10.433,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "hồi quy năm, chỉ số S&P theo USD, Newey-West 1",
+   "ky": "2007–2023",
+   "n": 17,
+   "khong_chac": {
+    "thap": -18.4,
+    "cao": -2.46,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10C_chinh",
+   "gia_tri": -2.126,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "bảng nhiều nước, cố định nước và năm, sai số gộp theo nước",
+   "ky": "1991–2025, 56 nước",
+   "n": 1307,
+   "khong_chac": {
+    "thap": -3.34,
+    "cao": -0.91,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10C_von_hoa_gdp",
+   "gia_tri": -1.481,
+   "don_vi": "% vốn hóa/GDP / +1 điểm % lãi suất gửi",
+   "cach": "bảng nhiều nước, cố định nước và năm, sai số gộp theo nước",
+   "ky": "1991–2025, 59 nước",
+   "n": 1197,
+   "khong_chac": {
+    "thap": -2.61,
+    "cao": -0.35,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10C_lai_suat_nam_truoc",
+   "gia_tri": 0.582,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "bảng nhiều nước, cố định nước và năm, sai số gộp theo nước",
+   "ky": "1992–2025, 55 nước",
+   "n": 1271,
+   "khong_chac": {
+    "thap": -0.41,
+    "cao": 1.58,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10C_them_gdp",
+   "gia_tri": -1.992,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "bảng nhiều nước, cố định nước và năm, sai số gộp theo nước",
+   "ky": "1991–2025, 56 nước",
+   "n": 1307,
+   "khong_chac": {
+    "thap": -3.19,
+    "cao": -0.8,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10C_gdp_he_so",
+   "gia_tri": 0.471,
+   "don_vi": "% giá cổ phiếu / tăng trưởng GDP cao hơn 1 điểm so với năm trước",
+   "cach": "cùng phép 10C_them_gdp",
+   "ky": "như trên",
+   "n": 1307,
+   "khong_chac": {
+    "thap": 0.06,
+    "cao": 0.88,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10C_bo_VN",
+   "gia_tri": -2.062,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "bảng nhiều nước, cố định nước và năm, sai số gộp theo nước",
+   "ky": "1991–2025, 55 nước",
+   "n": 1290,
+   "khong_chac": {
+    "thap": -3.32,
+    "cao": -0.81,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm: bỏ Việt Nam"
+  },
+  {
+   "id": "10C_truoc_2008",
+   "gia_tri": -2.207,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "bảng nhiều nước, cố định nước và năm, sai số gộp theo nước",
+   "ky": "1991–2007, 50 nước",
+   "n": 497,
+   "khong_chac": {
+    "thap": -4.02,
+    "cao": -0.4,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "chia đôi thời kỳ, thêm sau"
+  },
+  {
+   "id": "10C_tu_2008",
+   "gia_tri": -2.111,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "bảng nhiều nước, cố định nước và năm, sai số gộp theo nước",
+   "ky": "2008–2025, 54 nước",
+   "n": 810,
+   "khong_chac": {
+    "thap": -3.31,
+    "cao": -0.91,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "chia đôi thời kỳ, thêm sau"
+  },
+  {
+   "id": "Z1_nuoc_khac",
+   "gia_tri": -5.904,
+   "don_vi": "% chỉ số bình quân nước khác / +1 điểm lãi suất gửi Việt Nam",
+   "cach": "phép thử phải ra 0",
+   "ky": "2007–2023",
+   "n": 17,
+   "khong_chac": {
+    "thap": -11.47,
+    "cao": -0.34,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10B_tru_nuoc_khac",
+   "gia_tri": -4.529,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "như 10B, trừ bình quân nước khác cùng năm",
+   "ky": "như trên",
+   "n": 17,
+   "khong_chac": {
+    "thap": -7.23,
+    "cao": -1.82,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi thấy Z1"
+  },
+  {
+   "id": "Z2_xao_ngau_nhien",
+   "gia_tri": -0.011,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "500 lần xáo lãi suất giữa các nước trong cùng năm",
+   "ky": "như 10C",
+   "n": 500,
+   "khong_chac": {
+    "thap": -1.03,
+    "cao": 1.07,
+    "kieu": "95% các lần xáo"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "K_he_so_noi",
+   "don_vi": "lần",
+   "cach": "IFS nối Finhay, kiểm tháng 3/2017",
+   "ky": "2017-03",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10K_toi_2023",
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "hồi quy Δ12 tháng ln(chỉ số) theo Δ lãi suất gửi, Newey-West 12",
+   "ky": "2001–2023",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10K_tu_2012",
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "hồi quy Δ12 tháng ln(chỉ số) theo Δ lãi suất gửi, Newey-West 12",
+   "ky": "2012–2023",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10D_2002-01_2008-08",
+   "gia_tri": 159.745,
+   "don_vi": "% đổi của chỉ số",
+   "cach": "từng đợt; lãi suất gửi 5.85 → 17.16",
+   "ky": "2002-01 tới 2008-08",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10D_2008-08_2009-02",
+   "gia_tri": -54.417,
+   "don_vi": "% đổi của chỉ số",
+   "cach": "từng đợt; lãi suất gửi 17.16 → 6.54",
+   "ky": "2008-08 tới 2009-02",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10D_2009-02_2011-02",
+   "gia_tri": 87.747,
+   "don_vi": "% đổi của chỉ số",
+   "cach": "từng đợt; lãi suất gửi 6.54 → 14.00",
+   "ky": "2009-02 tới 2011-02",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10D_2011-02_2021-03",
+   "don_vi": "% đổi của chỉ số",
+   "cach": "từng đợt; lãi suất gửi 14.00 → 3.34",
+   "ky": "2011-02 tới 2021-03",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10D_2021-03_2023-02",
+   "don_vi": "% đổi của chỉ số",
+   "cach": "từng đợt; lãi suất gửi 3.34 → 5.70",
+   "ky": "2021-03 tới 2023-02",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10D_2023-02_2023-12",
+   "don_vi": "% đổi của chỉ số",
+   "cach": "từng đợt; lãi suất gửi 5.70 → 3.49",
+   "ky": "2023-02 tới 2023-12",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10D_so_dot_nguoc_chieu",
+   "don_vi": "đợt trên 6",
+   "cach": "đếm số đợt giá đi ngược lãi suất",
+   "ky": "2002–2023",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10G_pe_17.2",
+   "gia_tri": -14.676,
+   "don_vi": "% P/E khi mức lời đòi hỏi tăng 1 điểm",
+   "cach": "số học: E/P = 1/17.2, cộng 1 điểm",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10G_pe_13",
+   "gia_tri": -11.504,
+   "don_vi": "% P/E khi mức lời đòi hỏi tăng 1 điểm",
+   "cach": "số học: E/P = 1/13, cộng 1 điểm",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10G_pe_10.3",
+   "gia_tri": -9.338,
+   "don_vi": "% P/E khi mức lời đòi hỏi tăng 1 điểm",
+   "cach": "số học: E/P = 1/10.3, cộng 1 điểm",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10G_ep_13",
+   "gia_tri": 7.692,
+   "don_vi": "% một năm",
+   "cach": "1/13",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10E_2021_gia",
+   "gia_tri": 34.9,
+   "don_vi": "%",
+   "cach": "Cục Thống kê, tới 27/12/2021",
+   "ky": "2021",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10E_2021_phan_pe",
+   "gia_tri": 23.532,
+   "don_vi": "% của mức tăng giá do P/E",
+   "cach": "ln(17,2/16,03)/ln(1,349); hai mốc P/E của hai công ty",
+   "ky": "2021",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "phần còn lại là lợi nhuận mỗi cổ phần"
+  },
+  {
+   "id": "10E_eps_2022",
+   "gia_tri": 96.091,
+   "don_vi": "điểm chỉ số",
+   "cach": "lợi nhuận suy từ câu P/E 10–11 ứng với 940–1.080 điểm",
+   "ky": "6/2022",
+   "n": 2,
+   "khong_chac": {
+    "thap": 94.0,
+    "cao": 98.2,
+    "kieu": "hai đầu"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10E_pe_15_11_2022",
+   "gia_tri": 9.49,
+   "don_vi": "lần",
+   "cach": "911,90 điểm chia lợi nhuận suy ra ở trên, coi lợi nhuận chưa đổi",
+   "ky": "15/11/2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": 9.3,
+    "cao": 9.7,
+    "kieu": "hai đầu"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10E_2022_pe_doi",
+   "gia_tri": -44.826,
+   "don_vi": "%",
+   "cach": "P/E từ 17,2 đầu 2022 tới mức suy ra 15/11/2022",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10E_vingroup_chenh",
+   "gia_tri": 2.7,
+   "don_vi": "lần",
+   "cach": "12,2 trừ 9,5, SSI 8/2026",
+   "ky": "8/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10K_2026_gia",
+   "don_vi": "%",
+   "cach": "đóng cửa 24/12/2026 (Finhay) so với cuối 2025",
+   "ky": "2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10K_tu_dinh_2026",
+   "don_vi": "%",
+   "cach": "so với đóng cửa cao nhất 18/5/2026, 1.927,94 (Finhay)",
+   "ky": "2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10K_dong_cua_24_12",
+   "don_vi": "điểm",
+   "cach": "Finhay",
+   "ky": "24/12/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10K_day_2022",
+   "don_vi": "điểm",
+   "cach": "Finhay, đóng cửa thấp nhất 2022",
+   "ky": "15/11/2022",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10E_2026_toi_19_11",
+   "gia_tri": -5.316,
+   "don_vi": "%",
+   "cach": "1.689,62 (19/11/2026) so với 1.784,49 (cuối 2025), báo Thanh Niên",
+   "ky": "2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10E_von_hoa_2025_wb",
+   "gia_tri": 61.395,
+   "don_vi": "% GDP",
+   "cach": "World Bank",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10E_von_hoa_2021_wb",
+   "gia_tri": 76.075,
+   "don_vi": "% GDP",
+   "cach": "World Bank",
+   "ky": "2021",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10E_von_hoa_2022_wb",
+   "gia_tri": 41.155,
+   "don_vi": "% GDP",
+   "cach": "World Bank",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10E_2021_pe_hai_moc",
+   "gia_tri": 7.299,
+   "don_vi": "% P/E",
+   "cach": "17,2 (FiinGroup, đầu 2022) so với 16,03 (SSI, cuối 2020)",
+   "ky": "2021",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10E_2021_pe_tu_loi_nhuan",
+   "gia_tri": -5.664,
+   "don_vi": "% P/E",
+   "cach": "giá +34,9% chia lợi nhuận toàn thị trường +43%; bỏ qua cổ phần phát hành thêm",
+   "ky": "2021",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10K_2020_tu_day",
+   "don_vi": "%",
+   "cach": "từ đóng cửa thấp nhất 24/3/2020 tới cuối 2020, Finhay",
+   "ky": "2020",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10K_2020_ca_nam",
+   "don_vi": "%",
+   "cach": "cả năm 2020, Finhay",
+   "ky": "2020",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10K_2026_pe_tho_29",
+   "don_vi": "% P/E",
+   "cach": "giá Finhay tới 24/12/2026 chia lợi nhuận tăng 29%; coi mức tăng ấy đúng cho cả năm, bỏ qua cổ phần mới",
+   "ky": "2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10K_2026_pe_tho_60",
+   "don_vi": "% P/E",
+   "cach": "giá Finhay tới 24/12/2026 chia lợi nhuận tăng 60%; coi mức tăng ấy đúng cho cả năm, bỏ qua cổ phần mới",
+   "ky": "2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10K_sau_30_9",
+   "don_vi": "%",
+   "cach": "24/12/2026 (Finhay) so với 30/9/2026 (Cục Thống kê)",
+   "ky": "quý 4/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10K_tu_30_6",
+   "don_vi": "%",
+   "cach": "24/12/2026 (Finhay) so với 30/6/2026 (Cục Thống kê)",
+   "ky": "nửa sau 2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10K_tu_giua_2025",
+   "don_vi": "%",
+   "cach": "24/12/2026 (Finhay) so với 30/6/2025 (Cục Thống kê)",
+   "ky": "giữa 2025–12/2026",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10E_gui_doi",
+   "gia_tri": 2.6,
+   "don_vi": "điểm %",
+   "cach": "đầu cao lãi suất gửi 6–12 tháng bình quân, giữa 2025 tới 9/2026 (cùng nguồn nhóm lãi suất)",
+   "ky": "2025–2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "LS_gui_2022_12",
+   "gia_tri": 5.39,
+   "don_vi": "%/năm",
+   "cach": "IMF IFS, lãi suất tiền gửi; cùng nguồn nhóm lãi suất, có vẻ là kỳ hạn ngắn",
+   "ky": "2022-12",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "LS_gui_2023_12",
+   "gia_tri": 3.49,
+   "don_vi": "%/năm",
+   "cach": "IMF IFS, lãi suất tiền gửi; cùng nguồn nhóm lãi suất, có vẻ là kỳ hạn ngắn",
+   "ky": "2023-12",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10D_kiem_wb_2011_2020",
+   "gia_tri": 64.205,
+   "don_vi": "%",
+   "cach": "World Bank, chỉ số S&P Việt Nam bằng USD cộng dồn, kiểm bằng nguồn công khai",
+   "ky": "2011–2020",
+   "n": 10,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10D_kiem_nso_2022",
+   "gia_tri": -33.68,
+   "don_vi": "%",
+   "cach": "Cục Thống kê, tới 27/12/2022",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10D_kiem_wb_2023",
+   "gia_tri": 14.858,
+   "don_vi": "%",
+   "cach": "World Bank, USD",
+   "ky": "2023",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10D_truoc_2011",
+   "gia_tri": 0.0,
+   "don_vi": "đợt trên 3",
+   "cach": "số đợt ngược chiều, ba đợt đầu; chia hai sau khi thấy kết quả",
+   "ky": "2002–2011",
+   "n": 3,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "10D_sau_2011",
+   "don_vi": "đợt trên 3",
+   "cach": "số đợt ngược chiều, ba đợt sau",
+   "ky": "2011–2023",
+   "dung_ket_noi": true,
+   "ghi_chu": "Tính từ số của kết nối (Finhay hoặc SSI), không đưa số lên repo công khai"
+  },
+  {
+   "id": "10C_noi_te",
+   "gia_tri": -1.206,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "bảng nhiều nước, cố định nước và năm, sai số gộp theo nước",
+   "ky": "1991–2025, 56 nước",
+   "n": 1305,
+   "khong_chac": {
+    "thap": -2.48,
+    "cao": 0.07,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau lượt soát độc lập; đổi USD về nội tệ bằng tỷ giá bình quân năm, nên chỉ gần đúng"
+  },
+  {
+   "id": "10C_usd_cung_mau",
+   "gia_tri": -2.126,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "bảng nhiều nước, cố định nước và năm, sai số gộp theo nước",
+   "ky": "1991–2025, 56 nước",
+   "n": 1305,
+   "khong_chac": {
+    "thap": -3.34,
+    "cao": -0.91,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau lượt soát độc lập; bằng USD, cùng mẫu với 10C_noi_te"
+  },
+  {
+   "id": "10C_noi_te_lai_suat_nam_truoc",
+   "gia_tri": 0.767,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "bảng nhiều nước, cố định nước và năm, sai số gộp theo nước",
+   "ky": "1992–2025, 55 nước",
+   "n": 1269,
+   "khong_chac": {
+    "thap": -0.32,
+    "cao": 1.85,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau lượt soát độc lập"
+  },
+  {
+   "id": "Z3_10C_lai_suat_nam_sau",
+   "gia_tri": -2.323,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "bảng nhiều nước, cố định nước và năm, sai số gộp theo nước",
+   "ky": "1990–2024, 56 nước",
+   "n": 1280,
+   "khong_chac": {
+    "thap": -3.57,
+    "cao": -1.08,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau lượt soát độc lập; phép thử phải ra 0"
+  },
+  {
+   "id": "Z3_10C_noi_te_lai_suat_nam_sau",
+   "gia_tri": -2.128,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "bảng nhiều nước, cố định nước và năm, sai số gộp theo nước",
+   "ky": "1990–2024, 56 nước",
+   "n": 1278,
+   "khong_chac": {
+    "thap": -3.41,
+    "cao": -0.84,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau lượt soát độc lập; phép thử phải ra 0"
+  },
+  {
+   "id": "10C_usd_cung_nam_sau",
+   "gia_tri": -2.049,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "bảng nhiều nước, cố định nước và năm, sai số gộp theo nước",
+   "ky": "1991–2024, 55 nước",
+   "n": 1244,
+   "khong_chac": {
+    "thap": -3.33,
+    "cao": -0.77,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau lượt soát độc lập; có cả lãi suất năm sau trong phép tính"
+  },
+  {
+   "id": "10C_usd_cung_nam_sau_he_so_sau",
+   "gia_tri": -2.371,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "hệ số của lãi suất năm sau trong cùng phép tính",
+   "ky": "như trên",
+   "n": 1244,
+   "khong_chac": {
+    "thap": -3.51,
+    "cao": -1.23,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau lượt soát độc lập"
+  },
+  {
+   "id": "10C_noi_te_cung_nam_sau",
+   "gia_tri": -1.126,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "bảng nhiều nước, cố định nước và năm, sai số gộp theo nước",
+   "ky": "1991–2024, 55 nước",
+   "n": 1242,
+   "khong_chac": {
+    "thap": -2.47,
+    "cao": 0.22,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau lượt soát độc lập; có cả lãi suất năm sau trong phép tính"
+  },
+  {
+   "id": "10C_noi_te_cung_nam_sau_he_so_sau",
+   "gia_tri": -2.197,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "hệ số của lãi suất năm sau trong cùng phép tính",
+   "ky": "như trên",
+   "n": 1242,
+   "khong_chac": {
+    "thap": -3.37,
+    "cao": -1.02,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau lượt soát độc lập"
+  },
+  {
+   "id": "10B_bo_2008",
+   "gia_tri": -5.601,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "như 10B",
+   "ky": "2007–2023",
+   "n": 16,
+   "khong_chac": {
+    "thap": -8.62,
+    "cao": -2.58,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau lượt soát độc lập"
+  },
+  {
+   "id": "10B_noi_te",
+   "gia_tri": -10.048,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "như 10B",
+   "ky": "2007–2023",
+   "n": 17,
+   "khong_chac": {
+    "thap": -18.72,
+    "cao": -1.38,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau lượt soát độc lập"
+  },
+  {
+   "id": "10B_noi_te_bo_2008",
+   "gia_tri": -4.942,
+   "don_vi": "% giá cổ phiếu / +1 điểm % lãi suất gửi",
+   "cach": "như 10B",
+   "ky": "2007–2023",
+   "n": 16,
+   "khong_chac": {
+    "thap": -8.15,
+    "cao": -1.73,
+    "kieu": "95%"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau lượt soát độc lập"
+  },
+  {
+   "id": "LS_gui_2020_12",
+   "gia_tri": 3.38,
+   "don_vi": "%/năm",
+   "cach": "IMF IFS, lãi suất tiền gửi",
+   "ky": "2020-12",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau lượt soát độc lập"
+  },
+  {
+   "id": "LS_gui_2021_03",
+   "gia_tri": 3.34,
+   "don_vi": "%/năm",
+   "cach": "IMF IFS, lãi suất tiền gửi",
+   "ky": "2021-03",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau lượt soát độc lập"
+  }
+ ]
+}
