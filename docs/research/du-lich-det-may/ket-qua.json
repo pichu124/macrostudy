@@ -1,0 +1,1335 @@
+{
+ "phuong_phap_sha256": "cda7c955e1486796b898436769ea3cc84356b9e290fd1722934fb11a88e2abc6",
+ "so": [
+  {
+   "id": "A_mien_2015",
+   "gia_tri": 10.0951,
+   "don_vi": "%",
+   "cach": "tăng khách nhóm được miễn thị thực trừ nhóm chưa được miễn",
+   "ky": "2014→2016",
+   "n": 12,
+   "khong_chac": {
+    "thap": -0.8219,
+    "cao": 22.3386,
+    "kieu": "khoảng 90% từ đổi nhãn nước"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "xác suất tình cờ 0.14"
+  },
+  {
+   "id": "A_gia_truoc",
+   "gia_tri": 6.7757,
+   "don_vi": "%",
+   "cach": "phép thử: trước khi có chính sách",
+   "ky": "2010→2014, tính theo 2 năm",
+   "n": 12,
+   "khong_chac": {
+    "thap": 0.2697,
+    "cao": 13.7638,
+    "kieu": "khoảng 90% từ đổi nhãn nước"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "xác suất tình cờ 0.09"
+  },
+  {
+   "id": "A_gia_bac_au",
+   "gia_tri": -5.3023,
+   "don_vi": "%",
+   "cach": "phép thử: Bắc Âu, đã miễn từ trước",
+   "ky": "2014→2016",
+   "n": 10,
+   "khong_chac": {
+    "thap": -14.942,
+    "cao": 5.3308,
+    "kieu": "khoảng 90% từ đổi nhãn nước"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "xác suất tình cờ 0.44"
+  },
+  {
+   "id": "A_mien_2018",
+   "gia_tri": 13.8724,
+   "don_vi": "%",
+   "cach": "tăng khách nhóm được miễn thị thực trừ nhóm chưa được miễn",
+   "ky": "2014→2018",
+   "n": 12,
+   "khong_chac": {
+    "thap": -1.1316,
+    "cao": 31.1376,
+    "kieu": "khoảng 90% từ đổi nhãn nước"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "xác suất tình cờ 0.13"
+  },
+  {
+   "id": "A_mien_so_chau_au",
+   "gia_tri": 10.5043,
+   "don_vi": "%",
+   "cach": "so riêng với Bỉ, Hà Lan, Thụy Sĩ",
+   "ky": "2014→2016",
+   "n": 8,
+   "khong_chac": {
+    "thap": -2.7031,
+    "cao": 24.8907,
+    "kieu": "khoảng 90% từ đổi nhãn nước"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "xác suất tình cờ 0.27"
+  },
+  {
+   "id": "A_tang_nhom_mien",
+   "gia_tri": 28.6597,
+   "don_vi": "%",
+   "cach": "tăng bình quân 5 nước được miễn",
+   "ky": "2014→2016",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "A_tang_nhom_so",
+   "gia_tri": 16.8623,
+   "don_vi": "%",
+   "cach": "tăng bình quân 7 nước chưa được miễn",
+   "ky": "2014→2016",
+   "n": 7,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_mien_2025",
+   "gia_tri": 12.9815,
+   "don_vi": "%",
+   "cach": "tăng khách nhóm mới được miễn trừ nhóm so sánh, 12 tháng sau 8/2025 (so nước Tây, Bắc Âu đã miễn sẵn)",
+   "ky": "9/2025–8/2026 so cùng kỳ",
+   "n": 12,
+   "khong_chac": {
+    "thap": 1.9786,
+    "cao": 24.6348,
+    "kieu": "khoảng 90% từ đổi nhãn nước"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "xác suất tình cờ 0.02"
+  },
+  {
+   "id": "B_mien_2025_so_xa",
+   "gia_tri": 5.8999,
+   "don_vi": "%",
+   "cach": "tăng khách nhóm mới được miễn trừ nhóm so sánh, 12 tháng sau 8/2025 (so Mỹ, Canada, Úc, Niu Di-lân)",
+   "ky": "9/2025–8/2026 so cùng kỳ",
+   "n": 8,
+   "khong_chac": {
+    "thap": -1.742,
+    "cao": 14.1361,
+    "kieu": "khoảng 90% từ đổi nhãn nước"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "xác suất tình cờ 0.37"
+  },
+  {
+   "id": "B_gia_2024",
+   "gia_tri": 3.1401,
+   "don_vi": "%",
+   "cach": "phép thử: ngày giả một năm trước",
+   "ky": "10/2024–8/2025 so cùng kỳ",
+   "n": 12,
+   "khong_chac": {
+    "thap": -5.1773,
+    "cao": 10.849,
+    "kieu": "khoảng 90% từ đổi nhãn nước"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "bắt đầu tháng 10 vì số Ba Lan có từ 10/2023; xác suất tình cờ 0.57"
+  },
+  {
+   "id": "B_gia_2024_so_xa",
+   "gia_tri": 8.1269,
+   "don_vi": "%",
+   "cach": "phép thử: ngày giả một năm trước",
+   "ky": "10/2024–8/2025 so cùng kỳ",
+   "n": 8,
+   "khong_chac": {
+    "thap": -1.1649,
+    "cao": 18.2922,
+    "kieu": "khoảng 90% từ đổi nhãn nước"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "xác suất tình cờ 0.23"
+  },
+  {
+   "id": "B_tru_da_san_co",
+   "gia_tri": 9.4836,
+   "don_vi": "%",
+   "cach": "hiệu số sau khi trừ đà của năm trước",
+   "ky": "10–8, năm sau trừ năm trước",
+   "n": 12,
+   "khong_chac": {
+    "thap": 2.4661,
+    "cao": 17.7503,
+    "kieu": "khoảng 90% từ đổi nhãn nước"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "xác suất tình cờ 0.02"
+  },
+  {
+   "id": "B_ha_lan_bi",
+   "gia_tri": 5.0763,
+   "don_vi": "%",
+   "cach": "chỉ Hà Lan, Bỉ (chưa từng được miễn theo tour)",
+   "ky": "9/2025–8/2026 so cùng kỳ",
+   "n": 10,
+   "khong_chac": {
+    "thap": -1.4786,
+    "cao": 15.133,
+    "kieu": "khoảng 90% từ đổi nhãn nước"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "xác suất tình cờ 0.31"
+  },
+  {
+   "id": "B_ha_lan",
+   "gia_tri": 16.2989,
+   "don_vi": "%",
+   "cach": "tăng khách Hà Lan",
+   "ky": "9/2025–8/2026 so cùng kỳ",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_bi",
+   "gia_tri": 20.0153,
+   "don_vi": "%",
+   "cach": "tăng khách Bỉ",
+   "ky": "9/2025–8/2026 so cùng kỳ",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_thuy_si",
+   "gia_tri": 26.579,
+   "don_vi": "%",
+   "cach": "tăng khách Thụy Sỹ",
+   "ky": "9/2025–8/2026 so cùng kỳ",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_ba_lan",
+   "gia_tri": 47.3875,
+   "don_vi": "%",
+   "cach": "tăng khách Ba Lan",
+   "ky": "9/2025–8/2026 so cùng kỳ",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_nhom_da_mien",
+   "gia_tri": 12.4349,
+   "don_vi": "%",
+   "cach": "tăng bình quân 8 nước đã miễn sẵn",
+   "ky": "9/2025–8/2026 so cùng kỳ",
+   "n": 8,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "B_nhom_chua_mien",
+   "gia_tri": 19.9535,
+   "don_vi": "%",
+   "cach": "tăng bình quân Mỹ, Canada, Úc, Niu Di-lân",
+   "ky": "9/2025–8/2026 so cùng kỳ",
+   "n": 4,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_gdp",
+   "gia_tri": -0.7176,
+   "don_vi": "% khách cho mỗi 1%",
+   "cach": "tăng khách theo tăng GDP nước gửi, cùng năm",
+   "ky": "2015–2019",
+   "n": 130,
+   "khong_chac": {
+    "thap": -2.3612,
+    "cao": 0.9261,
+    "kieu": "khoảng 90%, gom theo nước"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_ty_gia",
+   "gia_tri": -0.0529,
+   "don_vi": "% khách cho mỗi 1%",
+   "cach": "tăng khách theo đồng tiền nước gửi mạnh lên so với VND (đã trừ giá cả)",
+   "ky": "2015–2019",
+   "n": 130,
+   "khong_chac": {
+    "thap": -0.5455,
+    "cao": 0.4397,
+    "kieu": "khoảng 90%, gom theo nước"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_gdp_bo3",
+   "gia_tri": -1.3274,
+   "don_vi": "% khách cho mỗi 1%",
+   "cach": "tăng khách theo tăng GDP nước gửi, cùng năm",
+   "ky": "2015–2019, bỏ Trung Quốc, Hàn, Nga",
+   "n": 115,
+   "khong_chac": {
+    "thap": -2.5656,
+    "cao": -0.0891,
+    "kieu": "khoảng 90%, gom theo nước"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_ty_gia_bo3",
+   "gia_tri": -0.2028,
+   "don_vi": "% khách cho mỗi 1%",
+   "cach": "tăng khách theo đồng tiền nước gửi mạnh lên so với VND (đã trừ giá cả)",
+   "ky": "2015–2019, bỏ Trung Quốc, Hàn, Nga",
+   "n": 115,
+   "khong_chac": {
+    "thap": -0.7062,
+    "cao": 0.3005,
+    "kieu": "khoảng 90%, gom theo nước"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_gdp_sau_dich",
+   "gia_tri": 2.3802,
+   "don_vi": "% khách cho mỗi 1%",
+   "cach": "tăng khách theo tăng GDP nước gửi, cùng năm",
+   "ky": "2024–2025",
+   "n": 26,
+   "khong_chac": {
+    "thap": -0.7305,
+    "cao": 5.491,
+    "kieu": "khoảng 90%, gom theo nước"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_ty_gia_sau_dich",
+   "gia_tri": -2.1327,
+   "don_vi": "% khách cho mỗi 1%",
+   "cach": "tăng khách theo đồng tiền nước gửi mạnh lên so với VND (đã trừ giá cả)",
+   "ky": "2024–2025",
+   "n": 26,
+   "khong_chac": {
+    "thap": -4.4222,
+    "cao": 0.1568,
+    "kieu": "khoảng 90%, gom theo nước"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_gia_gdp_nam_sau",
+   "gia_tri": -1.0493,
+   "don_vi": "% khách cho mỗi 1%",
+   "cach": "phép thử: GDP năm sau",
+   "ky": "2015–2019",
+   "n": 130,
+   "khong_chac": {
+    "thap": -2.1487,
+    "cao": 0.0502,
+    "kieu": "khoảng 90%, gom theo nước"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_gia_ty_gia_nam_sau",
+   "gia_tri": -0.3632,
+   "don_vi": "% khách cho mỗi 1%",
+   "cach": "phép thử: tỷ giá năm sau",
+   "ky": "2015–2019",
+   "n": 130,
+   "khong_chac": {
+    "thap": -0.8505,
+    "cao": 0.1242,
+    "kieu": "khoảng 90%, gom theo nước"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_gdp_trong_nuoc",
+   "gia_tri": 0.8056,
+   "don_vi": "% khách cho mỗi 1%",
+   "cach": "chỉ nhìn thay đổi trong từng nước",
+   "ky": "2015–2019",
+   "n": 130,
+   "khong_chac": {
+    "thap": -1.0336,
+    "cao": 2.6447,
+    "kieu": "khoảng 90%, gom theo nước"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "C_ty_gia_trong_nuoc",
+   "gia_tri": -0.0516,
+   "don_vi": "% khách cho mỗi 1%",
+   "cach": "chỉ nhìn thay đổi trong từng nước",
+   "ky": "2015–2019",
+   "n": 130,
+   "khong_chac": {
+    "thap": -0.4828,
+    "cao": 0.3797,
+    "kieu": "khoảng 90%, gom theo nước"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_luot",
+   "gia_tri": 10.8117,
+   "don_vi": "%",
+   "cach": "tăng lượt khách của 27 nước có số chi tiêu",
+   "ky": "11 tháng 2026 so cùng kỳ",
+   "n": 27,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_tien_co_cau",
+   "gia_tri": 12.0894,
+   "don_vi": "%",
+   "cach": "tăng tiền nếu mỗi nước giữ mức chi năm 2024",
+   "ky": "11 tháng 2026 so cùng kỳ",
+   "n": 27,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_tien_bo_phi",
+   "gia_tri": 9.7579,
+   "don_vi": "%",
+   "cach": "như trên, bỏ Philippines (mức chi 2024 khác thường)",
+   "ky": "11 tháng 2026 so cùng kỳ",
+   "n": 26,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_tong_11t",
+   "gia_tri": 21.5548,
+   "don_vi": "triệu lượt",
+   "cach": "tổng khách 11 tháng (tháng 11 là ước tính)",
+   "ky": "1–11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_tong_tang",
+   "gia_tri": 12.5774,
+   "don_vi": "%",
+   "cach": "tổng khách so cùng kỳ",
+   "ky": "1–11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_nga_phan_tang",
+   "gia_tri": 32.2683,
+   "don_vi": "%",
+   "cach": "phần của Nga trong số khách tăng thêm",
+   "ky": "1–11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_han",
+   "gia_tri": -7.193,
+   "don_vi": "%",
+   "cach": "khách Hàn Quốc so cùng kỳ",
+   "ky": "1–11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_nga",
+   "gia_tri": 2.3108,
+   "don_vi": "lần",
+   "cach": "khách Nga so cùng kỳ",
+   "ky": "1–11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_can_thang_12",
+   "gia_tri": 3.4452,
+   "don_vi": "triệu lượt",
+   "cach": "số khách tháng 12 cần có để đạt 25 triệu",
+   "ky": "12/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_thang_12_2025",
+   "gia_tri": 2.0216,
+   "don_vi": "triệu lượt",
+   "cach": "khách tháng 12/2025",
+   "ky": "12/2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_thang_11",
+   "gia_tri": 2.086,
+   "don_vi": "%",
+   "cach": "khách tháng 11 so cùng kỳ",
+   "ky": "11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_tang_2026_08",
+   "gia_tri": 18.3681,
+   "don_vi": "%",
+   "cach": "khách so cùng kỳ",
+   "ky": "2026-08",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_tang_2026_09",
+   "gia_tri": 16.0931,
+   "don_vi": "%",
+   "cach": "khách so cùng kỳ",
+   "ky": "2026-09",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "D_tang_2026_10",
+   "gia_tri": 7.025,
+   "don_vi": "%",
+   "cach": "khách so cùng kỳ",
+   "ky": "2026-10",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E_my_may",
+   "gia_tri": 0.674,
+   "don_vi": "% hàng xuất cho mỗi 1%",
+   "cach": "xuất sang Mỹ (may) theo chi tiêu thật quần áo giày dép của người Mỹ",
+   "ky": "2021Q1–2026Q3",
+   "n": 23,
+   "khong_chac": {
+    "thap": 0.3457,
+    "cao": 1.0023,
+    "kieu": "khoảng 90%, Newey–West 4 quý"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2 0.19"
+  },
+  {
+   "id": "E_my_giay",
+   "gia_tri": 0.7258,
+   "don_vi": "% hàng xuất cho mỗi 1%",
+   "cach": "xuất sang Mỹ (giay) theo chi tiêu thật quần áo giày dép của người Mỹ",
+   "ky": "2021Q1–2026Q3",
+   "n": 23,
+   "khong_chac": {
+    "thap": 0.2037,
+    "cao": 1.2478,
+    "kieu": "khoảng 90%, Newey–West 4 quý"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2 0.10"
+  },
+  {
+   "id": "E_my_ca_hai",
+   "gia_tri": 0.6995,
+   "don_vi": "% hàng xuất cho mỗi 1%",
+   "cach": "xuất sang Mỹ (ca_hai) theo chi tiêu thật quần áo giày dép của người Mỹ",
+   "ky": "2021Q1–2026Q3",
+   "n": 23,
+   "khong_chac": {
+    "thap": 0.3449,
+    "cao": 1.0541,
+    "kieu": "khoảng 90%, Newey–West 4 quý"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2 0.17"
+  },
+  {
+   "id": "E_my_bo_2021",
+   "gia_tri": 1.5488,
+   "don_vi": "% hàng xuất cho mỗi 1%",
+   "cach": "như trên, bỏ năm 2021",
+   "ky": "2022Q1–2026Q3",
+   "n": 19,
+   "khong_chac": {
+    "thap": -1.1755,
+    "cao": 4.2731,
+    "kieu": "khoảng 90%, Newey–West 4 quý"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2 0.05"
+  },
+  {
+   "id": "E_my_tre1",
+   "gia_tri": 0.2236,
+   "don_vi": "% hàng xuất cho mỗi 1%",
+   "cach": "sức mua đi trước 1 quý",
+   "ky": "2021Q1–2026Q3",
+   "n": 23,
+   "khong_chac": {
+    "thap": -0.3441,
+    "cao": 0.7913,
+    "kieu": "khoảng 90%, Newey–West 4 quý"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2 0.02"
+  },
+  {
+   "id": "E_my_tre2",
+   "gia_tri": 0.4206,
+   "don_vi": "% hàng xuất cho mỗi 1%",
+   "cach": "sức mua đi trước 2 quý",
+   "ky": "2021Q1–2026Q3",
+   "n": 23,
+   "khong_chac": {
+    "thap": -0.1482,
+    "cao": 0.9894,
+    "kieu": "khoảng 90%, Newey–West 4 quý"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2 0.06"
+  },
+  {
+   "id": "E_gia_y_te",
+   "gia_tri": 1.1226,
+   "don_vi": "% hàng xuất cho mỗi 1%",
+   "cach": "phép thử: chi tiêu y tế Mỹ",
+   "ky": "2021Q1–2026Q3",
+   "n": 23,
+   "khong_chac": {
+    "thap": 0.0888,
+    "cao": 2.1564,
+    "kieu": "khoảng 90%, Newey–West 4 quý"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2 0.06"
+  },
+  {
+   "id": "E_gia_nam_sau",
+   "gia_tri": -0.7392,
+   "don_vi": "% hàng xuất cho mỗi 1%",
+   "cach": "phép thử: chi tiêu quần áo một năm sau",
+   "ky": "2021Q1–2025Q3",
+   "n": 19,
+   "khong_chac": {
+    "thap": -3.6055,
+    "cao": 2.1272,
+    "kieu": "khoảng 90%, Newey–West 4 quý"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2 0.01"
+  },
+  {
+   "id": "E_gia_nhat_han",
+   "gia_tri": -0.1863,
+   "don_vi": "% hàng xuất cho mỗi 1%",
+   "cach": "phép thử: hàng sang Nhật, Hàn theo chi tiêu Mỹ",
+   "ky": "2021Q1–2026Q3",
+   "n": 23,
+   "khong_chac": {
+    "thap": -0.551,
+    "cao": 0.1784,
+    "kieu": "khoảng 90%, Newey–West 4 quý"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2 0.02"
+  },
+  {
+   "id": "E_eu",
+   "gia_tri": 1.8473,
+   "don_vi": "% hàng xuất cho mỗi 1%",
+   "cach": "xuất sang EU theo lượng bán lẻ EU",
+   "ky": "2021Q1–2024Q4",
+   "n": 16,
+   "khong_chac": {
+    "thap": -0.1965,
+    "cao": 3.891,
+    "kieu": "khoảng 90%, Newey–West 4 quý"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2 0.08"
+  },
+  {
+   "id": "E_eu_bo_2021",
+   "gia_tri": 4.1738,
+   "don_vi": "% hàng xuất cho mỗi 1%",
+   "cach": "xuất sang EU theo lượng bán lẻ EU, bỏ 2021",
+   "ky": "2022Q1–2024Q4",
+   "n": 12,
+   "khong_chac": {
+    "thap": 0.5806,
+    "cao": 7.7669,
+    "kieu": "khoảng 90%, Newey–West 4 quý"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2 0.18"
+  },
+  {
+   "id": "E_may_my_2023",
+   "gia_tri": -16.6646,
+   "don_vi": "%",
+   "cach": "may sang Mỹ, cả năm",
+   "ky": "2023 so 2022",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E_may_eu_2023",
+   "gia_tri": -14.1007,
+   "don_vi": "%",
+   "cach": "may sang EU, cả năm",
+   "ky": "2023 so 2022",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E_giay_my_2023",
+   "gia_tri": -25.5349,
+   "don_vi": "%",
+   "cach": "giay sang Mỹ, cả năm",
+   "ky": "2023 so 2022",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E_giay_eu_2023",
+   "gia_tri": -17.4796,
+   "don_vi": "%",
+   "cach": "giay sang EU, cả năm",
+   "ky": "2023 so 2022",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E_nguoi_my_2023",
+   "gia_tri": 1.2978,
+   "don_vi": "%",
+   "cach": "chi tiêu thật quần áo giày dép của người Mỹ",
+   "ky": "2023 so 2022",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E_nguoi_my_2026",
+   "gia_tri": 4.4267,
+   "don_vi": "%",
+   "cach": "chi tiêu thật quần áo giày dép của người Mỹ",
+   "ky": "8–10/2026 so cùng kỳ",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E_may_my_9t26",
+   "gia_tri": 3.2233,
+   "don_vi": "%",
+   "cach": "may sang Mỹ",
+   "ky": "9 tháng 2026 so cùng kỳ",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E_may_eu_9t26",
+   "gia_tri": 6.6499,
+   "don_vi": "%",
+   "cach": "may sang EU",
+   "ky": "9 tháng 2026 so cùng kỳ",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E_giay_my_9t26",
+   "gia_tri": 7.1059,
+   "don_vi": "%",
+   "cach": "giay sang Mỹ",
+   "ky": "9 tháng 2026 so cùng kỳ",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "E_giay_eu_9t26",
+   "gia_tri": 3.7471,
+   "don_vi": "%",
+   "cach": "giay sang EU",
+   "ky": "9 tháng 2026 so cùng kỳ",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_thue_may",
+   "gia_tri": 9.5494,
+   "don_vi": "%",
+   "cach": "may: tăng sang Mỹ trừ tăng sang nơi khác",
+   "ky": "9/2025–8/2026 so 9/2023–8/2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_gia_may",
+   "gia_tri": -18.4865,
+   "don_vi": "%",
+   "cach": "may: phép thử, ngày giả hai năm trước",
+   "ky": "9/2023–8/2024 so 9/2021–8/2022",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_thue_giay",
+   "gia_tri": 3.9597,
+   "don_vi": "%",
+   "cach": "giay: tăng sang Mỹ trừ tăng sang nơi khác",
+   "ky": "9/2025–8/2026 so 9/2023–8/2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "F_gia_giay",
+   "gia_tri": -20.3149,
+   "don_vi": "%",
+   "cach": "giay: phép thử, ngày giả hai năm trước",
+   "ky": "9/2023–8/2024 so 9/2021–8/2022",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G_vai_tq_2024",
+   "gia_tri": 66.9623,
+   "don_vi": "%",
+   "cach": "tỷ trọng Trung Quốc trong vải nhập",
+   "ky": "2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G_ba_nhom_tq_2024",
+   "gia_tri": 62.9286,
+   "don_vi": "%",
+   "cach": "tỷ trọng Trung Quốc trong vải, sợi, phụ liệu nhập",
+   "ky": "2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G_vai_han_2024",
+   "gia_tri": 10.1803,
+   "don_vi": "%",
+   "cach": "tỷ trọng Hàn Quốc trong vải nhập",
+   "ky": "2024",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G_vai_tq_2025",
+   "gia_tri": 68.2309,
+   "don_vi": "%",
+   "cach": "tỷ trọng Trung Quốc trong vải nhập",
+   "ky": "2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G_ba_nhom_tq_2025",
+   "gia_tri": 65.506,
+   "don_vi": "%",
+   "cach": "tỷ trọng Trung Quốc trong vải, sợi, phụ liệu nhập",
+   "ky": "2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G_vai_han_2025",
+   "gia_tri": 9.2186,
+   "don_vi": "%",
+   "cach": "tỷ trọng Hàn Quốc trong vải nhập",
+   "ky": "2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G_vai_tq_2026",
+   "gia_tri": 70.4074,
+   "don_vi": "%",
+   "cach": "tỷ trọng Trung Quốc trong vải nhập",
+   "ky": "9 tháng 2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G_ba_nhom_tq_2026",
+   "gia_tri": 68.5176,
+   "don_vi": "%",
+   "cach": "tỷ trọng Trung Quốc trong vải, sợi, phụ liệu nhập",
+   "ky": "9 tháng 2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G_vai_han_2026",
+   "gia_tri": 8.5337,
+   "don_vi": "%",
+   "cach": "tỷ trọng Hàn Quốc trong vải nhập",
+   "ky": "9 tháng 2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G_vai_tq_nhom_2018",
+   "gia_tri": 66.1325,
+   "don_vi": "%",
+   "cach": "tỷ trọng Trung Quốc trong vải nhập từ 8 nước, khối có số (thiếu Đài Loan)",
+   "ky": "2018",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "G_vai_tq_nhom_2026",
+   "gia_tri": 79.2211,
+   "don_vi": "%",
+   "cach": "tỷ trọng Trung Quốc trong vải nhập từ 8 nước, khối có số (thiếu Đài Loan)",
+   "ky": "9 tháng 2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_may",
+   "gia_tri": 0.2776,
+   "don_vi": "% lao động cho mỗi 1% xuất khẩu",
+   "cach": "lao động ngành may theo xuất khẩu dệt may",
+   "ky": "2021-03–2026-09",
+   "n": 60,
+   "khong_chac": {
+    "thap": 0.2068,
+    "cao": 0.3484,
+    "kieu": "khoảng 90%, Newey–West 12 tháng"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2 0.41"
+  },
+  {
+   "id": "H_da",
+   "gia_tri": 0.4239,
+   "don_vi": "% lao động cho mỗi 1% xuất khẩu",
+   "cach": "lao động ngành da theo xuất khẩu giày",
+   "ky": "2021-03–2026-09",
+   "n": 60,
+   "khong_chac": {
+    "thap": 0.3393,
+    "cao": 0.5085,
+    "kieu": "khoảng 90%, Newey–West 12 tháng"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2 0.61"
+  },
+  {
+   "id": "H_may_tre3",
+   "gia_tri": 0.1652,
+   "don_vi": "% lao động cho mỗi 1% xuất khẩu",
+   "cach": "lao động may, xuất khẩu đi trước 3 tháng",
+   "ky": "2021-06–2026-11",
+   "n": 61,
+   "khong_chac": {
+    "thap": 0.0114,
+    "cao": 0.319,
+    "kieu": "khoảng 90%, Newey–West 12 tháng"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2 0.16"
+  },
+  {
+   "id": "H_da_tre3",
+   "gia_tri": 0.079,
+   "don_vi": "% lao động cho mỗi 1% xuất khẩu",
+   "cach": "lao động da, xuất khẩu đi trước 3 tháng",
+   "ky": "2021-06–2026-11",
+   "n": 61,
+   "khong_chac": {
+    "thap": -0.0567,
+    "cao": 0.2148,
+    "kieu": "khoảng 90%, Newey–West 12 tháng"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2 0.02"
+  },
+  {
+   "id": "H_gia_nam_sau_may",
+   "gia_tri": -0.2623,
+   "don_vi": "% lao động cho mỗi 1% xuất khẩu",
+   "cach": "phép thử: xuất khẩu một năm sau",
+   "ky": "2021-03–2025-09",
+   "n": 49,
+   "khong_chac": {
+    "thap": -0.3446,
+    "cao": -0.18,
+    "kieu": "khoảng 90%, Newey–West 12 tháng"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2 0.28"
+  },
+  {
+   "id": "H_gia_nam_sau_da",
+   "gia_tri": -0.4552,
+   "don_vi": "% lao động cho mỗi 1% xuất khẩu",
+   "cach": "phép thử: xuất khẩu một năm sau",
+   "ky": "2021-03–2025-09",
+   "n": 49,
+   "khong_chac": {
+    "thap": -0.6632,
+    "cao": -0.2472,
+    "kieu": "khoảng 90%, Newey–West 12 tháng"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2 0.54"
+  },
+  {
+   "id": "H_gia_dien_tu",
+   "gia_tri": 0.0544,
+   "don_vi": "% lao động cho mỗi 1% xuất khẩu",
+   "cach": "phép thử: lao động điện tử theo xuất khẩu dệt may",
+   "ky": "2021-03–2026-09",
+   "n": 60,
+   "khong_chac": {
+    "thap": -0.1194,
+    "cao": 0.2283,
+    "kieu": "khoảng 90%, Newey–West 12 tháng"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "R2 0.01"
+  },
+  {
+   "id": "H_may_thang11",
+   "gia_tri": -0.34,
+   "don_vi": "%",
+   "cach": "lao động Sản xuất trang phục so cùng kỳ",
+   "ky": "1/11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_may_day_2023",
+   "gia_tri": -7.9,
+   "don_vi": "%",
+   "cach": "mức giảm lao động sâu nhất, Sản xuất trang phục",
+   "ky": "2023-06",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_da_thang11",
+   "gia_tri": -1.68,
+   "don_vi": "%",
+   "cach": "lao động Sản xuất da và các sản phẩm có liên quan so cùng kỳ",
+   "ky": "1/11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "H_da_day_2023",
+   "gia_tri": -9.83,
+   "don_vi": "%",
+   "cach": "mức giảm lao động sâu nhất, Sản xuất da và các sản phẩm có liên quan",
+   "ky": "2023-05",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_ba_lan_t11",
+   "gia_tri": -14.1085,
+   "don_vi": "%",
+   "cach": "khách Ba Lan tháng 11 so cùng kỳ",
+   "ky": "11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_han_t11",
+   "gia_tri": -16.1222,
+   "don_vi": "%",
+   "cach": "khách Hàn Quốc tháng 11 so cùng kỳ",
+   "ky": "11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_khong_nga",
+   "gia_tri": 8.7911,
+   "don_vi": "%",
+   "cach": "tổng khách trừ Nga so cùng kỳ",
+   "ky": "1–11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_luot_2019",
+   "gia_tri": 18.0086,
+   "don_vi": "triệu lượt",
+   "cach": "khách cả năm",
+   "ky": "2019",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_luot_2025",
+   "gia_tri": 21.1683,
+   "don_vi": "triệu lượt",
+   "cach": "khách cả năm",
+   "ky": "2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_B_bo_ba_lan",
+   "gia_tri": 7.5202,
+   "don_vi": "%",
+   "cach": "B, bỏ Ba Lan",
+   "ky": "9/2025–8/2026",
+   "n": 11,
+   "khong_chac": {
+    "thap": 0.3379,
+    "cao": 17.2558,
+    "kieu": "khoảng 90% từ đổi nhãn nước"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_may_my_ty",
+   "gia_tri": 13.9235,
+   "don_vi": "tỷ USD",
+   "cach": "may sang Mỹ",
+   "ky": "9 tháng 2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_may_eu_ty",
+   "gia_tri": 3.7229,
+   "don_vi": "tỷ USD",
+   "cach": "may sang EU",
+   "ky": "9 tháng 2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_giay_my_ty",
+   "gia_tri": 7.1589,
+   "don_vi": "tỷ USD",
+   "cach": "giay sang Mỹ",
+   "ky": "9 tháng 2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_giay_eu_ty",
+   "gia_tri": 4.5433,
+   "don_vi": "tỷ USD",
+   "cach": "giay sang EU",
+   "ky": "9 tháng 2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_may_eu_2025",
+   "gia_tri": 4.7149,
+   "don_vi": "tỷ USD",
+   "cach": "dệt may sang EU",
+   "ky": "2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_ty_le_eur1",
+   "gia_tri": 29.2691,
+   "don_vi": "%",
+   "cach": "kim ngạch dệt may dùng mẫu EUR.1 (1,38 tỷ USD, bằng chứng Bộ Công Thương) chia dệt may sang EU",
+   "ky": "2025",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "dùng số 1,38 của bài Bộ Công Thương"
+  },
+  {
+   "id": "X_may_11t",
+   "gia_tri": 36.9258,
+   "don_vi": "tỷ USD",
+   "cach": "xuất khẩu may (tháng 11 ước tính)",
+   "ky": "1–11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_may_11t_tang",
+   "gia_tri": 2.617,
+   "don_vi": "%",
+   "cach": "xuất khẩu may so cùng kỳ",
+   "ky": "1–11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_may_t11_tang",
+   "gia_tri": 6.3955,
+   "don_vi": "%",
+   "cach": "xuất khẩu may tháng 11 so cùng kỳ",
+   "ky": "11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_giay_11t",
+   "gia_tri": 22.4214,
+   "don_vi": "tỷ USD",
+   "cach": "xuất khẩu giay (tháng 11 ước tính)",
+   "ky": "1–11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_giay_11t_tang",
+   "gia_tri": 1.8941,
+   "don_vi": "%",
+   "cach": "xuất khẩu giay so cùng kỳ",
+   "ky": "1–11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_giay_t11_tang",
+   "gia_tri": 2.2524,
+   "don_vi": "%",
+   "cach": "xuất khẩu giay tháng 11 so cùng kỳ",
+   "ky": "11/2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_giam_lao_dong_may",
+   "gia_tri": -2.776,
+   "don_vi": "%",
+   "cach": "xuất khẩu giảm 10% đi cùng lao động may đổi bao nhiêu (nhân từ H_may)",
+   "ky": "2021–2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "X_giam_lao_dong_da",
+   "gia_tri": -4.239,
+   "don_vi": "%",
+   "cach": "như trên, ngành da",
+   "ky": "2021–2026",
+   "n": null,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_nga_truoc_bay",
+   "gia_tri": 2.043,
+   "don_vi": "lần",
+   "cach": "khách Nga hai tháng đầu 2025 so cùng kỳ, trước khi chuyến bay thuê trở lại; thêm sau khi soát",
+   "ky": "1–2/2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_nga_2019",
+   "gia_tri": 646.5,
+   "don_vi": "nghìn lượt",
+   "cach": "khách Nga cả năm, niên giám; thêm sau khi soát",
+   "ky": "2019",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_nga_2024",
+   "gia_tri": 232.3,
+   "don_vi": "nghìn lượt",
+   "cach": "khách Nga cả năm, niên giám; thêm sau khi soát",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_nga_2025",
+   "gia_tri": 689.7,
+   "don_vi": "nghìn lượt",
+   "cach": "khách Nga cả năm, niên giám; thêm sau khi soát",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}

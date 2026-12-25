@@ -43,7 +43,7 @@ cau_hoi_mo:
   - Dự trữ cuối 2026 còn bao nhiêu, đã cam kết bán kỳ hạn bao nhiêu? Chưa thấy số chính thức; Việt Nam hứa công bố từ 2027.
   - Vì sao chênh lệch lãi suất chỉ đi cùng tỷ giá theo mức trong 2022–2023, còn trước đó thì không?
   - Thuế quan, trả nợ và vàng, mỗi thứ đẩy tỷ giá bao nhiêu? Chưa có số đo.
-noi_toi: [vn-gia-xang, usd-tu-do, vn-ls-lien-ngan-hang]
+noi_toi: [vn-gia-xang, usd-tu-do, vn-ls-lien-ngan-hang, vn-du-lich]
 xem_lai_truoc: 2027-02-15
 ---
 
