@@ -29,6 +29,7 @@ Mỗi thư mục là một nhóm thẻ dùng chung số liệu: `the-*.md` là t
 | `tang-truong-ban-le` | Thẻ 28 tăng trưởng kinh tế Việt Nam, thẻ 29 bán lẻ |
 | `dien-tu-thep` | Thẻ 30 xuất khẩu điện tử, thẻ 31 thép và vật liệu xây nhà |
 | `no-cong-my-gia-dien` | Thẻ 34 lãi suất dài hạn của Mỹ, thẻ 35 giá điện Việt Nam |
+| `gia-hoa-mam-non` | Thẻ 36 già hóa dân số Việt Nam, thẻ 37 chi phí và điểm hòa vốn của trường mầm non tư |
 | `bai-fed-usd` | Bài: vì sao Fed nâng lãi suất cuối 2026, và vì sao đó chưa đủ để giải thích đồng USD mạnh |
 | `bai-tien-ty-gia` | Bài: vì sao năm 2026 lãi suất trong nước cao mà tiền đồng không yếu đi |
 | `bai-thuong-mai-my-viet` | Bài: Mỹ đánh thuế nhiều đợt, vì sao hàng Việt Nam sang Mỹ vẫn tăng |

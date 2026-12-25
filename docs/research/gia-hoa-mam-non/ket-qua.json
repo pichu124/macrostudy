@@ -1,0 +1,1580 @@
+{
+ "phuong_phap_sha256": "ba49a46943e56826e3759e472292d49c252c2c4e2a6410494fcac42fb948e121",
+ "so": [
+  {
+   "id": "36_da_50",
+   "gia_tri": 26.04,
+   "don_vi": "triệu người",
+   "cach": "cộng dân số từ 50 tuổi trở lên ngày 1/4/2024",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_ty_le_con_lai",
+   "gia_tri": 80.26,
+   "don_vi": "%",
+   "cach": "người từ 60 tuổi dự báo 2034 chia người từ 50 tuổi năm 2024",
+   "ky": "2024–2034",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "dưới 100 nghĩa là mọi người từ 60 tuổi năm 2034 đều đã sinh; phần thiếu là số mất đi trong 10 năm"
+  },
+  {
+   "id": "36_ty_trong_2074_thap",
+   "gia_tri": 37.05,
+   "don_vi": "% dân số",
+   "cach": "38,5 triệu người từ 60 tuổi chia dân số 2074 phương án thap",
+   "ky": "2074",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "dùng chung tử số của phương án trung bình"
+  },
+  {
+   "id": "36_ty_trong_2074_trung_binh",
+   "gia_tri": 33.71,
+   "don_vi": "% dân số",
+   "cach": "38,5 triệu người từ 60 tuổi chia dân số 2074 phương án trung_binh",
+   "ky": "2074",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "dùng chung tử số của phương án trung bình"
+  },
+  {
+   "id": "36_ty_trong_2074_cao",
+   "gia_tri": 32.49,
+   "don_vi": "% dân số",
+   "cach": "38,5 triệu người từ 60 tuổi chia dân số 2074 phương án cao",
+   "ky": "2074",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "dùng chung tử số của phương án trung bình"
+  },
+  {
+   "id": "36_dong_huong_2020",
+   "gia_tri": 4.92,
+   "don_vi": "người đóng / 1 người hưởng",
+   "cach": "người tham gia bảo hiểm xã hội chia người hưởng hằng tháng, cả quỹ, cả bắt buộc và tự nguyện",
+   "ky": "2020",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "người hưởng gồm cả người do ngân sách trả"
+  },
+  {
+   "id": "36_dong_huong_2022",
+   "gia_tri": 5.23,
+   "don_vi": "người đóng / 1 người hưởng",
+   "cach": "người tham gia bảo hiểm xã hội chia người hưởng hằng tháng, cả quỹ, cả bắt buộc và tự nguyện",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "người hưởng gồm cả người do ngân sách trả"
+  },
+  {
+   "id": "36_dong_huong_2023",
+   "gia_tri": 5.46,
+   "don_vi": "người đóng / 1 người hưởng",
+   "cach": "người tham gia bảo hiểm xã hội chia người hưởng hằng tháng, cả quỹ, cả bắt buộc và tự nguyện",
+   "ky": "2023",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "người hưởng gồm cả người do ngân sách trả"
+  },
+  {
+   "id": "36_dong_huong_2024",
+   "gia_tri": 5.92,
+   "don_vi": "người đóng / 1 người hưởng",
+   "cach": "người tham gia bảo hiểm xã hội chia người hưởng hằng tháng, cả quỹ, cả bắt buộc và tự nguyện",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "người hưởng gồm cả người do ngân sách trả"
+  },
+  {
+   "id": "36_dong_huong_2025",
+   "gia_tri": 6.09,
+   "don_vi": "người đóng / 1 người hưởng",
+   "cach": "người tham gia bảo hiểm xã hội chia người hưởng hằng tháng, cả quỹ, cả bắt buộc và tự nguyện",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "người hưởng gồm cả người do ngân sách trả"
+  },
+  {
+   "id": "36_chi_thu_2020",
+   "gia_tri": 64.72,
+   "don_vi": "%",
+   "cach": "chi chia thu của cả quỹ bảo hiểm xã hội",
+   "ky": "2020",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "không phải riêng quỹ hưu trí và tử tuất"
+  },
+  {
+   "id": "36_chi_thu_2022",
+   "gia_tri": 59.82,
+   "don_vi": "%",
+   "cach": "chi chia thu của cả quỹ bảo hiểm xã hội",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "không phải riêng quỹ hưu trí và tử tuất"
+  },
+  {
+   "id": "36_chi_thu_2023",
+   "gia_tri": 70.17,
+   "don_vi": "%",
+   "cach": "chi chia thu của cả quỹ bảo hiểm xã hội",
+   "ky": "2023",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "không phải riêng quỹ hưu trí và tử tuất"
+  },
+  {
+   "id": "36_chi_thu_2024",
+   "gia_tri": 69.34,
+   "don_vi": "%",
+   "cach": "chi chia thu của cả quỹ bảo hiểm xã hội",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "không phải riêng quỹ hưu trí và tử tuất"
+  },
+  {
+   "id": "36_ld50_2015",
+   "gia_tri": 25.92,
+   "don_vi": "% lực lượng lao động",
+   "cach": "người từ 50 tuổi chia lực lượng lao động",
+   "ky": "2015",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_ld50_2016",
+   "gia_tri": 26.65,
+   "don_vi": "% lực lượng lao động",
+   "cach": "người từ 50 tuổi chia lực lượng lao động",
+   "ky": "2016",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_ld50_2017",
+   "gia_tri": 26.72,
+   "don_vi": "% lực lượng lao động",
+   "cach": "người từ 50 tuổi chia lực lượng lao động",
+   "ky": "2017",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_ld50_2018",
+   "gia_tri": 27.0,
+   "don_vi": "% lực lượng lao động",
+   "cach": "người từ 50 tuổi chia lực lượng lao động",
+   "ky": "2018",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_ld50_2019",
+   "gia_tri": 25.64,
+   "don_vi": "% lực lượng lao động",
+   "cach": "người từ 50 tuổi chia lực lượng lao động",
+   "ky": "2019",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_ld50_2020",
+   "gia_tri": 25.82,
+   "don_vi": "% lực lượng lao động",
+   "cach": "người từ 50 tuổi chia lực lượng lao động",
+   "ky": "2020",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_ld50_2021",
+   "gia_tri": 26.83,
+   "don_vi": "% lực lượng lao động",
+   "cach": "người từ 50 tuổi chia lực lượng lao động",
+   "ky": "2021",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_ld50_2022",
+   "gia_tri": 26.72,
+   "don_vi": "% lực lượng lao động",
+   "cach": "người từ 50 tuổi chia lực lượng lao động",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_ld50_2023",
+   "gia_tri": 27.53,
+   "don_vi": "% lực lượng lao động",
+   "cach": "người từ 50 tuổi chia lực lượng lao động",
+   "ky": "2023",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_ld50_2024",
+   "gia_tri": 29.27,
+   "don_vi": "% lực lượng lao động",
+   "cach": "người từ 50 tuổi chia lực lượng lao động",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_ld50_2025",
+   "gia_tri": 29.93,
+   "don_vi": "% lực lượng lao động",
+   "cach": "người từ 50 tuổi chia lực lượng lao động",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_ld50_tang_2015_2019",
+   "gia_tri": 0.23,
+   "don_vi": "triệu người",
+   "cach": "phép thử: trước khi tăng tuổi nghỉ",
+   "ky": "2015–2019",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_ld50_tang_2021_2025",
+   "gia_tri": 2.47,
+   "don_vi": "triệu người",
+   "cach": "sau khi bắt đầu tăng tuổi nghỉ; 2021 là năm dịch",
+   "ky": "2021–2025",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_ld50_tang_2019_2025",
+   "gia_tri": 1.73,
+   "don_vi": "triệu người",
+   "cach": "so với trước dịch",
+   "ky": "2019–2025",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau phương pháp, để tránh lấy năm dịch làm gốc"
+  },
+  {
+   "id": "36_qua_tuoi_cu",
+   "gia_tri": 32.02,
+   "don_vi": "người quá tuổi nghỉ / 100 người từ 20 tuổi tới tuổi nghỉ",
+   "cach": "dân số 2024, mốc nam 60, nữ 55",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_qua_tuoi_moi",
+   "gia_tri": 23.31,
+   "don_vi": "người quá tuổi nghỉ / 100 người từ 20 tuổi tới tuổi nghỉ",
+   "cach": "dân số 2024, mốc nam 62, nữ 60; chia đều trong nhóm 60–64",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "mức tối đa, giả sử ai cũng làm tới tuổi mới"
+  },
+  {
+   "id": "36_nam_huong_nu_55",
+   "gia_tri": 25.2,
+   "don_vi": "năm",
+   "cach": "số năm sống thêm của nữ ở tuổi 55",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_nam_huong_nu_60",
+   "gia_tri": 21.0,
+   "don_vi": "năm",
+   "cach": "số năm sống thêm của nữ ở tuổi 60",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_nam_huong_nam_60",
+   "gia_tri": 18.7,
+   "don_vi": "năm",
+   "cach": "số năm sống thêm của nam ở tuổi 60",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_nam_huong_nam_62",
+   "gia_tri": 17.38,
+   "don_vi": "năm",
+   "cach": "nội suy thẳng giữa 60 và 65 tuổi",
+   "ky": "2024",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_dong_nu_15",
+   "gia_tri": 3.3,
+   "don_vi": "năm lương",
+   "cach": "15 năm nhân 22%",
+   "ky": "luật hiện hành",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_nhan_nu_15",
+   "gia_tri": 9.45,
+   "don_vi": "năm lương",
+   "cach": "tỷ lệ hưởng 45% nhân số năm sống thêm",
+   "ky": "luật hiện hành",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "không tính lãi đầu tư, tăng lương, trượt giá, tử tuất"
+  },
+  {
+   "id": "36_nhan_tren_dong_nu_15",
+   "gia_tri": 2.86,
+   "don_vi": "lần",
+   "cach": "nhận chia đóng",
+   "ky": "luật hiện hành",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "minh họa, không phải dự báo quỹ"
+  },
+  {
+   "id": "36_dong_nu_30",
+   "gia_tri": 6.6,
+   "don_vi": "năm lương",
+   "cach": "30 năm nhân 22%",
+   "ky": "luật hiện hành",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_nhan_nu_30",
+   "gia_tri": 15.75,
+   "don_vi": "năm lương",
+   "cach": "tỷ lệ hưởng 75% nhân số năm sống thêm",
+   "ky": "luật hiện hành",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "không tính lãi đầu tư, tăng lương, trượt giá, tử tuất"
+  },
+  {
+   "id": "36_nhan_tren_dong_nu_30",
+   "gia_tri": 2.39,
+   "don_vi": "lần",
+   "cach": "nhận chia đóng",
+   "ky": "luật hiện hành",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "minh họa, không phải dự báo quỹ"
+  },
+  {
+   "id": "36_dong_nam_20",
+   "gia_tri": 4.4,
+   "don_vi": "năm lương",
+   "cach": "20 năm nhân 22%",
+   "ky": "luật hiện hành",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_nhan_nam_20",
+   "gia_tri": 7.82,
+   "don_vi": "năm lương",
+   "cach": "tỷ lệ hưởng 45% nhân số năm sống thêm",
+   "ky": "luật hiện hành",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "không tính lãi đầu tư, tăng lương, trượt giá, tử tuất"
+  },
+  {
+   "id": "36_nhan_tren_dong_nam_20",
+   "gia_tri": 1.78,
+   "don_vi": "lần",
+   "cach": "nhận chia đóng",
+   "ky": "luật hiện hành",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "minh họa, không phải dự báo quỹ"
+  },
+  {
+   "id": "36_dong_nam_35",
+   "gia_tri": 7.7,
+   "don_vi": "năm lương",
+   "cach": "35 năm nhân 22%",
+   "ky": "luật hiện hành",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36_nhan_nam_35",
+   "gia_tri": 13.04,
+   "don_vi": "năm lương",
+   "cach": "tỷ lệ hưởng 75% nhân số năm sống thêm",
+   "ky": "luật hiện hành",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "không tính lãi đầu tư, tăng lương, trượt giá, tử tuất"
+  },
+  {
+   "id": "36_nhan_tren_dong_nam_35",
+   "gia_tri": 1.69,
+   "don_vi": "lần",
+   "cach": "nhận chia đóng",
+   "ky": "luật hiện hành",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "minh họa, không phải dự báo quỹ"
+  },
+  {
+   "id": "37_co_dinh",
+   "gia_tri": 181.03,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "lương, bảo hiểm, thuê, điện nước",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; "
+  },
+  {
+   "id": "37_luong_bh",
+   "gia_tri": 116.03,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "lương mọi người cộng 21,5%",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; "
+  },
+  {
+   "id": "37_con_lai_1_tre",
+   "gia_tri": 3.07,
+   "don_vi": "triệu đồng/trẻ/tháng",
+   "cach": "tiền thu trừ tiền ăn, đồ dùng",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; "
+  },
+  {
+   "id": "37_ty_trong_luong",
+   "gia_tri": 64.09,
+   "don_vi": "% chi phí cố định",
+   "cach": "lương và bảo hiểm chia chi phí cố định",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; "
+  },
+  {
+   "id": "37_ty_trong_thue",
+   "gia_tri": 27.62,
+   "don_vi": "% chi phí cố định",
+   "cach": "tiền thuê chia chi phí cố định",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; "
+  },
+  {
+   "id": "37_hv_goc",
+   "gia_tri": 59.01,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; đổi: không; làm tròn lên 60 trẻ"
+  },
+  {
+   "id": "37_hv_luong_tang_7_3",
+   "gia_tri": 61.78,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; đổi: {'he': 1.0734}; làm tròn lên 62 trẻ"
+  },
+  {
+   "id": "37_hv_thue_tang_20",
+   "gia_tri": 62.27,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; đổi: {'thue': 60}; làm tròn lên 63 trẻ"
+  },
+  {
+   "id": "37_hv_bh_21_3",
+   "gia_tri": 58.94,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; đổi: {'bh': 0.213}; làm tròn lên 59 trẻ"
+  },
+  {
+   "id": "37_hv_phi_giam_10",
+   "gia_tri": 69.15,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; đổi: {'phi': 4.05}; làm tròn lên 70 trẻ"
+  },
+  {
+   "id": "37_hv_phi_tang_10",
+   "gia_tri": 51.46,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; đổi: {'phi': 4.95}; làm tròn lên 52 trẻ"
+  },
+  {
+   "id": "37_hv_khong_thue",
+   "gia_tri": 42.71,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; đổi: {'thue': 0}; làm tròn lên 43 trẻ"
+  },
+  {
+   "id": "37_hv_thu_an_cung_tang",
+   "gia_tri": 59.01,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; đổi: {'phi': 4.8, 'an': 1.532}; làm tròn lên 60 trẻ"
+  },
+  {
+   "id": "37_hv_3_lop",
+   "gia_tri": 52.67,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; dồn còn 3 lớp, bớt 2 giáo viên, còn 75 chỗ; thêm sau phương pháp"
+  },
+  {
+   "id": "37_lai_50",
+   "gia_tri": -27.63,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "50 trẻ nhân phần còn lại, trừ chi phí cố định",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; trước thuế"
+  },
+  {
+   "id": "37_lai_63",
+   "gia_tri": 12.25,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "63 trẻ nhân phần còn lại, trừ chi phí cố định",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; trước thuế"
+  },
+  {
+   "id": "37_lai_70",
+   "gia_tri": 33.73,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "70 trẻ nhân phần còn lại, trừ chi phí cố định",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; trước thuế"
+  },
+  {
+   "id": "37_lai_85",
+   "gia_tri": 79.75,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "85 trẻ nhân phần còn lại, trừ chi phí cố định",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; trước thuế"
+  },
+  {
+   "id": "37_lai_70_thue_0",
+   "gia_tri": 33.73,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "phép thử: thuế suất khác nhau, điểm hòa vốn không đổi",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; "
+  },
+  {
+   "id": "37_lai_70_thue_10",
+   "gia_tri": 30.35,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "phép thử: thuế suất khác nhau, điểm hòa vốn không đổi",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; "
+  },
+  {
+   "id": "37_lai_70_thue_20",
+   "gia_tri": 26.98,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "phép thử: thuế suất khác nhau, điểm hòa vốn không đổi",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; "
+  },
+  {
+   "id": "37_luong_tang_them",
+   "gia_tri": 8.52,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "mọi mức lương tăng 7,34%",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; "
+  },
+  {
+   "id": "37_luong_tang_moi_tre",
+   "gia_tri": 121.67,
+   "don_vi": "nghìn đồng/trẻ/tháng",
+   "cach": "chia cho 70 trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; "
+  },
+  {
+   "id": "37_luoi_3_0_6-5",
+   "gia_tri": 74.27,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 3, thuê 0, lương giáo viên 6.5 triệu"
+  },
+  {
+   "id": "37_luoi_3_0_8",
+   "gia_tri": 83.57,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 3, thuê 0, lương giáo viên 8 triệu"
+  },
+  {
+   "id": "37_luoi_3_0_10",
+   "gia_tri": 95.96,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 3, thuê 0, lương giáo viên 10 triệu"
+  },
+  {
+   "id": "37_luoi_3_50_6-5",
+   "gia_tri": 106.16,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 3, thuê 50, lương giáo viên 6.5 triệu"
+  },
+  {
+   "id": "37_luoi_3_50_8",
+   "gia_tri": 115.45,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 3, thuê 50, lương giáo viên 8 triệu"
+  },
+  {
+   "id": "37_luoi_3_50_10",
+   "gia_tri": 127.85,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 3, thuê 50, lương giáo viên 10 triệu"
+  },
+  {
+   "id": "37_luoi_3_100_6-5",
+   "gia_tri": 138.04,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 3, thuê 100, lương giáo viên 6.5 triệu"
+  },
+  {
+   "id": "37_luoi_3_100_8",
+   "gia_tri": 147.34,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 3, thuê 100, lương giáo viên 8 triệu"
+  },
+  {
+   "id": "37_luoi_3_100_10",
+   "gia_tri": 159.74,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 3, thuê 100, lương giáo viên 10 triệu"
+  },
+  {
+   "id": "37_luoi_4-5_0_6-5",
+   "gia_tri": 37.96,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 4.5, thuê 0, lương giáo viên 6.5 triệu"
+  },
+  {
+   "id": "37_luoi_4-5_0_8",
+   "gia_tri": 42.71,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 4.5, thuê 0, lương giáo viên 8 triệu"
+  },
+  {
+   "id": "37_luoi_4-5_0_10",
+   "gia_tri": 49.05,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 4.5, thuê 0, lương giáo viên 10 triệu"
+  },
+  {
+   "id": "37_luoi_4-5_50_6-5",
+   "gia_tri": 54.25,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 4.5, thuê 50, lương giáo viên 6.5 triệu"
+  },
+  {
+   "id": "37_luoi_4-5_50_8",
+   "gia_tri": 59.01,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 4.5, thuê 50, lương giáo viên 8 triệu"
+  },
+  {
+   "id": "37_luoi_4-5_50_10",
+   "gia_tri": 65.34,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 4.5, thuê 50, lương giáo viên 10 triệu"
+  },
+  {
+   "id": "37_luoi_4-5_100_6-5",
+   "gia_tri": 70.55,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 4.5, thuê 100, lương giáo viên 6.5 triệu"
+  },
+  {
+   "id": "37_luoi_4-5_100_8",
+   "gia_tri": 75.3,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 4.5, thuê 100, lương giáo viên 8 triệu"
+  },
+  {
+   "id": "37_luoi_4-5_100_10",
+   "gia_tri": 81.64,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 4.5, thuê 100, lương giáo viên 10 triệu"
+  },
+  {
+   "id": "37_luoi_6_0_6-5",
+   "gia_tri": 25.49,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 6, thuê 0, lương giáo viên 6.5 triệu"
+  },
+  {
+   "id": "37_luoi_6_0_8",
+   "gia_tri": 28.68,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 6, thuê 0, lương giáo viên 8 triệu"
+  },
+  {
+   "id": "37_luoi_6_0_10",
+   "gia_tri": 32.94,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 6, thuê 0, lương giáo viên 10 triệu"
+  },
+  {
+   "id": "37_luoi_6_50_6-5",
+   "gia_tri": 36.44,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 6, thuê 50, lương giáo viên 6.5 triệu"
+  },
+  {
+   "id": "37_luoi_6_50_8",
+   "gia_tri": 39.63,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 6, thuê 50, lương giáo viên 8 triệu"
+  },
+  {
+   "id": "37_luoi_6_50_10",
+   "gia_tri": 43.89,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 6, thuê 50, lương giáo viên 10 triệu"
+  },
+  {
+   "id": "37_luoi_6_100_6-5",
+   "gia_tri": 47.38,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 6, thuê 100, lương giáo viên 6.5 triệu"
+  },
+  {
+   "id": "37_luoi_6_100_8",
+   "gia_tri": 50.58,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 6, thuê 100, lương giáo viên 8 triệu"
+  },
+  {
+   "id": "37_luoi_6_100_10",
+   "gia_tri": 54.83,
+   "don_vi": "trẻ",
+   "cach": "chi phí cố định chia phần còn lại một trẻ",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; thu 6, thuê 100, lương giáo viên 10 triệu"
+  },
+  {
+   "id": "37_luoi_vuot_cho",
+   "gia_tri": 6,
+   "don_vi": "ô trên 27",
+   "cach": "số ô cần hơn 100 trẻ mới hòa vốn",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; "
+  },
+  {
+   "id": "37_luoi_phi_nang_hon_thue",
+   "gia_tri": 27,
+   "don_vi": "ô trên 27",
+   "cach": "số ô mà học phí giảm 10% hại hơn tiền thuê tăng 10%, tại điểm hòa vốn",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; "
+  },
+  {
+   "id": "37_luoi_si_so_nang_hon_thue",
+   "gia_tri": 27,
+   "don_vi": "ô trên 27",
+   "cach": "số ô mà mất 10% trẻ hại hơn tiền thuê tăng 10%, tại điểm hòa vốn",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "sinh ra từ giả định, không có sai số thống kê"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "trường giả định; "
+  },
+  {
+   "id": "37_tre_moi_gv_tu",
+   "gia_tri": 12.1,
+   "don_vi": "trẻ/giáo viên",
+   "cach": "1,24 triệu trẻ chia 102.443 giáo viên",
+   "ky": "năm học 2025–2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "37_tre_moi_gv_cong",
+   "gia_tri": 13.4,
+   "don_vi": "trẻ/giáo viên",
+   "cach": "3,67 triệu trẻ chia 273.938 giáo viên",
+   "ky": "năm học 2025–2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "chưa có sai số, chỉ là phép đếm hoặc phép tính"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": ""
+  },
+  {
+   "id": "36S_dong_nu_30_lai_3",
+   "gia_tri": 10.62,
+   "don_vi": "năm lương, tính tới lúc nghỉ",
+   "cach": "nữ đóng 30 năm, lãi hơn mức tăng lương 3 điểm một năm; thêm sau khi soát",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "36S_nhan_nu_30_lai_3",
+   "gia_tri": 11.73,
+   "don_vi": "năm lương, tính tới lúc nghỉ",
+   "cach": "hưởng 75% trong 21 năm, cùng lãi suất đó; thêm sau khi soát",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "36S_dong_nu_30_lai_4",
+   "gia_tri": 12.58,
+   "don_vi": "năm lương, tính tới lúc nghỉ",
+   "cach": "nữ đóng 30 năm, lãi hơn mức tăng lương 4 điểm một năm; thêm sau khi soát",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "36S_nhan_nu_30_lai_4",
+   "gia_tri": 10.73,
+   "don_vi": "năm lương, tính tới lúc nghỉ",
+   "cach": "hưởng 75% trong 21 năm, cùng lãi suất đó; thêm sau khi soát",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "37S_hv_thue_kim_dong",
+   "gia_tri": 50.4,
+   "don_vi": "trẻ",
+   "cach": "tiền thuê 23,69 triệu như trường Kim Đồng; thêm sau khi soát",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "37S_hv_an_20_ngay",
+   "gia_tri": 56.89,
+   "don_vi": "trẻ",
+   "cach": "tiền ăn tính 20 ngày một tháng thay cho 22; thêm sau khi soát",
+   "ky": "ví dụ",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}

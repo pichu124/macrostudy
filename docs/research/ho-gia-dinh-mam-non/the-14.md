@@ -42,7 +42,7 @@ cau_hoi_mo:
   - Khi đếm cùng một cách, phần trẻ ở trường tư đang tăng hay giảm?
   - Nhóm trẻ tối đa 7 trẻ phải đóng thì trẻ sang trường tư, trường công hay ở nhà?
   - Mỗi tỉnh hỗ trợ trẻ trường tư bao nhiêu trong năm học 2026–2027?
-noi_toi: []
+noi_toi: [mam-non-chi-phi]
 xem_lai_truoc: 2027-03-31
 ---
 
