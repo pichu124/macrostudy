@@ -450,3 +450,11 @@ TEN_DAU_HIEU = {
     "co": "đã xảy ra",
     "khong": "không xảy ra",
 }
+
+# Trang Lịch: mốc chạm tới ai, và ngày của mốc chắc tới đâu.
+AI_CHAM = {"gia-dinh": "Gia đình", "kinh-doanh": "Kinh doanh nhỏ", "dau-tu": "Đầu tư"}
+CHAC_CUA_NGAY = {
+    "da_mo": "",
+    "tim_kiem": "Ngày này chưa xác nhận bằng trang gốc.",
+    "tu_tinh": "Ngày này do app tự tính.",
+}

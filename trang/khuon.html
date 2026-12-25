@@ -31,7 +31,7 @@ td .lon{font-size:26px}td:last-child,th:last-child{padding-right:0}
 .moc{list-style:none;padding:0;margin:0;max-width:none}.moc li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 28px;padding-block:14px;border-top:1px solid var(--line);margin:0}.moc time{font:700 26px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}.moc p{margin:0}
 .ng{font:600 13px/1 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:99px;min-width:24px;height:22px;padding:0 6px;margin-left:4px;vertical-align:2px;cursor:pointer;position:relative}.ng::after{content:"";position:absolute;inset:-9px -4px}.ng:hover{background:var(--hot);color:var(--on)}.soft .ng{background:var(--bg)}
 .nut{font:600 15px "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}.nut:hover{border-color:var(--ink)}
-.nw{white-space:nowrap}.nhap{padding:8px 14px;border:1.5px solid var(--hot);border-radius:6px;margin-bottom:20px!important}.muc{margin-bottom:28px}@media(min-width:900px){.muc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:0 48px}}.tom{font-size:18px}.tom ol{padding-left:1.1em}.doc table{max-width:900px;margin-bottom:16px}
+.loc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}.nut[aria-pressed=true]{background:var(--hot);color:var(--on);border-color:var(--hot)}.thang{margin-bottom:34px}.moc div>p+p{margin-top:4px}.nw{white-space:nowrap}.nhap{padding:8px 14px;border:1.5px solid var(--hot);border-radius:6px;margin-bottom:20px!important}.muc{margin-bottom:28px}@media(min-width:900px){.muc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:0 48px}}.tom{font-size:18px}.tom ol{padding-left:1.1em}.doc table{max-width:900px;margin-bottom:16px}
 .ngan{margin-top:12px;font-size:18px}.day{margin-top:20px}.tom{margin-top:18px}
 .kb{margin-top:26px;padding-block:22px 34px}.kb ol{list-style:none;padding:0;margin:0;max-width:none;display:grid;gap:14px}.kb li{margin:0;display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:2px 14px}.kb li .lon{grid-row:1/3;font-size:46px;text-align:right}.kb li a{font-weight:600;text-decoration:none}.kb li a:hover{text-decoration:underline}.kb li i{height:26px;background:var(--hot);border-radius:0 4px 4px 0}.kb li:nth-child(n+4) i{background:var(--mut)}
 .buc{display:grid;gap:26px 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:20px}.buc section{border-top:2px solid var(--ink);padding-top:12px}.buc h3{font-size:20px}
@@ -52,17 +52,19 @@ dialog{border:0;border-radius:10px;padding:0;width:min(620px,calc(100vw - 24px))
 [hidden]{display:none!important}html{scroll-padding-top:72px}
 @media(max-width:600px){.moc li{grid-template-columns:1fr}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:14px}.stack td:empty{display:none}}
 </style></head><body>
-<nav aria-label="Các phần"><a href="#hom-nay">Hôm nay</a><a href="#nghien-cuu">Nghiên cứu</a><a href="#ban-do">Bản đồ</a><a href="#su-kien">Sự kiện</a><a href="#so-lieu">Số liệu</a><a href="#du-bao">Dự báo</a></nav>
+<nav aria-label="Các phần"><a href="#hom-nay">Hôm nay</a><a href="#lich">Lịch</a><a href="#nghien-cuu">Nghiên cứu</a><a href="#ban-do">Bản đồ</a><a href="#su-kien">Sự kiện</a><a href="#so-lieu">Số liệu</a><a href="#du-bao">Dự báo</a></nav>
 
 <main id="v-hom-nay">
 <section class="band hero"><p class="mo">{{NGAY}} · {{TRANG_THAI}}</p>
 <h1>{{TIEU_DE}}</h1>
 <div class="kb"><h2>Chuyện gì có thể xảy ra tới {{KB_HAN}}</h2><ol>{{KB_THANH}}</ol></div></section>
 <section class="band soft"><h2>Bức tranh thế giới</h2><p class="mo">Viết ngày {{NGAY_BUC}}. Bấm số nhỏ cạnh câu để xem nguồn.</p><div class="buc">{{BUC_TRANH}}</div></section>
-<section class="band"><h2>Sắp tới</h2>{{MOC}}</section>
+<section class="band"><h2>Sắp tới</h2>{{MOC}}<p style="margin-top:14px"><a href="#lich">Xem lịch cả năm 2027</a></p></section>
 <section class="band soft" id="kich-ban"><h2>Năm kịch bản, đọc kỹ</h2><p>Phần trăm là ước đoán của app, viết ngày {{KB_NGAY}}, cộng lại đủ 100. Mỗi kịch bản có dấu hiệu và ngày kiểm để biết nó đang tới gần hay lùi xa.{{KB_TOI}}</p><div class="db">{{KB_THAN}}</div></section>
 <section class="band"><h2>Thư ngày {{NGAY_TIN}}</h2><div class="doc">{{BAN_TIN}}</div></section>
 </main>
+
+<main id="v-lich"><section class="band"><h1>Lịch năm 2027</h1><p style="margin:14px 0 20px">Mỗi mốc có một câu nói nó chạm tới việc gì. Mốc đã qua tự ẩn đi.</p>{{LICH}}</section></main>
 
 <main id="v-xang-2027"><section class="band hero"><p class="mo"><a href="#nghien-cuu">Nghiên cứu</a> · tính ngày 25/12/2026, chưa cập nhật sau đó</p>
 <h1>Từ 1/1/2027, xăng có thể đắt thêm {{K1}} tới {{K2}} đồng một lít</h1>
@@ -93,7 +95,7 @@ const so=(x,n=0)=>x.toLocaleString('vi-VN',{minimumFractionDigits:n,maximumFract
 const ngay=s=>{const[y,m,d]=s.split('-');return d?`${+d}/${+m}/${y}`:`${+m}/${y}`};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 // chuyển phần theo địa chỉ
-const V=['hom-nay','bai-viet','xang-2027','nghien-cuu','ban-do',{{MOI_V}},'su-kien','so-lieu','du-bao'],CON=/^(the|bai|nuoc|xang)-/;
+const V=['hom-nay','lich','bai-viet','xang-2027','nghien-cuu','ban-do',{{MOI_V}},'su-kien','so-lieu','du-bao'],CON=/^(the|bai|nuoc|xang)-/;
 const mo=cuon=>{const h=V.includes(location.hash.slice(1))?location.hash.slice(1):V[0];V.forEach(v=>$('v-'+v).hidden=v!==h);document.querySelectorAll('nav a').forEach(a=>(a.getAttribute('href')==='#'+h||(CON.test(h)&&a.getAttribute('href')==='#nghien-cuu'))?(a.setAttribute('aria-current','page'),a.scrollIntoView({block:'nearest',inline:'nearest'})):a.removeAttribute('aria-current'));if(cuon)scrollTo(0,0)};
 addEventListener('hashchange',()=>mo(1));mo();
 // nguồn
@@ -107,6 +109,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b
   if(/^https:\/\//.test(r.u||'')){const l=el('a','','Mở trang gốc');l.href=r.u;l.rel='noopener';l.target='_blank';const p=el('p');p.append(l);a.append(p)}
   o.append(a)}$('hop').showModal();$('hop').scrollTop=0});
 $('dong').onclick=()=>$('hop').close();$('hop').onclick=e=>{if(e.target===$('hop'))$('hop').close()};
+// lịch: lọc theo việc chạm tới
+document.querySelectorAll('[data-loc]').forEach(b=>b.onclick=()=>{const a=b.dataset.loc;document.querySelectorAll('[data-loc]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#v-lich .thang').forEach(t=>{let n=0;t.querySelectorAll('li').forEach(l=>{const co=!a||l.dataset.ai.split(' ').includes(a);l.hidden=!co;n+=co});t.hidden=!n})});
 // kịch bản
 document.querySelectorAll('[data-toi]').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.dataset.toi).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 // bản đồ thẻ: thẻ đang chọn ở giữa, bên trái là thứ kéo nó, bên phải là thứ nó kéo

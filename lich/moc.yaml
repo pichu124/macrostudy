@@ -1,0 +1,58 @@
+# Các mốc của năm 2027. Trang "Lịch" ghép tệp này với ngày bắt đầu, ngày hết hạn trong sukien/.
+# cham: một câu, việc này chạm tới điều gì. ai: gia-dinh, kinh-doanh, dau-tu.
+# chac: da_mo (đã mở trang gốc), tim_kiem (mới thấy qua tìm kiếm), tu_tinh (tính từ quy định).
+# Ngày đổi thì sửa thẳng ở đây; mốc đã qua tự ẩn. Không ghi kế hoạch riêng của chủ app vào đây.
+deu_dan:
+  - "Giá tiêu dùng Việt Nam: ngày 3 mỗi tháng. Tháng 1, 4, 7, 10 có thêm số tăng trưởng kinh tế."
+  - "Giá xăng dầu trong nước: chiều thứ Năm hằng tuần."
+  - "Giá tiêu dùng Mỹ: 13/1, 11/2, 10/3, 13/4, 12/5, 10/6 và 14/7."
+  - "Việc làm Mỹ: 8/1, 5/2, 5/3, 2/4, 7/5, 4/6 và 2/7."
+moc:
+  - {ngay: "2027-01-03", viec: Số giá tiêu dùng tháng 12 và tăng trưởng cả năm 2026 của Việt Nam, cham: "Cho biết giá cả cuối năm tăng tới đâu; vài dự báo của app bắt đầu được chấm.", ai: [gia-dinh, dau-tu], chac: da_mo, nguon: "https://baochinhphu.vn/chi-dao-dieu-hanh-cua-chinh-phu-thu-tuong-chinh-phu-ngay-14-1-2026-102260114190605165.htm"}
+  - {ngay: "2027-01-05", viec: Hết hạn góp ý về đề xuất thuế của Mỹ với hàng Việt Nam, cham: "Hàng Việt vào Mỹ có thể chịu thuế cao hơn; ảnh hưởng tới đơn hàng và việc làm ở xưởng xuất khẩu.", ai: [kinh-doanh, dau-tu], su_kien: us-301-nang-luc-du-thua}
+  - {ngay: "2027-01-20", viec: Hộ kinh doanh doanh thu trên 50 tỷ đồng nộp tờ khai thuế tháng 12, cham: "Trễ hạn có thể bị phạt.", ai: [kinh-doanh], chac: da_mo, nguon: "https://thanhnien.vn/ket-thuc-nam-2026-ho-kinh-doanh-can-lam-gi-de-tranh-vi-pham-ve-thue-185261224224647705.htm"}
+  - {ngay: "2027-01-22", viec: Ngân hàng trung ương Nhật họp xong về lãi suất, cham: "Nhật tăng lãi suất thì yên thường mạnh lên; người vay hoặc nhận lương bằng yên cần để ý.", ai: [gia-dinh, dau-tu], chac: tim_kiem, nguon: "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"}
+  - {ngay: "2027-01-25", viec: Mỹ bắt đầu điều trần về đề xuất thuế với hàng Việt Nam và nhiều nước, cham: "Sau điều trần Mỹ mới chốt mức thuế, nên đây là lúc dễ có tin làm giá cổ phiếu xuất khẩu dao động.", ai: [kinh-doanh, dau-tu], su_kien: us-301-nang-luc-du-thua}
+  - {ngay: "2027-01-27", viec: "Fed, ngân hàng trung ương Mỹ, họp xong lần đầu trong năm", cham: "Lãi suất Mỹ kéo theo giá đô la, giá vàng và sức ép lên lãi suất trong nước.", ai: [dau-tu, gia-dinh], chac: da_mo, nguon: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"}
+  - {ngay: "2027-01-30", viec: Hộ kinh doanh vừa vượt 1 tỷ đồng doanh thu đăng ký hóa đơn điện tử, cham: "Áp dụng cho hộ tới quý 4/2026 mới vượt mức này.", ai: [kinh-doanh], chac: da_mo, nguon: "https://thanhnien.vn/ket-thuc-nam-2026-ho-kinh-doanh-can-lam-gi-de-tranh-vi-pham-ve-thue-185261224224647705.htm"}
+  - {ngay: "2027-01-31", viec: Hạn khai thuế của phần lớn hộ kinh doanh, cham: "Doanh thu năm từ 1 tỷ đồng trở xuống: không phải nộp thuế nhưng vẫn phải báo doanh thu. Trên 1 tỷ tới 50 tỷ: nộp tờ khai quý 4/2026. Ngày 31/1 là Chủ nhật, nộp sớm cho chắc.", ai: [kinh-doanh], chac: da_mo, nguon: "https://thanhnien.vn/ket-thuc-nam-2026-ho-kinh-doanh-can-lam-gi-de-tranh-vi-pham-ve-thue-185261224224647705.htm"}
+  - {ngay: "2027-02-04", viec: "Nghỉ Tết Nguyên đán, từ 4/2 đến hết 10/2", cham: "Giá thực phẩm và vé xe thường tăng trước Tết; quán xá tính sớm chuyện nhập hàng và lương thưởng.", ai: [gia-dinh, kinh-doanh], chac: da_mo, nguon: "https://xaydungchinhsach.chinhphu.vn/lich-nghi-tet-nghi-le-2027-119261115134738791.htm"}
+  - {ngay: "2027-02-04", viec: Ngân hàng trung ương châu Âu quyết định lãi suất, cham: "Chạm tới giá euro và sức mua của khách châu Âu.", ai: [dau-tu], chac: tim_kiem, nguon: "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"}
+  - {ngay: "2027-02-15", viec: Hạn cuối để nhóm trẻ độc lập tối đa 7 trẻ ngừng hoạt động, cham: "Nhà có con gửi ở nhóm này cần tìm chỗ khác trước ngày đó.", ai: [gia-dinh, kinh-doanh], su_kien: vn-mam-non-nhom-7-tre-tt51}
+  - {ngay: "2027-02-28", viec: Mỹ có thể kết luận điều tra Việt Nam về sở hữu trí tuệ, cham: "Kết luận xấu có thể dẫn tới thêm thuế với hàng Việt.", ai: [kinh-doanh, dau-tu], chac: tu_tinh, su_kien: us-301-so-huu-tri-tue}
+  - {ngay: "2027-03-17", viec: Fed họp xong lần hai và công bố dự báo lãi suất mới, cham: "Cho biết Fed còn định tăng lãi suất trong năm hay không.", ai: [dau-tu, gia-dinh], chac: da_mo, nguon: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"}
+  - {ngay: "2027-03-18", viec: Nhật và châu Âu cùng quyết định lãi suất, cham: "Chạm tới giá yên và giá euro.", ai: [dau-tu], chac: tim_kiem, nguon: "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"}
+  - {ngay: "2027-03-19", viec: Hết tiền tạm cho nhiều cơ quan chính phủ Mỹ, cham: "Nếu Quốc hội Mỹ không kịp thông qua ngân sách, một số số liệu của Mỹ có thể ra trễ.", ai: [dau-tu], chac: da_mo, nguon: "https://thanhnien.vn/tin-tuc-quoc-te-ngay-1312-dien-bien-moi-o-israel-185261213063236914.htm"}
+  - {ngay: "2027-03-31", viec: Hạn quyết toán thuế năm 2026, cham: "Cho doanh nghiệp, cho nơi trả lương quyết toán thay, và cho hộ kinh doanh chọn nộp thuế theo thu nhập (doanh thu trừ chi phí).", ai: [kinh-doanh, gia-dinh], chac: da_mo, nguon: "https://xaydungchinhsach.chinhphu.vn/quy-dinh-thoi-han-nop-ho-so-khai-thue-119260703120801722.htm"}
+  - {ngay: "2027-04-03", viec: Số tăng trưởng kinh tế quý 1 của Việt Nam, cham: "Bức tranh đầu tiên của năm 2027 về việc làm và sức mua.", ai: [kinh-doanh, dau-tu], chac: da_mo, nguon: "https://baochinhphu.vn/chi-dao-dieu-hanh-cua-chinh-phu-thu-tuong-chinh-phu-ngay-14-1-2026-102260114190605165.htm"}
+  - {ngay: "2027-04-16", viec: "Nghỉ Giỗ Tổ Hùng Vương, từ 16/4 đến hết 18/4", cham: "Ba ngày nghỉ liền.", ai: [gia-dinh, kinh-doanh], chac: da_mo, nguon: "https://xaydungchinhsach.chinhphu.vn/lich-nghi-tet-nghi-le-2027-119261115134738791.htm"}
+  - {ngay: "2027-04-28", viec: Fed và ngân hàng trung ương Nhật cùng họp xong, cham: "Hai quyết định trong một ngày dễ làm tỷ giá dao động mạnh.", ai: [dau-tu], chac: da_mo, nguon: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"}
+  - {ngay: "2027-04-30", viec: Hạn tự quyết toán thuế thu nhập cá nhân năm 2026, cham: "Dành cho người có lương tự làm quyết toán, ví dụ để xin hoàn thuế nộp thừa. Ngày 30/4 là ngày lễ, nộp sớm cho chắc.", ai: [gia-dinh], chac: da_mo, nguon: "https://xaydungchinhsach.chinhphu.vn/quy-dinh-thoi-han-nop-ho-so-khai-thue-119260703120801722.htm"}
+  - {ngay: "2027-04-30", viec: "Nghỉ lễ 30/4 và 1/5, đến hết 3/5", cham: "Bốn ngày nghỉ liền với người nghỉ cả thứ Bảy và Chủ nhật.", ai: [gia-dinh, kinh-doanh], chac: da_mo, nguon: "https://xaydungchinhsach.chinhphu.vn/lich-nghi-tet-nghi-le-2027-119261115134738791.htm"}
+  - {ngay: "2027-06-06", viec: OPEC+ họp bàn mức bơm dầu, cham: "Nhóm nước xuất khẩu dầu bơm nhiều hay ít sẽ kéo giá xăng trong nước theo.", ai: [gia-dinh, kinh-doanh, dau-tu], chac: tim_kiem, nguon: "https://www.ogj.com/general-interest/economics-markets/news/55421942/opec-defers-2027-output-decision-amid-production-capacity-disputes"}
+  - {ngay: "2027-06-09", viec: Fed họp xong lần bốn và công bố dự báo lãi suất mới, cham: "Lãi suất Mỹ kéo theo giá đô la và giá vàng.", ai: [dau-tu], chac: da_mo, nguon: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"}
+  - {ngay: "2027-07-03", viec: Số tăng trưởng kinh tế nửa đầu năm của Việt Nam, cham: "Cho biết năm nay đi nhanh hay chậm hơn mục tiêu.", ai: [kinh-doanh, dau-tu], chac: da_mo, nguon: "https://baochinhphu.vn/chi-dao-dieu-hanh-cua-chinh-phu-thu-tuong-chinh-phu-ngay-14-1-2026-102260114190605165.htm"}
+  - {ngay: "2027-07-10", viec: Hết hạn đình chiến thương mại Mỹ và Trung Quốc, cham: "Nếu không gia hạn, thuế hai bên tăng lại; hàng Trung Quốc có thể dồn sang Việt Nam.", ai: [kinh-doanh, dau-tu], chac: da_mo, nguon: "https://thanhnien.vn/my-trung-quoc-gia-han-dinh-chien-thuong-mai-185261224141233193.htm"}
+  - {ngay: "2027-07-28", viec: Fed họp xong lần năm, cham: "Lãi suất Mỹ kéo theo giá đô la và giá vàng.", ai: [dau-tu], chac: da_mo, nguon: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"}
+  - {ngay: "2027-09-02", viec: "Nghỉ Quốc khánh, từ 2/9 đến hết 5/9", cham: "Bốn ngày nghỉ liền.", ai: [gia-dinh, kinh-doanh], chac: da_mo, nguon: "https://xaydungchinhsach.chinhphu.vn/lich-nghi-tet-nghi-le-2027-119261115134738791.htm"}
+  - {ngay: "2027-09-15", viec: Fed họp xong lần sáu và công bố dự báo lãi suất mới, cham: "Lãi suất Mỹ kéo theo giá đô la và giá vàng.", ai: [dau-tu], chac: da_mo, nguon: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"}
+  - {ngay: "2027-10-03", viec: Số tăng trưởng kinh tế chín tháng của Việt Nam, cham: "Căn cứ để đoán cả năm.", ai: [kinh-doanh, dau-tu], chac: da_mo, nguon: "https://baochinhphu.vn/chi-dao-dieu-hanh-cua-chinh-phu-thu-tuong-chinh-phu-ngay-14-1-2026-102260114190605165.htm"}
+  - {ngay: "2027-11-17", viec: Fed họp xong lần cuối trong năm, cham: "Cuộc họp cuối tháng 10 không quyết định lãi suất, nên đây là quyết định cuối của năm 2027.", ai: [dau-tu], chac: da_mo, nguon: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"}
+# Ngày lấy từ sukien/; ở đây chỉ thêm câu "chạm tới".
+su_kien:
+  vn-gtgt-8-nq204: {ai: [gia-dinh, kinh-doanh], cham: "Hàng đang chịu thuế 8% sẽ chịu 10%. Nơi bán hàng cần đổi mức thuế trên hóa đơn và bảng giá."}
+  vn-xang-dau-nq43: {ai: [gia-dinh, kinh-doanh], cham: "Xăng dầu đắt lên nếu không có văn bản mới. Quãng tăng xem ở trang giá xăng 2027."}
+  vn-xang-nq45: {ai: [gia-dinh, kinh-doanh], cham: "Xăng có thể đắt thêm một lần nữa khi thuế tiêu thụ đặc biệt trở lại."}
+  vn-xang-dau-du-thao-2027: {ai: [gia-dinh, kinh-doanh], cham: "Quyết định xăng dầu đắt thêm bao nhiêu trong quý 1."}
+  vn-luong-toi-thieu-nd399: {ai: [gia-dinh, kinh-doanh], cham: "Người lĩnh lương sát mức tối thiểu được tăng; nơi thuê người tốn thêm lương và bảo hiểm."}
+  vn-luat-thue-33: {ai: [kinh-doanh], cham: "Cách tính thuế đơn giản hơn cho nơi có doanh thu không quá 10 tỷ đồng; suất ăn trường học được miễn thuế thu nhập."}
+  vn-tieu-chi-dn-nho-vua-2026: {ai: [kinh-doanh], cham: "Nhiều doanh nghiệp hơn được tính là nhỏ và vừa để hưởng ưu đãi thuế."}
+  vn-mam-non-nd443: {ai: [gia-dinh, kinh-doanh], cham: "Thêm nhiều trẻ học trường tư được hỗ trợ; tiền ăn trưa của trẻ diện chính sách tăng."}
+  vn-bhxh-tai-nan-424-2026: {ai: [kinh-doanh], cham: "Nơi thuê người đóng bớt 0,2% quỹ lương trong thời gian này."}
+  vn-luat-bhxh-sua-doi-2026: {ai: [gia-dinh, kinh-doanh], cham: "Đổi thủ tục, sổ bảo hiểm và một số chế độ."}
+  vn-luat-lao-dong-2026: {ai: [gia-dinh, kinh-doanh], cham: "Có thêm một ngày nghỉ hưởng lương, 27/7. Nơi mở cửa ngày đó phải trả lương ngày lễ."}
+  vn-luat-dien-luc-2026: {ai: [gia-dinh, kinh-doanh], cham: "Mở đường cho giá điện theo sát chi phí hơn; luật chưa nêu mức giá mới."}
+  vn-luat-dat-dai-47: {ai: [gia-dinh, dau-tu], cham: "Người mua bán, sang tên hoặc xin giấy đất làm theo luật mới từ ngày này."}
+  vn-luat-kdbds-48: {ai: [gia-dinh, dau-tu], cham: "Chủ đầu tư không được thu tiền giữ chỗ trước khi nhà đủ điều kiện bán."}
+  vn-luat-nha-o-56: {ai: [gia-dinh, dau-tu], cham: "Nhà ở xã hội chỉ được bán lại cho người thuộc diện được mua."}
+  us-232-do-go: {ai: [kinh-doanh, dau-tu], cham: "Ghế nệm, tủ bếp, tủ nhà tắm Việt Nam sẽ khó bán sang Mỹ hơn, nếu Mỹ không hoãn thêm lần nữa."}

@@ -19,7 +19,7 @@ CAN = ("docs/research", "sukien", "bangchung", "cauhinh", "dulieu", "dubao", "la
 
 @pytest.fixture
 def goc(tmp_path):
-    for ten in (*CAN, "buctranh", "bantin", "trang"):
+    for ten in (*CAN, "buctranh", "bantin", "trang", "lich"):
         shutil.copytree(REPO / ten, tmp_path / ten)
     # Chỉ giữ bản viết ngày 25/12/2026, để bản mới hằng tuần không làm đổi kết quả kiểm.
     for ten in ("kichban", "buctranh", "bantin", "lanchay"):
@@ -95,6 +95,21 @@ def test_moc_da_qua_thi_khong_con_o_sap_toi(goc):
     truoc, sau = (than(lam(goc, d)) for d in (NGAY, date(2027, 1, 4)))
     assert "<time>3/1/2027</time>" in truoc and "<time>3/1/2027</time>" not in sau
     assert "<time>5/1/2027</time>" in sau
+
+
+def test_lich_ghep_moc_va_su_kien(goc):
+    truoc, sau = (
+        than(lam(goc, d)).split('id="v-lich"')[1].split("</main>")[0] for d in (NGAY, date(2027, 3, 1))
+    )
+    assert "Fed họp xong lần cuối trong năm" in truoc and "Hết hạn: Thuế giá trị gia tăng" in truoc
+    assert "Nghỉ Tết Nguyên đán" in truoc and "Nghỉ Tết Nguyên đán" not in sau
+    assert "Tháng 2/2027" not in sau and "Tháng 3/2027" in sau
+
+
+def test_lich_tro_toi_su_kien_khong_co_thi_bao(goc):
+    sua(goc, "lich/moc.yaml", "  us-232-do-go: {", "  khong-co-dau: {")
+    with pytest.raises(LoiKhuonMau, match="khong-co-dau"):
+        lam(goc)
 
 
 @pytest.mark.parametrize(

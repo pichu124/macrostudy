@@ -18,8 +18,10 @@ from macrostudy.kichban import (
     xet_dau_hieu,
 )
 from macrostudy.nhantrang import (
+    AI_CHAM,
     BAC,
     CACH_DO,
+    CHAC_CUA_NGAY,
     HIEN_NAY,
     MUI_TEN,
     NGUON,
@@ -221,6 +223,7 @@ class _Trang:
             "BAN_DO": self._ban_do(),
             "SO_THE": str(len(THE)),
             "SU_KIEN": self._su_kien(),
+            "LICH": self._lich(),
             "SO_SK": str(len(self.su_kien)),
             "SO_LIEU": self._bang_so_lieu(),
             "SO_CHUOI": str(len(self.chuoi)),
@@ -312,6 +315,50 @@ class _Trang:
             ra += (f"<details><summary>Xa hơn 45 ngày: {len(dong) - gan} mốc</summary>"
                    f'<ol class="moc">{"".join(dong[gan:])}</ol></details>')  # fmt: skip
         return ra
+
+    def _lich(self) -> str:
+        """Lịch cả năm: các mốc trong lich/moc.yaml cộng ngày bắt đầu, ngày hết hạn của sự kiện."""
+        lich = yaml.safe_load((self.goc / "lich" / "moc.yaml").read_text("utf-8"))
+        moc = []
+        for m in lich["moc"]:
+            if m.get("su_kien") and m["su_kien"] not in self.su_kien:
+                raise LoiKhuonMau(f"lich/moc.yaml: không có sự kiện {m['su_kien']}")
+            chua = CHAC_CUA_NGAY[m.get("chac", "da_mo")]
+            if re.match("https://", m.get("nguon") or ""):
+                chua += f' <a href="{esc(m["nguon"])}" target="_blank" rel="noopener">Nguồn</a>'
+            moc.append((date.fromisoformat(m["ngay"]), esc(m["viec"]), m["cham"], m["ai"], chua))
+        if la := lich["su_kien"].keys() - self.su_kien.keys():
+            raise LoiKhuonMau(f"lich/moc.yaml: không có sự kiện {', '.join(sorted(la))}")
+        for ma, sk in self.su_kien.items():
+            them = lich["su_kien"].get(ma, {"cham": "", "ai": []})
+            de_xuat = "Mới là đề xuất, chưa ký." if sk["giai_doan"] == "de_xuat" else ""
+            for truong, viec in (("ngay_hieu_luc", "Bắt đầu"), ("ngay_het_han", "Hết hạn")):
+                if ngay := ngay_dau_bat_ky(sk[truong]):
+                    ten = f"{viec}: {esc(sk['ten'])}"
+                    moc.append((ngay, ten, them["cham"], them["ai"], de_xuat))
+        thang: dict[tuple[int, int], str] = {}
+        for ngay, viec, cham, ai, chua in sorted(moc, key=lambda m: m[0]):
+            if ngay < self.hom_nay:
+                continue
+            nhan = " · ".join(AI_CHAM[a] for a in ai)
+            phu = f'<p class="mo">{" ".join(filter(None, (nhan and nhan + ".", chua)))}</p>'
+            khoa = (ngay.year, ngay.month)
+            thang[khoa] = thang.get(khoa, "") + (
+                f'<li data-ai="{" ".join(ai)}"><time>{viet_ngay(ngay)}</time>'
+                f"<div><h3>{viec}</h3>{f'<p>{esc(cham)}</p>' if cham else ''}{phu}</div></li>"
+            )
+        nut = "".join(
+            f'<button class="nut" type="button" data-loc="{a}" aria-pressed="{str(not a).lower()}">'
+            f"{ten}</button>"
+            for a, ten in (("", "Tất cả"), *AI_CHAM.items())
+        )
+        deu = "".join(f"<li>{esc(d)}</li>" for d in lich["deu_dan"])
+        than = "".join(
+            f'<section class="thang"><h2>Tháng {t}/{n}</h2><ol class="moc">{ds}</ol></section>'
+            for (n, t), ds in thang.items()
+        )
+        return (f'<div class="loc" role="group" aria-label="Lọc theo việc chạm tới">{nut}</div>'
+                f"{than}<h2>Đều đặn mỗi tháng</h2><ul>{deu}</ul>")  # fmt: skip
 
     def _kich_ban(self, tep: Path) -> dict[str, str]:
         bo, chu = doc_kich_ban(tep), _Chu(self)
