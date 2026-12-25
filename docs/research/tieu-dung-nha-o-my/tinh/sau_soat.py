@@ -1,0 +1,12 @@
+# S_: thêm sau khi có người soát (25/12/2026), ngoài cách đo ghi trước; chỉ dùng để hạ bậc.
+z = cat(dl(C['chung']), '1985Q1', '2019Q4'); X = lag(y, (-1, -2, -3, -4), 'y'); e = nw(z, X, list(X.columns))
+ghi('S_A1_thu_nhap_quy_sau', e[0], dv, 'như A1 nhưng dùng thu nhập của bốn quý SAU', '1985Q1..2019Q4', e[3], e[1], e[2], C95, 'thêm sau khi soát')
+z = cat(dl(C['chung'], 4), '2010Q1', '2019Q4'); X = pd.DataFrame({'y0': dl(Y, 4)}); e = nw(z, X, ['y0'])
+ghi('S_A_cung_quy_nam_truoc', e[0], dv, 'so cùng quý năm trước', '2010Q1..2019Q4', e[3], e[1], e[2], C95, 'thêm sau khi soát')
+X = pd.concat([lag(dr, range(1, 9), 'r'), lag(c1, range(1, 5), 'c')], axis=1); z = cat(H, '1985Q1', '2019Q4')
+t = pd.concat([X, dr.rename('r0')], axis=1); e = nw(z, t, [f'r{k}' for k in range(9)])
+ghi('S_N1_them_quy_nay', e[0], dvn, 'như N1, thêm lãi cùng quý', '1985Q1..2019Q4', e[3], e[1], e[2], C95, 'thêm sau khi soát')
+t = pd.concat([X, lag(H, range(1, 5), 'h')], axis=1); e = nw(z, t, [f'r{k}' for k in range(1, 9)])
+ghi('S_N1_them_nhip_xay', e[0], dvn, 'như N1, thêm nhịp xây nhà bốn quý trước', '1985Q1..2019Q4', e[3], e[1], e[2], C95, 'thêm sau khi soát')
+nh = s('B944RA-Q')
+for i_ in ('2025Q3', '2026Q1', '2026Q3'): ghi('S_xay_' + i_, nh[i_], 'chỉ số lượng xây nhà riêng lẻ', 'số gốc', i_, note='thêm sau khi soát'); ghi('S_10_nam_' + i_, tb[i_], '%', 'lợi suất 10 năm bình quân quý', i_, note='thêm sau khi soát')

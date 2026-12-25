@@ -42,7 +42,7 @@ cau_hoi_mo:
   - Bỏ mười công ty trí tuệ nhân tạo lớn nhất thì lợi nhuận và P/E của phần còn lại là bao nhiêu?
   - Lợi nhuận tăng năm 2026 có bao nhiêu là các công ty này bán hàng cho nhau?
   - Lạm phát phải xuống tới đâu thì quan hệ giữa lãi suất và giá lại đổi chiều?
-noi_toi: []
+noi_toi: [us-tieu-dung]
 xem_lai_truoc: 2027-03-31
 ---
 
