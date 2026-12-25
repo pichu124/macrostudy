@@ -33,9 +33,9 @@ Mỗi việc: viết, chạy bộ kiểm tự động, người khác mở lại
 - [x] **Việc 1.** Đưa thẻ 2, thẻ 3, bài giá cả và bộ kiểm vào `docs/research/`.
 - [x] **Việc 2.** Đợt A: thẻ 1; thẻ 4 và 5; thẻ 7 và 8; thẻ 13 và 14.
 - [x] **Việc 3.** Đợt B, dùng kết quả đợt A: thẻ 6; thẻ 9; thẻ 10; thẻ 11 và 12.
-- [ ] **Việc 4.** Soát chéo 14 thẻ: số trùng nhau, chuỗi tác động khớp, không thẻ nào nói ngược thẻ khác mà không giải thích.
+- [x] **Việc 4.** Soát chéo 14 thẻ: số trùng nhau, chuỗi tác động khớp, không thẻ nào nói ngược thẻ khác mà không giải thích.
 - [ ] **Việc 5.** Bốn bài còn lại (tiền tệ và tỷ giá; thương mại Mỹ–Việt; lạm phát Mỹ, Fed và đồng USD; hộ gia đình và mầm non). Chỉ dùng thẻ đã nhận. Bài giá cả đã có.
-- [ ] **Việc 6.** Ba trang nước: Trung Quốc, khu vực đồng euro, Nhật Bản.
+- [x] **Việc 6.** Ba trang nước: Trung Quốc, khu vực đồng euro, Nhật Bản.
 - [ ] **Việc 7.** Cập nhật trang riêng tư của chủ app sau mỗi đợt.
 
 ## Khi nào nhận một thẻ

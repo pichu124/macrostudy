@@ -1,0 +1,22 @@
+chi_so,ky,gia_tri,don_vi,nguon,dia_chi
+cny_usd,2025-12-31,6.9931,nhân dân tệ/USD,Fed H.10,https://www.federalreserve.gov/releases/h10/hist/dat00_ch.htm
+cny_usd,2026-12-18,6.703,nhân dân tệ/USD,Fed H.10,https://www.federalreserve.gov/releases/h10/hist/dat00_ch.htm
+vn_nhap_tq,2026-11T,240.05,tỷ USD,Cục Thống kê,https://www.nso.gov.vn/wp-content/uploads/2026/12/01-Loi-van-T11.2026-02.12-final.docx
+vn_nhap_sieu_tq,2026-11T,149.53,tỷ USD,Cục Thống kê,https://www.nso.gov.vn/wp-content/uploads/2026/12/01-Loi-van-T11.2026-02.12-final.docx
+vn_nhap_tu_lieu,2026-11T,538.71,tỷ USD,Cục Thống kê,https://www.nso.gov.vn/wp-content/uploads/2026/12/01-Loi-van-T11.2026-02.12-final.docx
+vn_nhap_tieu_dung,2026-11T,33.78,tỷ USD,Cục Thống kê,https://www.nso.gov.vn/wp-content/uploads/2026/12/01-Loi-van-T11.2026-02.12-final.docx
+khach_tq,2026-11T,4.82,triệu lượt,"Cục Thống kê, Thanh Niên dẫn",https://thanhnien.vn/khach-nga-toi-viet-nam-tang-dot-bien-185261203144326137.htm
+khach_tong,2026-11T,21.6,triệu lượt,Cục Thống kê,https://www.nso.gov.vn/wp-content/uploads/2026/12/01-Loi-van-T11.2026-02.12-final.docx
+ppi,2025-02,97.8,cùng tháng năm trước = 100,"Cục Thống kê Trung Quốc, qua DBnomics",https://api.db.nomics.world/v22/series/NBS/M_A010801/A01080101?observations=1
+ppi,2025-03,97.5,cùng tháng năm trước = 100,"Cục Thống kê Trung Quốc, qua DBnomics",https://api.db.nomics.world/v22/series/NBS/M_A010801/A01080101?observations=1
+ppi,2025-04,97.3,cùng tháng năm trước = 100,"Cục Thống kê Trung Quốc, qua DBnomics",https://api.db.nomics.world/v22/series/NBS/M_A010801/A01080101?observations=1
+ppi,2025-05,96.7,cùng tháng năm trước = 100,"Cục Thống kê Trung Quốc, qua DBnomics",https://api.db.nomics.world/v22/series/NBS/M_A010801/A01080101?observations=1
+ppi,2025-06,96.4,cùng tháng năm trước = 100,"Cục Thống kê Trung Quốc, qua DBnomics",https://api.db.nomics.world/v22/series/NBS/M_A010801/A01080101?observations=1
+ppi,2025-07,96.4,cùng tháng năm trước = 100,"Cục Thống kê Trung Quốc, qua DBnomics",https://api.db.nomics.world/v22/series/NBS/M_A010801/A01080101?observations=1
+ppi,2025-08,97.1,cùng tháng năm trước = 100,"Cục Thống kê Trung Quốc, qua DBnomics",https://api.db.nomics.world/v22/series/NBS/M_A010801/A01080101?observations=1
+ppi,2025-09,97.7,cùng tháng năm trước = 100,"Cục Thống kê Trung Quốc, qua DBnomics",https://api.db.nomics.world/v22/series/NBS/M_A010801/A01080101?observations=1
+ppi,2025-10,97.9,cùng tháng năm trước = 100,"Cục Thống kê Trung Quốc, qua DBnomics",https://api.db.nomics.world/v22/series/NBS/M_A010801/A01080101?observations=1
+ppi,2025-11,97.8,cùng tháng năm trước = 100,"Cục Thống kê Trung Quốc, qua DBnomics",https://api.db.nomics.world/v22/series/NBS/M_A010801/A01080101?observations=1
+ppi,2025-12,98.1,cùng tháng năm trước = 100,"Cục Thống kê Trung Quốc, qua DBnomics",https://api.db.nomics.world/v22/series/NBS/M_A010801/A01080101?observations=1
+ppi,2026-01,98.6,cùng tháng năm trước = 100,"Cục Thống kê Trung Quốc, qua DBnomics",https://api.db.nomics.world/v22/series/NBS/M_A010801/A01080101?observations=1
+ppi,2026-02,99.1,cùng tháng năm trước = 100,"Cục Thống kê Trung Quốc, qua DBnomics",https://api.db.nomics.world/v22/series/NBS/M_A010801/A01080101?observations=1

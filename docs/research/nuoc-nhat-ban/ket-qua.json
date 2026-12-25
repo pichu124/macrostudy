@@ -1,0 +1,285 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "jp_yen_moi",
+   "gia_tri": 161.67,
+   "don_vi": "yên/USD",
+   "cach": "số cuối trong H.10",
+   "ky": "2026-12-18",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_yen_cuoi_2025",
+   "gia_tri": 156.8,
+   "don_vi": "yên/USD",
+   "cach": "H.10",
+   "ky": "2025-12-31",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_yen_dinh_2026",
+   "gia_tri": 163.86,
+   "don_vi": "yên/USD",
+   "cach": "cao nhất 2026, trưa New York",
+   "ky": "2026-07-29",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_yen_sau_can_thiep",
+   "gia_tri": 156.96,
+   "don_vi": "yên/USD",
+   "cach": "thấp nhất từ 29/7 tới 10/8",
+   "ky": "2026-08-03",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_yen_manh_len_can_thiep",
+   "gia_tri": 4.4,
+   "don_vi": "%",
+   "cach": "yên lên giá so với USD, 29/7 tới 3/8",
+   "ky": "2026-07-29/2026-08-03",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_yen_doi_2026",
+   "gia_tri": -3.01,
+   "don_vi": "%",
+   "cach": "giá trị yên tính bằng USD, cuối 2025 tới nay",
+   "ky": "2025-12-31/2026-12-18",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_yen_doi_tu_2020",
+   "gia_tri": -36.17,
+   "don_vi": "%",
+   "cach": "giá trị yên tính bằng USD, cuối 2020 tới nay",
+   "ky": "2020-12-31/2026-12-18",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_10nam_moi",
+   "gia_tri": 2.76,
+   "don_vi": "%",
+   "cach": "bình quân tháng",
+   "ky": "2026-11",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_10nam_truoc",
+   "gia_tri": 2.95,
+   "don_vi": "%",
+   "cach": "bình quân tháng",
+   "ky": "2026-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_10nam_dinh",
+   "gia_tri": 2.99,
+   "don_vi": "%",
+   "cach": "bình quân tháng cao nhất 2026",
+   "ky": "2026-09",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_10nam_nam_truoc",
+   "gia_tri": 1.74,
+   "don_vi": "%",
+   "cach": "bình quân tháng",
+   "ky": "2025-11",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_cpi_chung",
+   "gia_tri": 2.48,
+   "don_vi": "% so với cùng kỳ",
+   "cach": "chỉ số/chỉ số cùng tháng năm trước - 1",
+   "ky": "2026-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_cpi_chung_truoc",
+   "gia_tri": 2.23,
+   "don_vi": "% so với cùng kỳ",
+   "cach": "như trên",
+   "ky": "2026-09",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_cpi_loi",
+   "gia_tri": 2.23,
+   "don_vi": "% so với cùng kỳ",
+   "cach": "chỉ số/chỉ số cùng tháng năm trước - 1",
+   "ky": "2026-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_cpi_loi_truoc",
+   "gia_tri": 2.15,
+   "don_vi": "% so với cùng kỳ",
+   "cach": "như trên",
+   "ky": "2026-09",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_cpi_loi_loi",
+   "gia_tri": 2.24,
+   "don_vi": "% so với cùng kỳ",
+   "cach": "chỉ số/chỉ số cùng tháng năm trước - 1",
+   "ky": "2026-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_cpi_loi_loi_truoc",
+   "gia_tri": 2.35,
+   "don_vi": "% so với cùng kỳ",
+   "cach": "như trên",
+   "ky": "2026-09",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_that_nghiep",
+   "gia_tri": 2.4,
+   "don_vi": "%",
+   "cach": "đã trừ mùa vụ",
+   "ky": "2026-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_that_nghiep_truoc",
+   "gia_tri": 2.4,
+   "don_vi": "%",
+   "cach": "đã trừ mùa vụ",
+   "ky": "2026-09",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_ls_thuc",
+   "gia_tri": -0.73,
+   "don_vi": "điểm %",
+   "cach": "lãi suất 1,5% trừ CPI không gồm thực phẩm tươi tháng 10/2026",
+   "ky": "2026-12",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_no_2022",
+   "gia_tri": 228,
+   "don_vi": "% GDP",
+   "cach": "IMF WEO 10/2026",
+   "ky": "2022",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_no_2026",
+   "gia_tri": 199.4,
+   "don_vi": "% GDP",
+   "cach": "IMF WEO 10/2026, dự báo",
+   "ky": "2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_gdp_2025",
+   "gia_tri": 1.2,
+   "don_vi": "%",
+   "cach": "IMF WEO 10/2026",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_gdp_2026",
+   "gia_tri": 0.7,
+   "don_vi": "%",
+   "cach": "IMF WEO 10/2026, dự báo",
+   "ky": "2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_gdp_2027",
+   "gia_tri": 0.7,
+   "don_vi": "%",
+   "cach": "IMF WEO 10/2026, dự báo",
+   "ky": "2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_cpi_nam_2026",
+   "gia_tri": 2,
+   "don_vi": "%",
+   "cach": "IMF WEO 10/2026, dự báo",
+   "ky": "2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_cpi_nam_2027",
+   "gia_tri": 2.6,
+   "don_vi": "%",
+   "cach": "IMF WEO 10/2026, dự báo",
+   "ky": "2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "jp_yen_mat_lai",
+   "gia_tri": 68.26,
+   "don_vi": "%",
+   "cach": "phần tăng sau can thiệp đã mất lại",
+   "ky": "2026-12-18",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}

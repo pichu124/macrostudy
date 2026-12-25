@@ -1,0 +1,55 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "cny_len_gia_2026",
+   "gia_tri": 4.3,
+   "don_vi": "%",
+   "cach": "tỷ giá cuối 2025 chia tỷ giá 18/12/2026, trừ 1",
+   "ky": "31/12/2025-18/12/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "vn_ban_sang_tq",
+   "gia_tri": 90.52,
+   "don_vi": "tỷ USD",
+   "cach": "nhập khẩu trừ nhập siêu",
+   "ky": "1-11/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "phan_nhap_tu_tq",
+   "gia_tri": 41.9,
+   "don_vi": "%",
+   "cach": "nhập từ Trung Quốc chia tổng nhập (tư liệu sản xuất cộng hàng tiêu dùng)",
+   "ky": "1-11/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "phan_khach_tq",
+   "gia_tri": 22.3,
+   "don_vi": "%",
+   "cach": "khách Trung Quốc chia tổng khách quốc tế",
+   "ky": "1-11/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "ppi_2026_02",
+   "gia_tri": -0.9,
+   "don_vi": "%",
+   "cach": "chỉ số so cùng tháng năm trước, trừ 100",
+   "ky": "2/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}

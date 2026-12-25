@@ -1,0 +1,75 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "eu-chenh-202512",
+   "gia_tri": 0.75,
+   "don_vi": "điểm phần trăm",
+   "cach": "Pháp trừ Đức, trái phiếu 10 năm, trung bình tháng",
+   "ky": "2025-12",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "phép trừ hoặc chia hai số đã công bố, không ước lượng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "eu-chenh-202610",
+   "gia_tri": 1.47,
+   "don_vi": "điểm phần trăm",
+   "cach": "Pháp trừ Đức, trái phiếu 10 năm, trung bình tháng",
+   "ky": "2026-10",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "phép trừ hoặc chia hai số đã công bố, không ước lượng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "eu-chenh-202611",
+   "gia_tri": 1.52,
+   "don_vi": "điểm phần trăm",
+   "cach": "Pháp trừ Đức, trái phiếu 10 năm, trung bình tháng",
+   "ky": "2026-11",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "phép trừ hoặc chia hai số đã công bố, không ước lượng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "eu-gdp-q3-quy",
+   "gia_tri": 0.4,
+   "don_vi": "%",
+   "cach": "GDP thực quý 3 chia quý 2",
+   "ky": "2026-Q3",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "phép trừ hoặc chia hai số đã công bố, không ước lượng"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "eu-ls-tang",
+   "gia_tri": 0.75,
+   "don_vi": "điểm phần trăm",
+   "cach": "2,75 (eu06) trừ 2,0 (eu05)",
+   "ky": "2026",
+   "n": 2,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": "phép trừ hoặc chia hai số đã công bố, không ước lượng"
+   },
+   "dung_ket_noi": false
+  }
+ ]
+}
