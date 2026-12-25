@@ -28,7 +28,7 @@ cau_hoi_mo:
   - Vì sao tính cộng dồn ba tháng lại yếu hơn trong tháng khi chỉ dùng số từ 8/2020? Có thể do giá ăn uống biến động riêng.
   - Vì sao Bộ Tài chính ước tác động của thuế 2027 lên CPI thấp hơn phép tính ở đây?
   - Cước xe tăng rồi thì bao lâu mới giảm lại? Cần lúc cả diesel cùng giảm mạnh.
-noi_toi: []
+noi_toi: [vn-chi-tieu-dich-vu]
 xem_lai_truoc: 2027-02-15
 ---
 

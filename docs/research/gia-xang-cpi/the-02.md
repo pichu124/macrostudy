@@ -23,7 +23,7 @@ quan_he:
     muc_do: {thap: null, cao: null, don_vi: "% giá bán lẻ / +1% USD/VND", cach_tinh: []}
     do_tre: {tu: null, den: null, don_vi: tuần}
     tin_cay_chieu: rat_thap
-    tin_cay_muc_do: rat_thap
+    tin_cay_muc_do: null
     hien_nay: dang_xet
     dung_khi:
       - công thức giá còn nhân giá thế giới với tỷ giá
@@ -129,4 +129,4 @@ Từ 1/4/2027, trừ khi có văn bản mới, mọi thuế trở lại [x26, x7
 
 ## Còn chưa biết
 
-Tỷ giá, cú nhảy của diesel đầu 2026 và thuế nhập khẩu đều chưa đo được. Số Brent hằng ngày dừng ở 8/6/2026; từ đó chỉ kiểm được chiều qua giá xăng dầu đã lọc trong thông báo của Bộ. Phần lớn giá từng kỳ lấy từ kết quả tìm kiếm; mở 12 thông báo gốc thì 33/34 mức khớp.
+Tỷ giá, cú nhảy của diesel đầu 2026 và thuế nhập khẩu đều chưa đo được. Phép đo ở thẻ này mới dùng Brent hằng ngày tới 8/6/2026 (thẻ gia-brent đã có số mới, chưa tính lại); từ đó chỉ kiểm được chiều qua giá xăng dầu đã lọc trong thông báo của Bộ. Phần lớn giá từng kỳ lấy từ kết quả tìm kiếm; mở 12 thông báo gốc thì 33/34 mức khớp.

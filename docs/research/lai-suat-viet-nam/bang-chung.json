@@ -379,7 +379,7 @@
  },
  {
   "id": "l28",
-  "khang_dinh": "Thông tư 50 nâng trần cho vay trên tiền gửi lên 95% từ 1/12/2026",
+  "khang_dinh": "Báo viết Thông tư 50 nâng trần cho vay trên tiền gửi lên 95%, có hiệu lực từ 1/12/2026",
   "trich_nguyen_van": "quy định các ngân hàng phải duy trì tỷ lệ dư nợ cho vay so với tổng tiền gửi (LDR) tối đa là 95%",
   "dia_chi": "https://thanhnien.vn/ngan-hang-nha-nuoc-nang-tran-ty-le-cho-vay-tren-tien-gui-len-95-185260930074742448.htm",
   "ngay_lay": "2026-12-25",
@@ -388,7 +388,7 @@
   "cach_lam": "Báo kể nội dung thông tư đã ký",
   "nguon_goc": "Ngân hàng Nhà nước",
   "trang_thai": "da_mo_nguon",
-  "khong_chung_minh": "Chưa có số cho biết lãi suất đổi vì thông tư.",
+  "khong_chung_minh": "Bài báo không nói mức 95% có ngày áp dụng riêng; văn bản gốc ở l93, l94 cho thấy chậm nhất 1/10/2028.",
   "tep_van_ban": "van-ban/tn_260930.txt"
  },
  {
@@ -936,5 +936,33 @@
   "trang_thai": "chi_thay_tom_tat",
   "khong_chung_minh": "Chưa đọc toàn văn.",
   "tep_van_ban": ""
+ },
+ {
+  "id": "l93",
+  "khang_dinh": "Mức trần 95% thay mức cũ từ ngày ngân hàng áp dụng hai tỷ lệ thanh khoản mới",
+  "trich_nguyen_van": "Kể từ ngày ngân hàng áp dụng quy định về tỷ lệ LCR, tỷ lệ NSFR theo quy định tại khoản 1, 2, 3 Điều này, ngân hàng thực hiện như sau",
+  "dia_chi": "https://luatvietnam.vn/tai-chinh/thong-tu-50-2026-tt-nhnn-quy-dinh-gioi-han-ty-le-an-toan-ngan-hang-thuong-mai-449228-d1.html",
+  "ngay_lay": "2026-12-25",
+  "nuoc": "Việt Nam",
+  "giai_doan": "1/12/2026 tới 2028",
+  "cach_lam": "Văn bản luật, Điều 12 và 13",
+  "nguon_goc": "Ngân hàng Nhà nước",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Không nói ngân hàng nào đã đăng ký sớm.",
+  "tep_van_ban": "van-ban/lvn_tt50.txt"
+ },
+ {
+  "id": "l94",
+  "khang_dinh": "Mọi ngân hàng phải áp dụng hai tỷ lệ thanh khoản mới từ 1/10/2028",
+  "trich_nguyen_van": "Kể từ ngày 01 tháng 10 năm 2028, ngân hàng phải áp dụng cả 02 tỷ lệ LCR, tỷ lệ NSFR theo lộ trình",
+  "dia_chi": "https://luatvietnam.vn/tai-chinh/thong-tu-50-2026-tt-nhnn-quy-dinh-gioi-han-ty-le-an-toan-ngan-hang-thuong-mai-449228-d1.html",
+  "ngay_lay": "2026-12-25",
+  "nuoc": "Việt Nam",
+  "giai_doan": "1/12/2026 tới 2028",
+  "cach_lam": "Văn bản luật, Điều 12 và 13",
+  "nguon_goc": "Ngân hàng Nhà nước",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Không nói tác động lên lãi suất.",
+  "tep_van_ban": "van-ban/lvn_tt50.txt"
  }
 ]

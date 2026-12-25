@@ -6,7 +6,7 @@ quan_he:
     chieu: "+"
     muc_do: null
     do_tre: {tu: 3, den: 5, don_vi: năm}
-    tin_cay_chieu: thap
+    tin_cay_chieu: rat_thap
     tin_cay_muc_do: null
     hien_nay: dang_xet
     dung_khi:
@@ -87,7 +87,7 @@ Chỗ thiếu là trẻ nhỏ. Khảo sát của Ngân hàng Thế giới ở b�
 
 ## Chắc tới đâu
 
-**Số sinh: hướng tin thấp, mức độ để trống.** Số trẻ cả nước giảm thì khá rõ. Nhưng điều đó chưa chứng minh trường tư ít trò đi.
+**Số sinh: hướng tin rất thấp, mức độ để trống.** Số trẻ cả nước giảm thì khá rõ. Nhưng điều đó chưa chứng minh trường tư ít trò đi.
 
 **Miễn học phí: tin rất thấp.** Về phần trẻ ngoài công lập, năm học 2023–2024 có nguồn ghi khoảng 21% [14_tu_du_thao], nguồn khác ghi 24,9%, chưa xác nhận [h61]; năm 2025–2026 là 25,3% [h25]. Chưa thấy trường tư tăng hay giảm rõ. Ở Việt Nam, phía thuận chỉ có lời một chủ trường, từ 2023, trước khi miễn học phí: trường công mở rộng lấy khách của lớp thu dưới 3 triệu đồng [h35].
 

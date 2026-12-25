@@ -17,7 +17,7 @@ quan_he:
       - Ngân hàng Nhà nước bơm nhiều tiền hoặc yêu cầu các ngân hàng hạ lãi suất
       - lãi suất đã chạm trần, như 2011 hay kỳ hạn dưới 6 tháng năm 2026
       - lãi suất đã vọt lên trước đó, như giữa năm 2008
-    bang_chung: [l01, l02, l03, l04, l05, l06, l07, l09, l10, l11, l12, l14, l15, l16, l17, l19, l20, l22, l23, l25, l26, l27, l28, l48, l53, l54, l55, l56, l58, l62, l63, l64]
+    bang_chung: [l01, l02, l03, l04, l05, l06, l07, l09, l10, l11, l12, l14, l15, l16, l17, l19, l20, l22, l23, l25, l26, l27, l28, l93, l94, l48, l53, l54, l55, l56, l58, l62, l63, l64]
 giai_thich_khac:
   - Ngân hàng Nhà nước đổi lãi suất điều hành, và cùng lúc đổi trần lãi suất gửi
   - Lạm phát và tỷ giá làm người gửi đòi lãi cao hơn
@@ -28,7 +28,7 @@ cau_hoi_mo:
   - Tách được chênh lệch vốn khỏi lãi suất điều hành không? Gộp cả hai thì phần của chênh lệch không còn rõ.
   - Chuỗi lãi suất gửi của IMF đo đúng kỳ hạn nào? Chưa tìm được định nghĩa chính thức.
   - Lãi suất thật bình quân từng kỳ hạn là bao nhiêu? Chỉ có khảo sát của báo.
-noi_toi: [vn-ls-cho-vay]
+noi_toi: [vn-ls-cho-vay, vn-index-dinh-gia, usd-vnd]
 xem_lai_truoc: 2027-03-31
 ---
 
@@ -84,7 +84,7 @@ Thẻ sai nếu thêm số mới mà cách đo chính ra bằng 0 hoặc âm, ho
 
 ## Mốc sắp tới
 
-- **Từ 1/12/2026**, thông tư đã ký cho ngân hàng cho vay tới 95% tiền gửi thay vì 85% [l28]. Chưa có số về tác động.
+- **Chậm nhất 1/10/2028** [l94], trần cho vay lên 95% tiền gửi thay vì 85% [l28]; ngân hàng đăng ký thì được sớm hơn [l93].
 - **Cuối quý 1/2027:** số mới. Cùng kỳ 2026 tiền gửi tăng 0,44%, tín dụng 2,15% [l05].
 - Một công ty chứng khoán **dự báo** lãi suất gửi khó giảm sâu trong 2027 [l27].
 

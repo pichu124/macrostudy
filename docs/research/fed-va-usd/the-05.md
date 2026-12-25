@@ -51,7 +51,7 @@ Lãi ở Mỹ cao hơn nơi khác thì gửi tiền, mua trái phiếu bằng US
 
 ## Chắc tới đâu
 
-**Bằng chứng tách được nguyên nhân.** Chúng tôi xem 166 ngày họp Fed từ 2006: lợi suất 2 năm đổi trong ngày họp, và USD đổi từ trưa hôm đó tới trưa hôm sau. Thông cáo ra buổi chiều, nên thay đổi phần lớn do tin từ Fed. Lãi suất tăng 1 điểm thì USD lên 4,4%, sai số từ 3,0 tới 5,9 [5E_chinh]. USD *trước* ngày họp không đi theo lãi suất *ngày* họp, đúng như phải thế [5_gia_truoc_hop]. Một nghiên cứu của Fed cho 3,4% [f30], tính theo chênh lệch thì 6,7% [f31], so với tiền các nước giàu. Bài đó dùng chung nhiều ngày họp với chúng tôi, nên không độc lập hẳn.
+**Bằng chứng tách được nguyên nhân.** Chúng tôi xem 166 ngày họp Fed từ 2006: lợi suất 2 năm đổi trong ngày họp, và USD đổi từ trưa hôm đó tới trưa hôm sau. Thông cáo ra buổi chiều, nên thay đổi phần lớn do tin từ Fed. Lãi suất tăng 1 điểm thì USD lên 4,4%, sai số từ 3,0 tới 5,9 [5E_chinh]. USD *trước* ngày họp không đi theo lãi suất *ngày* họp, đúng như phải thế [5_gia_truoc_hop]. Một nghiên cứu của Fed cho 3,4% [f30], tính theo chênh lệch thì 6,7% [f31], so với tiền các nước giàu. Bài đó dùng chung nhiều ngày họp, không độc lập hẳn.
 
 **Con số 4,4% chỉ đúng cho tin bất ngờ từ Fed, trong một ngày.** Ngày thường, quan hệ yếu hơn nhiều. Thứ Ba và thứ Tư không họp chỉ ra 0,1% [5_ngay_thuong]. Nới khung giờ cho khớp (phép thêm sau lượt soát): 0,7% tới 1,1%, còn ngày họp 4,4% tới 4,8% [5P_khung_khop_ngay_thuong_my_2y, 5P_khung_khop_ngay_thuong_chenh_euro, 5P_khung_khop_ngay_hop_chenh_euro, 5P_khung_khop_ngay_hop_my_2y].
 
@@ -72,8 +72,8 @@ Fed họp 26–27/1 và 16–17/3/2027 [f26]. Điều đáng xem không phải l
 ## Dùng vào việc gì
 
 - **Gia đình:** có khoản thu chi bằng USD thì đừng đoán tỷ giá chỉ từ tin lãi suất.
-- **Kinh doanh nhỏ:** nhập hàng trả bằng USD thì tính giá thành cho cả trường hợp USD đổi 5% trong ba tháng, như vừa xảy ra [5P_usd_15_9_toi_10_12_2026]. Bộ Tài chính Mỹ cho rằng từ 2022 đồng Việt Nam chịu sức ép giảm giá phần lớn vì chênh lệch lãi suất [f48]; phần đó xem thẻ usd-vnd.
-- **Nhà đầu tư:** khi lợi suất Mỹ tăng, hỏi **vì sao**. Tăng vì Fed siết tiền thì USD thường lên; tăng vì người ta ngại giữ nợ Mỹ thì USD có thể xuống.
+- **Kinh doanh nhỏ:** chỉ số USD vừa lên hơn 5% trong ba tháng [5P_usd_15_9_toi_10_12_2026], nhưng USD/VND không đi theo. Tính giá thành hàng nhập thì xem thẻ usd-vnd. Bộ Tài chính Mỹ cho rằng từ 2022 tiền đồng yếu phần lớn vì chênh lệch lãi suất [f48]; thẻ usd-vnd chưa thấy rõ.
+- **Nhà đầu tư:** khi lợi suất Mỹ tăng, hỏi **vì sao**. Tăng vì Fed bất ngờ siết tiền thì USD thường lên, ngày thường yếu hơn nhiều; tăng vì người ta ngại giữ nợ Mỹ thì USD có thể xuống.
 
 ## Còn chưa biết
 

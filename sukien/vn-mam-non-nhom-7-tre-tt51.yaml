@@ -1,0 +1,20 @@
+id: vn-mam-non-nhom-7-tre-tt51
+loai: chinh_sach
+ten: Nhóm trẻ độc lập tối đa 7 trẻ phải ngừng hoạt động
+ban_hanh: Bộ Giáo dục và Đào tạo
+so_hieu: 51/2026/TT-BGDĐT
+thay_doi: Cơ sở mầm non độc lập có tối đa 7 trẻ phải chấm dứt hoạt động trong 6 tháng kể từ 15/8/2026,
+  báo Thanh Niên ghi hạn cuối là 15/2/2027. Chưa có số cho biết bao nhiêu cơ sở và trẻ bị ảnh hưởng, hay
+  trẻ sẽ chuyển đi đâu. Mốc 15/2/2027 không phải ngày hiệu lực nên chương trình không tự nhắc
+ngay_cong_bo: '2026-06-30'
+ngay_hieu_luc: '2026-08-15'
+ngay_het_han: ''
+sau_khi_het_han: ''
+kenh: trường mầm non tư, chi tiêu của gia đình có con nhỏ
+the:
+- '14'
+giai_doan: co_hieu_luc
+bang_chung:
+- mam-non-tt51-hieu-luc
+- mam-non-tt51-nhom-7-tre
+thay_the_boi: null

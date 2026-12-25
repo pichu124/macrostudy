@@ -8,7 +8,7 @@ quan_he:
     do_tre: {tu: 0, den: 24, don_vi: tháng}
     tin_cay_chieu: thap
     tin_cay_muc_do: null
-    hien_nay: dung
+    hien_nay: dang_xet
     dung_khi:
       - tính theo đầu người, dịch vụ là ăn ngoài, giáo dục và văn hóa, giải trí
       - so vài năm trở lên, vì khảo sát có hỏi chi tiêu hai năm mới làm một lần
@@ -28,7 +28,7 @@ cau_hoi_mo:
   - Doanh thu quán ăn tăng bao nhiêu là do khai đủ hơn, bao nhiêu là bán thêm?
   - Vì sao so theo thời gian ra thấp hơn hẳn so giàu với nghèo, và đổi nhiều theo năm chọn?
   - Khách quốc tế chi bao nhiêu cho ăn uống, lưu trú?
-noi_toi: [mam-non-tu]
+noi_toi: []
 xem_lai_truoc: 2027-03-31
 ---
 

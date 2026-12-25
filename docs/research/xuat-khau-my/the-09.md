@@ -35,7 +35,7 @@ quan_he:
     chieu: "+"
     muc_do: {thap: 0.5, cao: 1.0, don_vi: "% trị giá máy tính, linh kiện xuất sang Mỹ / +1% tiền Mỹ đầu tư vào máy tính, so cùng quý năm trước; sai số 95% của cách chính", cach_tinh: [T3_hoiquy_my_95_thap, T3_hoiquy_my_95_cao]}
     do_tre: {tu: 0, den: 0, don_vi: "quý, mới đo trong cùng quý"}
-    tin_cay_chieu: vua
+    tin_cay_chieu: thap
     tin_cay_muc_do: thap
     hien_nay: dung
     dung_khi:
@@ -56,7 +56,7 @@ cau_hoi_mo:
   - Bỏ hai cú sốc 2008–2010 và 2020–2021 thì sức mua của người Mỹ còn kéo hàng Việt Nam bao nhiêu?
   - Trong máy tính xuất sang Mỹ, bao nhiêu là máy chủ, bao nhiêu là máy xách tay chuyển từ Trung Quốc sang?
   - Phần giá trị ở lại Việt Nam đổi ra sao từ khi máy tính tăng vọt?
-noi_toi: [usd-vnd]
+noi_toi: []
 xem_lai_truoc: 2027-02-28
 ---
 
@@ -98,7 +98,7 @@ Hàng chịu thuế nhìn chung không thua, trừ gỗ, thủy sản. Điện t
 
 **Sức mua: hướng tin thấp, không ghi con số.** Tính cả giai đoạn, người Mỹ dùng thêm 1% hàng thì nhập từ Việt Nam thêm khoảng 1,6% [T4_chinh]. Nhưng gần như nhờ hai cú sốc 2008–2010 và 2020–2021; bỏ chúng thì không còn thấy rõ, sai số −1,5 tới +4,6 [X_bo_hai_cu_soc]. Năm 2023 đi ngược: tiêu dùng tăng 1,7%, hàng Việt Nam giảm 10,2% [T4_dot_2023_tieu_dung, T4_dot_2023_vn].
 
-**AI: hướng tin vừa, mức độ tin thấp.** Mỹ đầu tư máy tính thêm 1% thì máy tính Việt Nam sang Mỹ thêm khoảng 0,8%, sai số 0,5 tới 1,0 [T3_hoiquy_my]. Mới có 23 quý; phép tính ghi trước, nhưng cách ghi khoảng chọn sau khi thấy số. Máy tính sang nơi khác cũng tăng theo [T3_hoiquy_nuoc_khac], nên một phần là nhu cầu toàn cầu. Quý 3/2026 hai số này tăng 73,5% và 50,1% [X_hien_nay_dau_tu_may_tinh, X_hien_nay_may_tinh_my].
+**AI: hướng và mức độ đều tin thấp.** Mỹ đầu tư máy tính thêm 1% thì máy tính Việt Nam sang Mỹ thêm khoảng 0,8%, sai số 0,5 tới 1,0 [T3_hoiquy_my]. Mới có 23 quý; phép tính ghi trước, nhưng cách ghi khoảng chọn sau khi thấy số. Máy tính sang nơi khác cũng tăng theo [T3_hoiquy_nuoc_khac], nên một phần là nhu cầu toàn cầu. Quý 3/2026 hai số này tăng 73,5% và 50,1% [X_hien_nay_dau_tu_may_tinh, X_hien_nay_may_tinh_my].
 
 **Bao nhiêu ở lại Việt Nam?** IMF ước phần làm trong nước khoảng 10% GDP, không nêu năm [e12]. Điện tử mười tháng 2026 xuất 149,41, nhập 215,25 tỷ USD [e05].
 

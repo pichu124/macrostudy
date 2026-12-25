@@ -1,0 +1,24 @@
+id: vn-tran-cho-vay-95-tt50
+loai: chinh_sach
+ten: 'Trần cho vay trên tiền gửi của ngân hàng: từ 85% lên 95%, áp dụng dần tới 2028'
+ban_hanh: Ngân hàng Nhà nước
+so_hieu: 50/2026/TT-NHNN
+thay_doi: 'Thông tư có hiệu lực từ 1/12/2026 nhưng mức 95% không áp dụng ngay cho mọi ngân hàng. Một ngân
+  hàng chỉ chuyển từ trần 85% của Thông tư 22/2019 sang 95% khi bắt đầu theo hai tỷ lệ thanh khoản mới
+  (LCR và NSFR): chậm nhất 1/10/2028, hoặc sớm hơn nếu đăng ký. Báo chí thường viết gọn là nâng lên 95%
+  từ 1/12/2026. Chưa thấy ngân hàng nào được nêu tên là đã đăng ký sớm'
+ngay_cong_bo: '2026-09-30'
+ngay_hieu_luc: '2026-12-01'
+ngay_het_han: ''
+sau_khi_het_han: ''
+kenh: lãi suất tiền gửi, lãi suất cho vay, tín dụng
+the:
+- '7'
+- '8'
+giai_doan: co_hieu_luc
+bang_chung:
+- nhnn-tt50-hieu-luc
+- nhnn-tt50-tran-95
+- nhnn-tt50-khi-nao-95
+- nhnn-tt50-han-2028
+thay_the_boi: null

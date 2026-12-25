@@ -65,9 +65,9 @@ VN-Index đo giá chung trên sàn TP.HCM. **P/E** là giá chia cho lợi nhu�
 
 **2022.** FiinGroup tính P/E đầu năm là 17,2 [i11]. Theo VNDIRECT, tới 25/4 còn 14,7, giảm 15,2% từ đỉnh đầu năm [i14]. Nơi khác nêu khoảng 11 vào tháng 10 [i17]. Tháng 9, ngân hàng tăng lãi suất, chứng khoán giảm [i18]; nhưng P/E đã giảm từ trước.
 
-**2023.** Lãi gửi giảm từ 5,4% xuống 3,5% [LS_gui_2022_12, LS_gui_2023_12]; P/E từ khoảng 11 lên khoảng 13 [i17, i20]. Đúng hướng, nhưng dưới đầu 2022.
+**2023.** Lãi gửi kỳ ngắn theo IMF, có lúc bị đặt trần, giảm từ 5,4% xuống 3,5% [LS_gui_2022_12, LS_gui_2023_12]; P/E từ khoảng 11 lên khoảng 13 [i17, i20]. Đúng hướng, dưới đầu 2022.
 
-**Bằng chứng ngược.** Cả ba đợt lãi suất đổi mạnh trước 2011, giá đi **cùng chiều** lãi suất [10D_truoc_2011]. Ba đợt sau ngược chiều, dùng số Finhay thay nguồn định trước [10D_sau_2011]. Có đợt dài mười năm, giá tăng phần lớn theo thời gian, nên cách đếm rất yếu.
+**Bằng chứng ngược.** Cả ba đợt lãi suất đổi mạnh trước 2011, giá đi **cùng chiều** lãi suất [10D_truoc_2011]. Ba đợt sau ngược chiều, dùng số Finhay thay nguồn định trước [10D_sau_2011]. Có đợt dài mười năm nên cách đếm rất yếu.
 
 **2025–2026.** Năm 2025 giá tăng 40,8% [i22]; chưa tách được hai kiểu. Lãi gửi 6–12 tháng từ 4,5–5,5% giữa 2025 [i37] lên 6,6–8,1% tháng 9/2026 [i38]. Chín tháng 2026, lợi nhuận trên sàn tăng gần 60% [i27], giá giảm 0,9% [i36]. Vậy P/E xuống; chưa rõ bao nhiêu, vì lợi nhuận gồm cả vài nhóm lớn.
 

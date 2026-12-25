@@ -6,7 +6,7 @@ Chấm ngày 25/12/2026 theo mục 4.3 của bản thiết kế. Hướng và m�
 |---|---|---|---|
 | Thuế Mỹ lên hàng Việt Nam (−) | rất thấp | để trống | đang xét |
 | Sức mua hàng hóa của người Mỹ (+) | thấp | để trống | đang xét |
-| Đầu tư máy tính, AI ở Mỹ (+) | vừa | thấp | đúng |
+| Đầu tư máy tính, AI ở Mỹ (+) | thấp | thấp | đúng |
 
 ## 1. Thuế Mỹ (−)
 
@@ -40,9 +40,9 @@ Ngày giả `G1_chiu_thue` qua (+1,0%, −5,0 tới 14,2). Quý 1/2025, trước
 |---|---|
 | Loại bằng chứng | Mô hình thống kê, 23 quý (`T3_hoiquy_my`), kèm so máy tính với điện thoại (`T3_P`) |
 | Khởi điểm, trần | thấp, trần vừa. Không lấy khởi điểm "có nhóm so sánh" vì chỉ có một cặp mặt hàng |
-| Cộng | Nguồn độc lập nói đúng Việt Nam: Fed, e26. Lên một bậc. Phép thử ghi trước cũng qua, nhưng hướng đã đoán được trước khi tính nên không tính là lý do |
+| Cộng | Không. Bản trước cộng một bậc nhờ e26; soát chéo 14 thẻ thấy các thẻ khác không cộng nhận định của cơ quan, và e26 chỉ mô tả số thương mại, nên bỏ. Phép thử ghi trước cũng qua, nhưng hướng đã đoán được trước khi tính nên không tính là lý do |
 | Trừ | Không trừ, nhưng nêu: máy tính sang nước khác cũng tăng theo (`T3_hoiquy_nuoc_khac` 0,49, và e27); phần riêng của Mỹ chỉ 0,27 (−0,09 tới 0,64, `X_ai_rieng_my`), nên một phần là nhu cầu toàn cầu; có thể là nhà máy chuyển từ Trung Quốc; số đầu tư của Mỹ có thể tính một phần từ hàng nhập |
-| Hướng | **vừa** (chạm trần) |
+| Hướng | **thấp** |
 | Mức độ | **thấp**: 0,5–1,0 là khoảng 95% của phép hồi quy ghi trước (`T3_hoiquy_my`), nhưng cách ghi khoảng này chọn sau khi thấy số; mẫu nhỏ; dừng ở 2025 thì ra 0,98 (`X_ai_toi_2025`) |
 | Hiện nay | **đúng**: quý 3/2026 đầu tư +73,5%, máy tính sang Mỹ +50,1% |
 

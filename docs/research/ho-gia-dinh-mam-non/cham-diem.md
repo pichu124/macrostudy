@@ -16,7 +16,7 @@ Chấm ngày 25/12/2026 theo `giao-viec.md`, sửa cùng ngày sau lượt soát
 
 Nguồn gốc khác nhau: Cục Thống kê, iPOS.vn, Cục Thuế, IMF, Bộ Tài chính và Quốc hội (chỉ cho mốc thuế, không đỡ hướng). Bài IMF về Trung Quốc và nhiều nước trừ một bậc, không cộng gì. Bằng chứng ngược: h08, h09, h10, h19.
 
-**Hiện nay: đúng.** Số 9 và 11 tháng 2026: thu nhập thực tăng, doanh thu ăn uống trừ giá cũng tăng. Khớp hướng, không chứng minh nguyên nhân. Số của iPOS.vn làm yếu nhận định này: 6,55%, có thể gần như chỉ là giá.
+**Hiện nay: đang xét.** Bản trước ghi đúng; soát chéo thấy thẻ 12 cũng khớp hướng mà chưa tách được nguyên nhân thì ghi đang xét, nên sửa cho cùng thước. Số 9 và 11 tháng 2026: thu nhập thực tăng, doanh thu ăn uống trừ giá cũng tăng. Khớp hướng, không chứng minh nguyên nhân. Số của iPOS.vn làm yếu nhận định này: 6,55%, có thể gần như chỉ là giá.
 
 ## Thẻ 14, quan hệ 1: số sinh → nhu cầu mầm non tư (+)
 
@@ -26,9 +26,9 @@ Nguồn gốc khác nhau: Cục Thống kê, iPOS.vn, Cục Thuế, IMF, Bộ T�
 | Khởi điểm, trần | thấp, trần vừa | |
 | Cộng | không. Phép thử 0,4% dùng số của cùng một cơ quan, chưa trừ tử vong, nên không độc lập | |
 | Trừ | không | |
-| **Bậc** | **thấp** | **để trống** |
+| **Bậc** | **rất thấp** | **để trống** |
 
-**Vì sao hạ hướng từ vừa xuống thấp.** Số trẻ cả nước giảm thì khá rõ, nhưng chưa có số nào cho thấy trường tư vì thế mà ít trò đi.
+**Vì sao hạ hướng xuống rất thấp.** Phép đếm chỉ nói về số trẻ, không nói gì về trường tư, nên không được hưởng khởi điểm của mô hình (soát chéo 14 thẻ). Số trẻ cả nước giảm thì khá rõ, nhưng chưa có số nào cho thấy trường tư vì thế mà ít trò đi.
 
 **Vì sao bỏ mức độ.** Bản đầu ghi −10,4 tới −6,7: khoảng giữa hai nguồn, lại là số trẻ cả nước, không phải nhu cầu trường tư. Chuỗi Ngân hàng Thế giới có 7,06 triệu trẻ 0–4 tuổi năm 2024, thấp hơn điều tra 7,1%, trượt ngưỡng 5% đặt trước; bản đầu vẫn in số tuyệt đối và không nói, là sai kế hoạch. Nay chỉ giữ một câu về phần trăm giảm.
 

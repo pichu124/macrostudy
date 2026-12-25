@@ -28,7 +28,7 @@ cau_hoi_mo:
   - Ở Việt Nam, lãi suất tăng 1 điểm thì số giao dịch giảm bao nhiêu? Chưa có chuỗi lãi vay mua nhà theo quý để đo.
   - Bao nhiêu phần sụt giảm 2026 là do lãi suất, bao nhiêu do hạn mức cho vay?
   - Ba luật mới làm nguồn cung nhiều lên hay ít đi trong năm đầu?
-noi_toi: [vn-no-xau]
+noi_toi: []
 xem_lai_truoc: 2027-02-28
 ---
 
@@ -60,7 +60,7 @@ Vậy "lượng trước" đúng lúc xấu đi, chưa chắc đúng lúc hồi 
 - **Lãi còn thấp:** quý 1/2025 giảm 6% [c-gd-2025q1]; quý 2/2025 tăng khoảng 33%, tính từ một số suy ra [c-gd-2025q2]; quý 3/2025 giảm 16%, chưa xác nhận [n77]. Hai quý ngược với thẻ.
 - **Lãi đã lên:** quý 1/2026 giảm 8% [c-gd-2026q1]; quý 2/2026 giảm 23% [n50]; quý 3/2026 còn 22.847 giao dịch, giảm 29%, chưa xác nhận [n68].
 
-Lãi bình quân mọi loại vay khoảng 6,6–8,9% hồi tháng 5/2025 [n55], lên 8,4–10,9% vào tháng 9/2026 [n56]. Riêng vay nhà đất, quý 2/2026 phổ biến 12–14% [n54]; tháng 12/2026 gói ưu đãi 9–10% [n78], có người vay cũ bị nâng lên 14,5–15,5% [n79]. Giá bán lại bắt đầu giảm từ quý 2/2026 [n59].
+Lãi bình quân mọi loại vay khoảng 6,6–8,9% giữa năm 2025 [n55], lên 8,4–10,9% vào tháng 9/2026 [n56]. Riêng vay nhà đất, quý 2/2026 phổ biến 12–14% [n54]; tháng 12/2026 gói ưu đãi 9–10% [n78], có người vay cũ bị nâng lên 14,5–15,5% [n79]. Giá bán lại bắt đầu giảm từ quý 2/2026 [n59].
 
 **Bằng chứng ngược.** Quý 1/2026 lãi đã cao mà Hà Nội vẫn bán khoảng 7.300 căn mới, tăng 122% [n57]. Nhà mở bán cũng gấp đôi [n58].
 

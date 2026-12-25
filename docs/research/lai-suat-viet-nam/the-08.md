@@ -97,7 +97,7 @@ Vay 1 tỉ đồng, 20 năm, trả đều: ở 9% mỗi tháng 9,0 triệu [8F_d
 
 - **Gia đình:** hỏi công thức sau ưu đãi, mức sàn, phí trả sớm. Thử tính với 14% [l43].
 - **Kinh doanh nhỏ:** lãi gửi tăng thì lãi vay thường tăng theo, có thể ít hơn, và có lúc không theo, như 2024–2025.
-- **Nhà đầu tư:** một công ty môi giới nói giao dịch nhà đất còn 20–30% cùng kỳ [l44]; lãi vay chỉ là một lý do.
+- **Nhà đầu tư:** một công ty môi giới nói giao dịch nhà đất còn 20–30% cùng kỳ [l44]; số của Bộ Xây dựng giảm ít hơn nhiều, xem thẻ vn-bds-nha-o. Lãi vay chỉ là một lý do.
 
 ## Còn chưa biết
 

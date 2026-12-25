@@ -43,7 +43,7 @@ cau_hoi_mo:
   - Dự trữ cuối 2026 còn bao nhiêu, đã cam kết bán kỳ hạn bao nhiêu? Chưa thấy số chính thức; Việt Nam hứa công bố từ 2027.
   - Vì sao chênh lệch lãi suất chỉ đi cùng tỷ giá theo mức trong 2022–2023, còn trước đó thì không?
   - Thuế quan, trả nợ và vàng, mỗi thứ đẩy tỷ giá bao nhiêu? Chưa có số đo.
-noi_toi: [vn-gia-xang, vn-ls-tien-gui]
+noi_toi: [vn-gia-xang]
 xem_lai_truoc: 2027-02-15
 ---
 
@@ -63,7 +63,7 @@ Tiền đồng không thả nổi. Từ 2016, Ngân hàng Nhà nước công b�
 
 **Số 0,2% có thể yếu giả tạo**, vì giá bị giữ gần cố định. 2016–2021, một nửa số tháng tỷ giá gần đứng yên [dung_yen_2016_2021]. USD lên 1% thì dự trữ giảm khoảng 1,5% [1G_du_tru], một phần do tính lại giá các đồng tiền trong kho.
 
-**Trước và sau 2016.** Trước đó có lúc tỷ giá nhảy bậc, như +4,3% trong tháng 2/2011 [dot_2011_2_thang_vnd]. Sau đó êm tới 2021; từ 2022 chỉ còn 12% số tháng đứng yên [dung_yen_2022_2026].
+**Trước và sau 2016.** Trước đó tỷ giá có lúc nhảy bậc, như +4,3% tháng 2/2011 [dot_2011_2_thang_vnd]. Sau đó êm tới 2021; từ 2022 chỉ còn 12% số tháng đứng yên [dung_yen_2022_2026].
 
 | Năm | USD/VND | USD thế giới | Vì sao |
 |---|---|---|---|
@@ -72,26 +72,26 @@ Tiền đồng không thả nổi. Từ 2016, Ngân hàng Nhà nước công b�
 | 2025 | +3,6% [nam_2025_vnd] | −5,8% [nam_2025_usd] | **Ngược chiều**: nhập khẩu nhiều, vốn ngoại rút, tiền gửi ra nước ngoài [t12] |
 | 2026, **mới tới tháng 11** | −2,4% [nam_2026_vnd] | +2,2% [nam_2026_usd] | **Ngược chiều**: vay nước ngoài nhiều [t28]; nhập siêu 7,8 tỷ USD [t22] nhưng ba tháng gần nhất xuất siêu [t38] |
 
-**Đọc số 2026 cho đúng.** Bảng dùng bình quân tháng; số chính thức của Cục Thống kê là −2,16% [t37]. Tháng 12, USD thế giới [S_usd_12_2026] và giá trong nước [t25] cùng lên lại; Ngân hàng Nhà nước đặt giá mua 25.500 đồng từ 11/11 [t24], Fed lại tăng lãi suất ngày 9/12 [t34]. Ngày 25/12, giá bán của Vietcombank chỉ thấp hơn cuối 2025 khoảng 1% [S_vcb_2026]. Tỷ giá trung tâm thì **tăng** 2,3% [T_trung_tam_2026]: cuối 2025 giá ngân hàng sát trần [t41], nay thấp hơn trần khoảng 836 đồng [T_ban_duoi_tran_25_12]. Số trong app là giá từng ngày, đừng so thẳng với bảng.
+**Đọc số 2026 cho đúng.** Bảng dùng bình quân tháng; số chính thức của Cục Thống kê là −2,16% [t37]. Tháng 12, USD thế giới [S_usd_12_2026] và giá trong nước [t25] cùng lên lại; Ngân hàng Nhà nước đặt giá mua 25.500 đồng từ 11/11 [t24], Fed lại tăng lãi suất ngày 9/12 [t34]. Ngày 25/12, giá bán Vietcombank chỉ thấp hơn cuối 2025 khoảng 1% [S_vcb_2026]. Tỷ giá trung tâm thì **tăng** 2,3% [T_trung_tam_2026]: cuối 2025 giá ngân hàng sát trần [t41], nay thấp hơn trần khoảng 836 đồng [T_ban_duoi_tran_25_12]. Số trong app là giá từng ngày, đừng so thẳng với bảng.
 
-**Lực đẩy khác.** Trả nợ nước ngoài cần thêm USD [t20]; kiều hối đem USD về, một chuyên gia ước hơn 18 tỷ USD năm 2026 [t21]. Vàng trong nước đắt có thể làm người ta gom USD tự do [t18]: giá tự do từng cao hơn ngân hàng 6,5% [tu_do_2025-11-08], đầu tháng 12/2026 còn 0,2% [tu_do_2026-12-09]. Tiền đồng yếu đi từ đầu 2025, trước cả tin thuế quan [t32], nên chưa tách được phần của thuế.
+**Lực đẩy khác.** Trả nợ ngoài cần USD [t20]; kiều hối đem về, một chuyên gia ước, hơn 18 tỷ USD năm 2026 [t21]. Vàng đắt có thể làm người ta gom USD tự do [t18]: giá từng cao hơn ngân hàng 6,5% [tu_do_2025-11-08], nay còn 0,2% [tu_do_2026-12-09]. Tiền đồng yếu đi từ đầu 2025, trước cả tin thuế quan [t32], nên chưa tách được phần của thuế.
 
 ## Chắc tới đâu
 
 **USD thế giới: hướng tin thấp, mức độ để trống.** Luật ghi trước cho ghi 0,15–0,25; để trống vì số không bền. 2022–2026 sai số chứa 0 [1A_2022_2026]; riêng 2025–2026 đảo thành −0,3% [T_1A_2025_2026], trong khi châu Á vẫn khoảng +0,8% [S_chau_a_2025_2026]. 5 trong 11 năm đi ngược [T_so_nam_cung_chieu].
 
-**Chênh lệch lãi suất: hướng tin rất thấp, mức độ để trống.** Bộ Tài chính Mỹ và IMF coi đây là sức ép lớn [t07, t09], nhưng đó là nhận định. Dấu dương [2A_chinh, 2C_12_thang] chỉ có nhờ 2022–2023: dừng ở 2021 thì sau 3 tháng gần 0 [S_2A_toi_2021], sau 12 tháng ngược hẳn [S_2C_toi_2021]. Chỉ cách đo theo *thay đổi* chênh lệch còn dương [S_2B_toi_2021]. Số lãi suất dừng ở 2023, chưa kiểm được hiện nay. Một nghiên cứu nói phản ứng với Fed không rõ, chưa xác nhận [t33].
+**Chênh lệch lãi suất: hướng tin rất thấp, mức độ để trống.** Bộ Tài chính Mỹ và IMF coi đây là sức ép lớn [t07, t09], nhưng đó là nhận định. Dấu dương [2A_chinh, 2C_12_thang] chỉ có nhờ 2022–2023: dừng ở 2021 thì sau 3 tháng gần 0 [S_2A_toi_2021], sau 12 tháng ngược hẳn [S_2C_toi_2021]. Chỉ đo theo *thay đổi* chênh lệch thì còn dương [S_2B_toi_2021]. Số lãi suất dừng ở 2023, chưa kiểm được hiện nay. Một nghiên cứu nói phản ứng với Fed không rõ, chưa xác nhận [t33].
 
-**Dự trữ** cuối 2025 bằng khoảng 1,6 tháng nhập khẩu của năm 2026 [thang_nk_836]. Tỷ lệ tụt vì nhập khẩu tăng 39,5% [t44]; theo nhập khẩu 2025 thì là 2,2 tháng [S_thang_nk_2025]. Tháng 8/2026, số lấy qua Finhay là 82,7 tỷ USD [du_tru_2026_08]. Chưa thấy số cuối 2026.
+**Dự trữ** cuối 2025 bằng khoảng 1,6 tháng nhập khẩu của năm 2026 [thang_nk_836]. Tỷ lệ tụt vì nhập khẩu tăng 39,5% [t44]; theo nhập khẩu 2025 thì là 2,2 tháng [S_thang_nk_2025]. Tháng 8/2026, số lấy qua Finhay là 82,7 tỷ USD [du_tru_2026_08]. Năm 2026 Nhà nước còn giao dịch khoảng 20 tỷ USD để bơm tiền đồng [t45], chưa rõ bao nhiêu là mua hẳn.
 
 ## Khi nào gãy hoặc sai
 
-Thẻ gãy khi Nhà nước giữ giá, hoặc dòng USD trong nước lấn át sức đẩy từ ngoài. Tháng 10/2022, tiền đồng mất 5% trong một tháng [t29], lãi suất điều hành được nâng [t36]; dự trữ mỏng thì chuyện đó có thể lặp lại. Đây là rủi ro, không phải dự báo, không phải lời khuyên mua hay giữ USD, vàng.
+Thẻ gãy khi Nhà nước giữ giá, hoặc dòng USD trong nước lấn át sức đẩy từ ngoài. Tháng 10/2022, tiền đồng mất 5% trong một tháng [t29], lãi suất điều hành được nâng [t36]; dự trữ mỏng thì chuyện đó có thể lặp lại. Đây là rủi ro, không phải dự báo hay lời khuyên mua, giữ USD, vàng.
 
 ## Mốc sắp tới
 
 - Fed họp 26–27/1 và 16–17/3/2027 [t31].
-- Từ 2027, Việt Nam cam kết công bố lượng ngoại tệ mua ròng [t17], số dự trữ và cam kết kỳ hạn [t43].
+- Từ 2027, Việt Nam cam kết công bố lượng ngoại tệ mua ròng [t17], số dự trữ và số USD đã hứa bán về sau [t43].
 - Báo cáo ngoại hối kế tiếp của Mỹ: Việt Nam bị gọi là thao túng tiền tệ cuối 2020 [t14], được bỏ 4/2021 [t13], nay còn bị theo dõi [t15].
 
 ## Dùng vào việc gì

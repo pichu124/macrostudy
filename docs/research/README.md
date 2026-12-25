@@ -4,7 +4,7 @@ Mỗi thư mục là một nhóm thẻ dùng chung số liệu: `the-*.md` là t
 
 - Mã trong ngoặc vuông ở thẻ trỏ tới `bang-chung.json` hoặc `ket-qua.json`.
 - `da_mo_nguon`: đã đọc trang gốc. `chi_thay_tom_tat`: mới thấy qua kết quả tìm kiếm, không tính vào độ tin cậy.
-- Văn bản tải về (`tep_van_ban`), giá lấy qua Finhay hay SSI, và số của nguồn chưa rõ quyền lưu không nằm ở đây. Vì vậy mã trong `tinh/` cần tải lại các số đó mới chạy đủ.
+- Văn bản tải về (`tep_van_ban`), chuỗi số lấy qua Finhay hay SSI, và số của nguồn chưa rõ quyền lưu không nằm ở đây. Vài con số lẻ của Finhay được nêu ngay trong câu, có ghi nguồn, và không dùng để chấm bậc. Vì vậy mã trong `tinh/` cần tải lại các số đó mới chạy đủ.
 - Không phải lời khuyên mua bán.
 
 | Nhóm | Có gì |
@@ -18,3 +18,19 @@ Mỗi thư mục là một nhóm thẻ dùng chung số liệu: `the-*.md` là t
 | `no-xau-nha-o` | Thẻ 11 nợ xấu ngân hàng, thẻ 12 số nhà ở bán được |
 | `xuat-khau-my` | Thẻ 9 xuất khẩu Việt Nam sang Mỹ |
 | `vn-index` | Thẻ 10 định giá VN-Index |
+
+## Đọc cho đúng
+
+- **Hiện nay** (`hien_nay`): `dung` là số mới nhất đi đúng hướng và có dấu hiệu là do chính nguyên nhân đó; `dang_xet` là chưa tách được nguyên nhân, hoặc số đang ngược chiều; `gay` là quan hệ đã hỏng.
+- **Nối tới** (`noi_toi`): chỉ ghi khi thẻ kia nhận thẻ này là nguyên nhân. Nối không có nghĩa là đã chứng minh.
+- **Sai số**: khoảng mà con số thật có lẽ nằm trong đó. Khoảng chứa số 0 nghĩa là chưa biết tăng hay giảm.
+- **Bậc tin cậy** dùng cùng một thước cho mọi thẻ. Nhận định của một cơ quan, dù lớn, không tự làm lên bậc. Phép đếm chỉ được xếp như mô hình khi nó đo đúng điều đang hỏi.
+- **"Kỳ hạn"** ở tiền gửi là thời gian gửi (6 tháng, 12 tháng). "Bán USD kỳ hạn" là hứa bán USD vào một ngày sau với giá chốt từ hôm nay.
+- **"Thả nổi"** ở tỷ giá là để thị trường quyết giá; ở khoản vay là lãi suất đổi theo thị trường sau thời gian ưu đãi.
+
+Vài con số nhìn như khác nhau nhưng cùng đúng:
+
+- Lãi tiền gửi 6,6–8,1% là khoảng bình quân 6–12 tháng của nhiều ngân hàng; số trong `dulieu/` là một kỳ hạn, một ngân hàng.
+- Chỉ số USD năm 2025 giảm 7,4% nếu so hai ngày cuối năm, 5,8% nếu so bình quân hai tháng 12.
+- Lạm phát lõi của Mỹ có hai thước: PCE là thước Fed nhắm tới, CPI ra sớm hơn và cho số khác.
+- Vay của chủ đầu tư nhà đất: thẻ 11 nói mức tăng tám tháng đầu 2026, thẻ 12 nói riêng tháng 8.
