@@ -675,7 +675,8 @@ def test_chay_that_khi_repo_cong_khai(kho, tmp_path, monkeypatch):
     kq = chay_that(kho, "su-kien")
     assert (kq.returncode, kq.stdout, kq.stderr) == (
         2,
-        "Repo đang công khai. Dừng, không ghi gì.\n",
+        "Repo đang công khai. Dừng, không ghi gì."
+        " Repo này chưa có trong da_dong_y_cong_khai.\n",
         "",
     )
     assert kho.tep_moi() == []

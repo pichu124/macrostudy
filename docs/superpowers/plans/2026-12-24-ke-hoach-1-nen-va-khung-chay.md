@@ -458,7 +458,7 @@ def test_loi_giua_chung_khong_de_lai_lan_chay_hoan_tat(kho):
 
 **Files:**
 - Create: `cauhinh/chuoi/*.yaml` (20 tệp), `CLAUDE.md`, `sukien/*.yaml`, `bangchung/*.yaml`
-- Create: `docs/research/` (54 thẻ nháp, bản đồ nguồn, mã tính ở mục 3 của thiết kế), đầu tệp ghi "điểm xuất phát, chưa kiểm"
+- ~~Create: `docs/research/`~~ Đổi ngày 25/12/2026: thẻ nháp ở lại trang riêng tư, chỉ phần đã kiểm mới vào `docs/research/`
 - Test: `tests/test_cauhinh.py`
 
 | Mã | Nguồn chính → dự phòng | Bắt buộc | Dùng cho thẻ |

@@ -26,7 +26,7 @@ Chủ app là một người Việt Nam vừa đầu tư cá nhân vừa kinh do
 ### Không làm
 
 - Không đặt lệnh, không nối tài khoản, không đưa tín hiệu trong ngày. Việc theo dõi phiên hằng ngày đã có công cụ khác lo.
-- Không công khai, không nhiều người dùng, không tư vấn cho người khác.
+- Trang app không công khai (repo thì công khai từ ngày 25/12/2026, xem mục 11), không nhiều người dùng, không tư vấn cho người khác.
 - Đợt 1 không có: tự động phân bổ tài sản, tiền mã hóa, cổ phiếu Mỹ riêng lẻ, trái phiếu riêng lẻ.
 
 ### Coi là thất bại dù app vẫn chạy
@@ -56,7 +56,7 @@ Vì vậy, một con số từ một cách tính là chưa đủ. Mỗi mức đ
 
 ## 4. Kho kiến thức
 
-Có bốn sổ tách biệt: **dữ liệu**, **kiến thức**, **sự kiện** (chính sách và chính trị), **dự báo và kế hoạch**. Báo cáo của app không bao giờ được dùng làm bằng chứng.
+Có bốn sổ tách biệt: **dữ liệu**, **kiến thức**, **sự kiện** (chính sách và chính trị), **dự báo và kế hoạch**. Kế hoạch và hồ sơ riêng của chủ app không nằm trong repo, xem "Riêng tư" ở mục 11. Báo cáo của app không bao giờ được dùng làm bằng chứng.
 
 ### 4.1 Thẻ cơ chế
 
@@ -340,7 +340,7 @@ Phép tính do mã lệnh làm. Claude đọc, lập luận và viết, không g
 ### Riêng tư
 
 - **Đổi ngày 25/12/2026:** chủ app cho phép để repo công khai, ghi ở `da_dong_y_cong_khai` trong `cauhinh/app.yaml`. Số liệu, sự kiện, bằng chứng, dự báo và kết quả nghiên cứu chung nằm trong repo.
-- Hồ sơ của chủ app, kết quả khảo sát, kế hoạch đầu tư và kinh doanh riêng **không vào repo công khai**; để ở trang riêng tư trên claude.ai.
+- Hồ sơ của chủ app, câu trả lời cho 10 câu hỏi, kế hoạch đầu tư và kinh doanh riêng **không vào repo công khai**; để ở trang riêng tư trên claude.ai.
 - Hồ sơ của chủ app chỉ ghi tỷ lệ và khoảng ước chừng. Không ghi số tiền, số tài khoản, mã cổ phiếu đang giữ.
 
 ## 12. Thứ tự làm

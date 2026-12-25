@@ -5,14 +5,17 @@ import re
 import subprocess
 from collections.abc import Callable
 from pathlib import Path
+from time import sleep
 from urllib.parse import urlsplit
 
 from macrostudy.chithem import moi_truong_git
 from macrostudy.chuoi import LoiKhuonMau, la_chu
 
 _CONG_KHAI = "Repo đang công khai. Dừng, không ghi gì."
-_CHUA_XAC_NHAN = "Chưa xác nhận được repo là riêng tư. Dừng, không ghi gì."
+_CHUA_XAC_NHAN = "Chưa hỏi được GitHub repo này công khai hay riêng tư. Dừng, không ghi gì."
 _GIAY_CHO = 30
+# GitHub trục trặc thì chờ bấy nhiêu giây rồi hỏi lại, để một nhịp mất mạng không hỏng cả buổi.
+_CHO_HOI_LAI = (10, 30)
 
 
 class LoiCongKhai(Exception):
@@ -21,6 +24,10 @@ class LoiCongKhai(Exception):
 
 class _LoiLenh(Exception):
     """Lỗi của git hoặc gh, lời đã viết sẵn cho người đọc."""
+
+
+class _ThieuLenh(_LoiLenh):
+    pass
 
 
 def bat_buoc_rieng_tu(
@@ -42,16 +49,21 @@ def bat_buoc_rieng_tu(
     if rieng_tu is True:
         return False
     if rieng_tu is False:
-        try:
-            dong_y = {ten.lower() for ten in doc_dong_y()}
-        except LoiKhuonMau as loi:
-            raise LoiCongKhai(f"{_CONG_KHAI} Không đọc được lời đồng ý: {loi}") from loi
-        # GitHub không phân biệt chữ hoa, chữ thường trong tên repo.
         ten = thong_tin.get("full_name")
-        if la_chu(ten) and ten.lower() in dong_y:
+        # GitHub không phân biệt chữ hoa, chữ thường trong tên repo.
+        if la_chu(ten) and ten.lower() in _doc_ten_da_dong_y(doc_dong_y):
             return True
-        raise LoiCongKhai(_CONG_KHAI)
+        goi_la = f" GitHub gọi repo này là {ten}, tên này" if la_chu(ten) else " Repo này"
+        raise LoiCongKhai(f"{_CONG_KHAI}{goi_la} chưa có trong da_dong_y_cong_khai.")
     raise LoiCongKhai(f"{_CHUA_XAC_NHAN} Lý do: GitHub trả lời không rõ trường private.")
+
+
+def _doc_ten_da_dong_y(doc_dong_y: Callable[[], list[str]]) -> set[str]:
+    try:
+        return {ten.lower() for ten in doc_dong_y()}
+    except Exception as loi:
+        ly_do = str(loi) if isinstance(loi, LoiKhuonMau) else type(loi).__name__
+        raise LoiCongKhai(f"{_CONG_KHAI} Không đọc được lời đồng ý: {ly_do}") from loi
 
 
 def doc_chu_va_ten(dia_chi: str) -> tuple[str, str]:
@@ -94,7 +106,7 @@ def _chay(*lenh: str) -> str:
             env=moi_truong_git(),
         ).stdout
     except FileNotFoundError as loi:
-        raise _LoiLenh(f"Máy chưa có lệnh {lenh[0]}.") from loi
+        raise _ThieuLenh(f"Máy chưa có lệnh {lenh[0]}.") from loi
     except subprocess.TimeoutExpired as loi:
         raise _LoiLenh(f"{lenh[0]} không trả lời sau {_GIAY_CHO} giây.") from loi
     except subprocess.CalledProcessError as loi:
@@ -107,6 +119,17 @@ def lay_tu_github(goc: Path | None = None) -> dict:
     """Hỏi GitHub về origin của repo ở `goc`; None là repo của thư mục hiện hành."""
     noi = () if goc is None else ("-C", str(goc))
     chu, ten = doc_chu_va_ten(_chay("git", *noi, "remote", "get-url", "origin"))
+    for giay in _CHO_HOI_LAI:
+        try:
+            return _hoi_github(chu, ten)
+        except _ThieuLenh:
+            raise
+        except _LoiLenh:
+            sleep(giay)
+    return _hoi_github(chu, ten)
+
+
+def _hoi_github(chu: str, ten: str) -> dict:
     tra_loi = _chay("gh", "api", f"repos/{chu}/{ten}")
     try:
         return json.loads(tra_loi)

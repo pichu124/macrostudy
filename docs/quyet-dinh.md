@@ -41,7 +41,7 @@ Bản thiết kế không nói tới mọi trường hợp. Dưới đây là nh
 - **R8, R51.** Nhật ký ghi cả giai đoạn, nhãn, mốc ngày của từng sự kiện và các trang đã mở. Đổi khuôn này sau khi có nhật ký thật sẽ khó.
 - **R9, R37.** Trang chính sách là nguồn bắt buộc, và danh sách phải lùi đủ tới lần chạy trước trừ 7 ngày. Nếu sai: có tuần báo thiếu oan khi văn bản quá dày.
 - **R12.** Phép kiểm "repo có riêng tư không" xét đúng repo sẽ ghi vào.
-- **R60, đổi quy định cũ.** Repo công khai chỉ được ghi khi có tên trong `da_dong_y_cong_khai`; lời đồng ý gắn với từng repo, nên bản sao ở repo khác vẫn bị chặn. GitHub không trả lời thì vẫn dừng, dù đã đồng ý. Nếu sai: phải thêm một dòng cấu hình.
+- **R60, đổi quy định cũ.** Repo công khai chỉ được ghi khi có tên trong `da_dong_y_cong_khai`; lời đồng ý gắn với từng repo, nên bản sao ở repo khác vẫn bị chặn. GitHub không trả lời thì hỏi lại hai lần (sau 10 và 30 giây) rồi mới dừng, dù đã đồng ý. Nếu sai: phải thêm một dòng cấu hình.
 - **R25, R27, R28.** Chương trình tự kiểm lịch sử git để chắc sổ dữ liệu chỉ được ghi thêm ở cuối. Nếu sai: chặn oan, mở bằng `da_dong_y_sua`.
 - **R46.** Danh sách thông tư chỉ có 50 dòng, khoảng 16 ngày; giữ nguyên và báo thiếu khi không đủ. Nếu sai: tách theo từng bộ.
 

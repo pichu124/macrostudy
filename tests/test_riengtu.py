@@ -14,7 +14,14 @@ from macrostudy.riengtu import (
 )
 
 CONG_KHAI = "Repo đang công khai. Dừng, không ghi gì."
-CHUA_XAC_NHAN = "Chưa xác nhận được repo là riêng tư. Dừng, không ghi gì."
+CHUA_XAC_NHAN = "Chưa hỏi được GitHub repo này công khai hay riêng tư. Dừng, không ghi gì."
+
+
+@pytest.fixture(autouse=True)
+def khong_cho_giua_cac_lan_hoi(monkeypatch):
+    da_cho = []
+    monkeypatch.setattr("macrostudy.riengtu.sleep", da_cho.append)
+    return da_cho
 
 
 def test_cong_khai_thi_dung():
@@ -37,7 +44,7 @@ def test_rieng_tu_thi_chay():
 def test_cong_khai_thi_noi_dang_cong_khai():
     with pytest.raises(LoiCongKhai) as loi:
         bat_buoc_rieng_tu(lambda: {"private": False})
-    assert str(loi.value) == CONG_KHAI
+    assert str(loi.value) == f"{CONG_KHAI} Repo này chưa có trong da_dong_y_cong_khai."
 
 
 @pytest.mark.parametrize(
@@ -84,7 +91,9 @@ def test_repo_rieng_tu_thi_khong_can_loi_dong_y():
 def test_loi_dong_y_chi_dung_cho_dung_repo_do(dong_y):
     with pytest.raises(LoiCongKhai) as loi:
         bat_buoc_rieng_tu(repo(), lambda: dong_y)
-    assert str(loi.value) == CONG_KHAI
+    assert str(loi.value).startswith(CONG_KHAI)
+    assert "GitHub gọi repo này là chu/kho" in str(loi.value)
+    assert "da_dong_y_cong_khai" in str(loi.value)
 
 
 @pytest.mark.parametrize("ten", [None, "", 5, ["chu/kho"]])
@@ -100,13 +109,22 @@ def test_chua_ro_cong_khai_hay_rieng_tu_thi_van_dung_du_da_dong_y(rieng_tu):
     assert str(loi.value).startswith(CHUA_XAC_NHAN)
 
 
-def test_khong_doc_duoc_loi_dong_y_thi_dung_va_noi_vi_sao():
+@pytest.mark.parametrize(
+    "loi_doc, noi",
+    [
+        (LoiKhuonMau("app.yaml: thiếu trường x"), "thiếu trường x"),
+        (IsADirectoryError("/bi/mat/app.yaml"), "IsADirectoryError"),
+        (RecursionError("bi mat"), "RecursionError"),
+    ],
+)
+def test_khong_doc_duoc_loi_dong_y_thi_dung_va_noi_vi_sao(loi_doc, noi):
     def hong():
-        raise LoiKhuonMau("app.yaml: thiếu trường x")
+        raise loi_doc
 
     with pytest.raises(LoiCongKhai) as loi:
         bat_buoc_rieng_tu(repo(), hong)
-    assert str(loi.value).startswith(CONG_KHAI) and "thiếu trường x" in str(loi.value)
+    assert str(loi.value).startswith(CONG_KHAI) and noi in str(loi.value)
+    assert "bi mat" not in str(loi.value) and "/bi/mat" not in str(loi.value)
 
 
 @pytest.mark.parametrize("goc", [OSError("mất mạng"), ValueError("hỏng"), KeyError("x")])
@@ -222,6 +240,25 @@ def test_gh_bao_loi_thi_dung(kho_gia):
     assert "bi-mat" not in str(loi.value)
 
 
+@pytest.mark.parametrize("so_lan_hong, qua", [(1, True), (2, True), (3, False)])
+def test_gh_truc_trac_thoang_qua_thi_hoi_lai(
+    kho_gia, tmp_path, khong_cho_giua_cac_lan_hoi, so_lan_hong, qua
+):
+    so_goi = kho_gia("https://github.com/o/r")
+    (tmp_path / "bin" / "gh").write_text(
+        f'#!/bin/sh\necho "$@" >> "{so_goi}"\n'
+        f'[ "$(wc -l < "{so_goi}")" -gt {so_lan_hong} ] || {{ echo "mất mạng" >&2; exit 1; }}\n'
+        """echo '{"private": true}'\n""",
+        encoding="utf-8",
+    )
+    if qua:
+        assert lay_tu_github() == {"private": True}
+    else:
+        assert ly_do_khi_hoi_github() == "gh báo lỗi: mất mạng"
+    assert len(so_goi.read_text().splitlines()) == min(so_lan_hong + 1, 3)
+    assert khong_cho_giua_cac_lan_hoi == [10, 30][:so_lan_hong]
+
+
 def test_gh_tra_ve_khong_phai_json_thi_dung(kho_gia):
     kho_gia("https://github.com/o/r", "<html>lỗi</html>")
     with pytest.raises(LoiCongKhai):
@@ -265,13 +302,16 @@ def test_stderr_duoc_che_dia_chi_va_cat_ngan(kho_gia):
     assert len(ly_do) == 200
 
 
-def test_may_khong_co_gh_thi_noi_ly_do(kho_gia, tmp_path, monkeypatch):
+def test_may_khong_co_gh_thi_noi_ly_do(
+    kho_gia, tmp_path, monkeypatch, khong_cho_giua_cac_lan_hoi
+):
     kho_gia("https://github.com/o/r")
     chi_co_git = tmp_path / "chi_co_git"
     chi_co_git.mkdir()
     (chi_co_git / "git").symlink_to(shutil.which("git"))
     monkeypatch.setenv("PATH", str(chi_co_git))
     assert ly_do_khi_hoi_github() == "Máy chưa có lệnh gh."
+    assert khong_cho_giua_cac_lan_hoi == []
 
 
 def test_gh_khong_tra_loi_thi_noi_ly_do(kho_gia, tmp_path, monkeypatch):
