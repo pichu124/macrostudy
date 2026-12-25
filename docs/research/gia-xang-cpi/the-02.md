@@ -54,7 +54,7 @@ cau_hoi_mo:
   - Đầu 2026 dầu diesel tăng gấp hơn hai lần mức Brent gợi ý, có phải vì giá đã lọc tách khỏi dầu thô?
   - Dùng giá xăng dầu đã lọc trong thông báo của Bộ Công Thương thay cho Brent thì sai số giảm bao nhiêu?
   - Thuế nhập khẩu truyền vào giá bao nhiêu?
-noi_toi: [vn-cpi]
+noi_toi: [vn-cpi, vn-chi-phi-dn-nho]
 xem_lai_truoc: 2027-01-15
 ---
 

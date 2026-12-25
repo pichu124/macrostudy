@@ -23,6 +23,7 @@ Mỗi thư mục là một nhóm thẻ dùng chung số liệu: `the-*.md` là t
 | `trung-quoc-viet-nam` | Thẻ 24 nhân dân tệ, thẻ 25 hàng nhập từ Trung Quốc |
 | `vang-the-gioi` | Thẻ 15 giá vàng thế giới |
 | `vang-usd-viet-nam` | Thẻ 16 vàng miếng trong nước, thẻ 17 USD tự do |
+| `chi-phi-gia-thuc-pham` | Thẻ 18 chi phí của cơ sở nhỏ, thẻ 19 giá thực phẩm |
 | `bai-fed-usd` | Bài: vì sao Fed nâng lãi suất cuối 2026, và vì sao đó chưa đủ để giải thích đồng USD mạnh |
 | `bai-tien-ty-gia` | Bài: vì sao năm 2026 lãi suất trong nước cao mà tiền đồng không yếu đi |
 | `bai-thuong-mai-my-viet` | Bài: Mỹ đánh thuế nhiều đợt, vì sao hàng Việt Nam sang Mỹ vẫn tăng |

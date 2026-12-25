@@ -27,7 +27,7 @@ cau_hoi_mo:
   - Những năm gần đây lãi vay có theo lãi gửi yếu hơn trước không? Số từ 2015 gợi ý là có, nhưng sai số rất rộng.
   - Lãi suất vay có lên nhanh xuống chậm không? Số liệu Việt Nam chưa cho thấy.
   - Lãi suất vay cao đẩy nợ xấu và giá cổ phiếu tới đâu? Chưa có bằng chứng đủ để nối.
-noi_toi: [vn-bds-nha-o]
+noi_toi: [vn-bds-nha-o, vn-chi-phi-dn-nho]
 xem_lai_truoc: 2027-03-31
 ---
 

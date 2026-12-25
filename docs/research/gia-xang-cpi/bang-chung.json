@@ -2770,5 +2770,43 @@
   "trang_thai": "da_mo_nguon",
   "khong_chung_minh": "Cả nhóm giao thông, không chỉ xăng dầu.",
   "tep_van_ban": "van-ban/nso_cpi_2025_12_pdf0.txt"
+ },
+ {
+  "id": "c79",
+  "the": "3",
+  "quan_he": "thuc_pham",
+  "chieu_bang_chung": "ung_ho",
+  "loai": "so_lieu",
+  "khang_dinh": "Tháng 11/2026 thực phẩm giảm 1,19%, kéo CPI xuống 0,26 điểm",
+  "trich_nguyen_van": "nhóm thực phẩm giảm 1,19%, góp phần giảm 0,26 điểm phần trăm",
+  "dia_chi": "https://www.nso.gov.vn/wp-content/uploads/2026/12/Tong-quan-CPI-thang-11-va-11-thang-nam-2026.docx",
+  "ngay_lay": "2026-12-25",
+  "nuoc": "Việt Nam",
+  "giai_doan": "2026-11",
+  "cach_lam": "số công bố",
+  "nguon_goc": "Cục Thống kê",
+  "ma_nguon_goc": "nso",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Lời giải thích của cơ quan, không phải phép đo nguyên nhân",
+  "tep_van_ban": "van-ban/nso_cpi_2026_12_docx.txt"
+ },
+ {
+  "id": "c80",
+  "the": "3",
+  "quan_he": "thuc_pham",
+  "chieu_bang_chung": "ung_ho",
+  "loai": "so_lieu",
+  "khang_dinh": "Bình quân 11 tháng 2026 nhóm ăn uống tăng 4,35%, góp 1,56 điểm",
+  "trich_nguyen_van": "Chỉ số giá nhóm hàng ăn và dịch vụ ăn uống tăng 4,35%, tác động làm CPI chung tăng 1,56 điểm phần trăm",
+  "dia_chi": "https://www.nso.gov.vn/wp-content/uploads/2026/12/Tong-quan-CPI-thang-11-va-11-thang-nam-2026.docx",
+  "ngay_lay": "2026-12-25",
+  "nuoc": "Việt Nam",
+  "giai_doan": "2026-11",
+  "cach_lam": "số công bố",
+  "nguon_goc": "Cục Thống kê",
+  "ma_nguon_goc": "nso",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Không tách theo nguyên nhân",
+  "tep_van_ban": "van-ban/nso_cpi_2026_12_docx.txt"
  }
 ]

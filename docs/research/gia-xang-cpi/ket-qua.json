@@ -16027,6 +16027,26 @@
    "ky": "điều kiện 12/2026",
    "dung_finhay": true,
    "ghi_chu": "Tính từ giá của Finhay, không đưa số lên repo công khai"
+  },
+  {
+   "id": "S_thuc_pham_thap",
+   "the": 3,
+   "quan_he": "thuc_pham",
+   "gia_tri": 2.14,
+   "don_vi": "điểm % CPI / +10% giá thực phẩm",
+   "cach": "0,26 điểm chia 1,19%, tính cả phần làm tròn của 0,26",
+   "ky": "2026-11",
+   "ghi_chu": "Thêm 25/12/2026, khi nối thẻ 19 vào thẻ 3"
+  },
+  {
+   "id": "S_thuc_pham_cao",
+   "the": 3,
+   "quan_he": "thuc_pham",
+   "gia_tri": 2.23,
+   "don_vi": "điểm % CPI / +10% giá thực phẩm",
+   "cach": "0,26 điểm chia 1,19%, tính cả phần làm tròn của 0,26",
+   "ky": "2026-11",
+   "ghi_chu": "Thêm 25/12/2026, khi nối thẻ 19 vào thẻ 3"
   }
  ]
 }

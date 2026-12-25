@@ -1,0 +1,1074 @@
+{
+ "phuong_phap_sha256": "a033aec199ac9f4d4d34bf61f1603afc99cd3b37a869006f07d1df641d8a68e4",
+ "so": [
+  {
+   "id": "p19_bao_cong_don_0",
+   "gia_tri": 1.334,
+   "don_vi": "điểm %",
+   "cach": "giá thực phẩm tỉnh bị bão trừ tỉnh không bị, cộng dồn tháng 0 tới 0; bình quân 5 đợt; khi không bão bình quân -0.07; xác suất tình cờ 0.0000",
+   "ky": "2020-09..2026-11",
+   "n": 5,
+   "khong_chac": {
+    "thap": 0.805,
+    "cao": 1.862,
+    "kieu": "90%, xáo tháng không bão"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2020_10_0",
+   "gia_tri": 1.225,
+   "don_vi": "điểm %",
+   "cach": "đợt 2020_10, cộng dồn tháng 0 tới 0",
+   "ky": "2020-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2022_10_0",
+   "gia_tri": 0.495,
+   "don_vi": "điểm %",
+   "cach": "đợt 2022_10, cộng dồn tháng 0 tới 0",
+   "ky": "2022-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2024_09_0",
+   "gia_tri": 1.664,
+   "don_vi": "điểm %",
+   "cach": "đợt 2024_09, cộng dồn tháng 0 tới 0",
+   "ky": "2024-09",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2025_10_0",
+   "gia_tri": 1.106,
+   "don_vi": "điểm %",
+   "cach": "đợt 2025_10, cộng dồn tháng 0 tới 0",
+   "ky": "2025-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2025_11_0",
+   "gia_tri": 2.18,
+   "don_vi": "điểm %",
+   "cach": "đợt 2025_11, cộng dồn tháng 0 tới 0",
+   "ky": "2025-11",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_cong_don_1",
+   "gia_tri": 1.944,
+   "don_vi": "điểm %",
+   "cach": "giá thực phẩm tỉnh bị bão trừ tỉnh không bị, cộng dồn tháng 0 tới 1; bình quân 5 đợt; khi không bão bình quân -0.16; xác suất tình cờ 0.0000",
+   "ky": "2020-09..2026-11",
+   "n": 5,
+   "khong_chac": {
+    "thap": 1.188,
+    "cao": 2.7,
+    "kieu": "90%, xáo tháng không bão"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2020_10_1",
+   "gia_tri": 3.502,
+   "don_vi": "điểm %",
+   "cach": "đợt 2020_10, cộng dồn tháng 0 tới 1",
+   "ky": "2020-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2022_10_1",
+   "gia_tri": 0.389,
+   "don_vi": "điểm %",
+   "cach": "đợt 2022_10, cộng dồn tháng 0 tới 1",
+   "ky": "2022-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2024_09_1",
+   "gia_tri": 1.916,
+   "don_vi": "điểm %",
+   "cach": "đợt 2024_09, cộng dồn tháng 0 tới 1",
+   "ky": "2024-09",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2025_10_1",
+   "gia_tri": 0.944,
+   "don_vi": "điểm %",
+   "cach": "đợt 2025_10, cộng dồn tháng 0 tới 1",
+   "ky": "2025-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2025_11_1",
+   "gia_tri": 2.97,
+   "don_vi": "điểm %",
+   "cach": "đợt 2025_11, cộng dồn tháng 0 tới 1",
+   "ky": "2025-11",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_cong_don_2",
+   "gia_tri": 1.411,
+   "don_vi": "điểm %",
+   "cach": "giá thực phẩm tỉnh bị bão trừ tỉnh không bị, cộng dồn tháng 0 tới 2; bình quân 5 đợt; khi không bão bình quân -0.17; xác suất tình cờ 0.0093",
+   "ky": "2020-09..2026-11",
+   "n": 5,
+   "khong_chac": {
+    "thap": 0.532,
+    "cao": 2.289,
+    "kieu": "90%, xáo tháng không bão"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2020_10_2",
+   "gia_tri": 2.693,
+   "don_vi": "điểm %",
+   "cach": "đợt 2020_10, cộng dồn tháng 0 tới 2",
+   "ky": "2020-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2022_10_2",
+   "gia_tri": 0.542,
+   "don_vi": "điểm %",
+   "cach": "đợt 2022_10, cộng dồn tháng 0 tới 2",
+   "ky": "2022-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2024_09_2",
+   "gia_tri": 0.245,
+   "don_vi": "điểm %",
+   "cach": "đợt 2024_09, cộng dồn tháng 0 tới 2",
+   "ky": "2024-09",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2025_10_2",
+   "gia_tri": 0.674,
+   "don_vi": "điểm %",
+   "cach": "đợt 2025_10, cộng dồn tháng 0 tới 2",
+   "ky": "2025-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2025_11_2",
+   "gia_tri": 2.898,
+   "don_vi": "điểm %",
+   "cach": "đợt 2025_11, cộng dồn tháng 0 tới 2",
+   "ky": "2025-11",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_cong_don_3",
+   "gia_tri": 1.793,
+   "don_vi": "điểm %",
+   "cach": "giá thực phẩm tỉnh bị bão trừ tỉnh không bị, cộng dồn tháng 0 tới 3; bình quân 5 đợt; khi không bão bình quân -0.16; xác suất tình cờ 0.0030",
+   "ky": "2020-09..2026-11",
+   "n": 5,
+   "khong_chac": {
+    "thap": 0.838,
+    "cao": 2.749,
+    "kieu": "90%, xáo tháng không bão"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2020_10_3",
+   "gia_tri": 2.777,
+   "don_vi": "điểm %",
+   "cach": "đợt 2020_10, cộng dồn tháng 0 tới 3",
+   "ky": "2020-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2022_10_3",
+   "gia_tri": 2.141,
+   "don_vi": "điểm %",
+   "cach": "đợt 2022_10, cộng dồn tháng 0 tới 3",
+   "ky": "2022-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2024_09_3",
+   "gia_tri": -0.506,
+   "don_vi": "điểm %",
+   "cach": "đợt 2024_09, cộng dồn tháng 0 tới 3",
+   "ky": "2024-09",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2025_10_3",
+   "gia_tri": 0.779,
+   "don_vi": "điểm %",
+   "cach": "đợt 2025_10, cộng dồn tháng 0 tới 3",
+   "ky": "2025-10",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_2025_11_3",
+   "gia_tri": 3.776,
+   "don_vi": "điểm %",
+   "cach": "đợt 2025_11, cộng dồn tháng 0 tới 3",
+   "ky": "2025-11",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_gia_truoc",
+   "gia_tri": 0.195,
+   "don_vi": "điểm %",
+   "cach": "phép thử giả: hai tháng trước bão; bình quân 4 đợt; khi không bão bình quân 0.06; xác suất tình cờ 0.7319",
+   "ky": "2020-09..2026-11",
+   "n": 4,
+   "khong_chac": {
+    "thap": -0.719,
+    "cao": 1.109,
+    "kieu": "90%, xáo tháng không bão"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_gia_giao_duc",
+   "gia_tri": -1.013,
+   "don_vi": "điểm %",
+   "cach": "phép thử giả: nhóm giáo dục tháng 0 tới 1; bình quân 5 đợt; khi không bão bình quân -0.05; xác suất tình cờ 0.4000",
+   "ky": "2020-09..2026-11",
+   "n": 5,
+   "khong_chac": {
+    "thap": -3.976,
+    "cao": 1.95,
+    "kieu": "90%, xáo tháng không bão"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_bo_tung_dot_0",
+   "gia_tri": 1.334,
+   "don_vi": "điểm %",
+   "cach": "thấp nhất, cao nhất khi bỏ từng đợt",
+   "ky": "2020-2025",
+   "n": 5,
+   "khong_chac": {
+    "thap": 1.122,
+    "cao": 1.544,
+    "kieu": "bỏ từng đợt"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_bo_tung_dot_1",
+   "gia_tri": 1.944,
+   "don_vi": "điểm %",
+   "cach": "thấp nhất, cao nhất khi bỏ từng đợt",
+   "ky": "2020-2025",
+   "n": 5,
+   "khong_chac": {
+    "thap": 1.555,
+    "cao": 2.333,
+    "kieu": "bỏ từng đợt"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_gao_6",
+   "gia_tri": 2.091,
+   "don_vi": "% cho +10%",
+   "cach": "lương thực trong CPI khi gạo Thái +10%, cộng dồn trễ 0-6",
+   "ky": "2009-11..2025-06",
+   "n": 179,
+   "khong_chac": {
+    "thap": 1.296,
+    "cao": 2.886,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_gao_3",
+   "gia_tri": 1.611,
+   "don_vi": "% cho +10%",
+   "cach": "lương thực trong CPI khi gạo Thái +10%, cộng dồn trễ 0-3",
+   "ky": "2009-11..2025-06",
+   "n": 179,
+   "khong_chac": {
+    "thap": 0.942,
+    "cao": 2.28,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_gao_9",
+   "gia_tri": 1.429,
+   "don_vi": "% cho +10%",
+   "cach": "lương thực trong CPI khi gạo Thái +10%, cộng dồn trễ 0-9",
+   "ky": "2009-11..2025-06",
+   "n": 179,
+   "khong_chac": {
+    "thap": 0.433,
+    "cao": 2.425,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_gao_6_truoc2017",
+   "gia_tri": 2.685,
+   "don_vi": "% cho +10%",
+   "cach": "lương thực trong CPI khi gạo Thái +10%, cộng dồn trễ 0-6",
+   "ky": "2009-11..2016-12",
+   "n": 78,
+   "khong_chac": {
+    "thap": 0.533,
+    "cao": 4.836,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_gao_6_tu2017",
+   "gia_tri": 1.662,
+   "don_vi": "% cho +10%",
+   "cach": "lương thực trong CPI khi gạo Thái +10%, cộng dồn trễ 0-6",
+   "ky": "2017-01..2025-06",
+   "n": 101,
+   "khong_chac": {
+    "thap": 0.745,
+    "cao": 2.578,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_gao_gia_sau",
+   "gia_tri": -0.505,
+   "don_vi": "% cho +10%",
+   "cach": "phép thử giả: gạo Thái ba tháng sau",
+   "ky": "2009-11..2025-06",
+   "n": 176,
+   "khong_chac": {
+    "thap": -1.178,
+    "cao": 0.168,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_anngoai_len",
+   "gia_tri": 0.589,
+   "don_vi": "% cho 1%",
+   "cach": "ăn uống ngoài theo len, cộng dồn trễ 0-3",
+   "ky": "2009-11..2026-11",
+   "n": 181,
+   "khong_chac": {
+    "thap": 0.508,
+    "cao": 0.67,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_anngoai_xuong",
+   "gia_tri": 0.179,
+   "don_vi": "% cho 1%",
+   "cach": "ăn uống ngoài theo xuong, cộng dồn trễ 0-3",
+   "ky": "2009-11..2026-11",
+   "n": 181,
+   "khong_chac": {
+    "thap": -0.032,
+    "cao": 0.39,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_anngoai_giao_thong",
+   "gia_tri": 0.063,
+   "don_vi": "% cho 1%",
+   "cach": "ăn uống ngoài theo giao_thong, cộng dồn trễ 0-3",
+   "ky": "2009-11..2026-11",
+   "n": 181,
+   "khong_chac": {
+    "thap": 0.028,
+    "cao": 0.097,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_anngoai_chenh",
+   "gia_tri": 0.41,
+   "don_vi": "% cho 1%",
+   "cach": "phần lên trừ phần xuống",
+   "ky": "2009-11..2026-11",
+   "n": 181,
+   "khong_chac": {
+    "thap": 0.174,
+    "cao": 0.646,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_anngoai_2017_len",
+   "gia_tri": 0.439,
+   "don_vi": "% cho 1%",
+   "cach": "ăn uống ngoài theo len, cộng dồn trễ 0-3",
+   "ky": "2017-01..2026-11",
+   "n": 115,
+   "khong_chac": {
+    "thap": 0.355,
+    "cao": 0.523,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_anngoai_2017_xuong",
+   "gia_tri": 0.295,
+   "don_vi": "% cho 1%",
+   "cach": "ăn uống ngoài theo xuong, cộng dồn trễ 0-3",
+   "ky": "2017-01..2026-11",
+   "n": 115,
+   "khong_chac": {
+    "thap": 0.131,
+    "cao": 0.459,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_anngoai_2017_giao_thong",
+   "gia_tri": 0.049,
+   "don_vi": "% cho 1%",
+   "cach": "ăn uống ngoài theo giao_thong, cộng dồn trễ 0-3",
+   "ky": "2017-01..2026-11",
+   "n": 115,
+   "khong_chac": {
+    "thap": 0.005,
+    "cao": 0.094,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_anngoai_2017_chenh",
+   "gia_tri": 0.144,
+   "don_vi": "% cho 1%",
+   "cach": "phần lên trừ phần xuống",
+   "ky": "2017-01..2026-11",
+   "n": 115,
+   "khong_chac": {
+    "thap": -0.044,
+    "cao": 0.332,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_anngoai_khongxang_len",
+   "gia_tri": 0.618,
+   "don_vi": "% cho 1%",
+   "cach": "ăn uống ngoài theo len, cộng dồn trễ 0-3",
+   "ky": "2009-11..2026-11",
+   "n": 181,
+   "khong_chac": {
+    "thap": 0.524,
+    "cao": 0.712,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_anngoai_khongxang_xuong",
+   "gia_tri": 0.116,
+   "don_vi": "% cho 1%",
+   "cach": "ăn uống ngoài theo xuong, cộng dồn trễ 0-3",
+   "ky": "2009-11..2026-11",
+   "n": 181,
+   "khong_chac": {
+    "thap": -0.117,
+    "cao": 0.35,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_anngoai_khongxang_chenh",
+   "gia_tri": 0.501,
+   "don_vi": "% cho 1%",
+   "cach": "phần lên trừ phần xuống",
+   "ky": "2009-11..2026-11",
+   "n": 181,
+   "khong_chac": {
+    "thap": 0.241,
+    "cao": 0.762,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_anngoai_gia_sau",
+   "gia_tri": 0.023,
+   "don_vi": "% cho +1%",
+   "cach": "phép thử giả: thực phẩm hai tháng sau",
+   "ky": "2009-11..2026-11",
+   "n": 171,
+   "khong_chac": {
+    "thap": -0.095,
+    "cao": 0.142,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_xang_chiphi",
+   "gia_tri": 5.605,
+   "don_vi": "điểm cho +10%",
+   "cach": "số dư chi phí theo giá xăng dầu quý này và quý trước",
+   "ky": "2020Q2..2026Q3",
+   "n": 26,
+   "khong_chac": {
+    "thap": 2.442,
+    "cao": 8.768,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_xang_chiphi_hieu",
+   "gia_tri": 4.004,
+   "don_vi": "điểm cho +10%",
+   "cach": "như trên, hiệu quý so quý",
+   "ky": "2020Q2..2026Q3",
+   "n": 25,
+   "khong_chac": {
+    "thap": 1.573,
+    "cao": 6.436,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_xang_gia_sau",
+   "gia_tri": -1.589,
+   "don_vi": "điểm cho +10%",
+   "cach": "phép thử giả: giá xăng dầu quý sau",
+   "ky": "2020Q2..2026Q3",
+   "n": 26,
+   "khong_chac": {
+    "thap": -4.836,
+    "cao": 1.659,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_giaban_hieu",
+   "gia_tri": 8.093,
+   "don_vi": "điểm cho +10 điểm",
+   "cach": "số dư giá bán theo số dư chi phí, hiệu quý so quý",
+   "ky": "2020Q2..2026Q3",
+   "n": 25,
+   "khong_chac": {
+    "thap": 5.884,
+    "cao": 10.303,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_giaban_muc",
+   "gia_tri": 7.832,
+   "don_vi": "điểm cho +10 điểm",
+   "cach": "như trên, theo mức",
+   "ky": "2020Q2..2026Q3",
+   "n": 26,
+   "khong_chac": {
+    "thap": 6.812,
+    "cao": 8.852,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_giaban_gia_sau",
+   "gia_tri": 0.789,
+   "don_vi": "điểm cho +10 điểm",
+   "cach": "phép thử giả: chi phí quý sau",
+   "ky": "2020Q2..2026Q3",
+   "n": 24,
+   "khong_chac": {
+    "thap": -0.672,
+    "cao": 2.25,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_ti_le_tang_gia",
+   "gia_tri": 59.163,
+   "don_vi": "%",
+   "cach": "tỷ lệ báo giá bán tăng chia tỷ lệ báo chi phí tăng, bình quân các quý",
+   "ky": "2020Q2..2026Q3",
+   "n": 26,
+   "khong_chac": {
+    "thap": 51.768,
+    "cao": 69.974,
+    "kieu": "thấp nhất, cao nhất các quý"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_ti_le_tang_gia_2026q3",
+   "gia_tri": 63.898,
+   "don_vi": "%",
+   "cach": "quý III/2026",
+   "ky": "2026Q3",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_luong_2022q3",
+   "gia_tri": -4.05,
+   "don_vi": "điểm",
+   "cach": "số dư chi phí quý có lương tối thiểu mới trừ bình quân hai quý kề",
+   "ky": "2022Q3",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_luong_2024q3",
+   "gia_tri": 1.2,
+   "don_vi": "điểm",
+   "cach": "số dư chi phí quý có lương tối thiểu mới trừ bình quân hai quý kề",
+   "ky": "2024Q3",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_luong_2026q1",
+   "gia_tri": 5.05,
+   "don_vi": "điểm",
+   "cach": "số dư chi phí quý có lương tối thiểu mới trừ bình quân hai quý kề",
+   "ky": "2026Q1",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_anngoai_t7_2022",
+   "gia_tri": 1.707,
+   "don_vi": "điểm %",
+   "cach": "ăn uống ngoài tháng 7-8/2022 trừ trung vị các năm không đổi lương giữa năm từ 2016",
+   "ky": "2022",
+   "n": 11,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_anngoai_t7_2024",
+   "gia_tri": 0.207,
+   "don_vi": "điểm %",
+   "cach": "ăn uống ngoài tháng 7-8/2024 trừ trung vị các năm không đổi lương giữa năm từ 2016",
+   "ky": "2024",
+   "n": 11,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_trong_so_an_uong",
+   "gia_tri": 35.862,
+   "don_vi": "% giỏ CPI",
+   "cach": "đóng góp 1,56 điểm chia mức tăng 4,35%",
+   "ky": "bình quân 11 tháng 2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": 35.556,
+    "cao": 35.897,
+    "kieu": "ba cách chia số đã làm tròn"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_trong_so_thuc_pham",
+   "gia_tri": 21.849,
+   "don_vi": "% giỏ CPI",
+   "cach": "0,26 điểm chia 1,19%",
+   "ky": "2026-11",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_trong_so_luong_thuc",
+   "gia_tri": 3.692,
+   "don_vi": "% giỏ CPI",
+   "cach": "0,45 điểm chia 12,19%",
+   "ky": "năm 2024",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_trong_so_an_ngoai",
+   "gia_tri": 10.322,
+   "don_vi": "% giỏ CPI",
+   "cach": "ăn uống trừ thực phẩm trừ lương thực",
+   "ky": "2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_phan_an_uong_trong_cpi",
+   "gia_tri": 35.135,
+   "don_vi": "%",
+   "cach": "1,56 điểm trong 4,44%",
+   "ky": "bình quân 11 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_dong_gop_an_ngoai",
+   "gia_tri": 0.729,
+   "don_vi": "điểm %",
+   "cach": "trọng số ăn ngoài nhân 7,06%",
+   "ky": "bình quân 11 tháng 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "xấp xỉ, vì trọng số suy từ số làm tròn"
+  },
+  {
+   "id": "p19_trong_so_thit_lon",
+   "gia_tri": 4.138,
+   "don_vi": "% giỏ CPI",
+   "cach": "0,12 điểm chia 2,9%",
+   "ky": "2026-03",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_vao_cpi",
+   "gia_tri": 0.425,
+   "don_vi": "điểm %",
+   "cach": "giá thực phẩm +1,944 điểm nhân trọng số thực phẩm",
+   "ky": "CPI của riêng tỉnh bị bão",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_gao_vao_cpi",
+   "gia_tri": 0.077,
+   "don_vi": "điểm % cho +10%",
+   "cach": "lương thực +2,091% nhân trọng số lương thực",
+   "ky": "toàn kỳ",
+   "n": 179,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_heo_2019",
+   "gia_tri": 14.139,
+   "don_vi": "%",
+   "cach": "giá thực phẩm cộng dồn 9/2019 tới 1/2020",
+   "ky": "2019-09..2020-01",
+   "n": 5,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_heo_2025_dau",
+   "gia_tri": -0.036,
+   "don_vi": "%",
+   "cach": "giá thực phẩm cộng dồn 7-8/2025",
+   "ky": "2025-07..2025-08",
+   "n": 2,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_tp_2026_3_11",
+   "gia_tri": -3.044,
+   "don_vi": "%",
+   "cach": "giá thực phẩm cộng dồn 3-11/2026",
+   "ky": "2026-03..2026-11",
+   "n": 9,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_mu_0",
+   "gia_tri": 0.8,
+   "don_vi": "điểm %",
+   "cach": "chỉ hai đợt chưa nhìn trước (10/2022, 10/2025), tháng 0 tới 0; xác suất tình cờ 0.125",
+   "ky": "2022, 2025",
+   "n": 2,
+   "khong_chac": {
+    "thap": -0.074,
+    "cao": 1.674,
+    "kieu": "90%, xáo tháng không bão"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p19_bao_mu_1",
+   "gia_tri": 0.666,
+   "don_vi": "điểm %",
+   "cach": "chỉ hai đợt chưa nhìn trước (10/2022, 10/2025), tháng 0 tới 1; xác suất tình cờ 0.341",
+   "ky": "2022, 2025",
+   "n": 2,
+   "khong_chac": {
+    "thap": -0.494,
+    "cao": 1.827,
+    "kieu": "90%, xáo tháng không bão"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_vd_nhan_cong",
+   "gia_tri": 20.047,
+   "don_vi": "% doanh thu",
+   "cach": "3 người x 6,6 triệu x 1,215; quán GIẢ ĐỊNH: doanh thu 120 triệu/tháng, nguyên liệu 38%, 3 người làm lương 6,6 triệu, vay 200 triệu, tiền điện 4 triệu",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_vd_luong_thap",
+   "gia_tri": 0.21,
+   "don_vi": "% doanh thu",
+   "cach": "chỉ nền đóng bảo hiểm tăng 390.000 đồng/người x 21,5%",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_vd_luong_cao",
+   "gia_tri": 1.472,
+   "don_vi": "% doanh thu",
+   "cach": "cả quỹ lương tăng theo tỷ lệ 5,7/5,31",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_vd_luong_thap_dong",
+   "gia_tri": 251.55,
+   "don_vi": "nghìn đồng/tháng",
+   "cach": "như trên",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_vd_luong_cao_dong",
+   "gia_tri": 1766.898,
+   "don_vi": "nghìn đồng/tháng",
+   "cach": "như trên",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_vd_lai",
+   "gia_tri": 0.278,
+   "don_vi": "% doanh thu",
+   "cach": "lãi tăng 2 điểm %/năm trên 200 triệu",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_vd_lai_dong",
+   "gia_tri": 333.333,
+   "don_vi": "nghìn đồng/tháng",
+   "cach": "như trên",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_vd_dien",
+   "gia_tri": -0.067,
+   "don_vi": "% doanh thu",
+   "cach": "tiền điện 4 triệu, giá giảm 2%",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_vd_dien_dong",
+   "gia_tri": -80.0,
+   "don_vi": "nghìn đồng/tháng",
+   "cach": "như trên",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_vd_nguyen_lieu",
+   "gia_tri": 1.9,
+   "don_vi": "% doanh thu",
+   "cach": "nguyên liệu đổi 5%",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_vd_nguyen_lieu_dong",
+   "gia_tri": 2280.0,
+   "don_vi": "nghìn đồng/tháng",
+   "cach": "như trên",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_vd_ke_toan",
+   "gia_tri": 0.833,
+   "don_vi": "% doanh thu",
+   "cach": "thuê kê khai 1 triệu/tháng",
+   "ky": "giả định",
+   "n": 1,
+   "khong_chac": {
+    "thap": 0.833,
+    "cao": 2.5,
+    "kieu": "phí 1 tới 3 triệu"
+   },
+   "dung_ket_noi": false
+  },
+  {
+   "id": "p18_gtgt",
+   "gia_tri": 1.852,
+   "don_vi": "%",
+   "cach": "giá gồm thuế khi thuế từ 8% lên 10%, tính hết vào giá",
+   "ky": "từ 1/1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "S_bao_bay_dot_0",
+   "gia_tri": 1.06,
+   "don_vi": "điểm %",
+   "cach": "như p19_bao_cong_don_0, thêm lũ Huế – Đà Nẵng 11/2023 và bão 10/2024",
+   "ky": "2020-10..2025-11",
+   "n": 7,
+   "khong_chac": {
+    "thap": 0.341,
+    "cao": 2.18,
+    "kieu": "đợt thấp nhất, cao nhất"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_bao_bay_dot_1",
+   "gia_tri": 1.519,
+   "don_vi": "điểm %",
+   "cach": "như p19_bao_cong_don_1, thêm lũ Huế – Đà Nẵng 11/2023 và bão 10/2024",
+   "ky": "2020-10..2025-11",
+   "n": 7,
+   "khong_chac": {
+    "thap": 0.383,
+    "cao": 3.502,
+    "kieu": "đợt thấp nhất, cao nhất"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_gao_2012_6_2023",
+   "gia_tri": 0.641,
+   "don_vi": "% cho +10%",
+   "cach": "lương thực trong CPI khi gạo Thái +10%, cộng dồn trễ 0-6",
+   "ky": "2012-01..2023-06",
+   "n": 129,
+   "khong_chac": {
+    "thap": -0.109,
+    "cao": 1.392,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  },
+  {
+   "id": "S_xang_bo_2022",
+   "gia_tri": 3.321,
+   "don_vi": "điểm cho +10%",
+   "cach": "như p18_xang_chiphi, bỏ ba quý đầu 2022",
+   "ky": "2020Q2..2026Q3",
+   "n": 23,
+   "khong_chac": {
+    "thap": 1.129,
+    "cao": 5.513,
+    "kieu": "90% Newey-West"
+   },
+   "dung_ket_noi": false,
+   "ghi_chu": "thêm sau khi có người soát"
+  }
+ ]
+}

@@ -17,8 +17,21 @@ quan_he:
       - giá đổi vài ngày một lần, ngày đi lấy giá làm lệch số tháng, như tháng 3 và 4/2026
       - cùng tháng có cú đổi khác như viện phí, điện, gas, bão lũ
     bang_chung: [c01, c04, c63, c67, c08, c09, c68, c69, c05, c07, c60, c61, c12, c65, c15, c38, c50, c55, c56, c75, c76]
+  - nguyen_nhan: Giá thực phẩm (thịt, cá, rau)
+    chieu: "+"
+    muc_do: {thap: 2.1, cao: 2.2, don_vi: "điểm % CPI / +10% giá thực phẩm, tính thẳng từ tỷ trọng trong rổ", cach_tinh: [S_thuc_pham_thap, S_thuc_pham_cao]}
+    do_tre: {tu: 0, den: 0, don_vi: tháng}
+    tin_cay_chieu: vua
+    tin_cay_muc_do: vua
+    hien_nay: dung
+    dung_khi:
+      - tính riêng phần thực phẩm góp vào CPI, không tính phần lan sang quán ăn
+    gay_khi:
+      - Cục Thống kê đổi rổ hàng hoặc quyền số
+      - nhóm khác đổi giá ngược lại cùng tháng, nên CPI chung không đi theo
+    bang_chung: [c79, c80]
 giai_thich_khac:
-  - Giá ăn uống và thực phẩm, nhất là sau bão lũ
+  - Giá ăn uống ngoài và lương thực
   - Tiền thuê nhà, vật liệu xây dựng, điện và gas
   - Quyết định hành chính như viện phí, học phí, thuế giá trị gia tăng
   - Nền so sánh của năm trước cao hay thấp
@@ -39,6 +52,8 @@ CPI đo giá của một rổ hàng mà gia đình hay mua. "CPI tăng 3%" nghĩ
 ## Vì sao xăng dầu kéo CPI
 
 **Đường thẳng:** xăng dầu nằm ngay trong rổ. Cục Thống kê từng tính: xăng dầu tăng 10% thì CPI tăng 0,36 điểm [c01]. Với rổ mới từ 11/2025, đo được từ 0,39 tới 0,47, mới có 13 tháng [4B2_tu_11_2025_gia_tran, 4B2_tu_11_2025_F_yoy].
+
+**Thực phẩm còn nặng hơn xăng dầu.** Thịt, cá, rau tăng 10% thì CPI thêm khoảng 2,1–2,2 điểm, chỉ vì chiếm phần lớn trong rổ. Tháng 11/2026 thực phẩm giảm 1,19%, kéo CPI xuống 0,26 điểm [c79]. Vì sao giá thực phẩm đổi thì xem thẻ vn-gia-thuc-pham.
 
 **Đường vòng:** xe chở hàng, xe khách, quán ăn tốn thêm tiền xăng, có thể tăng giá theo. Chưa đo được.
 
