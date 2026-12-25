@@ -21,7 +21,7 @@ rui_ro_chinh_tri:
   - {ten: Căng thẳng thương mại với Mỹ, noi_dung: "Đang đình chiến, nhưng thuế mới vẫn trên bàn", giai_doan: ha_nhiet, ma: [cn22, cn23, cn26]}
   - {ten: Tranh chấp chip, noi_dung: "Quốc hội Mỹ thông qua luật siết xuất khẩu chip, chờ Tổng thống; Trung Quốc phản đối", giai_doan: leo_thang, ma: [cn30, cn31]}
   - {ten: Đất hiếm, noi_dung: "Trung Quốc giữ quyền cấp phép xuất khẩu; Mỹ vẫn đòi làm đủ cam kết", giai_doan: am_i, ma: [cn29, cn30]}
-  - {ten: Đài Loan, noi_dung: "Cuối 2025 có tập trận bắn đạn thật; Mỹ hoãn một gói vũ khí. Chưa thấy đợt tập trận lớn mới cuối 2026", giai_doan: am_i, ma: [cn32, cn33]}
+  - {ten: Đài Loan, noi_dung: "Cuối 2025 có tập trận bắn đạn thật; năm 2026 tàu Trung Quốc quanh đảo nhiều hơn, theo số của Đài Loan. Chưa thấy tập trận lớn mới cuối 2026", giai_doan: leo_thang, ma: [cn32, cn33, nuoc-dai-loan/tw25, nuoc-dai-loan/tw60]}
 moc_sap_toi:
   - {ngay: "2027-01-05", viec: "Hết hạn góp ý về thuế Mỹ vì dư thừa công suất", ma: [cn27]}
   - {ngay: "2027-01-25", viec: "Mỹ bắt đầu điều trần về thuế này", ma: [cn27]}
@@ -85,7 +85,7 @@ Ngân hàng trung ương giữ lãi suất chính sách 1,4%, tính tới tháng
 
 **Đất hiếm và chip.** Trung Quốc cấp phép xuất đất hiếm, Mỹ siết chip [cn30]. Tháng 11, Mỹ vẫn đòi Trung Quốc làm đủ cam kết [cn29]. Luật siết chip mới đã qua Quốc hội Mỹ, chưa ký [cn31].
 
-**Đài Loan.** Cuối 2025 có tập trận bắn đạn thật [cn32]. Mỹ hoãn gói vũ khí 14 tỷ USD [cn33].
+**Đài Loan.** Cuối 2025 có tập trận bắn đạn thật [cn32]. Tháng 7/2026, Đài Loan đếm được 244 tàu Trung Quốc quanh đảo, cùng tháng năm trước là 58 [nuoc-dai-loan/tw25]. Mỹ hoãn gói vũ khí 14 tỷ USD [cn33].
 
 ## Chạm tới Việt Nam thế nào
 

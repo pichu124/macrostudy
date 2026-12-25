@@ -1,0 +1,35 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "tw_twd_2026",
+   "gia_tri": -5.3,
+   "don_vi": "%",
+   "cach": "tỷ giá cuối 2025 chia tỷ giá 18/12/2026, trừ 1; số âm là Đài tệ mất giá",
+   "ky": "31/12/2025-18/12/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "tw_vn_nhap_tang",
+   "gia_tri": 45.2,
+   "don_vi": "%",
+   "cach": "nhập năm 2025 chia nhập năm 2024, trừ 1",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "tw_vn_nhap_sieu",
+   "gia_tri": 26.4,
+   "don_vi": "tỷ USD",
+   "cach": "nhập trừ xuất của Việt Nam với Đài Loan",
+   "ky": "2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}
