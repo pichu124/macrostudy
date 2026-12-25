@@ -3,17 +3,22 @@ loai: chinh_sach
 ten: Luật Nhà ở mới
 ban_hanh: Quốc hội
 so_hieu: 56/2026/QH16
-thay_doi: Thay luật nhà ở hiện hành. Cùng áp dụng từ 1/7/2027 với Luật Đất đai mới và Luật Kinh doanh bất động sản mới
-ngay_cong_bo: "2026-11-21"
-ngay_hieu_luc: "2027-07-01"
-ngay_het_han: ""
-sau_khi_het_han: ""
+thay_doi: Thay luật nhà ở hiện hành. Cùng áp dụng từ 1/7/2027 với Luật Đất đai mới và Luật Kinh doanh bất động sản
+  mới. Sau 5 năm từ khi trả đủ tiền, nhà ở xã hội chỉ được bán lại cho người thuộc diện được mua; luật cũ cho bán
+  theo cơ chế thị trường. Người đã ký mua với chủ đầu tư mà tới 1/7/2027 chưa bán lại cũng theo luật mới
+ngay_cong_bo: '2026-11-21'
+ngay_hieu_luc: '2027-07-01'
+ngay_het_han: ''
+sau_khi_het_han: ''
 kenh: giá nhà đất, nhà ở xã hội
-the: ["12"]
+the:
+- '12'
 giai_doan: da_ban_hanh
 bang_chung:
-  - luat-nha-o-56-2026-chinh-phu
-  - luat-nha-o-56-2026-so-hieu
-  - luat-nha-o-56-2026-hieu-luc
-  - vn-luat-nha-o-56-hieu-luc
+- luat-nha-o-56-2026-chinh-phu
+- luat-nha-o-56-2026-so-hieu
+- luat-nha-o-56-2026-hieu-luc
+- vn-luat-nha-o-56-hieu-luc
+- luat-nha-o-56-ban-lai-noxh
+- luat-nha-o-56-noxh-chuyen-tiep
 thay_the_boi: null

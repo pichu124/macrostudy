@@ -1,0 +1,155 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "nd_dau",
+   "gia_tri": 7.34,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "Tiền trả = Nợ × i / (1 − (1+i)^−n), i = lãi năm/12, n = số tháng còn lại. Nợ 1.000 triệu, 6,3%/năm, 240 tháng, trả đều",
+   "ky": "ví dụ, 2025–2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nd_no_con",
+   "gia_tri": 947.0,
+   "don_vi": "triệu đồng",
+   "cach": "Nợ còn lại sau 24 tháng: mỗi tháng nợ × (1+i) − tiền trả",
+   "ky": "ví dụ, 2025–2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nd_sau_10",
+   "gia_tri": 9.47,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "Tiền trả = Nợ × i / (1 − (1+i)^−n), i = lãi năm/12, n = số tháng còn lại. Nợ nd_no_con, 10%/năm, 216 tháng còn lại",
+   "ky": "ví dụ, 2025–2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nd_them_10",
+   "gia_tri": 2.13,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "nd_sau_10 − nd_dau",
+   "ky": "ví dụ, 2025–2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nd_tang_10",
+   "gia_tri": 29.0,
+   "don_vi": "%",
+   "cach": "nd_sau_10 / nd_dau − 1",
+   "ky": "ví dụ, 2025–2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nd_sau_12",
+   "gia_tri": 10.72,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "Tiền trả = Nợ × i / (1 − (1+i)^−n), i = lãi năm/12, n = số tháng còn lại. Nợ nd_no_con, 12%/năm, 216 tháng còn lại",
+   "ky": "ví dụ, 2025–2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nd_them_12",
+   "gia_tri": 3.38,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "nd_sau_12 − nd_dau",
+   "ky": "ví dụ, 2025–2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nd_tang_12",
+   "gia_tri": 46.0,
+   "don_vi": "%",
+   "cach": "nd_sau_12 / nd_dau − 1",
+   "ky": "ví dụ, 2025–2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nd_sau_143",
+   "gia_tri": 12.23,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "Tiền trả = Nợ × i / (1 − (1+i)^−n), i = lãi năm/12, n = số tháng còn lại. Nợ nd_no_con, 14,3%/năm, 216 tháng còn lại",
+   "ky": "ví dụ, 2025–2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nd_them_143",
+   "gia_tri": 4.89,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "nd_sau_143 − nd_dau",
+   "ky": "ví dụ, 2025–2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nd_tang_143",
+   "gia_tri": 67.0,
+   "don_vi": "%",
+   "cach": "nd_sau_143 / nd_dau − 1",
+   "ky": "ví dụ, 2025–2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nd_goc_deu_truoc",
+   "gia_tri": 8.91,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "Gốc 1.000/240 + lãi 6,3%/12 trên nợ còn lại, tháng 24",
+   "ky": "ví dụ, 2025–2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nd_goc_deu_sau",
+   "gia_tri": 14.89,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "Gốc 1.000/240 + lãi 14,3%/12 trên nợ còn lại, tháng 25",
+   "ky": "ví dụ, 2025–2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nd_hoan_truoc",
+   "gia_tri": 5.25,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "Chỉ trả lãi: 1.000 × 6,3%/12",
+   "ky": "ví dụ, 2025–2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "nd_hoan_sau",
+   "gia_tri": 11.92,
+   "don_vi": "triệu đồng/tháng",
+   "cach": "Chỉ trả lãi: 1.000 × 14,3%/12",
+   "ky": "ví dụ, 2025–2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}

@@ -3,18 +3,22 @@ loai: chinh_sach
 ten: Luật Kinh doanh bất động sản mới
 ban_hanh: Quốc hội
 so_hieu: 48/2026/QH16
-thay_doi: >-
-  Thay Luật Kinh doanh bất động sản 2023, cùng áp dụng với Luật Đất đai và Luật Nhà ở mới. Có một nghị quyết của Quốc hội trùng số
-  48/2026/QH16, đừng nhầm. Chưa đọc hết nội dung thay đổi
-ngay_cong_bo: "2026-11-21"
-ngay_hieu_luc: "2027-07-01"
-ngay_het_han: ""
-sau_khi_het_han: ""
+thay_doi: Thay Luật Kinh doanh bất động sản 2023, cùng áp dụng với Luật Đất đai và Luật Nhà ở mới. Chủ đầu tư không
+  được thu tiền dưới mọi hình thức để giữ việc ký hợp đồng trước khi bất động sản đủ điều kiện bán (Điều 10.4);
+  Luật 2023 đã giới hạn cọc 5% và chỉ cho nhận khi đủ điều kiện. Hợp đồng đã ký theo luật cũ thì tiếp tục theo luật
+  cũ, phần sửa đổi về sau theo luật mới. Có một nghị quyết của Quốc hội trùng số 48/2026/QH16, đừng nhầm
+ngay_cong_bo: '2026-11-21'
+ngay_hieu_luc: '2027-07-01'
+ngay_het_han: ''
+sau_khi_het_han: ''
 kenh: giá nhà đất, hoạt động của doanh nghiệp bất động sản
-the: ["11", "12"]
+the:
+- '11'
+- '12'
 giai_doan: da_ban_hanh
 bang_chung:
-  - luat-kdbds-48-2026-chinh-phu
-  - luat-kdbds-48-2026-hieu-luc
-  - vn-luat-kdbds-48-hieu-luc
+- luat-kdbds-48-2026-chinh-phu
+- luat-kdbds-48-2026-hieu-luc
+- vn-luat-kdbds-48-hieu-luc
+- luat-kdbds-48-khong-thu-tien-som
 thay_the_boi: null
