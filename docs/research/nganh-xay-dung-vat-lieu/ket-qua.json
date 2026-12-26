@@ -1,0 +1,95 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "xd_vl",
+   "gia_tri": 30,
+   "don_vi": "triệu đồng",
+   "cach": "600 (giả định) × 5%",
+   "ky": "ví dụ, đầu 2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "xd_cong",
+   "gia_tri": 60,
+   "don_vi": "triệu đồng",
+   "cach": "300 (giả định) × 20%, mức một nhà thầu kể ở xd14",
+   "ky": "ví dụ, đầu 2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "xd_tong",
+   "gia_tri": 90,
+   "don_vi": "triệu đồng",
+   "cach": "xd_vl + xd_cong",
+   "ky": "ví dụ, đầu 2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "xd_thue",
+   "gia_tri": 20,
+   "don_vi": "triệu đồng",
+   "cach": "1.000 × (10% − 8%), tính trên giá chưa thuế",
+   "ky": "ví dụ, đầu 2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "xd_lai_thap",
+   "gia_tri": 12.6,
+   "don_vi": "triệu đồng",
+   "cach": "300 × 8,4% × 6/12 (300 và 6 tháng là giả định)",
+   "ky": "ví dụ, đầu 2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "xd_lai_cao",
+   "gia_tri": 16.4,
+   "don_vi": "triệu đồng",
+   "cach": "300 × 10,9% × 6/12",
+   "ky": "ví dụ, đầu 2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "xd_cat",
+   "gia_tri": 4.4,
+   "don_vi": "%",
+   "cach": "0,69 / 15,56 triệu m³ (xd20)",
+   "ky": "4/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "xd_noxh",
+   "gia_tri": 2.1,
+   "don_vi": "lần",
+   "cach": "176.818 (xd27) / 82.470 (xd26)",
+   "ky": "2027 so với dự kiến 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "xd_gn",
+   "gia_tri": 78.2,
+   "don_vi": "%",
+   "cach": "872.412,4 (xd23) / 1.115.662,4 (xd46)",
+   "ky": "tới 17/12/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "phuong_phap_sha256": null,
+ "so": [
+  {
+   "id": "dk_tq_t11",
+   "gia_tri": -6.8,
+   "don_vi": "%",
+   "cach": "khách tháng 11/2026 (ước tính) chia tháng 11/2025, trừ 1. Một tháng, số ước tính",
+   "ky": "11/2026 so 11/2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dk_han_t11",
+   "gia_tri": -16.1,
+   "don_vi": "%",
+   "cach": "khách tháng 11/2026 (ước tính) chia tháng 11/2025, trừ 1. Một tháng, số ước tính",
+   "ky": "11/2026 so 11/2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dk_nga_t11",
+   "gia_tri": 27.0,
+   "don_vi": "%",
+   "cach": "khách tháng 11/2026 (ước tính) chia tháng 11/2025, trừ 1. Một tháng, số ước tính",
+   "ky": "11/2026 so 11/2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dk_an_t11",
+   "gia_tri": 9.5,
+   "don_vi": "%",
+   "cach": "khách tháng 11/2026 (ước tính) chia tháng 11/2025, trừ 1. Một tháng, số ước tính",
+   "ky": "11/2026 so 11/2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dk_tru_hai",
+   "gia_tri": 11.0,
+   "don_vi": "%",
+   "cach": "tổng khách trừ Trung Quốc, Hàn Quốc; tháng 11/2026 (ước tính) chia tháng 11/2025, trừ 1. Một tháng, số ước tính",
+   "ky": "11/2026 so 11/2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dk_cam_t11",
+   "gia_tri": 71.7,
+   "don_vi": "%",
+   "cach": "như dk_tq_t11. Một tháng, số ước tính",
+   "ky": "11/2026 so 11/2025",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dk_ba_nuoc",
+   "gia_tri": 45.7,
+   "don_vi": "%",
+   "cach": "(Trung Quốc + Hàn Quốc + Nga) ÷ tổng khách quốc tế",
+   "ky": "1–11/2026",
+   "n": 11,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dk_an_phan",
+   "gia_tri": 3.9,
+   "don_vi": "%",
+   "cach": "khách Ấn Độ ÷ tổng khách quốc tế",
+   "ky": "1–11/2026",
+   "n": 11,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dk_ca_nam_gia_dinh",
+   "gia_tri": 23.6,
+   "don_vi": "triệu lượt",
+   "cach": "11 tháng 2026 + tháng 12/2025; giả định, chưa phải số công bố",
+   "ky": "2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dk_can_tang_thap",
+   "gia_tri": 19,
+   "don_vi": "%",
+   "cach": "28 triệu ÷ dk_ca_nam_gia_dinh − 1; dk05",
+   "ky": "2027 so 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dk_can_tang_cao",
+   "gia_tri": 23,
+   "don_vi": "%",
+   "cach": "29 triệu ÷ dk_ca_nam_gia_dinh − 1; dk05",
+   "ky": "2027 so 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dk_thue_2026",
+   "gia_tri": 94,
+   "don_vi": "triệu đồng/năm",
+   "cach": "2.000 × 5% × (1 − 20%) + (2.000 − 1.000) × 2% × (1 − 30%); dk12, dk13, nganh-quan-an/qa12, qa17, qa18",
+   "ky": "2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dk_thue_2027",
+   "gia_tri": 114,
+   "don_vi": "triệu đồng/năm",
+   "cach": "2.000 × 5% + (2.000 − 1.000) × 2% × (1 − 30%)",
+   "ky": "2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dk_thue_them",
+   "gia_tri": 20,
+   "don_vi": "triệu đồng/năm",
+   "cach": "dk_thue_2027 − dk_thue_2026",
+   "ky": "2027 so 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dk_thue_them_pct",
+   "gia_tri": 1.0,
+   "don_vi": "% doanh thu",
+   "cach": "5% − 5% × 80%",
+   "ky": "2027 so 2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dk_phong_moi",
+   "gia_tri": 1100000,
+   "don_vi": "đồng/đêm",
+   "cach": "1.080.000 ÷ 1,08 × 1,10",
+   "ky": "từ 1/1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dk_phong_giu_gia",
+   "gia_tri": 18000.0,
+   "don_vi": "đồng/đêm",
+   "cach": "giữ giá niêm yết: 1.080.000 ÷ 1,08 − 1.080.000 ÷ 1,10, làm tròn nghìn",
+   "ky": "từ 1/1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  },
+  {
+   "id": "dk_dien_re",
+   "gia_tri": 36,
+   "don_vi": "%",
+   "cach": "1 − 1.966 ÷ 3.089; dk14, dk15",
+   "ky": "từ 1/11/2026",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false
+  }
+ ]
+}

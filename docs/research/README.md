@@ -50,6 +50,8 @@ Mỗi thư mục là một nhóm thẻ dùng chung số liệu: `the-*.md` là t
 | `nuoc-dai-loan` | Trang nước Đài Loan: chip và máy chủ, thuế Mỹ, eo biển, vốn và lao động với Việt Nam |
 | `nganh-quan-an` | Ngành quán ăn, quán nước ở Việt Nam: chi phí, thuế 2027, dấu hiệu nên theo dõi |
 | `nganh-ban-le-qua-mang` | Ngành bán lẻ và bán hàng qua mạng: phí sàn, thuế hộ kinh doanh, hàng nước ngoài giá rẻ |
+| `nganh-xay-dung-vat-lieu` | Ngành xây dựng và vật liệu: việc, giá vật liệu, thiếu thợ, nợ đọng, giấy phép, thuế |
+| `nganh-du-lich-khach-san` | Ngành du lịch, khách sạn: khách theo nước, giá phòng, thuế, thị thực, căn hộ cho thuê ngắn ngày |
 | `nganh-nong-san-xuat-khau` | Ngành nông sản xuất khẩu: gạo, cà phê, sầu riêng, tôm cá; khách mua, thuế Mỹ, luật EU, thời tiết |
 | `nganh-van-tai-kho` | Ngành vận tải, kho bãi: giá dầu, thuế trên dầu, vùng phát thải thấp, phí cao tốc |
 | `kich-ban` | Nguồn và phép đếm riêng cho `kichban/` và `buctranh/`: dự báo của IMF, tần suất dầu lên xuống trong quá khứ |

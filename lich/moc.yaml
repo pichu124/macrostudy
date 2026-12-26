@@ -68,3 +68,4 @@ su_kien:
   us-232-do-go: {ai: [kinh-doanh, dau-tu], cham: "Ghế nệm, tủ bếp, tủ nhà tắm Việt Nam sẽ khó bán sang Mỹ hơn, nếu Mỹ không hoãn thêm lần nữa."}
   vn-phi-cao-toc-nd435: {ai: [kinh-doanh, gia-dinh], cham: "Thêm cao tốc của Nhà nước có thể bắt đầu thu phí khi đủ điều kiện; nơi chở hàng nên tính trước khoản này."}
   vn-phat-thuong-mai-nd444: {ai: [kinh-doanh], cham: "Bán hàng qua mạng nói sai về hàng hóa có thể bị phạt nặng; nên rà lại lời quảng cáo."}
+  vn-du-lich-nq59: {ai: [kinh-doanh, dau-tu], cham: "Mô hình du lịch mới đủ điều kiện được miễn, giảm thuế; khu nghỉ dưỡng lớn có thể được giảm tiền thuê đất."}
