@@ -1,0 +1,22 @@
+id: vn-go-kho-thue-nq51
+loai: chinh_sach
+ten: Nghị quyết 51 của Chính phủ gỡ khó cho người nộp thuế đã ngừng hoạt động
+ban_hanh: Chính phủ
+so_hieu: 51/2026/NQ-CP
+thay_doi: 'Dành cho người nộp thuế đã ngừng hoạt động hoặc không còn ở địa chỉ đăng ký tính tới 23/10/2026: giảm
+  tiền phạt nộp tờ khai trễ, đóng mã số thuế bỏ không từ 10 năm, tạm ngưng tạm hoãn xuất cảnh với một số trường
+  hợp. Hộ kinh doanh nộp thuế theo kê khai chỉ chịu 15% mức phạt; nhóm khác 30%, rồi 50% từ 1/7/2027 và 70% từ 1/1/2028.
+  Không áp dụng cho trốn thuế, gian lận thuế'
+ngay_cong_bo: '2026-12-25'
+ngay_hieu_luc: '2026-12-25'
+ngay_het_han: '2028-06-30'
+sau_khi_het_han: Trở lại mức phạt thường, trừ khi có văn bản mới
+kenh: chi phí tuân thủ thuế của hộ kinh doanh và doanh nghiệp nhỏ
+the:
+- '13'
+giai_doan: co_hieu_luc
+bang_chung:
+- nq-51-2026-so-hieu
+- nq-51-2026-hieu-luc
+- nq-51-2026-muc-phat
+thay_the_boi: null
