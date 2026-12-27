@@ -4,9 +4,9 @@
 
 1. Hàng và khách 2026 đều tăng trên 10%. Nhưng đầu năm, diesel tăng hơn gấp đôi trong chưa tới sáu tuần.
 2. Từ 1/1/2027 diesel *có thể* thêm khoảng 2.400 đồng một lít, chưa ký. Nơi được trừ thuế đầu vào về nguyên tắc lấy lại được hết; hộ nộp thuế theo doanh thu thường thì không.
-3. Xe máy công nghệ chạy xăng, xe tải vào trung tâm Hà Nội và ô tô cũ sắp gặp quy định chặt hơn.
+3. Xe máy công nghệ chạy xăng, xe tải vào trung tâm Hà Nội và ô tô cũ sắp gặp quy định chặt hơn. Từ 1/1/2027, xe tải trên 3,5 tấn bị cấm hẳn ở một phần Hoàn Kiếm, Cửa Nam.
 
-*Viết ngày 25/12/2026. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm thẻ khác.*
+*Viết ngày 25/12/2026, sửa ngày 27/12/2026. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm thẻ khác.*
 
 ## Ngành này sống nhờ gì
 
@@ -52,11 +52,21 @@ Nhiên liệu chiếm 30–40% giá thành vận tải ô tô [vt06]. Đó là s
 - **1/1/2027:** thuế giá trị gia tăng 8% trở lại 10% [tang-truong-ban-le/t53].
 - **1/1/2027:** ô tô đời 2017–2021 ở Hà Nội, TP.HCM phải đạt khí thải mức 4 [nuoc-viet-nam/vn63]. Xe còn hạn đăng kiểm được chạy tới kỳ sau [vt24], **trừ khi vào vùng phát thải thấp của Hà Nội**: ở đó ô tô xăng, dầu chưa đạt mức 4 bị cấm, bất kể đời xe, trừ vài ngoại lệ [vt36].
 - **1/2/2027:** điều kiện mới để cao tốc Nhà nước quản lý được thu phí [vt21].
+- **15/2/2027:** giấy phép chở hàng nguy hiểm mà Bộ Công Thương đang cấp chuyển về cấp tỉnh [vt42], hẹn trả trong 4 ngày làm việc [vt43]. Đây là Nghị định 452.
 - **31/12/2026:** ưu đãi thuế xăng dầu hết hạn [gia-xang-cpi/x25]. Hai lần gần nhất, nghị quyết mới đều ký đúng ngày cuối [gia-xang-cpi/x66].
 - **1/6/2027:** Cam Lâm – Vĩnh Hảo tăng phí [vt19].
 - **1/7/2027:** Hà Nội, TP.HCM bắt đầu kiểm định khí thải xe máy [nuoc-viet-nam/vn64].
 
-**Hà Nội dự kiến từ 1/1/2027:** mở rộng vùng phát thải thấp ở Hoàn Kiếm, Cửa Nam; cấm xe máy công nghệ chạy xăng, cấm xe tải trên 3,5 tấn theo khung giờ [vt25]. Xe nhỏ hơn cũng có thể vướng: Sở Xây dựng đề xuất cấm hẳn xe 2–3,5 tấn [vt37]. Báo tả giờ cấm khác nhau, cần xem thông báo chính thức.
+**Trung tâm Hà Nội từ 1/1/2027.** Theo Quyết định 3273 của thành phố, vùng phát thải thấp mở ra ba khu vực thuộc phường Hoàn Kiếm, Cửa Nam. Trong vùng này:
+
+| Loại xe | Được chạy thế nào |
+|---|---|
+| Xe tải dưới 2 tấn | Ngoài giờ cao điểm, tức tránh 6–9 giờ và 16–19 giờ 30 [vt39] |
+| Xe tải 2–3,5 tấn | Chỉ từ 21 giờ tới 6 giờ sáng, trừ khi được cho phép riêng [vt39] |
+| Xe tải trên 3,5 tấn, tính cả xe lẫn hàng | Cấm hẳn [vt40] |
+| Xe máy chạy xăng chở khách, giao hàng qua ứng dụng | Cấm [vt25] |
+
+Từ 2028, vùng này mở ra toàn bộ Vành đai 1 [vt41]. Tháng 11, Sở Xây dựng từng đề xuất cấm hẳn cả xe 2–3,5 tấn [vt37]; tới 27/12 chưa thấy quyết định nào ghi như vậy. Trước ngày chạy nên xem thông báo và bản đồ của thành phố.
 
 **Mới đề xuất**
 
@@ -95,7 +105,7 @@ Các ngưỡng là tự đặt, chưa kiểm bằng số quá khứ.
 
 - Hợp đồng có điều khoản đổi cước theo giá dầu chưa? Sau mấy ngày?
 - Thuế trên dầu của mình có được trừ không?
-- Xe nào sắp tới kỳ đăng kiểm hoặc hay vào trung tâm Hà Nội?
+- Xe nào sắp tới kỳ đăng kiểm hoặc hay vào trung tâm Hà Nội? Hàng giao ban ngày ở đó có chuyển sang xe nhỏ được không?
 
 **Người định mở**
 
