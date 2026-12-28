@@ -266,20 +266,6 @@
   "tep_van_ban": "van-ban/tncn109.txt"
  },
  {
-  "id": "qa20",
-  "khang_dinh": "Ứng dụng có đặt hàng và thanh toán phải trừ thuế, nộp thay hộ kinh doanh",
-  "trich_nguyen_van": "Nền tảng có chức năng đặt hàng trực tuyến và thanh toán thực hiện khấu trừ, khai thay, nộp thay thuế",
-  "dia_chi": "https://luatvietnam.vn/thue/nghi-dinh-68-2026-nd-cp-chinh-sach-va-quan-ly-thue-cho-ho-kinh-doanh-ca-nhan-427630-d1.html",
-  "ngay_lay": "2026-12-25",
-  "nuoc": "VN",
-  "giai_doan": "đang áp dụng",
-  "cach_lam": "Tóm tắt Nghị định 68/2026/NĐ-CP, Điều 11",
-  "nguon_goc": "Chính phủ",
-  "trang_thai": "da_mo_nguon",
-  "khong_chung_minh": "Thuế này khác với hoa hồng của ứng dụng.",
-  "tep_van_ban": "van-ban/nd68lvn.txt"
- },
- {
   "id": "qa21",
   "khang_dinh": "Độ đường tính theo số ghi trên nhãn sản phẩm",
   "trich_nguyen_van": "Hàm lượng đường được tính là đường tổng số ghi trên nhãn sản phẩm theo quy định của Bộ trưởng Bộ Y tế",
@@ -336,20 +322,6 @@
   "tep_van_ban": "van-ban/datphuongnam.txt"
  },
  {
-  "id": "qa25",
-  "khang_dinh": "Luật 33/2026: miễn thuế thu nhập phần bán suất ăn cho trường học và cơ sở khám chữa bệnh",
-  "trich_nguyen_van": "Doanh nghiệp cung cấp suất ăn cho cơ sở giáo dục, cơ sở khám bệnh, chữa bệnh được miễn thuế đối với phần thu nhập từ hoạt động cung cấp suất ăn đó",
-  "dia_chi": "https://luatvietnam.vn/dat-dai/luat-so-33-2026-qh16-sua-doi-luat-thue-thu-nhap-doanh-nghiep-luat-thue-thu-nhap-ca-nhan-459435-d1.html",
-  "ngay_lay": "2026-12-25",
-  "nuoc": "VN",
-  "giai_doan": "từ 1/1/2027",
-  "cach_lam": "Phần tóm tắt Luật 33/2026/QH16",
-  "nguon_goc": "Quốc hội",
-  "trang_thai": "da_mo_nguon",
-  "khong_chung_minh": "Không nêu suất ăn cho nhà máy, văn phòng.",
-  "tep_van_ban": "van-ban/luat33.txt"
- },
- {
   "id": "qa26",
   "khang_dinh": "Giá gas tháng 12/2026 thay đổi khác nhau theo vùng",
   "trich_nguyen_van": "",
@@ -403,6 +375,90 @@
   "khong_chung_minh": "quán ngoài mẫu khảo sát",
   "tep_van_ban": "van-ban/tn_mong.txt",
   "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "qa20",
+  "khang_dinh": "Ứng dụng có đặt hàng và thanh toán phải trừ thuế, nộp thay hộ kinh doanh",
+  "trich_nguyen_van": "có trách nhiệm thực hiện khấu trừ, khai thay và nộp thay số thuế đã khấu trừ đối với mỗi giao dịch cung cấp hàng hóa, dịch vụ của hộ kinh doanh",
+  "dia_chi": "https://luatvietnam.vn/thue/nghi-dinh-68-2026-nd-cp-chinh-sach-va-quan-ly-thue-cho-ho-kinh-doanh-ca-nhan-427630-d1.html",
+  "nuoc": "Việt Nam",
+  "giai_doan": "đang áp dụng",
+  "cach_lam": "Khoản 1 Điều 11 Nghị định 68/2026/NĐ-CP",
+  "nguon_goc": "Chính phủ",
+  "khong_chung_minh": "Thuế này khác với hoa hồng của ứng dụng.",
+  "tep_van_ban": "van-ban/nd68lvn.txt",
+  "ngay_lay": "2026-12-28",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "qa25",
+  "khang_dinh": "Luật 33/2026: miễn thuế thu nhập phần bán suất ăn cho trường học và cơ sở khám chữa bệnh",
+  "trich_nguyen_van": "được miễn thuế thu nhập doanh nghiệp tính trên phần thu nhập từ cung cấp suất ăn cho cơ sở giáo dục, cơ sở khám bệnh, chữa bệnh",
+  "dia_chi": "https://xaydungchinhsach.chinhphu.vn/gioi-thieu-luat-so-33-2026-qh16-sua-doi-bo-sung-mot-so-dieu-cua-luat-thue-thu-nhap-doanh-nghiep-luat-thue-su-dung-dat-phi-nong-nghiep-luat-thue-thu-nhap-ca-nhan-119261220102718305.htm",
+  "nuoc": "Việt Nam",
+  "giai_doan": "từ 1/1/2027",
+  "cach_lam": "Khoản 5a Điều 15, Cổng Chính phủ giới thiệu luật",
+  "nguon_goc": "Quốc hội, qua Cổng thông tin Chính phủ",
+  "khong_chung_minh": "Không nêu suất ăn cho nhà máy, văn phòng.",
+  "tep_van_ban": "van-ban/ra1_luat33cp.txt",
+  "ngay_lay": "2026-12-28",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "qa30",
+  "khang_dinh": "Chọn nộp thuế thu nhập theo lãi thì phải giữ cách tính đó 2 năm liền",
+  "trich_nguyen_van": "thì thực hiện ổn định phương pháp tính thuế trong 02 năm liên tục kể từ năm đầu tiên áp dụng",
+  "dia_chi": "https://luatvietnam.vn/thue/nghi-dinh-68-2026-nd-cp-chinh-sach-va-quan-ly-thue-cho-ho-kinh-doanh-ca-nhan-427630-d1.html",
+  "nuoc": "Việt Nam",
+  "giai_doan": "đang áp dụng",
+  "cach_lam": "Điểm d khoản 5 Điều 4 Nghị định 68/2026/NĐ-CP",
+  "nguon_goc": "Chính phủ",
+  "khong_chung_minh": "Luật 33 giao Chính phủ quy định lại từ 2027; mới thấy dự thảo.",
+  "tep_van_ban": "van-ban/nd68lvn.txt",
+  "ngay_lay": "2026-12-28",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "qa31",
+  "khang_dinh": "Khoản chi từ 5 triệu đồng một lần phải trả không dùng tiền mặt mới được trừ khi tính lãi",
+  "trich_nguyen_van": "chứng từ thanh toán không dùng tiền mặt đối với các khoản thanh toán từng lần có giá trị từ 05 triệu đồng trở lên",
+  "dia_chi": "https://luatvietnam.vn/thue/nghi-dinh-68-2026-nd-cp-chinh-sach-va-quan-ly-thue-cho-ho-kinh-doanh-ca-nhan-427630-d1.html",
+  "nuoc": "Việt Nam",
+  "giai_doan": "đang áp dụng",
+  "cach_lam": "Khoản 1 Điều 6 Nghị định 68/2026/NĐ-CP",
+  "nguon_goc": "Chính phủ",
+  "khong_chung_minh": "",
+  "tep_van_ban": "van-ban/nd68lvn.txt",
+  "ngay_lay": "2026-12-28",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "qa32",
+  "khang_dinh": "Cả năm thu quá 10 tỷ đồng thì mất phần giảm 30%, phải nộp bù",
+  "trich_nguyen_van": "Nếu tổng doanh thu thực tế trong năm vượt quá 10 tỷ đồng thì không được áp dụng mức giảm thuế, phải nộp bổ sung số thuế đã được giảm",
+  "dia_chi": "https://luatvietnam.vn/tin-van-ban-moi/ho-kinh-doanh-co-doanh-thu-khong-qua-10-ty-dong-nam-duoc-giam-30-thue-tncn-nam-2026-2027-186-114850-article.html",
+  "nuoc": "Việt Nam",
+  "giai_doan": "kỳ thuế 2026 và 2027",
+  "cach_lam": "Trang luật tóm tắt Nghị định 398/2026/NĐ-CP",
+  "nguon_goc": "Chính phủ, qua LuatVietnam",
+  "khong_chung_minh": "Chưa mở toàn văn nghị định.",
+  "tep_van_ban": "van-ban/ra1_nd398.txt",
+  "ngay_lay": "2026-12-28",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "qa33",
+  "khang_dinh": "Luật An toàn thực phẩm sửa đổi: Quốc hội hẹn thông qua ở kỳ họp thứ 3",
+  "trich_nguyen_van": "Luật An toàn thực phẩm (sửa đổi), Luật Bưu chính (sửa đổi), Luật Giao dịch hàng hóa phái sinh, Luật Phát triển công nghiệp văn hóa tại Kỳ họp thứ 3",
+  "dia_chi": "https://luatvietnam.vn/chinh-sach/nghi-quyet-64-2026-qh16-quy-dinh-moi-tu-quoc-hoi-khoa-xvi-hieu-luc-2027-458571-d1.html",
+  "nuoc": "Việt Nam",
+  "giai_doan": "chưa thông qua",
+  "cach_lam": "Nghị quyết 64/2026/QH16",
+  "nguon_goc": "Quốc hội",
+  "khong_chung_minh": "Nội dung cuối cùng của luật.",
+  "tep_van_ban": "van-ban/ra1_nq64.txt",
+  "ngay_lay": "2026-12-28",
   "trang_thai": "da_mo_nguon"
  }
 ]

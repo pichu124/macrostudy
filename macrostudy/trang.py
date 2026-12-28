@@ -617,6 +617,10 @@ class _Trang:
         tep = self.goc / "dubao" / "cham.jsonl"
         cham = [json.loads(x) for x in tep.read_text("utf-8").splitlines()] if tep.is_file() else []
         ket = {k["id"]: k for k in cham}
+        tep = self.goc / "dubao" / "giai-thich.yaml"
+        vi_sao = (yaml.safe_load(tep.read_text("utf-8")) or {}) if tep.is_file() else {}
+        if la := sorted(set(vi_sao) - set(ket)):
+            raise LoiKhuonMau(f"dubao/giai-thich.yaml có dự báo chưa chấm: {la}")
         ra = ""
         for d in ds:
             m = self.chuoi[d["chuoi"]]
@@ -626,17 +630,35 @@ class _Trang:
             k = ket.get(d["id"])
             cham_tu = f"Chấm từ {viet_ngay(d['ngay_cong_bo'])}"
             if k:
-                cham_tu = f"Đã chấm: {'xảy ra' if k['dung'] else 'không xảy ra'}"
+                so = kem_don_vi(viet_so(k["so_dung_de_cham"]), m["don_vi"])
+                cham_tu = f"Đã chấm: {'xảy ra' if k['dung'] else 'không xảy ra'}, số thật {esc(so)}"
             ra += (
                 f"<article><h3>{esc(m['ten'])}: {viet_ngay(d['ky'])} {chieu} {esc(nguong)}</h3>"
                 f'<div class="tv" role="img" aria-label="App đoán {p}%, mức nền {n}%">'
                 f'<i class="nen" style="left:{n}%"></i><i class="cham" style="left:{p}%"></i></div>'
                 f'<p><b>{p}%</b> app đoán <span class="mo">{n}% mức nền, tính từ quá khứ. {cham_tu}'
-                f"</span></p><details><summary>Mức nền tính ra sao</summary>"
+                f"</span></p>{_vi_sao(k, vi_sao.get(d['id']))}<details><summary>Mức nền tính ra sao</summary>"
                 f"<p>{esc(_sach(d['cach_tinh_nen']))}</p></details></article>"
             )
-        da = f"Đã chấm {len(ket)} dự báo." if ket else "Chưa dự báo nào tới hạn chấm."
+        da = _tong_ket_cham(cham) if cham else "Chưa dự báo nào tới hạn chấm."
         return {"DU_BAO": ra, "SO_DB": str(len(ds)), "DA_CHAM": da}
+
+
+def _vi_sao(ket: dict | None, giai_thich: str | None) -> str:
+    """Lời giải thích sau khi chấm: vì sao đoán gần hay xa, bài nào phải sửa."""
+    if ket is None:
+        return ""
+    return f"<p>{esc(_gon(giai_thich) or 'Chưa viết vì sao đoán gần hay xa.')}</p>"
+
+
+def _tong_ket_cham(cham: list[dict]) -> str:
+    """Nói bằng lời thường: so với mức nền, app đoán gần hơn mấy lần."""
+    hon = sum(k["brier"] < k["brier_nen"] for k in cham)
+    kem = sum(k["brier"] > k["brier_nen"] for k in cham)
+    chu = f"Đã chấm {len(cham)} dự báo: app đoán gần hơn mức nền {hon} lần, xa hơn {kem} lần"
+    if bang := len(cham) - hon - kem:
+        chu += f", ngang nhau {bang} lần"
+    return chu + ("." if len(cham) >= 20 else ". Còn ít lần nên chưa kết luận được app đoán giỏi hay dở.")
 
 
 def _quan_he(q: dict) -> str:

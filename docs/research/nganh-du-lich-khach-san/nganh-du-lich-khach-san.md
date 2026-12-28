@@ -57,12 +57,12 @@ Tháng 11 yếu chủ yếu vì Trung Quốc và Hàn Quốc: bỏ hai nước n
 
 **Đang áp dụng hoặc đã thông qua**
 
-- **Nghị quyết 59 về du lịch,** từ 1/1/2027 tới hết 2036 [du-lich-det-may/k26]. Mô hình du lịch mới đủ điều kiện được miễn thuế thu nhập doanh nghiệp 2 năm, giảm nửa 4 năm sau [dk42]. Khu nghỉ dưỡng từ 4 sao thuê đất Nhà nước có thể được giảm tới 30% tiền thuê trong 5 năm, chỉ cho phần cảnh quan không kinh doanh [dk43]. Có hướng miễn thị thực thêm, chưa nêu nước [du-lich-det-may/k25].
+- **Nghị quyết 59 về du lịch,** từ 1/1/2027 tới hết 2036 [du-lich-det-may/k26]. Mô hình du lịch mới đủ điều kiện được miễn thuế thu nhập doanh nghiệp 2 năm, giảm nửa 4 năm sau [dk42]. Khách sạn nghỉ dưỡng từ 4 sao thuê đất Nhà nước có thể được xem xét giảm tới 30% tiền thuê trong 5 năm. Đây là thí điểm, chỉ cho phần cảnh quan không kinh doanh, nằm trong trung tâm hoặc khu du lịch quốc gia có mật độ xây dựng dưới 25% [dk43]. Có hướng miễn thị thực thêm, chưa nêu nước [du-lich-det-may/k25].
 - **Phòng cháy:** nơi lưu trú từ 2 tầng hoặc từ 50 m² sàn thuộc diện quản lý [dk21]. Tháng 8/2026, nhiều homestay trong khu rừng phòng hộ Sóc Sơn (Hà Nội) ngừng đón khách khi bị kiểm tra [dk22].
-- **Căn hộ cho thuê ngắn ngày:** trước đây TP.HCM không cho, nay cho phép kèm điều kiện [dk41]: đăng ký lưu trú du lịch [dk20], dùng đúng công năng được duyệt. Từ 1/7/2027, Luật Nhà ở mới cho dùng căn hộ chung cư để cho thuê lưu trú [bai-nha-dat/nd09], nhưng còn phải theo quy chế từng tòa.
-- **1/3/2027:** chỉ được quảng cáo hạng sao khi còn hạn công nhận [dk18]; chương trình tour phải bằng văn bản, đưa khách trước chuyến đi [dk19].
+- **Căn hộ cho thuê ngắn ngày:** ở TP.HCM, *căn hộ du lịch* trong chung cư phải đăng ký cơ sở lưu trú du lịch [dk20]; căn nào cũng phải dùng đúng loại và đúng thiết kế được duyệt [dk41]. Quy định không nói căn hộ để ở được làm nơi lưu trú, và luật hiện hành còn cấm dùng căn hộ vào mục đích không phải để ở [dk45]. Vì vậy đừng coi đăng ký là đủ; nên hỏi ban quản trị và phường trước. Từ 1/7/2027, Luật Nhà ở mới cho dùng căn hộ chung cư để cho thuê lưu trú [bai-nha-dat/nd09], nhưng còn phải theo quy chế từng tòa.
+- **1/3/2027:** chỉ được treo biển, quảng cáo hạng sao khi đã được công nhận và còn hạn [dk18]; chương trình tour phải bằng văn bản, đưa khách trước chuyến đi [dk19].
 - **Ngày nghỉ 2027:** Tết 4–10/2 [dk25]. Ngày 27/7 là lễ mới [nuoc-viet-nam/vn30]; 24/11 đã nghỉ từ 2026 [nuoc-viet-nam/vn39].
-- **Thị thực:** 12 nước, có Nga và Hàn Quốc, được miễn tới 14/3/2028 [du-lich-det-may/k02]; 12 nước khác tới 14/8/2028 [du-lich-det-may/k05]. Khách đoàn Trung Quốc được miễn nếu bay thẳng Cam Ranh và chỉ tới Khánh Hòa, đến hết 2027 [du-lich-det-may/k06]. Ấn Độ chưa được miễn [du-lich-det-may/k09].
+- **Thị thực:** 12 nước, có Nga và Hàn Quốc, được miễn tới 14/3/2028 [du-lich-det-may/k02]; 12 nước khác tới 14/8/2028 [du-lich-det-may/k05]. Khách đoàn Trung Quốc được miễn nếu bay thẳng Cam Ranh và chỉ tới Khánh Hòa, đến hết 2027 [du-lich-det-may/k06]; phải đi từ 2 người, theo tour trọn gói của công ty lữ hành Việt Nam [dk46]. Ấn Độ chưa được miễn [du-lich-det-may/k09].
 
 **Mới đề xuất, chưa ký**
 

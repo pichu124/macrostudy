@@ -560,34 +560,6 @@
   "trang_thai": "da_mo_nguon"
  },
  {
-  "id": "vn42",
-  "khang_dinh": "Hộ kinh doanh thu trên 1 tới 10 tỷ đồng được chọn cách tính thuế",
-  "trich_nguyen_van": "có doanh thu năm trên 1 tỉ đồng đến 10 tỉ đồng được chọn một trong 2 cách tính thuế thu nhập cá nhân",
-  "dia_chi": "https://thanhnien.vn/ho-kinh-doanh-doanh-thu-vuot-3-ti-nam-2026-se-tinh-thue-ra-sao-tu-2027-185261205121004836.htm",
-  "ngay_lay": "2026-12-25",
-  "nuoc": "Việt Nam",
-  "giai_doan": "từ kỳ thuế 2027",
-  "cach_lam": "Báo giải thích luật",
-  "nguon_goc": "Thanh Niên",
-  "trang_thai": "da_mo_nguon",
-  "khong_chung_minh": "Quy định chuyển tiếp vẫn là dự thảo.",
-  "tep_van_ban": "van-ban/tn-hkd.txt"
- },
- {
-  "id": "vn43",
-  "khang_dinh": "Cá nhân bán suất ăn cho trường học được miễn thuế",
-  "trich_nguyen_van": "Cá nhân cư trú được miễn thuế thu nhập cá nhân đối với thu nhập từ kinh doanh cung cấp suất ăn cho cơ sở giáo dục",
-  "dia_chi": "https://luatvietnam.vn/dat-dai/luat-so-33-2026-qh16-sua-doi-luat-thue-thu-nhap-doanh-nghiep-luat-thue-thu-nhap-ca-nhan-459435-d1.html",
-  "ngay_lay": "2026-12-25",
-  "nuoc": "Việt Nam",
-  "giai_doan": "da_ban_hanh",
-  "cach_lam": "Toàn văn trên trang luật",
-  "nguon_goc": "Quốc hội",
-  "trang_thai": "da_mo_nguon",
-  "khong_chung_minh": "Có điều kiện kèm theo.",
-  "tep_van_ban": "van-ban/luat33.txt"
- },
- {
   "id": "vn44",
   "khang_dinh": "Từ 1/1/2027 thuế tiêu thụ đặc biệt với bia lên 70%",
   "trich_nguyen_van": "Bia - Từ 01/01/2026: 65 - Từ 01/01/2027: 70",
@@ -893,6 +865,34 @@
   "khong_chung_minh": "Chưa đọc toàn văn luật",
   "tep_van_ban": "van-ban/t12dn.txt",
   "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "vn42",
+  "khang_dinh": "Hộ kinh doanh thu trên mức miễn thuế tới 10 tỷ đồng được chọn cách tính thuế thu nhập",
+  "trich_nguyen_van": "cá nhân kinh doanh có doanh thu năm trên mức không phải nộp thuế đến 10 tỷ đồng (trước đây là 03 tỷ đồng) được lựa chọn nộp thuế",
+  "dia_chi": "https://xaydungchinhsach.chinhphu.vn/gioi-thieu-luat-so-33-2026-qh16-sua-doi-bo-sung-mot-so-dieu-cua-luat-thue-thu-nhap-doanh-nghiep-luat-thue-su-dung-dat-phi-nong-nghiep-luat-thue-thu-nhap-ca-nhan-119261220102718305.htm",
+  "nuoc": "Việt Nam",
+  "giai_doan": "từ kỳ thuế 2027",
+  "cach_lam": "Cổng Chính phủ giới thiệu Luật 33/2026/QH16",
+  "nguon_goc": "Quốc hội, qua Cổng thông tin Chính phủ",
+  "khong_chung_minh": "Thời gian phải giữ một cách tính do Chính phủ quy định; mới thấy dự thảo.",
+  "tep_van_ban": "van-ban/ra1_luat33cp.txt",
+  "ngay_lay": "2026-12-28",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "vn43",
+  "khang_dinh": "Cá nhân bán suất ăn cho trường học, cơ sở khám chữa bệnh được miễn thuế thu nhập phần đó",
+  "trich_nguyen_van": "Miễn thuế thu nhập cá nhân của cá nhân cư trú đối với thu nhập từ kinh doanh cung cấp suất ăn cho cơ sở giáo dục, cơ sở khám bệnh, chữa bệnh",
+  "dia_chi": "https://xaydungchinhsach.chinhphu.vn/gioi-thieu-luat-so-33-2026-qh16-sua-doi-bo-sung-mot-so-dieu-cua-luat-thue-thu-nhap-doanh-nghiep-luat-thue-su-dung-dat-phi-nong-nghiep-luat-thue-thu-nhap-ca-nhan-119261220102718305.htm",
+  "nuoc": "Việt Nam",
+  "giai_doan": "da_ban_hanh",
+  "cach_lam": "Khoản 5a, Cổng Chính phủ giới thiệu Luật 33/2026/QH16",
+  "nguon_goc": "Quốc hội, qua Cổng thông tin Chính phủ",
+  "khong_chung_minh": "Không nêu suất ăn nhà máy.",
+  "tep_van_ban": "van-ban/ra1_luat33cp.txt",
+  "ngay_lay": "2026-12-28",
   "trang_thai": "da_mo_nguon"
  }
 ]

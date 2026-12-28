@@ -43,8 +43,8 @@ Phân nhập chủ yếu từ Trung Quốc 45,5% và Nga 17% [nuoc-nga/ru29]. Gi
 **Đã có hiệu lực hoặc đã ký**
 
 - **Từ 24/7/2026:** Mỹ thu thêm 12,5% với hàng Việt Nam, trừ danh mục miễn [cuoc-bien-fdi/b45]. Cà phê nhân, hạt điều, hạt tiêu và sầu riêng tươi được miễn [ns33, ns31, ns34, ns32]. Chưa thấy gạo, tôm, cá tra trong danh mục.
-- **Tôm** còn chịu thuế chống bán phá giá (phạt vì bị cho là bán quá rẻ). Công ty không có mức riêng chịu 25,76%; nhóm có mức riêng phần lớn chịu 7,59% [bai-thuong-mai-my-viet/tm08].
-- **Hải sản đánh bắt:** từ 1/1/2026 Mỹ cấm nhập hàng của 12 nghề theo luật bảo vệ thú biển, trị giá gần 512 triệu USD [ns45]. Đây là tin đầu năm; ghẹ khi đó được tạm hoãn. Chưa rõ tới nay đã gỡ nghề nào.
+- **Tôm** còn chịu thuế chống bán phá giá (phạt vì bị cho là bán quá rẻ). Công ty không có mức riêng chịu 25,76%; nhóm có mức riêng phần lớn chịu 7,59% [bai-thuong-mai-my-viet/tm08]. Ngoài ra còn thuế chống trợ cấp: ngày 23/12/2026 Mỹ ra kết quả sơ bộ của đợt rà soát [ns48], chưa phải mức cuối; tôi chưa đọc được mức từng công ty.
+- **Hải sản đánh bắt:** từ 1/1/2026 Mỹ cấm nhập hàng của 12 nghề theo luật bảo vệ thú biển, trị giá gần 512 triệu USD [ns45]. Đây là tin đầu năm. Riêng ghẹ, Mỹ đã công nhận đủ điều kiện từ 12/5/2026 [ns46], có giá trị tới hết 2029 [ns47]. Các nghề còn lại, tôi chưa thấy văn bản nào gỡ.
 - **30/12/2026:** quy định chống phá rừng của EU (EUDR) áp dụng với doanh nghiệp lớn và vừa; nhỏ và siêu nhỏ từ 30/6/2027 [ns25]. Cà phê phải chứng minh không trồng trên đất phá rừng. Cà phê hòa tan áp dụng từ 30/12/2027 [ns26]. Các mặt hàng khác trong bài không nằm trong danh sách [ns27]. EU xếp Việt Nam nhóm rủi ro thấp, kiểm tra 1% [nuoc-khu-vuc-euro/eu35].
 - **1/1/2027:** lương tối thiểu vùng I lên 5,7 triệu đồng một tháng [bai-gia-dinh-mam-non/gd12].
 

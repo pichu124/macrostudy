@@ -6,7 +6,7 @@
 2. Từ 1/1/2027, thuế giá trị gia tăng, thuế bia, thuế nước ngọt và lương tối thiểu tăng cùng ngày. Thực phẩm đang rẻ, gas còn đắt.
 3. Hộ nộp thuế theo doanh thu cũng bị ảnh hưởng: phần thuế đang giảm 20% sẽ hết. Quán thu 2 tỷ đồng một năm có thể nộp thêm khoảng 12 triệu đồng [qa_them].
 
-*Viết ngày 25/12/2026. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm khác. "Hộ" là hộ kinh doanh, chưa lập công ty.*
+*Viết ngày 25/12/2026, sửa ngày 28/12. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm khác. "Hộ" là hộ kinh doanh, chưa lập công ty.*
 
 ## Ngành này sống nhờ gì
 
@@ -43,7 +43,7 @@ Khoảng 43% nơi được hỏi thu thấp hơn cùng kỳ [ho-gia-dinh-mam-non
 - Thuế khoán đã bỏ từ 1/1/2026, hộ tự khai [ho-gia-dinh-mam-non/h11]. Thu từ 1 tỷ đồng một năm trở xuống thì không phải nộp thuế giá trị gia tăng và thuế thu nhập [qa12].
 - Hộ thu trên 1 tỷ đồng phải dùng hóa đơn điện tử [qa13].
 - Ứng dụng có đặt hàng và thanh toán phải trừ thuế, nộp thay hộ [qa20].
-- Cá nhân kinh doanh thu tới 10 tỷ đồng được giảm 30% thuế thu nhập của năm 2026 và 2027 [qa18].
+- Cá nhân kinh doanh thu tới 10 tỷ đồng được giảm 30% thuế thu nhập của năm 2026 và 2027 [qa18]. Tự khai thì nộp kèm mẫu xin giảm. Cuối năm thu quá 10 tỷ thì phải nộp bù [qa32].
 
 **Đã ký, từ 1/1/2027**
 
@@ -51,7 +51,7 @@ Khoảng 43% nơi được hỏi thu thấp hơn cùng kỳ [ho-gia-dinh-mam-non
 - **Bia từ 65% lên 70%** [nuoc-viet-nam/vn44]. Thuế thu ở nhà máy, không thu ở quán. Chuyển hết vào giá thì giá xuất xưởng tăng khoảng 3% [qa_bia].
 - **Nước ngọt trên 5 g đường trong 100 ml chịu 8%**, năm 2028 lên 10% [nuoc-viet-nam/vn45]. Cộng cả thuế giá trị gia tăng, giá có thể tăng tới 10% [qa_nuoc_ngot]. Độ đường tính theo nhãn [qa21]; tôi chưa thấy văn bản nói rõ về trà sữa pha tại quán.
 - **Chọn cách tính thuế thu nhập**, theo doanh thu hoặc theo lãi: hộ thu trên 1 tới 3 tỷ đồng đã được chọn [nganh-ban-le-qua-mang/bl29], nay mở tới 10 tỷ [nuoc-viet-nam/vn42].
-- **Miễn thuế thu nhập** phần bán suất ăn cho trường học, bệnh viện [qa25]; cá nhân bán cho trường học cũng được [nuoc-viet-nam/vn43]. Không nêu suất ăn nhà máy.
+- **Miễn thuế thu nhập** phần bán suất ăn cho trường học, bệnh viện, cho cả doanh nghiệp [qa25] lẫn cá nhân [nuoc-viet-nam/vn43]. Không nêu suất ăn nhà máy.
 
 **Ví dụ thuế.** **Giả định:** hộ thu 2 tỷ đồng mỗi năm, không bán rượu bia, nộp theo doanh thu, có xuất hóa đơn để được giảm 20%, thuộc nhóm 3% [qa14] và 1,5% [qa15]. Báo cũng xếp như vậy [qa16].
 
@@ -61,12 +61,12 @@ Khoảng 43% nơi được hỏi thu thấp hơn cùng kỳ [ho-gia-dinh-mam-non
 | Thuế thu nhập, trên phần vượt 1 tỷ, đã giảm 30% | 10,5 [qa_tncn] | 10,5 [qa_tncn] |
 | Cộng | 58,5 [qa_tong_2026] | 70,5 [qa_tong_2027] |
 
-Với hộ này, nếu lãi có sổ sách dưới 100 triệu đồng thì tính thuế thu nhập theo lãi sẽ nhẹ hơn [qa_lai_hoa, qa19].
+Với hộ này, nếu lãi có sổ sách dưới 100 triệu đồng thì tính thuế thu nhập theo lãi sẽ nhẹ hơn [qa_lai_hoa, qa19]. Có hai ràng buộc theo quy định hiện nay: đã chọn thì phải giữ 2 năm liền [qa30], và khoản chi từ 5 triệu đồng một lần phải chuyển khoản mới được tính là chi phí [qa31].
 
 **Mới đề xuất, chưa ký**
 
 - Thuế xăng dầu 2027: xăng có thể tăng khoảng 1.900 [gia-xang-cpi/x61] hoặc 3.000 đồng một lít [gia-xang-cpi/x62]. Không ký gì thì phần lớn ưu đãi hết ngày 31/12; riêng thuế tiêu thụ đặc biệt của xăng còn 0% tới 31/3/2027 [gia-xang-cpi/x26].
-- Luật An toàn thực phẩm sửa đổi: dự thảo miễn giấy chứng nhận cho thức ăn đường phố [qa22], còn bếp suất ăn lớn vẫn phải có [qa23].
+- Luật An toàn thực phẩm sửa đổi: dự thảo miễn giấy chứng nhận cho thức ăn đường phố [qa22], còn bếp suất ăn lớn vẫn phải có [qa23]. Quốc hội hẹn thông qua ở kỳ họp thứ 3 [qa33].
 
 ## Thế giới chạm tới ngành này thế nào
 

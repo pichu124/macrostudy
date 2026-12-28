@@ -6,7 +6,7 @@
 2. Phí sàn phần lớn tính trên doanh thu, không tính trên lời [bl10], nên đơn lời mỏng dễ thành bán không công.
 3. Từ 1/1/2027, thuế giá trị gia tăng từ 8% về 10%. Với hộ kinh doanh, chỗ đau có thể là giá nhập hàng, không phải thuế của mình.
 
-*Viết ngày 25/12/2026. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm thẻ khác. Mã BL_A, BL_B là ví dụ dùng số giả định.*
+*Viết ngày 25/12/2026, sửa ngày 28/12. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm thẻ khác. Mã BL_A, BL_B là ví dụ dùng số giả định.*
 
 ## Ngành này sống nhờ gì
 
@@ -49,15 +49,15 @@ Tiệm còn 8,93 triệu [BL_B_2027], mất gần 30% [BL_B_mat_pct]. Muốn bù
 
 - **Luật Thương mại điện tử**, từ 1/7/2026 [bl14]. Sàn đổi phí thu của người bán thì phải đăng công khai trước ít nhất 20 ngày, theo Nghị định 248 [bl13].
 - **Sàn nộp thuế thay.** Sàn có cả đặt hàng và thanh toán thì trừ và khai thuế thay từng đơn [bl17]. Mạng xã hội thiếu một trong hai thì người bán tự khai [bl18].
-- **Ngưỡng 1 tỷ đồng một năm.** Thu từ mức này trở xuống, hộ không phải nộp thuế giá trị gia tăng và thuế thu nhập; khoảng 2,56 triệu hộ thu dưới mức đó [bl20]. Vẫn phải báo doanh thu [bl28]; sàn lỡ trừ thuế thì được bù trừ hoặc xin hoàn [bl27]. Doanh thu phải cộng mọi kênh bán [bl19].
+- **Ngưỡng 1 tỷ đồng một năm.** Thu từ mức này trở xuống, hộ không phải nộp thuế giá trị gia tăng và thuế thu nhập; khoảng 2,56 triệu hộ thu dưới mức đó [bl20]. Vẫn phải báo doanh thu [bl28], chậm nhất 31/1 năm sau [bl30]; ngày 31/1/2027 là Chủ nhật nên làm sớm. Sàn lỡ trừ thuế thì được bù trừ hoặc xin hoàn [bl27]. Doanh thu phải cộng mọi kênh bán [bl19].
 
 **Đã ký hoặc đã định ngày**
 
-- **1/1/2027:** thuế giá trị gia tăng về 10% [tang-truong-ban-le/t53]. Với hàng đang được giảm, thuế này của hộ nộp theo doanh thu đi từ 0,8% [BL_B_ty_le_thue] về 1% doanh thu [bl21]. Thuế thu nhập vẫn được giảm 30% cho năm 2026 và 2027 nếu thu không quá 10 tỷ [nganh-quan-an/qa18].
+- **1/1/2027:** thuế giá trị gia tăng về 10% [tang-truong-ban-le/t53]. Với hàng đang được giảm, thuế này của hộ nộp theo doanh thu đi từ 0,8% [BL_B_ty_le_thue] về 1% doanh thu [bl21]. Thuế thu nhập vẫn được giảm 30% cho năm 2026 và 2027 nếu thu không quá 10 tỷ [nganh-quan-an/qa18]; quá mức đó phải nộp bù [nganh-quan-an/qa32].
 - **1/1/2027:** sàn phải xác thực danh tính điện tử người bán và người livestream [bl15].
-- **Từ năm 2027:** quyền chọn cách tính thuế thu nhập, nay dành cho hộ thu trên 1 tới 3 tỷ đồng [bl29], mở rộng tới 10 tỷ đồng [nuoc-viet-nam/vn42].
-- **1/2/2027:** livestream bán hàng nói gian dối có thể bị phạt tới 20 triệu đồng [bl16].
-- **1/3/2027:** hàng nhập qua sàn từ 1 triệu đồng một đơn trở xuống được miễn thuế nhập khẩu [trung-quoc-viet-nam/c40], tối đa 48 triệu đồng một người mua mỗi năm [trung-quoc-viet-nam/c47]. Mức 1 triệu không mới, hiện đã miễn như vậy [bl24]. Hàng này vẫn chịu thuế giá trị gia tăng [trung-quoc-viet-nam/c42].
+- **Từ năm 2027:** quyền chọn cách tính thuế thu nhập, nay dành cho hộ thu trên 1 tới 3 tỷ đồng [bl29], mở rộng tới 10 tỷ đồng [nuoc-viet-nam/vn42]. Theo quy định hiện nay, chọn tính theo lãi thì phải giữ 2 năm liền [nganh-quan-an/qa30].
+- **1/2/2027:** livestream bán hàng nói gian dối hoặc gây nhầm lẫn [bl31] có thể bị phạt tới 20 triệu đồng [bl16].
+- **1/3/2027:** hàng nhập qua sàn từ 1 triệu đồng một đơn trở xuống được miễn thuế nhập khẩu [trung-quoc-viet-nam/c40], tối đa 48 triệu đồng một người mua mỗi năm [trung-quoc-viet-nam/c47]. Mức 1 triệu không mới, hiện hàng gửi qua bưu chính, chuyển phát nhanh đã được miễn như vậy [bl24]. Hàng này vẫn chịu thuế giá trị gia tăng [trung-quoc-viet-nam/c42].
 
 **Mới là đề xuất, chưa thấy bản đã ký**
 

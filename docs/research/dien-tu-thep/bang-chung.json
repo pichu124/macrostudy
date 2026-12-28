@@ -780,7 +780,7 @@
   "cach_lam": "lấy từ trung-quoc-viet-nam/c34",
   "nguon_goc": "Bộ Công Thương",
   "trang_thai": "da_mo_nguon",
-  "khong_chung_minh": "Chưa rõ lệnh thu thuế chính thức đã ban hành chưa",
+  "khong_chung_minh": "Lệnh thu thuế chính thức có sau đó, ngày 18/9/2026, xem e60 và e61",
   "tep_van_ban": "van-ban/moit_my_cot.txt"
  },
  {
@@ -824,5 +824,33 @@
   "trang_thai": "da_mo_nguon",
   "khong_chung_minh": "cả nước",
   "tep_van_ban": "van-ban/tn_0326.txt"
+ },
+ {
+  "id": "e60",
+  "khang_dinh": "Mỹ ban hành lệnh thuế chống bán phá giá thép cốt bê tông Việt Nam",
+  "trich_nguyen_van": "Commerce is issuing the antidumping duty (AD) orders on steel concrete reinforcing bar (rebar) from Bulgaria, Egypt, and the Socialist Republic of Vietnam (Vietnam)",
+  "dia_chi": "https://www.federalregister.gov/documents/2026/09/18/2026-19102/steel-concrete-reinforcing-bar-from-bulgaria-egypt-and-the-socialist-republic-of-vietnam-antidumping",
+  "ngay_lay": "2026-12-26",
+  "nuoc": "Mỹ",
+  "giai_doan": "có hiệu lực từ 18/9/2026",
+  "cach_lam": "Tóm tắt trên Công báo Liên bang",
+  "nguon_goc": "Bộ Thương mại Mỹ",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Chỉ mở được phần tóm tắt, không thấy bảng mức thuế.",
+  "tep_van_ban": "van-ban/frrebar.txt"
+ },
+ {
+  "id": "e61",
+  "khang_dinh": "Mỹ ban hành thêm lệnh thuế chống trợ cấp với thép cốt bê tông Việt Nam",
+  "trich_nguyen_van": "Commerce is issuing countervailing duty (CVD) orders on steel concrete reinforcing bar (rebar) from the Socialist Republic of Vietnam (Vietnam) and Egypt",
+  "dia_chi": "https://www.federalregister.gov/documents/2026/09/18/2026-19103/steel-concrete-reinforcing-bar-from-the-socialist-republic-of-vietnam-and-egypt-countervailing-duty",
+  "nuoc": "Mỹ",
+  "giai_doan": "18/9/2026, đã ban hành",
+  "cach_lam": "tóm tắt chính thức qua API Công báo Mỹ",
+  "nguon_goc": "Bộ Thương mại Mỹ",
+  "khong_chung_minh": "mức thuế từng công ty",
+  "tep_van_ban": "van-ban/frcvd.txt",
+  "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
  }
 ]

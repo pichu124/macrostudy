@@ -57,7 +57,7 @@ Hai khoản đầu cộng lại 90 triệu [xd_tong]. Ký giá cố định mà 
 **Đã ký hoặc đang áp dụng**
 
 - **Từ 1/1/2026:** nhà riêng dưới 7 tầng, dưới 500 m² sàn được miễn giấy phép, *chỉ khi nằm ngoài* các khu vực luật kể ra, như khu phát triển đô thị [xd31, xd32]. Cả nhà ở phố lẫn nhà ở xã đều có thể vẫn phải xin, nên hỏi UBND xã, phường trước.
-- **Từ 1/7/2026, với dự án đầu tư công:** hợp đồng thi công dưới 10 tỷ được ứng trước ít nhất 20% [xd34]; bị trả thiếu quá 28 ngày thì nhà thầu được tạm dừng [xd35].
+- **Từ 1/7/2026, với dự án đầu tư công:** hợp đồng thi công dưới 10 tỷ được ứng trước ít nhất 20% [xd34]; bị trả thiếu quá 28 ngày thì nhà thầu được tạm dừng, trừ khi hợp đồng ghi khác [xd35].
 - **Từ 30/11/2026:** TP.HCM miễn thêm cho nhà cùng cỡ ở khu đã có quy chế kiến trúc hoặc quy hoạch chi tiết [xd33]; vẫn phải xây đúng quy hoạch.
 - **1/1/2027:** thuế 8% về lại 10% [tang-truong-ban-le/t53]. Sắt thép [xd44], cát, đá, sỏi [xd30] vốn đã chịu 10%. Xi măng, gạch và công xây không có trong danh sách loại trừ [xd29], nên chúng tôi hiểu là sẽ từ 8% lên 10%.
 - **1/1/2027:** lương tối thiểu vùng I lên 5,7 triệu [bai-gia-dinh-mam-non/gd12].
@@ -76,7 +76,7 @@ Hai khoản đầu cộng lại 90 triệu [xd_tong]. Ký giá cố định mà 
 
 **Thuế với thép nhập**
 
-- **Thép cán nóng Trung Quốc:** phần lớn chịu 27,83% [dien-tu-thep/e46], 5 năm từ 6/7/2025 [dien-tu-thep/e55]. Đây là nguyên liệu làm tôn, ống.
+- **Thép cán nóng Trung Quốc:** phần lớn chịu 27,83% [dien-tu-thep/e46], 5 năm từ 6/7/2025 [dien-tu-thep/e55]. Từ tháng 7/2026, biện pháp mở sang cả loại khổ rộng 1.880–2.300 mm [xd49]; tôi chưa thấy mức thuế cho loại này. Đây là nguyên liệu làm tôn, ống.
 - **Thép dài nhập khẩu, gồm thép cây:** thuế tự vệ đã về 0% từ 22/3/2026 [dien-tu-thep/e54].
 
 ## Thế giới chạm tới ngành này thế nào

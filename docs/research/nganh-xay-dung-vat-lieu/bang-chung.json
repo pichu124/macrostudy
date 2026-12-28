@@ -406,20 +406,6 @@
   "tep_van_ban": "van-ban/luatxd.txt"
  },
  {
-  "id": "xd32",
-  "khang_dinh": "Nhà dưới 7 tầng, dưới 500 m² sàn được miễn phép nếu ngoài các khu vực luật kể",
-  "trich_nguyen_van": "công trình nhà ở riêng lẻ có quy mô dưới 07 tầng có tổng diện tích sàn xây dựng dưới 500 m² và không thuộc một trong các khu vực",
-  "dia_chi": "https://baochinhphu.vn/nhung-cong-trinh-duoc-mien-giay-phep-xay-dung-tu-2026-102260210145530845.htm",
-  "ngay_lay": "2026-12-26",
-  "nuoc": "Việt Nam",
-  "giai_doan": "có hiệu lực",
-  "cach_lam": "Bộ trả lời người dân, dẫn điểm g khoản 2 Điều 43",
-  "nguon_goc": "Bộ Xây dựng",
-  "trang_thai": "da_mo_nguon",
-  "khong_chung_minh": "Nhiều khu dân cư nằm trong vùng loại trừ.",
-  "tep_van_ban": "van-ban/gp2.txt"
- },
- {
   "id": "xd33",
   "khang_dinh": "TP.HCM miễn thêm nhà dưới 7 tầng, dưới 500 m² ở khu đã có quy chế hoặc quy hoạch chi tiết",
   "trich_nguyen_van": "có tổng diện tích sàn xây dựng dưới 500 m2 và thuộc các khu vực đã có quy chế quản lý kiến trúc đô thị hoặc quy hoạch chi tiết tỷ lệ 1/500",
@@ -627,6 +613,34 @@
   "khong_chung_minh": "mức thuế từng công ty",
   "tep_van_ban": "van-ban/frcvd.txt",
   "ngay_lay": "2026-12-25",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "xd32",
+  "khang_dinh": "Nhà dưới 7 tầng, dưới 500 m² sàn được miễn phép nếu ngoài các khu vực luật kể",
+  "trich_nguyen_van": "công trình nhà ở riêng lẻ có quy mô dưới 07 tầng có tổng diện tích sàn xây dựng dưới 500 m2 và không thuộc một trong các khu vực",
+  "dia_chi": "https://luatvietnam.vn/xay-dung/luat-xay-dung-2025-so-135-2025-qh15-422277-d1.html",
+  "nuoc": "Việt Nam",
+  "giai_doan": "có hiệu lực",
+  "cach_lam": "Điểm g khoản 2 Điều 43 Luật Xây dựng 135/2025/QH15",
+  "nguon_goc": "Quốc hội",
+  "khong_chung_minh": "Nhiều khu dân cư nằm trong vùng loại trừ.",
+  "tep_van_ban": "van-ban/lxd.txt",
+  "ngay_lay": "2026-12-28",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "xd49",
+  "khang_dinh": "Từ 28/7/2026 biện pháp với thép cán nóng Trung Quốc mở sang loại khổ rộng 1.880–2.300 mm",
+  "trich_nguyen_van": "một số sản phẩm thép cán nóng có chiều rộng lớn hơn 1.880mm và nhỏ hơn hoặc bằng 2.300mm có xuất xứ từ Cộng hòa nhân dân Trung Hoa",
+  "dia_chi": "https://moit.gov.vn/tin-tuc/tiep-nhan-ho-so-de-nghi-mien-tru-ap-dung-bien-phap-chong-lan-tranh-bien-phap-phong-ve-thuong-mai-chinh-thuc-doi-voi-mot-.html",
+  "nuoc": "Việt Nam",
+  "giai_doan": "từ 28/7/2026",
+  "cach_lam": "Bộ Công Thương thông báo về Quyết định 1917/QĐ-BCT",
+  "nguon_goc": "Bộ Công Thương",
+  "khong_chung_minh": "Mức thuế cho loại khổ rộng.",
+  "tep_van_ban": "van-ban/ra2_hrcct.txt",
+  "ngay_lay": "2026-12-28",
   "trang_thai": "da_mo_nguon"
  }
 ]

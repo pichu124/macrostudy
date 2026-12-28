@@ -131,6 +131,26 @@ def test_dong_trang_thai_theo_nhat_ky(goc, lc, mong):
     assert mong in than(lam(goc))
 
 
+def test_du_bao_da_cham_thi_noi_so_that_va_vi_sao(goc):
+    ma = [json.loads(x)["id"] for x in (goc / "dubao/dubao.jsonl").read_text("utf-8").splitlines()]
+    diem = [
+        {"id": ma[0], "dung": True, "brier": 0.09, "brier_nen": 0.0841, "so_dung_de_cham": 5.02},
+        {"id": ma[1], "dung": False, "brier": 0.09, "brier_nen": 0.5625, "so_dung_de_cham": 2.71},
+    ]
+    viet(goc, "dubao/cham.jsonl", "".join(json.dumps(d) + "\n" for d in diem))
+    viet(goc, "dubao/giai-thich.yaml", f"{ma[0]}: Lợi suất đi ngang <cả tuần>.\n")
+    chu = than(lam(goc))
+    assert "Đã chấm 2 dự báo: app đoán gần hơn mức nền 1 lần, xa hơn 1 lần." in chu
+    assert "chưa kết luận được" in chu
+    assert "Đã chấm: xảy ra, số thật 5,02%" in chu
+    assert "không xảy ra, số thật 2,71%" in chu
+    assert "Lợi suất đi ngang &lt;cả tuần&gt;." in chu
+    assert chu.count("Chưa viết vì sao đoán gần hay xa.") == 1
+    viet(goc, "dubao/giai-thich.yaml", f"{ma[2]}: Chưa có số.\n")
+    with pytest.raises(LoiKhuonMau, match="chưa chấm"):
+        lam(goc)
+
+
 def test_lan_chay_dau_thi_khong_noi_la_khong_doi(goc):
     lc = {"ngay": "2026-12-25", "hoan_tat": True, "thieu": {}, "thay_doi": []}
     viet(goc, "lanchay/2026-12-25.json", json.dumps(lc))

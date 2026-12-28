@@ -628,5 +628,47 @@
   "tep_van_ban": "van-ban/tn_mmpa.txt",
   "ngay_lay": "2026-12-25",
   "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "ns46",
+  "khang_dinh": "Mỹ công nhận nghề đánh ghẹ của Việt Nam đủ điều kiện theo luật bảo vệ thú biển, ngày 12/5/2026",
+  "trich_nguyen_van": "NMFS announces comparability finding determinations for the swimming crab fisheries of Vietnam, Indonesia, Sri Lanka, and the Philippines",
+  "dia_chi": "https://www.federalregister.gov/documents/2026/05/12/2026-09429/implementation-of-fish-and-fish-product-import-provisions-of-the-marine-mammal-protection",
+  "nuoc": "Mỹ",
+  "giai_doan": "từ 12/5/2026",
+  "cach_lam": "Tóm tắt trên Công báo Liên bang",
+  "nguon_goc": "Cơ quan Nghề cá biển Mỹ",
+  "khong_chung_minh": "Các nghề khác của Việt Nam.",
+  "tep_van_ban": "van-ban/fr2026-09429.txt",
+  "ngay_lay": "2026-12-28",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "ns47",
+  "khang_dinh": "Công nhận nghề ghẹ có giá trị tới hết 31/12/2029",
+  "trich_nguyen_van": "These comparability findings are valid and in effect from May 12, 2026 through December 31, 2029",
+  "dia_chi": "https://www.federalregister.gov/documents/2026/05/12/2026-09429/implementation-of-fish-and-fish-product-import-provisions-of-the-marine-mammal-protection",
+  "nuoc": "Mỹ",
+  "giai_doan": "tới 31/12/2029",
+  "cach_lam": "Mục ngày áp dụng trên Công báo Liên bang",
+  "nguon_goc": "Cơ quan Nghề cá biển Mỹ",
+  "khong_chung_minh": "Mỹ có thể đổi thời hạn.",
+  "tep_van_ban": "van-ban/fr2026-09429.txt",
+  "ngay_lay": "2026-12-28",
+  "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "ns48",
+  "khang_dinh": "Kết quả sơ bộ ngày 23/12/2026: tôm Việt Nam được trợ cấp, có thể chịu thuế chống trợ cấp",
+  "trich_nguyen_van": "preliminarily determines that countervailable subsidies were provided to producers and exporters of frozen warmwater shrimp (shrimp) from the Socialist Republic of Vietnam",
+  "dia_chi": "https://www.federalregister.gov/documents/2026/12/23/2026-26092/frozen-warmwater-shrimp-from-the-socialist-republic-of-vietnam-preliminary-results-and-rescission-in",
+  "nuoc": "Mỹ",
+  "giai_doan": "kết quả sơ bộ",
+  "cach_lam": "Tóm tắt trên Công báo Liên bang",
+  "nguon_goc": "Bộ Thương mại Mỹ",
+  "khong_chung_minh": "Mức thuế từng công ty; kết quả cuối cùng.",
+  "tep_van_ban": "van-ban/fr2026-26092.txt",
+  "ngay_lay": "2026-12-28",
+  "trang_thai": "da_mo_nguon"
  }
 ]

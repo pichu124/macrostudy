@@ -567,6 +567,10 @@ def _cham(mt: MoiTruong, ch: CauHinh) -> int:
     if ket_qua:
         dong = "".join(json.dumps(diem, ensure_ascii=False) + "\n" for diem in ket_qua)
         them_cuoi(so_cham, dong.encode("utf-8"))
+        mt.in_ra(
+            "Việc tiếp theo: thêm vào dubao/giai-thich.yaml vì sao đoán gần hay xa, cho"
+            f" {', '.join(diem['id'] for diem in ket_qua)}."
+        )
     if qua_lau:
         mt.in_ra(
             f"{len(qua_lau)} dự báo cũ không chấm được vì kho không có số của ngày đó:"

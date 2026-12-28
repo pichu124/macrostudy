@@ -23,7 +23,7 @@ Chạy ở thư mục gốc của repo, dạng `python -m macrostudy <lệnh>`. 
 6. Quét chính sách và chính trị (mục dưới), mỗi bằng chứng chạy `doi-chieu <mã> <tệp chữ>`.
 7. `su-kien`. Sửa bất kỳ tệp nào trong `sukien/` hay `bangchung/` sau đó thì chạy lại.
 8. `du-bao tam/du-bao.json`, chỉ khi có dự báo mới.
-9. `cham`.
+9. `cham`. Có dự báo vừa được chấm thì viết vì sao vào `dubao/giai-thich.yaml` (khuôn ở dưới).
 10. Xem lại bức tranh và kịch bản (mục dưới), rồi chạy `kich-ban`.
 11. `ket-luan`.
 12. Viết bản tin `bantin/<ngày hôm nay>.md` (mục dưới), rồi chạy `trang`. Trang dựng không được thì sửa bản tin theo dòng lỗi và chạy lại; vẫn không được thì vẫn commit, báo trong lời kết.
@@ -131,6 +131,8 @@ Dự báo, `tam/du-bao.json`. Ghi trước ngày công bố và sau `tai`, `nhap
   "cach_tinh_nen": "8 trong 32 lần, sau hai tuần giá tăng hơn 6%", "the": "1",
   "ngay_cong_bo": "2027-01-09"}]
 ```
+
+Vì sao đoán gần hay xa, `dubao/giai-thich.yaml`, chỉ cho dự báo đã chấm, mỗi dự báo một dòng `<id>: "..."`, 2 tới 3 câu dễ hiểu: số thật ra sao, app đã bỏ sót hay đánh giá sai điều gì, bài hay thẻ nào phải sửa (nêu tên bài, không ghi mã). Một lần đúng hay sai chưa chứng minh cách nghĩ đúng hay sai: thấy là may rủi thì nói là may rủi. Bài phải sửa thì chỉ nêu tên ở đây và trong lời kết; phiên hằng tuần không tự viết lại bài.
 
 ## Commit và đẩy
 
