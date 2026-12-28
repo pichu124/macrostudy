@@ -28,6 +28,7 @@ from macrostudy.nhantrang import (
     NHOM_SO_LIEU,
     NHOM_SU_KIEN,
     NHOM_THE,
+    SO_CHINH,
     TEN_DAU_HIEU,
     TEN_QUAN_HE,
 )
@@ -267,6 +268,7 @@ class _Trang:
             "NGAY_BUC": viet_ngay(cac_buc[-1].stem),
             "BUC_TRANH": o_buc,
             "MOC": self._moc(moc_khac, chu),
+            "SO_CHINH": self._so_chinh(),
             **self._kich_ban(cac_bo[-1]),
         }
 
@@ -301,19 +303,33 @@ class _Trang:
                 if not (ngay := ngay_dau_bat_ky(sk[truong])):
                     continue
                 sau = sk["sau_khi_het_han"] if truong == "ngay_het_han" else ""
-                them = (
-                    f"<p><strong>Sau đó:</strong> {esc(self.ten_su_kien(sau))}</p>" if sau else ""
-                )
+                them = f"<p><strong>Sau đó:</strong> {esc(self.ten_su_kien(sau))}</p>" if sau else ""
                 doi = esc(self.ten_su_kien(sk["thay_doi"]))
-                moc.append((ngay, f"<h3>{viec}: {esc(sk['ten'])}{nhap}</h3>{them}"
-                            f"<details><summary>Thay đổi gì</summary><p>{doi}</p></details>"))  # fmt: skip
-        moc = sorted((m for m in moc if m[0] >= self.hom_nay), key=lambda m: m[0])
-        dong = [f"<li><time>{viet_ngay(n)}</time><div>{than}</div></li>" for n, than in moc]
-        gan = sum((n - self.hom_nay).days <= 45 for n, _ in moc)
+                moc.append((ngay, f"<details><summary>{viec}: {esc(sk['ten'])}{nhap}</summary>"
+                            f"<p>{doi}</p>{them}</details>"))  # fmt: skip
+        ngay_viec: dict[date, str] = {}
+        for ngay, viec in sorted((m for m in moc if m[0] >= self.hom_nay), key=lambda m: m[0]):
+            ngay_viec[ngay] = ngay_viec.get(ngay, "") + viec
+        dong = [f"<li>{_ngay_moc(n)}<div>{viec}</div></li>" for n, viec in ngay_viec.items()]
+        gan = sum((n - self.hom_nay).days <= 30 for n in ngay_viec)
         ra = f'<ol class="moc">{"".join(dong[:gan])}</ol>'
         if dong[gan:]:
-            ra += (f"<details><summary>Xa hơn 45 ngày: {len(dong) - gan} mốc</summary>"
+            ra += (f'<details class="xa"><summary>Xa hơn 30 ngày: {len(dong) - gan} ngày có việc</summary>'
                    f'<ol class="moc">{"".join(dong[gan:])}</ol></details>')  # fmt: skip
+        return ra
+
+    def _moi_nhat(self, ma: str) -> dict | None:
+        ds = self.so_lieu.get(ma)
+        return max(ds, key=lambda r: ngay_dau_bat_ky(r["ky"])) if ds else None
+
+    def _so_chinh(self) -> str:
+        ra = ""
+        for ma, ten in SO_CHINH.items():
+            if r := self._moi_nhat(ma):
+                so = f"<b>{viet_so(round(float(r['gia_tri']), 2))}</b>"
+                ra += (f'<a href="#so-lieu"><span>{ten}</span>'
+                       f"<span>{kem_don_vi(so, esc(self.chuoi[ma]['don_vi']))}</span>"
+                       f"<small>{viet_ngay(r['ky'])}</small></a>")  # fmt: skip
         return ra
 
     def _lich(self) -> str:
@@ -336,16 +352,16 @@ class _Trang:
                 if ngay := ngay_dau_bat_ky(sk[truong]):
                     ten = f"{viec}: {esc(sk['ten'])}"
                     moc.append((ngay, ten, them["cham"], them["ai"], de_xuat))
-        thang: dict[tuple[int, int], str] = {}
+        thang: dict[tuple[int, int], dict[date, str]] = {}
         for ngay, viec, cham, ai, chua in sorted(moc, key=lambda m: m[0]):
             if ngay < self.hom_nay:
                 continue
             nhan = " · ".join(AI_CHAM[a] for a in ai)
             phu = f'<p class="mo">{" ".join(filter(None, (nhan and nhan + ".", chua)))}</p>'
-            khoa = (ngay.year, ngay.month)
-            thang[khoa] = thang.get(khoa, "") + (
-                f'<li data-ai="{" ".join(ai)}"><time>{viet_ngay(ngay)}</time>'
-                f"<div><h3>{viec}</h3>{f'<p>{esc(cham)}</p>' if cham else ''}{phu}</div></li>"
+            cac_ngay = thang.setdefault((ngay.year, ngay.month), {})
+            cac_ngay[ngay] = cac_ngay.get(ngay, "") + (
+                f'<div class="viec" data-ai="{" ".join(ai)}"><h3>{viec}</h3>'
+                f"{f'<p>{esc(cham)}</p>' if cham else ''}{phu}</div>"
             )
         nut = "".join(
             f'<button class="nut" type="button" data-loc="{a}" aria-pressed="{str(not a).lower()}">'
@@ -354,19 +370,24 @@ class _Trang:
         )
         deu = "".join(f"<li>{esc(d)}</li>" for d in lich["deu_dan"])
         than = "".join(
-            f'<section class="thang"><h2>Tháng {t}/{n}</h2><ol class="moc">{ds}</ol></section>'
-            for (n, t), ds in thang.items()
+            f'<details class="thang" id="thang-{n}-{t}"{" open" if k < 2 else ""}>'
+            f'<summary><h2>Tháng {t}/{n}</h2></summary><ol class="moc">'
+            + "".join(f"<li>{_ngay_moc(ngay)}<div>{ds}</div></li>" for ngay, ds in cac_ngay.items())
+            + "</ol></details>"
+            for k, ((n, t), cac_ngay) in enumerate(thang.items())
         )
-        return (f'<div class="loc" role="group" aria-label="Lọc theo việc chạm tới">{nut}</div>'
+        nhay = _muc_luc(
+            [(f"thang-{n}-{t}", f"Tháng {t}" if n == 2027 else f"Tháng {t}/{n}") for n, t in thang]
+        )
+        return (f'<div class="loc" role="group" aria-label="Lọc theo việc chạm tới">{nut}</div>{nhay}'
                 f"{than}<h2>Đều đặn mỗi tháng</h2><ul>{deu}</ul>")  # fmt: skip
 
     def _kich_ban(self, tep: Path) -> dict[str, str]:
         bo, chu = doc_kich_ban(tep), _Chu(self)
         thanh = than = ""
-        cao = max(kb.xac_suat for kb in bo.kich_ban)
         for kb in bo.kich_ban:
-            thanh += (f'<li><b class="lon">{kb.xac_suat}%</b><a href="#hom-nay" data-toi="kb-{esc(kb.id)}">'
-                      f'{esc(kb.ten)}</a><i style="width:{100 * kb.xac_suat / cao:.0f}%"></i></li>')  # fmt: skip
+            thanh += (f'<li style="--p:{kb.xac_suat}"><a href="#hom-nay" data-toi="kb-{esc(kb.id)}">'
+                      f'<b class="lon">{kb.xac_suat}%</b><span>{esc(kb.ten)}</span></a></li>')  # fmt: skip
             dau = "".join(
                 f"<li>{esc(dh.neu)}. <span class='mo'>Kiểm {viet_ngay(dh.ngay_kiem)}, "
                 f"{TEN_DAU_HIEU[xet_dau_hieu(dh, self.goc / 'dulieu', self.hom_nay)]}</span></li>"
@@ -425,11 +446,12 @@ class _Trang:
         day = f'<div class="day-n">{vao}</div>→' if vao else ""
         day += f'<span aria-current="true">{esc(THE[ma][1])}</span>'
         day += f'→<div class="day-n">{noi(y["noi_toi"])}</div>' if y["noi_toi"] else ""
+        day = f'<div class="day">{day}</div>' if "→" in day else '<div class="day"></div>'
         return (
             f'<main id="v-{THE[ma][0]}"><section class="band"><p class="mo">'
             f'<a href="#nghien-cuu">Tất cả thẻ</a> · <a href="#ban-do">Bản đồ</a></p>'
             f'<h1>{esc(y["ket_qua"])}</h1><p class="ngan">{esc(CAU_NGAN[ma])}</p>'
-            f'<div class="day">{day}</div><div class="qh">{qh}</div></section>'
+            f'{day}<div class="qh">{qh}</div></section>'
             f'<section class="band soft"><div class="doc">{_muc(chu.khoi(than) + mo)}</div></section></main>'
         )
 
@@ -463,26 +485,31 @@ class _Trang:
 
     def _nghien_cuu(self, ds_bai: list, ds_nganh: list, ds_nuoc: list) -> str:
         ds_bai = [*ds_bai, ("xang-2027", "Giá xăng từ 1/1/2027: ba khả năng, và ô tính tiền")]
-        ra = ""
-        for ten, ds in (("Bài dài", ds_bai), ("Từng ngành ở Việt Nam", ds_nganh), ("Từng nước", ds_nuoc)):
+        ra, nhay = "", []
+        for ma, ten, ds in (("bai", "Bài dài", ds_bai), ("nganh", "Từng ngành ở Việt Nam", ds_nganh),
+                            ("nuoc", "Từng nước", ds_nuoc)):  # fmt: skip
             if not ds:
                 continue
+            nhay.append((f"kho-{ma}", ten))
             muc = "".join(f'<li><a href="#{cho}">{esc(t)}</a></li>' for cho, t in ds)
-            ra += f'<section class="nhom"><h2>{ten}</h2><ul class="ds">{muc}</ul></section>'
-        for ten, ds in NHOM_THE:
-            hang = []
+            ra += (f'<section class="nhom" id="kho-{ma}"><h2>{ten}</h2>'
+                   f'<ul class="ds ds-{ma}">{muc}</ul></section>')  # fmt: skip
+        for k, (ten, ds) in enumerate(NHOM_THE):
+            hang = ""
             for ma, cho, t, cau in ds:
-                qh = self.the[ma][1]["quan_he"]
                 cac_ten = TEN_QUAN_HE.get(ma, [])
-                tin = [
-                    _bac(q["tin_cay_chieu"])
+                tin = "".join(
+                    f"<li>{_bac(q['tin_cay_chieu'])}"
                     + (f'<span class="mo">, {esc(cac_ten[i])}</span>' if i < len(cac_ten) else "")
-                    for i, q in enumerate(qh)
-                ]
-                hang.append([f'<a href="#{cho}"><b>{esc(t)}</b></a>', esc(cau), "<br>".join(tin)])
-            bang = _bang(["Thẻ", "Câu ngắn nhất", "Tin về hướng"], hang)
-            ra += f'<section class="nhom"><h2>{ten}</h2>{bang}</section>'
-        return ra
+                    + "</li>"
+                    for i, q in enumerate(self.the[ma][1]["quan_he"])
+                )
+                hang += (f'<li><h3><a href="#{cho}">{esc(t)}</a></h3><p>{esc(cau)}</p>'
+                         f"<ul>{tin}</ul></li>")  # fmt: skip
+            nhay.append((f"kho-the-{k}", ten))
+            ra += (f'<section class="nhom" id="kho-the-{k}"><h2>{ten}</h2>'
+                   f'<ul class="kho">{hang}</ul></section>')  # fmt: skip
+        return _muc_luc(nhay) + ra
 
     def _ban_do(self) -> str:
         """Chọn một thẻ, thấy cái gì kéo nó và nó kéo cái gì; trang tự vẽ từ `data-noi`."""
@@ -554,7 +581,7 @@ class _Trang:
     # --- Sự kiện, số liệu, dự báo ---
 
     def _su_kien(self) -> str:
-        ra, con = "", dict(self.su_kien)
+        ra, nhay, con = "", [], dict(self.su_kien)
         nhom = [*NHOM_SU_KIEN.items(), *((sk["giai_doan"], "Khác") for sk in con.values())]
         for giai_doan, ten in nhom:
             ds = [sk for sk in con.values() if sk["giai_doan"] == giai_doan]
@@ -563,8 +590,10 @@ class _Trang:
             if ds:
                 ds.sort(key=lambda sk: sk["ngay_hieu_luc"] or "9")
                 than = "".join(map(self._mot_su_kien, ds))
-                ra += f'<section class="nhom"><h2>{ten} <small>{len(ds)}</small></h2><div>{than}</div></section>'
-        return ra
+                nhay.append((f"sk-{giai_doan}", f"{ten} ({len(ds)})"))
+                ra += (f'<section class="nhom" id="sk-{esc(giai_doan)}"><h2>{ten} <small>{len(ds)}</small>'
+                       f"</h2><div>{than}</div></section>")  # fmt: skip
+        return _muc_luc(nhay) + ra
 
     def _mot_su_kien(self, sk: dict) -> str:
         for ma in sk["bang_chung"]:
@@ -583,12 +612,15 @@ class _Trang:
             dau.append(f"hết hạn {viet_ngay(sk['ngay_het_han'])}")
         dau = " · ".join(filter(None, dau))
         sau = self.ten_su_kien(sk["sau_khi_het_han"])
+        chu = _Chu(self)
+        ngan, them = _cau_dau(self.ten_su_kien(sk["thay_doi"]))
         return (
             f"<article><h3>{esc(sk['ten'])}</h3>"
             + (f'<p class="mo">{esc(dau)}</p>' if dau else "")
-            + f"<p>{_Chu(self).dong(self.ten_su_kien(sk['thay_doi']))}</p>"
+            + f"<p>{chu.dong(ngan)}</p><details><summary>Đọc hết</summary>"
+            + (f"<p>{chu.dong(them)}</p>" if them else "")
             + (f"<p><strong>Sau đó:</strong> {esc(sau)}</p>" if sau else "")
-            + f'<p class="mo">Tác động tới: {esc(self.ten_su_kien(sk["kenh"]))}</p>'
+            + f"<p><strong>Tác động tới:</strong> {esc(self.ten_su_kien(sk['kenh']))}</p></details>"
             f'<button class="nut" type="button" data-n="{esc(" ".join(sk["bang_chung"]))}">'
             f"Xem {len(sk['bang_chung'])} bằng chứng</button></article>"
         )
@@ -597,18 +629,17 @@ class _Trang:
         ra, da_xep = "", {ma for ds in NHOM_SO_LIEU.values() for ma in ds}
         khac = [ma for ma in self.chuoi if ma not in da_xep]
         for ten, ds in (NHOM_SO_LIEU | ({"Khác": khac} if khac else {})).items():
-            hang = []
+            hang = ""
             for ma in ds:
-                m = self.chuoi.get(ma)
-                if m is None or not self.so_lieu[ma]:
-                    hang.append([esc(m["ten"] if m else ma), "chưa có", "", ""])
+                m, r = self.chuoi.get(ma), self._moi_nhat(ma)
+                if m is None or r is None:
+                    hang += f"<li><h3>{esc(m['ten'] if m else ma)}</h3><p>chưa có</p></li>"
                     continue
-                r = max(self.so_lieu[ma], key=lambda r: ngay_dau_bat_ky(r["ky"]))
                 so = f"<b>{viet_so(round(float(r['gia_tri']), 2))}</b>"
-                hang.append([esc(m["ten"]), kem_don_vi(so, esc(m["don_vi"])), viet_ngay(r["ky"]),
-                             esc(NGUON.get(r["nguon"], r["nguon"]))])  # fmt: skip
-            bang = _bang(["Số liệu", "Mới nhất", "Kỳ", "Nguồn"], hang)
-            ra += f'<section class="nhom"><h2>{ten}</h2>{bang}</section>'
+                hang += (f'<li><h3>{esc(m["ten"])}</h3><p class="gt">{kem_don_vi(so, esc(m["don_vi"]))}</p>'
+                         f'<p class="mo">{viet_ngay(r["ky"])}, {esc(NGUON.get(r["nguon"], r["nguon"]))}</p>'
+                         f"{_duong(self.so_lieu[ma])}</li>")  # fmt: skip
+            ra += f'<section class="nhom"><h2>{ten}</h2><ul class="sl">{hang}</ul></section>'
         return ra
 
     def _du_bao(self) -> dict[str, str]:
@@ -622,7 +653,7 @@ class _Trang:
         if la := sorted(set(vi_sao) - set(ket)):
             raise LoiKhuonMau(f"dubao/giai-thich.yaml có dự báo chưa chấm: {la}")
         ra = ""
-        for d in ds:
+        for d in sorted(ds, key=lambda d: (d["ngay_cong_bo"], d["id"])):
             m = self.chuoi[d["chuoi"]]
             p, n = round(d["xac_suat"] * 100), round(d["xac_suat_nen"] * 100)
             nguong = kem_don_vi(viet_so(d["nguong"]), m["don_vi"])
@@ -642,6 +673,39 @@ class _Trang:
             )
         da = _tong_ket_cham(cham) if cham else "Chưa dự báo nào tới hạn chấm."
         return {"DU_BAO": ra, "SO_DB": str(len(ds)), "DA_CHAM": da}
+
+
+def _ngay_moc(ngay: date) -> str:
+    """Ngày, kèm chỗ trống để trang tự điền còn mấy ngày theo ngày người đọc mở."""
+    return f'<p class="khi" data-ngay="{ngay}"><time>{viet_ngay(ngay)}</time><small></small></p>'
+
+
+def _muc_luc(muc: list[tuple[str, str]]) -> str:
+    nut = "".join(f'<button type="button" data-toi="{esc(ma)}">{esc(ten)}</button>' for ma, ten in muc)
+    return f'<div class="nhay" role="group" aria-label="Tới mục">{nut}</div>'
+
+
+def _cau_dau(chu: str) -> tuple[str, str]:
+    """Tách câu đầu để hiện sẵn, phần còn lại nằm trong mục mở ra."""
+    m = re.match(r"(.{25,}?[.!?])\s+(?=[A-ZÀ-Ỹ])(.*)", chu, re.S)
+    return (m[1], m[2]) if m else (chu, "")
+
+
+def _duong(ds: list[dict]) -> str:
+    """Đường nhỏ cho chuỗi có từ tám số trở lên, kèm mức thấp nhất và cao nhất."""
+    if len(ds) < 8:
+        return ""
+    ds = sorted(ds, key=lambda r: ngay_dau_bat_ky(r["ky"]))
+    so = [float(r["gia_tri"]) for r in ds]
+    ngay = [ngay_dau_bat_ky(r["ky"]).toordinal() for r in ds]
+    thap, cao = min(so), max(so)
+    diem = [
+        f"{200 * (n - ngay[0]) / ((ngay[-1] - ngay[0]) or 1):.1f} {44 - 40 * (x - thap) / ((cao - thap) or 1):.1f}"
+        for n, x in zip(ngay, so, strict=True)
+    ]
+    loi = f"Từ {viet_ngay(ds[0]['ky'])}: thấp nhất {viet_so(round(thap, 2))}, cao nhất {viet_so(round(cao, 2))}"
+    return (f'<div class="duong"><svg viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true">'
+            f'<path d="M{"L".join(diem)}" vector-effect="non-scaling-stroke"/></svg><p class="mo">{loi}</p></div>')  # fmt: skip
 
 
 def _vi_sao(ket: dict | None, giai_thich: str | None) -> str:

@@ -458,3 +458,13 @@ CHAC_CUA_NGAY = {
     "tim_kiem": "Ngày này chưa xác nhận bằng trang gốc.",
     "tu_tinh": "Ngày này do app tự tính.",
 }
+
+# Dải số ở đầu trang chủ: mã chuỗi -> tên gọi ngắn.
+SO_CHINH = {
+    "brent": "Dầu Brent",
+    "usd_vnd": "Tỷ giá USD",
+    "vn_cpi_yoy": "Giá cả Việt Nam, sau 1 năm",
+    "vn_ls_tien_gui_12t": "Lãi gửi 12 tháng",
+    "vnindex": "VN-Index",
+    "us_10y": "Mỹ vay 10 năm",
+}

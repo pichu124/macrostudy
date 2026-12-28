@@ -10,7 +10,7 @@ import pytest
 import yaml
 
 from macrostudy.chuoi import LoiKhuonMau
-from macrostudy.trang import dung, viet_ngay, viet_so
+from macrostudy.trang import _cau_dau, _duong, _Trang, dung, viet_ngay, viet_so
 
 REPO = Path(__file__).parent.parent
 NGAY = date(2026, 12, 25)
@@ -228,3 +228,32 @@ def test_bai_nganh_co_muc_rieng(goc):
     assert '<main id="v-nganh-vi-du">' in trang
     muc = re.search(r"<h2>Từng ngành ở Việt Nam</h2>.*?</section>", trang, re.S)[0]
     assert '<a href="#nganh-vi-du">Ngành ví dụ</a>' in muc
+
+
+def test_moi_ngay_chi_hien_mot_lan_va_nut_nhay_deu_toi_duoc(goc):
+    trang = lam(goc)
+    for phan in re.findall(r'<main id="v-(?:hom-nay|lich)">.*?</main>', trang, re.S):
+        cac_ngay = re.findall(r'data-ngay="([^"]+)"', phan)
+        assert cac_ngay and len(cac_ngay) == len(set(cac_ngay))
+    ma = set(re.findall(r'id="([^"]+)"', trang))
+    assert set(re.findall(r'data-toi="([^"]+)"', than(trang))) <= ma
+
+
+def test_dai_so_dau_trang_lay_so_moi_nhat_va_bo_so_chua_co(goc):
+    viet(goc, "dulieu/brent.csv", "ky,gia_tri,ngay_lay,nguon,trang_thai\n"
+         "2026-12-23,70,2026-12-25,finhay,nhan\n2026-12-24,71.5,2026-12-25,finhay,nhan\n")  # fmt: skip
+    (goc / "dulieu/vnindex.csv").unlink()
+    dai = _Trang(goc, NGAY)._so_chinh()
+    assert "<b>71,5</b>" in dai and "24/12/2026" in dai and "VN-Index" not in dai
+
+
+def test_cau_dau_khong_cat_giua_so_va_khong_mat_chu():
+    chu = "Thuế xăng dầu còn 1.900 đồng một lít. Áp dụng từ 1/1/2027. Chưa ký."
+    assert _cau_dau(chu) == ("Thuế xăng dầu còn 1.900 đồng một lít.", "Áp dụng từ 1/1/2027. Chưa ký.")
+    assert _cau_dau("Một câu") == ("Một câu", "")
+
+
+def test_duong_nho_can_du_tam_so():
+    ds = [{"ky": f"2026-12-{n:02}", "gia_tri": str(n)} for n in range(1, 9)]
+    assert _duong(ds[:7]) == "" and "thấp nhất 1, cao nhất 8" in _duong(ds)
+    assert "nan" not in _duong([r | {"gia_tri": "3"} for r in ds])
