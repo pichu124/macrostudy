@@ -15,17 +15,17 @@
  },
  {
   "id": "t02",
-  "khang_dinh": "Quyết định 1747/QĐ-NHNN ngày 17/10/2022 quy định về tỷ giá giao ngay, biên độ 5%",
-  "trich_nguyen_van": "Ngân hàng Nhà nước điều chỉnh biên độ tỷ giá USD/VND lên 5%",
-  "dia_chi": "https://luatvietnam.vn/tin-van-ban-moi/bien-do-ty-gia-usd-186-91864-article.html",
-  "ngay_lay": "2026-12-25",
+  "khang_dinh": "Biên độ tỷ giá USD ở ngân hàng là 5% mỗi phía, từ 17/10/2022",
+  "trich_nguyen_van": "điều chỉnh biên độ tỷ giá giao ngay USD/VND từ mức ±3% lên ±5% (có hiệu lực từ ngày 17/10/2022)",
+  "dia_chi": "https://xaydungchinhsach.chinhphu.vn/tu-17-10-dieu-chinh-bien-do-ty-gia-giao-ngay-usd-vnd-tu-muc-3-len-5-119221017104152113.htm",
+  "ngay_lay": "2026-12-28",
   "nuoc": "Việt Nam",
   "giai_doan": "từ 17/10/2022",
-  "cach_lam": "Trang luật kể văn bản đã ký",
+  "cach_lam": "Thông cáo của Ngân hàng Nhà nước",
   "nguon_goc": "Ngân hàng Nhà nước",
   "trang_thai": "da_mo_nguon",
-  "khong_chung_minh": "Không tự chứng minh biên độ còn nguyên tới 12/2026.",
-  "tep_van_ban": "van-ban/lvn_1747.txt"
+  "khong_chung_minh": "",
+  "tep_van_ban": "van-ban/ra7_1747b.txt"
  },
  {
   "id": "t03",
@@ -628,5 +628,19 @@
   "trang_thai": "da_mo_nguon",
   "khong_chung_minh": "Không nói bao nhiêu là mua hẳn vào dự trữ, bao nhiêu là hoán đổi rồi trả lại.",
   "tep_van_ban": "van-ban/tn_261224.txt"
+ },
+ {
+  "id": "t46",
+  "khang_dinh": "Cuối tháng 12/2026 biên độ vẫn là 5%",
+  "trich_nguyen_van": "Với biên độ ±5%, tỷ giá tại các ngân hàng thương mại được phép dao động trong khoảng 24.439 - 27.011 đồng/USD",
+  "dia_chi": "https://thanhnien.vn/gia-usd-hom-nay-20122026-neo-cao-khi-euro-bang-anh-sut-giam-18526121921052286.htm",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Việt Nam",
+  "giai_doan": "20/12/2026",
+  "cach_lam": "báo",
+  "nguon_goc": "Thanh Niên",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Báo tự tính khoảng giá từ tỷ giá trung tâm.",
+  "tep_van_ban": "van-ban/ra7_usd20.txt"
  }
 ]

@@ -883,17 +883,17 @@
  },
  {
   "id": "n73",
-  "khang_dinh": "Nhà ở xã hội, khu công nghiệp không tính vào mức kiểm soát ở 25 ngân hàng",
-  "trich_nguyen_van": "không phải tính phần dư nợ tín dụng tăng thêm so với cuối năm 2025 đối với nhà ở xã hội và khu công nghiệp, khu chế xuất vào dư nợ tín dụng đối với lĩnh vực BĐS",
-  "dia_chi": "https://thanhnien.vn/tin-dung-nha-hang-khach-san-khu-du-lich-duoc-noi-18526091619492001.htm",
-  "ngay_lay": "2026-12-25",
+  "khang_dinh": "Nhà ở xã hội, khu công nghiệp không tính vào mức kiểm soát cho vay nhà đất trong năm 2026",
+  "trich_nguyen_van": "không phải tính phần dư nợ tín dụng tăng thêm so với cuối năm 2025 đối với nhà ở xã hội[1] và khu công nghiệp, khu chế xuất[2] vào dư nợ tín dụng đối với lĩnh vực BĐS",
+  "dia_chi": "https://luatvietnam.vn/tai-chinh/cong-van-4551-nhnn-cstt-2026-tang-truong-tin-dung-nam-2026-436547-d6.html",
+  "ngay_lay": "2026-12-28",
   "nuoc": "Việt Nam",
-  "giai_doan": "2026",
-  "cach_lam": "quy định qua báo",
+  "giai_doan": "1/1 tới 31/12/2026",
+  "cach_lam": "Công văn 4551/NHNN-CSTT",
   "nguon_goc": "Ngân hàng Nhà nước",
   "trang_thai": "da_mo_nguon",
-  "khong_chung_minh": "Không cho biết phần được miễn lớn bao nhiêu",
-  "tep_van_ban": "van-ban/tn_260920_ks.txt"
+  "khong_chung_minh": "Không cho biết phần được miễn lớn bao nhiêu.",
+  "tep_van_ban": "van-ban/ra7_4551.txt"
  },
  {
   "id": "n74",
@@ -1006,5 +1006,33 @@
   "trang_thai": "da_mo_nguon",
   "khong_chung_minh": "Quý 3/2021 đang giãn cách vì dịch",
   "tep_van_ban": "van-ban/tn_221x.txt"
+ },
+ {
+  "id": "n90",
+  "khang_dinh": "Nhà hàng, khách sạn, khu du lịch cũng được miễn tính trong năm 2026",
+  "trich_nguyen_van": "đối với nhà hàng, khách sạn, khu du lịch, sinh thái, nghỉ dưỡng 1 vào dư nợ tín dụng đối với lĩnh vực BĐS",
+  "dia_chi": "https://luatvietnam.vn/tai-chinh/cong-van-8509-nhnn-cstt-2026-tang-truong-tin-dung-nam-2026-448607-d6.html",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Việt Nam",
+  "giai_doan": "1/1 tới 31/12/2026",
+  "cach_lam": "Công văn 8509/NHNN-CSTT",
+  "nguon_goc": "Ngân hàng Nhà nước",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Không nói năm 2027 ra sao.",
+  "tep_van_ban": "van-ban/ra7_8509.txt"
+ },
+ {
+  "id": "n91",
+  "khang_dinh": "Mức hãm cho vay nhà đất năm 2026 nằm ở công văn 11686 ngày 31/12/2025",
+  "trich_nguyen_van": "khi kiểm soát mức tăng trưởng tín dụng BĐS theo nội dung tại điểm 4 công văn số 11686/NHNN-CSTT ngày 31/12/2025",
+  "dia_chi": "https://luatvietnam.vn/tai-chinh/cong-van-4551-nhnn-cstt-2026-tang-truong-tin-dung-nam-2026-436547-d6.html",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Việt Nam",
+  "giai_doan": "2026",
+  "cach_lam": "Công văn 4551/NHNN-CSTT",
+  "nguon_goc": "Ngân hàng Nhà nước",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Chưa mở được chính công văn 11686.",
+  "tep_van_ban": "van-ban/ra7_4551.txt"
  }
 ]

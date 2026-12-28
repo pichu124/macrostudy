@@ -617,17 +617,17 @@
  },
  {
   "id": "h60",
-  "khang_dinh": "TP.HCM hỗ trợ trẻ mầm non ngoài công lập 180.000 đồng/tháng.",
-  "trich_nguyen_van": "cấp mầm non 180.000 đồng/học sinh/tháng",
-  "dia_chi": "https://thanhnien.vn/tphcm-muc-ho-tro-giam-hoc-phi-cho-tre-em-mam-non-hoc-sinh-ngoai-cong-lap-185250929142813715.htm",
-  "ngay_lay": "2026-12-25",
+  "khang_dinh": "TP.HCM: học phí mầm non công lập dùng để tính tiền hỗ trợ là 180.000 đồng một tháng",
+  "trich_nguyen_van": "công lập chưa tự bảo đảm chi thường xuyên như sau: Đơn vị: đồng/học sinh/tháng Stt Cấp học Mức học phí 1 Mầm non 180.000",
+  "dia_chi": "https://luatvietnam.vn/thue/nghi-quyet-40-2025-nq-hdnd-tp-hcm-quy-dinh-muc-hoc-phi-giao-duc-mam-non-pho-thong-cong-lap-413536-d2.html",
+  "ngay_lay": "2026-12-28",
   "nuoc": "Việt Nam",
-  "giai_doan": "năm học 2025–2026",
-  "cach_lam": "báo thuật lại nghị quyết; cùng nguồn hogiadinh/h33",
+  "giai_doan": "từ năm học 2025–2026",
+  "cach_lam": "Điều 2 Nghị quyết 40/2025/NQ-HĐND",
   "nguon_goc": "Hội đồng nhân dân TP.HCM",
   "trang_thai": "da_mo_nguon",
-  "khong_chung_minh": "Mức năm học 2025–2026; chưa thấy văn bản mức riêng cho 2026–2027.",
-  "tep_van_ban": "van-ban/tnhotro25.txt"
+  "khong_chung_minh": "",
+  "tep_van_ban": "van-ban/ra7_40.txt"
  },
  {
   "id": "h61",
@@ -1006,5 +1006,19 @@
   "trang_thai": "da_mo_nguon",
   "khong_chung_minh": "",
   "tep_van_ban": "van-ban/ra3_huutri.txt"
+ },
+ {
+  "id": "h89",
+  "khang_dinh": "TP.HCM: trẻ trường tư được hỗ trợ bằng 100% mức học phí công lập",
+  "trich_nguyen_van": "Mức hỗ trợ được xác định bằng 100% mức học phí do Hội đồng nhân dân Thành phố Hồ Chí Minh quy định cho từng cấp học đối với các cơ sở giáo dục mầm non",
+  "dia_chi": "https://luatvietnam.vn/thue/nghi-quyet-41-2025-nq-hdnd-tp-hcm-ho-tro-hoc-phi-tre-mam-non-hoc-sinh-pho-thong-413538-d2.html",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Việt Nam",
+  "giai_doan": "từ năm học 2025–2026",
+  "cach_lam": "Điều 2 Nghị quyết 41/2025/NQ-HĐND",
+  "nguon_goc": "Hội đồng nhân dân TP.HCM",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Trường thu thấp hơn mức này thì chỉ hỗ trợ bằng mức trường thu.",
+  "tep_van_ban": "van-ban/ra7_41.txt"
  }
 ]

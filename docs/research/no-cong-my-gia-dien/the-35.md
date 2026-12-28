@@ -119,7 +119,7 @@ Từ tháng 3/2011: mười hai lần tăng, một lần giảm [35A_so_lan_tang
 ## Dùng vào việc gì
 
 - **Gia đình:** hóa đơn phụ thuộc số kWh nhiều hơn giá. Mỗi kWh từ 201 tới 400 giá 2.894 đồng, còn 100 kWh đầu chỉ 1.901 [y70].
-- **Quán nhỏ:** bán ngay tại nhà, chung một công tơ theo hợp đồng sinh hoạt, thì cả công tơ tính giá sinh hoạt [y99]. Còn lại trả giá kinh doanh [y68], giảm 63.000 đồng cho mỗi 1.000 kWh [35D_quan_1000kwh]. Dùng từ 2.000 kWh một tháng thì phải tính theo giờ [y69]; giờ cao điểm mới là 17h30–22h30, trừ Chủ nhật [y72], đắt gấp 1,72 lần giờ thường [35D_quan_cao_so_thuong]. Quán bán tối cần để ý.
+- **Quán nhỏ:** bán ngay tại nhà, chung một công tơ theo hợp đồng sinh hoạt, thì cả công tơ tính giá sinh hoạt [y99]. Còn lại trả giá kinh doanh [y68], giảm 63.000 đồng cho mỗi 1.000 kWh [35D_quan_1000kwh]. Dùng từ 2.000 kWh một tháng thì phải tính theo giờ [y69]; giờ cao điểm đắt gấp 1,72 lần giờ thường [35D_quan_cao_so_thuong]. Giờ mới là 17h30–22h30, trừ Chủ nhật [y72], thay cho 9h30–11h30 và 17h–20h [y103]: bán trưa có lợi, bán tối thiệt. Giờ mới đi kèm lần đổi giá 1/11/2026 [y104], nhưng công tơ có 90 ngày để cài lại [y101], tức tới khoảng 30/1/2027. Chưa cài thì vẫn tính giờ cũ [y102], nên hỏi điện lực xem công tơ của mình đã đổi chưa.
 - **Trường mầm non:** được giá của cơ sở giáo dục [y67], rẻ hơn hẳn: quán trả gấp 1,52 lần [35D_quan_so_mam_non]. Kiểm tra hóa đơn xem đã đúng nhóm chưa.
 - **Nhà đầu tư:** giá điện là quyết định hành chính, đừng suy thẳng từ giá than hay dầu.
 

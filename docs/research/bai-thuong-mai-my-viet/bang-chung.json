@@ -192,7 +192,7 @@
   "cach_lam": "Đoạn trích của Công báo Liên bang qua máy chủ dữ liệu; chưa mở được toàn văn",
   "nguon_goc": "Bộ Thương mại Mỹ",
   "trang_thai": "da_mo_nguon",
-  "khong_chung_minh": "Chưa đọc được mức cho công ty không có tên trong bảng.",
+  "khong_chung_minh": "Đoạn này không nêu công ty không có tên trong bảng; xem tm21.",
   "tep_van_ban": "van-ban/fx2026-23386.txt"
  },
  {
@@ -236,5 +236,33 @@
   "trang_thai": "da_mo_nguon",
   "khong_chung_minh": "Chưa phải mức cuối.",
   "tep_van_ban": "van-ban/fx2026-26092.txt"
+ },
+ {
+  "id": "tm21",
+  "khang_dinh": "Công ty gỗ dán Việt Nam không có tên trong bảng chịu cùng mức phá giá với Trieu Thai Son",
+  "trich_nguyen_van": "we also continue to assign the estimated weighted-average dumping margin calculated for Trieu Thai to the Vietnam-wide entity",
+  "dia_chi": "https://www.federalregister.gov/documents/2026/07/21/2026-14614/hardwood-and-decorative-plywood-from-the-socialist-republic-of-vietnam-final-affirmative",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Việt Nam",
+  "giai_doan": "kết luận cuối, 21/7/2026",
+  "cach_lam": "Đoạn trích của Công báo Liên bang qua máy chủ dữ liệu; chưa mở được toàn văn",
+  "nguon_goc": "Bộ Thương mại Mỹ",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Không nêu số tiền phải nộp trước cho nhóm này.",
+  "tep_van_ban": "van-ban/ra7_14614.txt"
+ },
+ {
+  "id": "tm22",
+  "khang_dinh": "Trieu Thai Son có mức phá giá 90,12%, tiền nộp trước 84,95%",
+  "trich_nguyen_van": "Nhat Duy Production and Trading Co., Ltd./Trieu Thai Son Co., Ltd 90.12 84.95",
+  "dia_chi": "https://www.federalregister.gov/documents/2026/11/17/2026-23386/hardwood-and-decorative-plywood-from-the-peoples-republic-of-china-indonesia-and-the-socialist",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Việt Nam",
+  "giai_doan": "từ 17/11/2026",
+  "cach_lam": "Đoạn trích của Công báo Liên bang qua máy chủ dữ liệu; chưa mở được toàn văn",
+  "nguon_goc": "Bộ Thương mại Mỹ",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "",
+  "tep_van_ban": "van-ban/ra7_23386.txt"
  }
 ]

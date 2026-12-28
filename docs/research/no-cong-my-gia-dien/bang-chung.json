@@ -800,16 +800,16 @@
  {
   "id": "y72",
   "khang_dinh": "Giờ cao điểm mới: 17h30–22h30, thứ Hai tới thứ Bảy",
-  "trich_nguyen_van": "Giờ cao điểm là từ 17h30 đến 22h30, từ thứ Hai đến thứ Bảy; Chủ nhật thì không có giờ cao điểm",
-  "dia_chi": "https://moit.gov.vn/tin-tuc/bo-cong-thuong-hop-bao-thuong-ky-quy-iii-2026.html",
-  "ngay_lay": "2026-12-25",
+  "trich_nguyen_van": "Các ngày từ thứ Hai đến thứ Bảy: từ 17h30 đến 22h30 (05 giờ/ngày)",
+  "dia_chi": "https://luatvietnam.vn/dien-luc/quyet-dinh-963-qd-bct-2026-ve-khung-gio-cao-diem-thap-diem-va-gio-binh-thuong-he-thong-dien-quoc-gia-433067-d1.html",
+  "ngay_lay": "2026-12-28",
   "nuoc": "Việt Nam",
-  "giai_doan": "từ 22/4/2026",
-  "cach_lam": "trả lời họp báo",
+  "giai_doan": "đã ký 22/4/2026",
+  "cach_lam": "Quyết định 963/QĐ-BCT",
   "nguon_goc": "Bộ Công Thương",
   "trang_thai": "da_mo_nguon",
-  "khong_chung_minh": "Công tơ chưa chỉnh thì vẫn theo khung cũ",
-  "tep_van_ban": "van-ban/hb_q3.txt"
+  "khong_chung_minh": "Không nói công tơ của từng khách đã đổi hay chưa.",
+  "tep_van_ban": "van-ban/ra7_963.txt"
  },
  {
   "id": "y73",
@@ -1202,5 +1202,61 @@
   "trang_thai": "da_mo_nguon",
   "khong_chung_minh": "Không nêu lý do giảm giá",
   "tep_van_ban": "van-ban/qd2892.txt"
+ },
+ {
+  "id": "y101",
+  "khang_dinh": "Công tơ phải được cài lại trong 90 ngày kể từ khi khung giờ mới áp dụng",
+  "trich_nguyen_van": "phải được hoàn thành trong thời gian 90 ngày kể từ thời điểm áp dụng khung giờ cao điểm, giờ thấp điểm và giờ bình thường mới",
+  "dia_chi": "https://luatvietnam.vn/cong-nghiep/thong-tu-60-2025-tt-bct-quy-dinh-chi-tiet-ve-thuc-hien-gia-ban-dien-moi-nhat-420378-d1.html",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Việt Nam",
+  "giai_doan": "từ lần đổi giá điện 1/11/2026",
+  "cach_lam": "Điều 5 khoản 2 Thông tư 60/2025/TT-BCT",
+  "nguon_goc": "Bộ Công Thương",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Không cho biết EVN đã cài xong tới đâu.",
+  "tep_van_ban": "van-ban/ra7_60.txt"
+ },
+ {
+  "id": "y102",
+  "khang_dinh": "Công tơ chưa cài lại thì vẫn tính theo khung giờ cũ",
+  "trich_nguyen_van": "theo quy định có hiệu lực liền kề trước đó cho đến khi hoàn tất việc cài đặt lại khung giờ mới",
+  "dia_chi": "https://luatvietnam.vn/cong-nghiep/thong-tu-60-2025-tt-bct-quy-dinh-chi-tiet-ve-thuc-hien-gia-ban-dien-moi-nhat-420378-d1.html",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Việt Nam",
+  "giai_doan": "đang áp dụng",
+  "cach_lam": "Điều 5 khoản 2 Thông tư 60/2025/TT-BCT",
+  "nguon_goc": "Bộ Công Thương",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "",
+  "tep_van_ban": "van-ban/ra7_60.txt"
+ },
+ {
+  "id": "y103",
+  "khang_dinh": "Khung giờ cao điểm cũ: 9h30–11h30 và 17h–20h",
+  "trich_nguyen_van": "khung giờ cao điểm hiện hành đang áp dụng là từ 9h30-11h30 và từ 17h-20h",
+  "dia_chi": "https://moit.gov.vn/tin-tuc/bo-cong-thuong-hop-bao-thuong-ky-quy-ii-2026.html",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Việt Nam",
+  "giai_doan": "trước lần đổi giá 1/11/2026",
+  "cach_lam": "Họp báo quý II/2026",
+  "nguon_goc": "Bộ Công Thương",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Nói lúc quý II/2026, trước khi giá điện đổi.",
+  "tep_van_ban": "van-ban/ra7_hb2.txt"
+ },
+ {
+  "id": "y104",
+  "khang_dinh": "Giá điện bình quân mới áp dụng từ 1/11/2026",
+  "trich_nguyen_van": "Thời gian áp dụng giá bán điện: từ ngày 01 tháng 11 năm 2026",
+  "dia_chi": "https://luatvietnam.vn/dien-luc/quyet-dinh-2892-qd-bct-2026-quy-dinh-gia-ban-dien-453837-d1.html",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Việt Nam",
+  "giai_doan": "từ 1/11/2026",
+  "cach_lam": "Điều 3 Quyết định 2892/QĐ-BCT",
+  "nguon_goc": "Bộ Công Thương",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "",
+  "tep_van_ban": "van-ban/ra7_2892.txt"
  }
 ]

@@ -55,7 +55,7 @@ Tỷ giá tăng là một USD đổi được nhiều đồng hơn. Trong ngoặ
 
 **USD thế giới mạnh lên** thì USD cũng đắt hơn ở Việt Nam. **Lãi suất Mỹ cao hơn** thì giữ USD lợi hơn.
 
-Tiền đồng không thả nổi. Từ 2016, Ngân hàng Nhà nước công bố **tỷ giá trung tâm** mỗi ngày [t01]. Đó là mốc để tính giá trần, không phải giá bạn trả; ngân hàng được mua bán trong **biên độ** 5% mỗi phía, từ 10/2022 [t02]. Khi căng, Nhà nước bán USD từ **dự trữ ngoại hối**, kho ngoại tệ của quốc gia, mạnh gấp đôi bình quân các nước mới nổi theo IMF [t05].
+Tiền đồng không thả nổi. Từ 2016, Ngân hàng Nhà nước công bố **tỷ giá trung tâm** mỗi ngày [t01]. Đó là mốc để tính giá trần, không phải giá bạn trả; ngân hàng được mua bán trong **biên độ** 5% mỗi phía, từ 10/2022 [t02] và tới cuối 2026 vẫn vậy [t46]. Khi căng, Nhà nước bán USD từ **dự trữ ngoại hối**, kho ngoại tệ của quốc gia, mạnh gấp đôi bình quân các nước mới nổi theo IMF [t05].
 
 ## Lịch sử cho thấy gì
 

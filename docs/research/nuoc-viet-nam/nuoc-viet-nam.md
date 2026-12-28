@@ -20,7 +20,7 @@ chinh_sach:
   - {ten: Giảm biên chế, noi_dung: "Định hướng giảm khoảng 5–10% cả hệ thống trong 2027–2031", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12", ma: [vn18]}
   - {ten: Hiệp định thương mại với Mỹ, noi_dung: "Hai nước ra tuyên bố chung kết thúc đàm phán. Hiệp định chưa ký", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12-14", ma: [xuat-khau-my/e15]}
   - {ten: "Thuế rượu bia, thuốc lá, nước ngọt", noi_dung: "Luật áp dụng từ 2026. Nấc mới từ 1/1/2027: bia lên 70%, thuốc lá thêm 2.000 đồng một bao, nước ngọt nhiều đường lần đầu chịu 8%", giai_doan: co_hieu_luc, ngay: "2027-01-01", ma: [vn44, vn45, vn46]}
-  - {ten: Tăng tiền đóng bảo hiểm y tế, noi_dung: "Bộ Y tế đề xuất 5,1% từ tháng 7/2027, nay là 4,5%. Chưa ký", giai_doan: de_xuat, ngay: "2026-09", ma: [vn48, vn47]}
+  - {ten: Tăng tiền đóng bảo hiểm y tế, noi_dung: "Bộ Y tế đề xuất từ 4,5% lên 5,1%: công chức, viên chức, chủ hộ kinh doanh từ 7/2027, người làm theo hợp đồng lao động từ 7/2028. Chưa ký", giai_doan: de_xuat, ngay: "2026-09", ma: [vn48, vn47, vn68, vn69, vn72]}
   - {ten: Cách định giá xăng dầu, noi_dung: "Dự thảo cho doanh nghiệp tự tính giá theo công thức; ngày 15/12 được yêu cầu ban hành trong tháng 12, chưa thấy ký", giai_doan: de_xuat, ngay: "2026-12-15", ma: [vn49, vn50]}
   - {ten: Hiệp định thương mại với khối EFTA, noi_dung: "Gồm Thụy Sĩ, Na Uy, Iceland, Liechtenstein. Đã ký tháng 10/2026, chưa có hiệu lực", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-10-18", ma: [vn55, vn56]}
 rui_ro_chinh_tri:
@@ -115,7 +115,7 @@ xem_lai_truoc: 2027-03-20
 
 **Chưa ký: thuế xăng dầu.** Ưu đãi hiện nay hết ngày 31/12 [gia-xang-cpi/x25]; không ký gì thì các khoản thuế đó trở lại đủ. Bộ Tài chính nêu hai phương án và nghiêng về phương án đầu: xăng tăng khoảng 1.900 đồng [gia-xang-cpi/x61] hoặc 3.000 đồng một lít [gia-xang-cpi/x62]. Dầu diesel tăng khoảng 2.400 đồng ở cả hai. Hai lần trước, Chính phủ đều ký đúng ngày cuối [gia-xang-cpi/x66].
 
-**Chưa ký: tiền đóng bảo hiểm y tế và cách định giá xăng dầu.** Bộ Y tế đề xuất mức đóng 5,1% từ tháng 7/2027, nay là 4,5% [vn48]. Nghị định để doanh nghiệp tự tính giá xăng được yêu cầu ban hành trong tháng 12 [vn49], nhưng Nhà nước vẫn giữ công cụ điều tiết [vn50].
+**Chưa ký: tiền đóng bảo hiểm y tế và cách định giá xăng dầu.** Bộ Y tế đề xuất mức đóng 5,1%, nay là 4,5% [vn48]. Theo dự thảo, công chức, viên chức [vn68] và chủ hộ kinh doanh [vn71, vn72] đóng mức mới từ 7/2027; người làm theo hợp đồng lao động [vn70] từ 7/2028 [vn69]. Nghị định để doanh nghiệp tự tính giá xăng được yêu cầu ban hành trong tháng 12 [vn49], nhưng Nhà nước vẫn giữ công cụ điều tiết [vn50].
 
 **Lương.** Ngân sách 2027 để 80.400 tỷ đồng cho cải cách tiền lương [vn57]; đề án dự kiến trình Trung ương tháng 3 [vn58]. Chưa có mức hay ngày tăng.
 

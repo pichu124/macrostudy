@@ -48,7 +48,7 @@ Tăng từ 8/2025 tới 9/2026, so với cùng các tháng năm 2024:
 
 **Gỗ** đứng yên ở Mỹ, bán nơi khác tốt. Có thể do thuế, cũng có thể do khách Mỹ mua ít đi; chưa tách được.
 
-**Riêng gỗ dán bị nặng nhất.** Từ 17/11/2026 Mỹ thu hai thuế phạt với gỗ dán Việt Nam. Thuế chống bán phá giá [tm16]: các công ty tôi đọc được tên trong lệnh phải nộp trước 84,95% [tm17]. Thuế chống trợ cấp: mức chung 47,68%, có công ty 165,39% [tm18]. Tôi chưa đọc được mức chống bán phá giá cho công ty không có tên. Hai lệnh này không áp cho mọi đồ gỗ.
+**Riêng gỗ dán bị nặng nhất.** Từ 17/11/2026 Mỹ thu hai thuế phạt với gỗ dán Việt Nam. Thuế chống bán phá giá [tm16]: các công ty tôi đọc được tên trong lệnh phải nộp trước 84,95% [tm17]. Thuế chống trợ cấp: mức chung 47,68%, có công ty 165,39% [tm18]. Công ty không có tên bị xếp cùng mức phá giá với công ty Trieu Thai Son [tm21], tức 90,12% [tm22]. Hai lệnh này không áp cho mọi đồ gỗ.
 
 **Thủy sản** khó nhất là tôm: chín tháng 2026 sang Mỹ còn 498 triệu USD, giảm gần 15% so với cùng kỳ 2025 [tm07]. Tôm còn chịu thuế chống bán phá giá, tức thuế phạt bán quá rẻ; doanh nghiệp không có mức riêng chịu 25,76% [tm08]. Thuế chống trợ cấp, tức thuế bù phần nhà nước đã giúp, đang là 2,84% cho công ty không có mức riêng [tm19]. Kết quả sơ bộ ngày 23/12/2026 cao hơn nhiều: Sao Ta 60,57%, Sóc Trăng 12,50%, công ty khác còn trong đợt rà soát 25,09% [tm20]. Đây chưa phải mức cuối.
 

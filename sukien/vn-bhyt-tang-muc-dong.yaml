@@ -3,8 +3,7 @@ loai: chinh_sach
 ten: Đề xuất tăng tiền đóng bảo hiểm y tế từ giữa 2027
 ban_hanh: Bộ Y tế
 so_hieu: ''
-thay_doi: Quốc hội đề nghị Chính phủ chuẩn bị tăng mức đóng theo lộ trình từ 2027. Bộ Y tế đề xuất 5,1% từ tháng
-  7/2027, nay là 4,5%. Mới là đề xuất, tới 25/12/2026 chưa thấy ký
+thay_doi: 'Quốc hội đề nghị Chính phủ chuẩn bị tăng mức đóng theo lộ trình từ 2027. Dự thảo của Bộ Y tế: từ 4,5% lên 5,1%, công chức, viên chức, chủ hộ kinh doanh từ 1/7/2027, người làm theo hợp đồng lao động từ 1/7/2028. Mới là đề xuất, tới 28/12/2026 chưa thấy ký'
 ngay_cong_bo: ''
 ngay_hieu_luc: ''
 ngay_het_han: ''
@@ -17,4 +16,5 @@ giai_doan: de_xuat
 bang_chung:
 - bhyt-quoc-hoi-chuan-bi
 - bhyt-de-xuat-51
+- bhyt-du-thao-hop-dong-2028
 thay_the_boi: null

@@ -96,7 +96,7 @@ Năm học 2025–2026, khối ngoài công lập có 1,24 triệu trẻ và 102
 ## Quy định đang áp dụng
 
 - **Số trẻ:** lớp 3–4 tuổi tối đa 25 trẻ, 4–5 tuổi 30, 5–6 tuổi 35 [h52]. Cơ sở độc lập có ít nhất 2 giáo viên một lớp [h53], không quá 70 trẻ [h54].
-- **Hỗ trợ học phí** trả cho trẻ, mức do tỉnh quyết [h59]. TP.HCM là 180.000 đồng một tháng, từ năm học 2025–2026 [h60].
+- **Hỗ trợ học phí** trả cho trẻ, mức do tỉnh quyết [h59]. TP.HCM là 180.000 đồng một tháng, từ năm học 2025–2026 [h60, h89].
 - **Thuế:** dạy học không chịu thuế giá trị gia tăng [h64]. Giáo dục xã hội hóa nằm trong nhóm được ưu đãi thuế thu nhập [h65], nhưng phải đủ điều kiện. Doanh nghiệp doanh thu không quá 10 tỷ đồng được giảm 30% thuế này cho 2026 và 2027 [h66].
 
 ## Khi nào gãy hoặc sai
