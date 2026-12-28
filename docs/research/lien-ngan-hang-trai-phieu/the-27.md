@@ -65,11 +65,17 @@ xem_lai_truoc: 2027-04-15
 | | Tiền gửi | Trái phiếu doanh nghiệp |
 |---|---|---|
 | Ai nợ bạn | Ngân hàng | Công ty |
-| Nếu bên nợ đổ vỡ | Bảo hiểm tiền gửi trả tối đa 350 triệu đồng mỗi người mỗi ngân hàng, cả gốc và lãi [l66] | Nhà nước không bảo đảm trả đủ, đúng hạn [l62] |
+| Nếu bên nợ đổ vỡ | Bảo hiểm tiền gửi trả tối đa 350 triệu đồng mỗi người mỗi ngân hàng, cả gốc và lãi [l66]; chỉ cho tiền đồng của cá nhân, không gồm USD hay tiền của công ty [l95] | Nhà nước không bảo đảm trả đủ, đúng hạn [l62] |
 
-**Ai được mua loại riêng lẻ?** Từ 5/6/2026, Nghị định 200/2026/NĐ-CP có hiệu lực [l63]. Cá nhân muốn mua phải là "nhà đầu tư chuyên nghiệp", tức có một trong ba: chứng chỉ hành nghề chứng khoán [l83]; danh mục chứng khoán từ 2 tỉ đồng, bình quân ít nhất 180 ngày [l82]; hoặc thu nhập chịu thuế năm trước từ 1 tỉ đồng [l84]. Cách tính 180 ngày có từ Nghị định 65/2022/NĐ-CP [l51]. Nếu công ty chưa đại chúng, trái phiếu còn phải có xếp hạng tín nhiệm, kèm tài sản bảo đảm hoặc ngân hàng bảo lãnh [l64]. Loại ra công chúng theo quy định khác [l79]. Bảng trên chỉ so ai chịu rủi ro, không khuyên chọn bên nào.
+**Ai được mua loại riêng lẻ?** Từ 5/6/2026, Nghị định 200/2026/NĐ-CP có hiệu lực [l63]. Cá nhân muốn mua phải là "nhà đầu tư chuyên nghiệp", tức có một trong ba: chứng chỉ hành nghề chứng khoán [l83]; danh mục chứng khoán từ 2 tỉ đồng, bình quân ít nhất 180 ngày [l82]; hoặc thu nhập chịu thuế năm trước từ 1 tỉ đồng [l84]. Cách tính 180 ngày có từ Nghị định 65/2022/NĐ-CP [l51]. Nếu công ty chưa đại chúng, trái phiếu còn phải có xếp hạng tín nhiệm, kèm tài sản bảo đảm hoặc ngân hàng bảo lãnh [l64]. Phần bảo đảm chỉ buộc đủ tiền gốc, và không được là cổ phiếu, trái phiếu của chính công ty [l99]. Loại ra công chúng theo quy định khác [l79]. Bảng trên chỉ so ai chịu rủi ro, không khuyên chọn bên nào.
 
-**Công ty không trả thì sao?** Thường là thương lượng: lùi hạn, hoặc nhận tài sản khác thay tiền [l78]. Đổi điều khoản cần trái chủ giữ từ 65% đồng ý [l77]. Theo Nghị định 200, công ty còn phải mua lại xong của người không đồng ý [l85]; lô bán trước 5/6/2026 áp dụng tới đâu thì chưa rõ. Có gian dối thì chờ tòa. Vụ Vạn Thịnh Phát đã trả khoảng 46% số phải bồi hoàn sau 11 đợt, tới cuối tháng 10/2026 [27E_scb, l67, l68].
+**Công ty không trả thì sao?** Thường là thương lượng: lùi hạn, hoặc nhận tài sản khác thay tiền [l78]. Đổi điều khoản cần trái chủ giữ từ 65% đồng ý [l77]. Người không đồng ý được gì thì tùy ngày bán trái phiếu:
+
+- **Từ 5/6/2026:** công ty phải mua lại xong của họ [l85].
+- **Từ 16/9/2022, ngày có Nghị định 65, tới trước 5/6/2026:** theo Nghị định 65 [l96]; tôi không thấy điều khoản này buộc công ty mua lại.
+- **Trước đó nữa:** công ty phải trả họ theo cam kết ban đầu [l97]; lùi hạn tối đa 2 năm [l98].
+
+Có gian dối thì chờ tòa. Vụ Vạn Thịnh Phát đã trả khoảng 46% số phải bồi hoàn sau 11 đợt, tới cuối tháng 10/2026 [27E_scb, l67, l68].
 
 ## Vì sao có lúc vỡ hàng loạt
 

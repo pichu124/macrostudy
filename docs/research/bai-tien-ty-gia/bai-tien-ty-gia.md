@@ -70,7 +70,7 @@ Ngân hàng UOB **dự báo** 26.700 đồng một USD cuối 2027 [tt10], cao h
 
 ## Điều gì đã ký, điều gì chưa
 
-- **Đã ký, áp dụng dần:** Thông tư 50 nâng trần cho vay lên 95% tiền gửi [lai-suat-viet-nam/l28]. Ngân hàng chỉ được dùng mức này khi theo chuẩn mới về tiền dự phòng, chậm nhất 1/10/2028 [lai-suat-viet-nam/l93, lai-suat-viet-nam/l94].
+- **Đã ký, áp dụng dần:** Thông tư 50 nâng trần cho vay lên 95% tiền gửi [lai-suat-viet-nam/l28]. Ngân hàng chỉ được dùng mức này khi theo chuẩn mới về tiền dự phòng, chậm nhất 1/10/2028 [lai-suat-viet-nam/l93, lai-suat-viet-nam/l94]. Đạt đủ chuẩn mới thì không còn bị trần này ràng buộc [lai-suat-viet-nam/l96].
 - **Đã ký, chưa áp dụng:** ba luật đất đai, nhà ở, kinh doanh bất động sản, từ 1/7/2027 [no-xau-nha-o/n63, no-xau-nha-o/n64, no-xau-nha-o/n65].
 
 ## Điều gì làm câu chuyện này sai

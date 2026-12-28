@@ -99,7 +99,7 @@ xem_lai_truoc: 2027-03-20
 | | Miễn thuế thu nhập cho tiền lãi từ suất ăn bán cho trường học, bệnh viện [vn26, vn43] | Bếp ăn, cả doanh nghiệp lẫn cá nhân |
 | | Trường tư không vì lợi nhuận được miễn thuế thu nhập doanh nghiệp [vn40] | Trường tư |
 | | Tiền ăn trưa cho trẻ mẫu giáo diện chính sách từ 160.000 lên 360.000 đồng một tháng [bai-gia-dinh-mam-non/gd26] | Gia đình thuộc diện, trường mầm non |
-| | Luật Công chứng sửa tiêu chí chung; giao dịch nhà đất nào phải công chứng vẫn do luật khác hoặc Chính phủ quy định [vn38] | Người mua bán, tặng cho nhà đất |
+| | Luật Công chứng sửa tiêu chí chung; giao dịch nhà đất nào phải công chứng vẫn do luật khác hoặc Chính phủ quy định [vn38]. Theo báo, sáu giao dịch được bỏ bắt buộc công chứng, như chuyển nhượng hợp đồng kinh doanh bất động sản, góp vốn bằng đất chung [vn67]; mua bán, tặng cho nhà đất không có trong đó | Người mua bán, tặng cho nhà đất |
 | | Thêm nhiều nơi được tính là doanh nghiệp nhỏ và vừa để hưởng ưu đãi thuế [vn27] | Doanh nghiệp vừa |
 | **1/2/2027** | Nơi thuê người đóng quỹ tai nạn lao động 0,3% thay cho 0,5%, tới hết năm [bai-gia-dinh-mam-non/gd33] | Chủ thuê người |
 | **1/3/2027** | Thêm ngày nghỉ lễ 27/7 [vn30, vn31]. Ngày 24/11 đã nghỉ từ 2026 [vn39] | Người đi làm, chủ thuê người |
@@ -119,7 +119,7 @@ xem_lai_truoc: 2027-03-20
 
 **Lương.** Ngân sách 2027 để 80.400 tỷ đồng cho cải cách tiền lương [vn57]; đề án dự kiến trình Trung ương tháng 3 [vn58]. Chưa có mức hay ngày tăng.
 
-**Các mốc khác.** Đang áp dụng: nơi có doanh thu không quá 10 tỷ đồng được giảm 30% thuế thu nhập của 2026 và 2027 [bai-gia-dinh-mam-non/gd39]. Từ 1/12/2026, luật cấm niêm yết hay ghi giá bằng ngoại tệ, trừ trường hợp được phép [vn65]. Tới 30/6/2028, một số nhóm nợ thuế tạm không bị cấm xuất cảnh [vn60]. Miễn thuế tiêu thụ đặc biệt cho xăng hết 31/3 [gia-xang-cpi/x26]. Luật Điện lực sửa đổi từ 1/6 [no-cong-my-gia-dien/y73].
+**Các mốc khác.** Đang áp dụng: nơi có doanh thu không quá 10 tỷ đồng được giảm 30% thuế thu nhập của 2026 và 2027 [bai-gia-dinh-mam-non/gd39]. Từ 1/12/2026, luật cấm niêm yết hay ghi giá bằng ngoại tệ, trừ trường hợp được phép [vn65]. Tới 30/6/2028, một số nhóm nợ thuế tạm không bị cấm xuất cảnh, như hộ kinh doanh không còn ở địa chỉ đăng ký mà nợ gốc dưới 50 triệu đồng [vn60]. Miễn thuế tiêu thụ đặc biệt cho xăng hết 31/3 [gia-xang-cpi/x26]. Luật Điện lực sửa đổi từ 1/6 [no-cong-my-gia-dien/y73].
 
 ## Rủi ro chính trị
 

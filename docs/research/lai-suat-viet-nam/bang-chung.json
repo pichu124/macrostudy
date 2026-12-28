@@ -964,5 +964,33 @@
   "trang_thai": "da_mo_nguon",
   "khong_chung_minh": "Không nói tác động lên lãi suất.",
   "tep_van_ban": "van-ban/lvn_tt50.txt"
+ },
+ {
+  "id": "l95",
+  "khang_dinh": "Trần lãi tiền gửi 1 tới dưới 6 tháng: ngân hàng 4,75%, quỹ tín dụng nhân dân 5,25%",
+  "trich_nguyen_van": "riêng Quỹ tín dụng nhân dân và Tổ chức tài chính vi mô áp dụng mức lãi suất tối đa đối với tiền gửi có kỳ hạn từ 1 tháng đến dưới 6 tháng là 5,25%/năm",
+  "dia_chi": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2411-qd-nhnn-2024-ve-muc-lai-suat-toi-da-voi-tien-gui-bang-dong-viet-nam-373111-d1.html",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Việt Nam",
+  "giai_doan": "từ 20/11/2024",
+  "cach_lam": "Quyết định 2411/QĐ-NHNN",
+  "nguon_goc": "Ngân hàng Nhà nước",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Chưa thấy văn bản thay thế.",
+  "tep_van_ban": "van-ban/ra5_qd2411.txt"
+ },
+ {
+  "id": "l96",
+  "khang_dinh": "Ngân hàng đạt đủ 100% cả hai chuẩn thanh khoản mới thì không còn phải theo trần cho vay, chỉ phải báo cáo",
+  "trich_nguyen_van": "Không phải tuân thủ nhưng vẫn phải báo cáo tỷ lệ quy định tại điểm b khoản này",
+  "dia_chi": "https://luatvietnam.vn/tai-chinh/thong-tu-50-2026-tt-nhnn-quy-dinh-gioi-han-ty-le-an-toan-ngan-hang-thuong-mai-449228-d1.html",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Việt Nam",
+  "giai_doan": "từ 1/12/2026",
+  "cach_lam": "Điều 13 khoản 5 điểm d Thông tư 50/2026/TT-NHNN",
+  "nguon_goc": "Ngân hàng Nhà nước",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "",
+  "tep_van_ban": "van-ban/lvn_tt50.txt"
  }
 ]

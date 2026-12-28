@@ -75,7 +75,7 @@ Tín dụng tăng nhanh hơn huy động bao nhiêu, tính từ đầu năm:
 
 ## Khi nào thẻ này gãy hoặc sai
 
-- **Trần.** Tiền gửi 1 tới dưới 6 tháng không quá 4,75% [l17]; tháng 4/2026 đa số đã kịch trần [l19].
+- **Trần.** Tiền gửi 1 tới dưới 6 tháng không quá 4,75% [l17], riêng quỹ tín dụng nhân dân 5,25% [l95]; tháng 4/2026 đa số đã kịch trần [l19].
 - **Bơm tiền.** Năm 2026 có gần 480.000 tỉ đồng qua giao dịch ngoại tệ [l20]. Dù vậy, ngày 23/12 ngân hàng vay nhau một tháng vẫn 8,68% [l64].
 - **Lệnh giảm.** Công văn 21/10/2026 yêu cầu giảm ít nhất 0,5 điểm từ kỳ hạn 6 tháng [l23].
 - **Nguồn riêng.** Cuối 3/2026, bốn ngân hàng quốc doanh giữ hơn 99% tiền gửi Kho bạc [l22]; có thể nhờ vậy họ trả lãi thấp hơn, chưa đo được.
@@ -84,7 +84,7 @@ Thẻ sai nếu thêm số mới mà cách đo chính ra bằng 0 hoặc âm, ho
 
 ## Mốc sắp tới
 
-- **Chậm nhất 1/10/2028** [l94], trần cho vay lên 95% tiền gửi thay vì 85% [l28]; ngân hàng đăng ký thì được sớm hơn [l93].
+- **Chậm nhất 1/10/2028** [l94], trần cho vay lên 95% tiền gửi thay vì 85% [l28]; ngân hàng đăng ký thì được sớm hơn [l93]. Ngân hàng đạt đủ chuẩn tiền dự phòng mới thì không còn bị trần này ràng buộc [l96].
 - **Cuối quý 1/2027:** số mới. Cùng kỳ 2026 tiền gửi tăng 0,44%, tín dụng 2,15% [l05].
 - Một công ty chứng khoán **dự báo** lãi suất gửi khó giảm sâu trong 2027 [l27].
 
