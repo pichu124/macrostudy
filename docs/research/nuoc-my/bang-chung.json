@@ -379,16 +379,16 @@
  },
  {
   "id": "us29",
-  "khang_dinh": "Tuyên bố 11077 về robot và máy công nghiệp nhập khẩu theo Mục 232 (91 FR 69199)",
-  "trich_nguyen_van": "\"citation\":\"91 FR 69199\"",
-  "dia_chi": "https://www.federalregister.gov/api/v1/documents/2026-22385.json",
+  "khang_dinh": "Tuyên bố về robot, máy công nghiệp: giao đàm phán, chưa đặt thuế; thuế là khả năng về sau",
+  "trich_nguyen_van": "Depending on the status or outcome of such negotiations, I may consider alternative remedies in the future, including imposing or modifying tariffs, duties, quotas, and fees",
+  "dia_chi": "https://www.federalregister.gov/documents/2026/11/02/2026-22385/adjusting-imports-of-robotics-industrial-machinery-and-their-parts-and-components-into-the-united",
   "nuoc": "Mỹ",
-  "giai_doan": "10/2026",
-  "cach_lam": "Công báo Mỹ, đọc qua API",
-  "nguon_goc": "Công báo Mỹ (API)",
-  "khong_chung_minh": "Chỉ đọc được tên, ngày và số công báo",
-  "tep_van_ban": "van-ban/frj-2026-22385.json",
-  "ngay_lay": "2026-12-25",
+  "giai_doan": "28/10/2026",
+  "cach_lam": "Đoạn trích của Công báo Liên bang qua máy chủ dữ liệu; chưa mở được toàn văn",
+  "nguon_goc": "Tổng thống Mỹ",
+  "khong_chung_minh": "Chưa mở được toàn văn nên chưa loại trừ hết các điều khoản khác.",
+  "tep_van_ban": "van-ban/fx2026-22385.txt",
+  "ngay_lay": "2026-12-28",
   "trang_thai": "da_mo_nguon"
  },
  {
@@ -432,5 +432,33 @@
   "tep_van_ban": "van-ban/aj-refund.txt",
   "ngay_lay": "2026-12-25",
   "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "us33",
+  "khang_dinh": "Hạn báo cáo kết quả đàm phán về robot, máy công nghiệp: trong 180 ngày",
+  "trich_nguyen_van": "to update me on the progress of such negotiations within 180 days of the date of this proclamation",
+  "dia_chi": "https://www.federalregister.gov/documents/2026/11/02/2026-22385/adjusting-imports-of-robotics-industrial-machinery-and-their-parts-and-components-into-the-united",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Mỹ",
+  "giai_doan": "khoảng cuối tháng 4/2027",
+  "cach_lam": "Đoạn trích của Công báo Liên bang qua máy chủ dữ liệu; chưa mở được toàn văn",
+  "nguon_goc": "Tổng thống Mỹ",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "",
+  "tep_van_ban": "van-ban/fx2026-22385.txt"
+ },
+ {
+  "id": "us34",
+  "khang_dinh": "Mỹ đặt giá nhập khẩu tối thiểu cho polysilicon và hàng làm từ nó",
+  "trich_nguyen_van": "$21 per kilogram for polysilicon; (ii) $100 per kilogram for polysilicon ingots and wafers; (iii) $0.22 per watt",
+  "dia_chi": "https://www.federalregister.gov/documents/2026/08/11/2026-16400/adjusting-imports-of-polysilicon-and-its-derivatives-into-the-united-states",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Mỹ",
+  "giai_doan": "từ 4/12/2026",
+  "cach_lam": "Đoạn trích của Công báo Liên bang qua máy chủ dữ liệu; chưa mở được toàn văn",
+  "nguon_goc": "Tổng thống Mỹ",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Chưa đọc được phần thuế phần trăm và giá sàn của tấm pin.",
+  "tep_van_ban": "van-ban/fx2026-16400.txt"
  }
 ]

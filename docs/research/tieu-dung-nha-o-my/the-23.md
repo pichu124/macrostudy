@@ -94,7 +94,7 @@ Nhưng năm 2026, người Mỹ vẫn mua thêm 6,0% nội thất và đồ gia 
 
 ## Mốc sắp tới
 
-- **1/1/2027, đã ký:** ghế bọc nệm, tủ bếp, tủ nhà tắm theo lịch tăng từ 25% lên 30% hoặc 50% [d42, d43, d44]. Chưa thấy lệnh hoãn; mức cuối còn tùy đàm phán. Gỗ đã chịu thuế này không cộng thêm 12,5% của tháng 7/2026 [d50].
+- **1/1/2027, đã ký:** theo lịch, ghế bọc nệm từ 25% lên 30%, tủ bếp và tủ nhà tắm từ 25% lên 50% [d42, d43, d44]. Chưa thấy lệnh hoãn; mức cuối còn tùy đàm phán. Gỗ đã chịu thuế này không cộng thêm 12,5% của tháng 7/2026 [d50].
 - **26–27/1/2027:** Fed họp [d45]. Fed tăng lãi chưa chắc làm lãi vay nhà tăng theo: ngày 9/12 lợi suất 10 năm gần như bằng hồi tháng 9 [d49], dù giữa chừng có lên xuống.
 
 ## Dùng vào việc gì

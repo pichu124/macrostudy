@@ -112,7 +112,8 @@ Dễ hụt nhất nếu Mỹ đánh thuế máy tính, hoặc chỉ hạ cho Tru
 
 - **Đã hết:** thuế đối ứng 20% [e06], bị tòa Mỹ bác 20/2/2026 [e07]; phụ thu 10%, tháng 2–7/2026 [e09].
 - **Đang thu từ 24/7/2026:** Việt Nam 12,5% [e10], Trung Quốc cũng 12,5% trong đợt này [e46]; Bangladesh, Ấn Độ, Indonesia chỉ 10% [e43, e44, e45]. Miễn máy tính [e35]. Gỗ đã chịu thuế riêng thì không cộng thêm [e50].
-- **Đã ký, chờ ngày, 1/1/2027:** ghế bọc nệm, tủ bếp, tủ nhà tắm từ 25% lên 30% hoặc 50% [e16, e17]. Chưa thấy lệnh hoãn.
+- **Đã ký, chờ ngày, 1/1/2027:** ghế bọc nệm từ 25% lên 30%, tủ bếp và tủ nhà tắm từ 25% lên 50% [e16, e17]. Chưa thấy lệnh hoãn.
+- **Đang thu từ 17/11/2026:** gỗ dán Việt Nam chịu thêm hai thuế phạt, chống bán phá giá và chống trợ cấp [bai-thuong-mai-my-viet/tm16, bai-thuong-mai-my-viet/tm18].
 - **Mới là đề xuất:** thuế tối đa 35%, đã trừ thuế Mục 301 đang có [e11], tức không cộng chồng lên 12,5%; có thể tính theo mức 20% nếu đạt hiệp định [e13]. Dự kiến miễn máy tính, điện thoại thông minh, chip [e39, e40, e41, e42] và gỗ đã chịu thuế riêng [e38]. Góp ý tới 5/1 [e47], điều trần từ 25/1/2027 [e14].
 - **Hiệp định với Mỹ:** mới ký tuyên bố chung 14/12/2026, hiệp định chưa ký [e15].
 - **Đang điều tra:** sở hữu trí tuệ, hạn khoảng cuối 2/2027, chưa đề xuất thuế [e48, e49].

@@ -91,7 +91,7 @@ Có 70 trẻ thì còn 34 triệu một tháng; mất 7 trẻ chỉ còn 12 tri�
 
 Năm học 2025–2026, khối ngoài công lập có 1,24 triệu trẻ và 102.443 giáo viên [h50], khoảng 12 trẻ một giáo viên [37_tre_moi_gv_tu]. Trẻ đi học mầm non cả nước giảm 2,6% [h51]. Hai bản của Cục Thống kê ghi 4,85 [h51] và 4,91 triệu trẻ [h87], chưa rõ vì sao; mức giảm 2,6% đi với số 4,85. Không có số về trường lỗ hay đóng cửa.
 
-**"Học phí có tăng nữa không?"** Chưa đoán được. Theo hướng dẫn của Bộ mà TP.HCM áp dụng, trường mầm non tư được tăng tối đa 10% năm học 2026–2027 [h61]. Trong ví dụ có 70 trẻ, lương tăng 7,3% tốn thêm khoảng 122.000 đồng một trẻ mỗi tháng [37_luong_tang_moi_tre]. Bài `bai-gia-dinh-mam-non` ra số thấp hơn nhiều vì tính lớp đủ 30 trẻ, chỉ giáo viên, ở mức sàn; ở đây lớp 17–18 trẻ, tính mọi nhân viên, lương cao hơn sàn, thêm bảo hiểm. Luật chỉ buộc tăng lương đang dưới sàn mới.
+**"Học phí có tăng nữa không?"** Chưa đoán được. Quy định chung cho cả nước: trường mầm non tư tăng học phí mỗi năm không quá 10% [h61]. Trong ví dụ có 70 trẻ, lương tăng 7,3% tốn thêm khoảng 122.000 đồng một trẻ mỗi tháng [37_luong_tang_moi_tre]. Bài `bai-gia-dinh-mam-non` ra số thấp hơn nhiều vì tính lớp đủ 30 trẻ, chỉ giáo viên, ở mức sàn; ở đây lớp 17–18 trẻ, tính mọi nhân viên, lương cao hơn sàn, thêm bảo hiểm. Luật chỉ buộc tăng lương đang dưới sàn mới.
 
 ## Quy định đang áp dụng
 
@@ -106,7 +106,7 @@ Thêm trẻ mà phải mở lớp mới thì chi phí nhảy một bậc.
 ## Mốc sắp tới
 
 - **1/1/2027:** lương tối thiểu vùng I từ 5,31 lên 5,7 triệu đồng [h56].
-- **1/2/2027:** con người lao động thuộc diện được ít nhất 160.000 đồng một tháng [h62]. Giáo viên dạy lớp có từ 30% trẻ thuộc diện này được hỗ trợ ngoài lương [h63]. Hai mức này không đổi; điểm mới là thêm các xã nhiều lao động. Cùng ngày, bảo hiểm phần chủ đóng giảm nhẹ, phần tai nạn lao động còn 0,3% [h58].
+- **1/2/2027:** con người lao động thuộc diện, có hợp đồng lao động với doanh nghiệp, được ít nhất 160.000 đồng một tháng [h62, bai-gia-dinh-mam-non/gd40]. Giáo viên dạy lớp có từ 30% trẻ thuộc diện này được hỗ trợ ngoài lương [h63]. Hai mức này không đổi; điểm mới là thêm các xã nhiều lao động. Cùng ngày, bảo hiểm phần chủ đóng giảm nhẹ, phần tai nạn lao động còn 0,3% [h58].
 
 ## Dùng vào việc gì
 

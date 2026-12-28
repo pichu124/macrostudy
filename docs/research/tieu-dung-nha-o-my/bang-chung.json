@@ -505,17 +505,17 @@
  },
  {
   "id": "d43",
-  "khang_dinh": "Thuế gỗ đang là 25% với hàng chế biến sâu, theo lịch lên 30% và 50%",
-  "trich_nguyen_van": "25% đối với các mặt hàng chế biến sâu; đồng thời dự kiến tăng mạnh từ đầu năm 2026 lên 30% và 50%",
-  "dia_chi": "https://moit.gov.vn/tin-tuc/hoa-ky-hoan-tang-thue-go-theo-muc-232-hanh-dong-dieu-chinh-chien-thuat-khong-gan-voi-phan-quyet-ve-thue-doi-ung.html",
-  "ngay_lay": "2026-12-25",
+  "khang_dinh": "Ghế bọc nệm từ 25% lên 30%; tủ bếp, tủ nhà tắm từ 25% lên 50%",
+  "trich_nguyen_van": "the duty rate for upholstered furniture would increase from 25 percent to 30 percent and the duty rate for kitchen cabinets and vanities would increase from 25 percent to 50 percent",
+  "dia_chi": "https://www.federalregister.gov/documents/2026/01/09/2026-00327/amendments-to-adjusting-imports-of-timber-lumber-and-their-derivative-products-into-the-united",
+  "ngay_lay": "2026-12-28",
   "nuoc": "Mỹ",
-  "giai_doan": "2026-2027",
-  "cach_lam": "lấy từ xuat-khau-my/e17, mở lại",
-  "nguon_goc": "Bộ Công Thương",
+  "giai_doan": "ngày đã lùi sang 1/1/2027",
+  "cach_lam": "Đoạn trích của Công báo Liên bang qua máy chủ dữ liệu; chưa mở được toàn văn",
+  "nguon_goc": "Tổng thống Mỹ",
   "trang_thai": "da_mo_nguon",
-  "khong_chung_minh": "Mức cuối còn tùy đàm phán",
-  "tep_van_ban": "van-ban/go.txt"
+  "khong_chung_minh": "Trừ nước đã có thỏa thuận với Mỹ; mức cuối còn tùy đàm phán.",
+  "tep_van_ban": "van-ban/fx2026-00327.txt"
  },
  {
   "id": "d44",

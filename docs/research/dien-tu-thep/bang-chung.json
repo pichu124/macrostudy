@@ -852,5 +852,33 @@
   "tep_van_ban": "van-ban/frcvd.txt",
   "ngay_lay": "2026-12-25",
   "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "e62",
+  "khang_dinh": "Thép mạ Việt Nam vào Mỹ: thuế chống bán phá giá của Tôn Đông Á 87,07%",
+  "trich_nguyen_van": "Ton Dong A Corporation Ton Dong A Corporation 87.07 87.07",
+  "dia_chi": "https://www.federalregister.gov/documents/2025/12/19/2025-23431/corrosion-resistant-steel-products-from-brazil-and-mexico-amended-final-antidumping-duty",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Mỹ",
+  "giai_doan": "từ 19/12/2025",
+  "cach_lam": "Đoạn trích của Công báo Liên bang qua máy chủ dữ liệu; chưa mở được toàn văn",
+  "nguon_goc": "Bộ Thương mại Mỹ",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Mức của công ty không có tên trong bảng.",
+  "tep_van_ban": "van-ban/fx2025-23431.txt"
+ },
+ {
+  "id": "e63",
+  "khang_dinh": "Mỹ thu 50% với thép, nhôm và phần lớn hàng đồng của mọi nước, trừ hàng được mức thấp hơn",
+  "trich_nguyen_van": "for all aluminum and steel articles, most copper articles, and certain derivative articles of aluminum and steel, as listed in Annex I-A to this proclamation, shall be: (a) 50 percent, unless a lower rate",
+  "dia_chi": "https://www.federalregister.gov/documents/2026/04/09/2026-06960/strengthening-actions-taken-to-adjust-imports-of-aluminum-steel-and-copper-into-the-united-states",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Mỹ",
+  "giai_doan": "tuyên bố đăng 9/4/2026",
+  "cach_lam": "Đoạn trích của Công báo Liên bang qua máy chủ dữ liệu; chưa mở được toàn văn",
+  "nguon_goc": "Tổng thống Mỹ",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Tháng 6/2026 có tuyên bố sửa thêm cho một số hàng, chưa đọc đủ.",
+  "tep_van_ban": "van-ban/fx2026-06960.txt"
  }
 ]

@@ -110,6 +110,7 @@ Giá cũng đang lên. Quý 3/2026, giá thép xuất khẩu tăng 8,1% so với
 
 - **Đã áp dụng:** châu Âu đánh thuế thép cán nguội của Việt Nam từ 17/11/2026 [e48].
 - **Đã thu thuế:** Mỹ ra lệnh ngày 18/9/2026 với thép cốt bê tông Việt Nam, gồm thuế chống bán phá giá [e60] và thuế chống trợ cấp [e61]. Kết luận ngày 27/7 nêu mức chống bán phá giá 123,49–131,53% [e56].
+- **Đang thu, có từ trước:** thép mạ Việt Nam vào Mỹ chịu thuế chống bán phá giá, như Tôn Đông Á 87,07% [e62]. Ngoài ra Mỹ thu 50% với thép, nhôm của hầu hết các nước [e63]; tháng 6/2026 có sửa cho một số hàng, tôi chưa đọc đủ.
 - **Đang rà soát cuối kỳ:** thuế với thép hình chữ H Trung Quốc [e57].
 - **Mới điều tra, chưa có thuế:** thanh thép dự ứng lực Trung Quốc [e49].
 - **Dự kiến đầu tháng 1/2027:** số xây dựng và đầu tư công cả năm 2026.

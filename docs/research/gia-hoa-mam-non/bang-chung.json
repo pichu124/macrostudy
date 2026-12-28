@@ -281,17 +281,17 @@
  },
  {
   "id": "h21",
-  "khang_dinh": "Trợ cấp hưu trí xã hội tăng lên 540.000 đồng/tháng.",
-  "trich_nguyen_van": "từ 500.000 đồng/tháng lên 540.000 đồng/tháng đối với nhóm từ đủ 75 tuổi trở lên không có lương hưu",
-  "dia_chi": "https://thanhnien.vn/tro-cap-huu-tri-xa-hoi-tang-len-540000-dong-thang-185260824162311075.htm",
-  "ngay_lay": "2026-12-25",
+  "khang_dinh": "Trợ cấp hưu trí xã hội 540.000 đồng một tháng",
+  "trich_nguyen_van": "được hưởng trợ cấp hưu trí xã hội hằng tháng mức 540.000 đồng/tháng",
+  "dia_chi": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/15-vbhn-byt.signed.pdf",
+  "ngay_lay": "2026-12-28",
   "nuoc": "Việt Nam",
-  "giai_doan": "2026",
-  "cach_lam": "báo thuật lại nghị định",
-  "nguon_goc": "Nghị định 335/2026/NĐ-CP",
+  "giai_doan": "đang áp dụng",
+  "cach_lam": "Điều 3 văn bản hợp nhất 15/VBHN-BYT",
+  "nguon_goc": "Chính phủ",
   "trang_thai": "da_mo_nguon",
   "khong_chung_minh": "Tỉnh có thể trả cao hơn.",
-  "tep_van_ban": "van-ban/tn540.txt"
+  "tep_van_ban": "van-ban/ra3_huutri.txt"
  },
  {
   "id": "h22",
@@ -631,17 +631,17 @@
  },
  {
   "id": "h61",
-  "khang_dinh": "TP.HCM: học phí mầm non tư chỉ được tăng tối đa 10%.",
-  "trich_nguyen_van": "mức tăng tối đa không quá 10% đối với giáo dục mầm non",
-  "dia_chi": "https://thanhnien.vn/tphcm-cong-bo-chinh-sach-ve-hoc-phi-quy-dinh-dong-phuc-khoan-thu-nam-hoc-moi-185260729145040888.htm",
-  "ngay_lay": "2026-12-25",
+  "khang_dinh": "Cả nước: trường mầm non tư tăng học phí các năm tiếp theo không quá 10%",
+  "trich_nguyen_van": "tỷ lệ tăng học phí các năm tiếp theo nhưng không quá 15% đối với giáo dục nghề nghiệp, giáo dục đại học và không quá 10% đối với giáo dục mầm non, giáo dục phổ thông",
+  "dia_chi": "https://luatvietnam.vn/thue/nghi-dinh-238-2025-nd-cp-chinh-sach-hoc-phi-mien-giam-va-ho-tro-chi-phi-giao-duc-410358-d1.html",
+  "ngay_lay": "2026-12-28",
   "nuoc": "Việt Nam",
-  "giai_doan": "năm học 2026–2027",
-  "cach_lam": "báo thuật lại văn bản của Sở",
-  "nguon_goc": "Sở Giáo dục và Đào tạo TP.HCM",
+  "giai_doan": "đang áp dụng",
+  "cach_lam": "Điều 7 Nghị định 238/2025/NĐ-CP",
+  "nguon_goc": "Chính phủ",
   "trang_thai": "da_mo_nguon",
   "khong_chung_minh": "Không nói các trường đã tăng bao nhiêu.",
-  "tep_van_ban": "van-ban/tnhp26.txt"
+  "tep_van_ban": "van-ban/lv238.txt"
  },
  {
   "id": "h62",
@@ -992,5 +992,19 @@
   "trang_thai": "da_mo_nguon",
   "khong_chung_minh": "Không cho biết trường nào lời, trường nào đóng cửa.",
   "tep_van_ban": "van-ban/t9_26.txt"
+ },
+ {
+  "id": "h88",
+  "khang_dinh": "Điều kiện trợ cấp hưu trí xã hội: lương hưu thấp hơn mức này vẫn được, và phải làm đơn",
+  "trich_nguyen_van": "hằng tháng thấp hơn mức trợ cấp hưu trí quy định tại Nghị định này; c) Có văn bản đề nghị hưởng trợ cấp hưu trí xã hội",
+  "dia_chi": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/15-vbhn-byt.signed.pdf",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Việt Nam",
+  "giai_doan": "đang áp dụng",
+  "cach_lam": "Điều 2 văn bản hợp nhất 15/VBHN-BYT",
+  "nguon_goc": "Chính phủ",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "",
+  "tep_van_ban": "van-ban/ra3_huutri.txt"
  }
 ]

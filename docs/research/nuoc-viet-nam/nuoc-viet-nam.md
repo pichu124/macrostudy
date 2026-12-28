@@ -99,17 +99,17 @@ xem_lai_truoc: 2027-03-20
 | | Miễn thuế thu nhập cho tiền lãi từ suất ăn bán cho trường học, bệnh viện [vn26, vn43] | Bếp ăn, cả doanh nghiệp lẫn cá nhân |
 | | Trường tư không vì lợi nhuận được miễn thuế thu nhập doanh nghiệp [vn40] | Trường tư |
 | | Tiền ăn trưa cho trẻ mẫu giáo diện chính sách từ 160.000 lên 360.000 đồng một tháng [bai-gia-dinh-mam-non/gd26] | Gia đình thuộc diện, trường mầm non |
-| | Quy định mới về giao dịch nào phải công chứng [vn38] | Người mua bán, tặng cho nhà đất |
+| | Luật Công chứng sửa tiêu chí chung; giao dịch nhà đất nào phải công chứng vẫn do luật khác hoặc Chính phủ quy định [vn38] | Người mua bán, tặng cho nhà đất |
 | | Thêm nhiều nơi được tính là doanh nghiệp nhỏ và vừa để hưởng ưu đãi thuế [vn27] | Doanh nghiệp vừa |
 | **1/2/2027** | Nơi thuê người đóng quỹ tai nạn lao động 0,3% thay cho 0,5%, tới hết năm [bai-gia-dinh-mam-non/gd33] | Chủ thuê người |
 | **1/3/2027** | Thêm ngày nghỉ lễ 27/7 [vn30, vn31]. Ngày 24/11 đã nghỉ từ 2026 [vn39] | Người đi làm, chủ thuê người |
 | | Luật Bảo hiểm xã hội sửa thủ tục, sổ và vài chế độ [vn32]. Quyền đóng một lần khi thiếu tối đa 6 tháng đã có từ trước, nay giữ lại [vn33] | Người đóng bảo hiểm |
-| | Đơn hàng nước ngoài qua sàn từ 1 triệu đồng trở xuống vẫn miễn thuế nhập khẩu như hiện nay [trung-quoc-viet-nam/c52], thuế giá trị gia tăng tính riêng [vn51]; đang có đề xuất hạ ngưỡng còn 100.000 đồng, chưa ký [vn52] | Người mua, người bán qua mạng |
+| | Đơn hàng nước ngoài qua sàn từ 1 triệu đồng trở xuống vẫn miễn thuế nhập khẩu như hiện nay [trung-quoc-viet-nam/c52], tối đa 48 triệu đồng tiền hàng một năm cho mỗi người mua [vn51]; thuế giá trị gia tăng tính riêng; đang có đề xuất hạ ngưỡng còn 100.000 đồng, chưa ký [vn52] | Người mua, người bán qua mạng |
 | | Luật Chứng khoán sửa đổi [vn53]: dễ bán cổ phiếu lần đầu hơn [vn54] | Nhà đầu tư |
 | | Ô tô điện chạy pin được miễn lệ phí trước bạ lần đầu tới hết 2030, nối tiếp quy định cũ [vn62] | Người mua xe |
 | **1/7/2027** | Ba luật nhà đất mới [vn34, vn35, vn36]. Nhà ở xã hội sau 5 năm chỉ bán lại được cho người đủ diện mua [bai-nha-dat/nd04]; chủ đầu tư không được thu tiền giữ chỗ sớm [bai-nha-dat/nd01] | Người mua bán nhà |
 | | Đất bỏ hoang chịu thuế 0,2% [vn24, vn25] | Người giữ đất trống |
-| | Đấu giá đất ở phải đặt trước 20–50% giá khởi điểm [vn61] | Người đấu giá đất |
+| | Đấu giá đất ở cho cá nhân: đặt trước ít nhất 20% giá khởi điểm, nhiều nhất 50% [vn61]. Quy định tạm đang dùng là 10–50%, hết hạn 28/2/2027 [vn66] | Người đấu giá đất |
 | | Hà Nội, TP.HCM bắt đầu kiểm định khí thải xe máy [vn64] | Người đi xe máy |
 | | Phần hỗ trợ còn lại cho doanh nghiệp nhỏ và vừa [vn28] | Chủ doanh nghiệp |
 

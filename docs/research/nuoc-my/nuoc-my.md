@@ -17,9 +17,9 @@ chinh_sach:
   - {ten: Ngân sách tạm tới 19/3/2027, noi_dung: "Ông Trump ký ngày 12/12, cấp tiền cho hầu hết cơ quan liên bang", giai_doan: co_hieu_luc, ngay: "2026-12-12", ma: [us07, us06]}
   - {ten: Thuế vì lao động cưỡng bức, noi_dung: "Thêm 12,5% với hàng Việt Nam và Trung Quốc, 10% với vài nước khác, trừ danh mục miễn", giai_doan: co_hieu_luc, ngay: "2026-07-24", ma: [xuat-khau-my/e10, xuat-khau-my/e46, xuat-khau-my/e43]}
   - {ten: Thuế vì dư thừa công suất, noi_dung: "Tới 35% với hàng Việt Nam, đã tính cả 12,5% đang thu; có thể tính mức 20% nếu ký được hiệp định", giai_doan: de_xuat, ngay: "2026-11-25", ma: [xuat-khau-my/e11, xuat-khau-my/e13]}
-  - {ten: Thuế đồ gỗ tăng, noi_dung: "Ghế bọc nệm, tủ bếp, tủ nhà tắm: từ 25% lên 30% hoặc 50%. Mức cuối còn tùy đàm phán", giai_doan: da_ban_hanh, ngay: "2027-01-01", ma: [tieu-dung-nha-o-my/d42, tieu-dung-nha-o-my/d43, tieu-dung-nha-o-my/d44]}
+  - {ten: Thuế đồ gỗ tăng, noi_dung: "Ghế bọc nệm từ 25% lên 30%; tủ bếp, tủ nhà tắm từ 25% lên 50%. Mức cuối còn tùy đàm phán", giai_doan: da_ban_hanh, ngay: "2027-01-01", ma: [tieu-dung-nha-o-my/d42, tieu-dung-nha-o-my/d43, tieu-dung-nha-o-my/d44]}
   - {ten: Luật bỏ bớt thuế quan, noi_dung: "Đảng Dân chủ dự định trình ở Quốc hội mới. Chưa có dự luật", giai_doan: phat_tin_hieu, ngay: "2026-11", ma: [us04]}
-  - {ten: Thuế theo ngành Mục 232 mở rộng, noi_dung: "Pin mặt trời bị thu từ 4/12/2026. Robot, máy công nghiệp có tuyên bố ngày 28/10, chưa đọc được nội dung. Pin và bộ lưu điện đang bị điều tra", giai_doan: co_hieu_luc, ngay: "2026-12-04", ma: [us30, us29, us31]}
+  - {ten: Thuế theo ngành Mục 232 mở rộng, noi_dung: "Pin mặt trời bị thu từ 4/12/2026. Robot, máy công nghiệp: chưa thấy đặt thuế, tuyên bố ngày 28/10 giao đàm phán trước, báo cáo trong 180 ngày. Pin và bộ lưu điện đang bị điều tra", giai_doan: co_hieu_luc, ngay: "2026-12-04", ma: [us30, us29, us33, us31]}
   - {ten: Luật siết xuất khẩu chip sang Trung Quốc, noi_dung: "Quốc hội đã thông qua; ngày 24/12 ông Trump nói sẽ ký", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12-24", ma: [nuoc-trung-quoc/cn71, nuoc-trung-quoc/cn73]}
 rui_ro_chinh_tri:
   - {ten: Tổng thống và Fed, noi_dung: "Ông Trump phản đối tăng lãi suất; Chủ tịch Fed nói Fed độc lập. Tháng 10 ông Trump lập ủy ban xét việc cách chức Thống đốc Fed Lisa Cook", giai_doan: leo_thang, ma: [us18, us19, us27, us28]}
@@ -84,7 +84,7 @@ xem_lai_truoc: 2027-03-20
 
 **Ngân sách.** Nợ công là 40.810 tỷ USD [us08]. Các công ty môi giới trái phiếu dự báo năm tài khóa 2027 (tháng 10/2026 tới 9/2027) chi vượt thu khoảng 2.056 tỷ USD [us09]. Năm 2026 vượt khoảng 2.000 tỷ [us10].
 
-**Thuế quan đã áp dụng.** Tháng 2, Tòa tối cao nói Tổng thống không được dùng luật khẩn cấp để đặt thuế [xuat-khau-my/e07]. Chính phủ chuyển sang luật thương mại: từ 24/7 hàng Việt Nam chịu thêm 12,5%, trừ danh mục miễn [xuat-khau-my/e10]. Tính tới 24/11, 138 trong khoảng 166 tỷ USD thu sai luật đã được trả lại cho bên nhập khẩu [us32]. Từ 4/12, polysilicon và một số hàng làm từ nó, như pin mặt trời, chịu thuế riêng thay cho khoản 12,5%; chưa rõ mức [us30].
+**Thuế quan đã áp dụng.** Tháng 2, Tòa tối cao nói Tổng thống không được dùng luật khẩn cấp để đặt thuế [xuat-khau-my/e07]. Chính phủ chuyển sang luật thương mại: từ 24/7 hàng Việt Nam chịu thêm 12,5%, trừ danh mục miễn [xuat-khau-my/e10]. Tính tới 24/11, 138 trong khoảng 166 tỷ USD thu sai luật đã được trả lại cho bên nhập khẩu [us32]. Từ 4/12, polysilicon và một số hàng làm từ nó, như pin mặt trời, chịu thuế riêng thay cho khoản 12,5% [us30]. Mỹ còn đặt giá nhập khẩu tối thiểu, như 21 USD một kg polysilicon [us34]; tôi chưa đọc được mức thuế phần trăm.
 
 **Thuế quan mới đề xuất.** Tới 35% với hàng Việt Nam, đã tính cả 12,5% đang thu [xuat-khau-my/e11], hoặc 20% nếu có hiệp định [xuat-khau-my/e13].
 

@@ -77,7 +77,7 @@ Ngân hàng Thế giới cũng ra giảm, 6,7% [14_doi_3_5_2028_nhtg]. Nhưng s�
 
 ## Miễn học phí: luật nói gì
 
-Trẻ trường công được miễn học phí từ năm học 2025–2026 [h29]. Trẻ trường tư được hỗ trợ, mức do tỉnh quyết [h30], trần 540.000 đồng/tháng cho riêng năm học đó [h31]; từ 2026–2027 mức trần học phí của Nghị định 238 tăng không quá 7,5% mỗi năm [h60]; học phí thực thu của trường tư theo hướng dẫn khác, xem thẻ chi phí trường mầm non tư. TP.HCM hỗ trợ 180.000 đồng, bằng học phí trường công [h33], nên ở đó khoảng cách học phí gần như không đổi. Nghị định 66/2026 đã sửa một điểm của Nghị định 238, về ai quyết định mức học phí [h58]; bản sửa rộng hơn vẫn là dự thảo, đang thẩm định hồi 5/11/2026 [h59].
+Trẻ trường công được miễn học phí từ năm học 2025–2026 [h29]. Trẻ trường tư được hỗ trợ, mức do tỉnh quyết [h30], trần 540.000 đồng/tháng cho riêng năm học đó [h31]; từ 2026–2027 mức trần học phí của Nghị định 238 tăng không quá 7,5% mỗi năm [h60]; học phí thực thu của trường mầm non tư tăng không quá 10% mỗi năm [gia-hoa-mam-non/h61]. TP.HCM hỗ trợ 180.000 đồng, bằng học phí trường công [h33], nên ở đó khoảng cách học phí gần như không đổi. Nghị định 66/2026 đã sửa một điểm của Nghị định 238, về ai quyết định mức học phí [h58]; bản sửa rộng hơn vẫn là dự thảo, đang thẩm định hồi 5/11/2026 [h59].
 
 **Phổ cập 3–5 tuổi.** Nghị quyết 218/2025/QH15, đã có hiệu lực, đặt mục tiêu mọi tỉnh đạt chuẩn tới 2030 [h52]. Nơi nào còn dưới 90% trẻ tới lớp, mức chuẩn của xã [h53], có thể kéo thêm trẻ, bù một phần số sinh giảm.
 
@@ -97,7 +97,7 @@ Gãy ở nơi có nhiều người chuyển đến. Sai nếu tới 2028–2029 
 
 ## Mốc sắp tới
 
-- **1/2/2027:** Nghị định 443 có hiệu lực [h45]. Hỗ trợ trẻ trường tư là con người lao động ở khu công nghiệp đã có từ trước [h56]; nay mở thêm cho nơi nhiều lao động [h57]. Mức tối thiểu vẫn 160.000 đồng/tháng [h44].
+- **1/2/2027:** Nghị định 443 có hiệu lực [h45]. Hỗ trợ trẻ trường tư là con người lao động ở khu công nghiệp đã có từ trước [h56]; nay mở thêm cho nơi nhiều lao động [h57]. Mức tối thiểu vẫn 160.000 đồng/tháng [h44]. Cha hoặc mẹ phải có hợp đồng lao động với doanh nghiệp [bai-gia-dinh-mam-non/gd40].
 - **15/2/2027:** nhóm trẻ tối đa 7 trẻ phải ngừng [h41].
 
 ## Dùng vào việc gì

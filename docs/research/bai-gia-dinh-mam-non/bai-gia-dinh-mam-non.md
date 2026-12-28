@@ -14,7 +14,7 @@ Lương tối thiểu là mức sàn cho người làm đủ giờ. Ở vùng I,
 
 Chín tháng 2026, thu nhập bình quân người lao động là 9,1 triệu đồng một tháng [ho-gia-dinh-mam-non/h01]. Trừ phần giá tăng, họ khá hơn năm trước khoảng 4,4% [ho-gia-dinh-mam-non/13_thu_nhap_thuc_2026].
 
-Từ kỳ thuế 2026, học phí mầm non được trừ khỏi phần thu nhập phải tính thuế, tối đa 24 triệu đồng một năm [gd04]. Người ở bậc thuế thấp nhất, trừ đủ, bớt được 1,2 triệu [gd06, gd_thue_24tr]. Nhưng con phải là người phụ thuộc đã đăng ký của chính người xin trừ [gd36]. Người nuôi một con như vậy đã được trừ sẵn 21,7 triệu đồng mỗi tháng [gd_giam_tru_1_con]. Lương sau bảo hiểm dưới mức đó thì vốn không phải nộp thuế, nên không được thêm đồng nào. Phần học phí đã được hỗ trợ thì không trừ [gd37].
+Từ kỳ thuế 2026, học phí mầm non được trừ khỏi phần thu nhập phải tính thuế, tối đa 24 triệu đồng một năm [gd04]. Khoản này chỉ trừ vào tiền lương, tiền công, không trừ vào thu nhập kinh doanh [gd41]. Người ở bậc thuế thấp nhất, trừ đủ, bớt được 1,2 triệu [gd06, gd_thue_24tr]. Nhưng con phải là người phụ thuộc đã đăng ký của chính người xin trừ [gd36]. Người nuôi một con như vậy đã được trừ sẵn 21,7 triệu đồng mỗi tháng [gd_giam_tru_1_con]. Lương sau bảo hiểm dưới mức đó thì vốn không phải nộp thuế, nên không được thêm đồng nào. Phần học phí đã được hỗ trợ thì không trừ [gd37].
 
 ## Tiền ra: thuế và xăng
 
@@ -38,7 +38,7 @@ Từ kỳ thuế 2026, học phí mầm non được trừ khỏi phần thu nh�
 
 **Trường công miễn học phí** có thể kéo trẻ khỏi trường tư, nhưng cũng chỉ **rất thấp**. Trẻ trường tư được tỉnh hỗ trợ [ho-gia-dinh-mam-non/h30]; ở TP.HCM là 180 nghìn đồng một tháng từ năm học 2025–2026, bằng học phí trường công [ho-gia-dinh-mam-non/h33].
 
-**Nghị định 443.** Trẻ trường tư có cha mẹ làm ở khu công nghiệp vốn được ít nhất 160 nghìn đồng một tháng [ho-gia-dinh-mam-non/h56]; từ 1/2 thêm cả nơi nhiều lao động, do tỉnh xác định [ho-gia-dinh-mam-non/h57, gd30]. Giáo viên trường tư dạy lớp có từ 30% trẻ như vậy được ít nhất 800 nghìn, bằng mức cũ [gd28, gd29, gd31]; tiền này nằm ngoài lương trường trả [gd11]. Trẻ mẫu giáo thuộc diện chính sách, như nhà nghèo, cận nghèo, xã đặc biệt khó khăn, được 360 nghìn tiền ăn trưa thay vì 160, tính từ tháng 1 [gd26, gd27]. Hai khoản cho trẻ đều không quá 9 tháng một năm học.
+**Nghị định 443.** Trẻ trường tư có cha mẹ làm ở khu công nghiệp vốn được ít nhất 160 nghìn đồng một tháng [ho-gia-dinh-mam-non/h56]; từ 1/2 thêm cả nơi nhiều lao động, do tỉnh xác định [ho-gia-dinh-mam-non/h57, gd30]. Cha hoặc mẹ phải có hợp đồng lao động với doanh nghiệp; làm tự do thì không thuộc diện [gd40]. Giáo viên trường tư dạy lớp có từ 30% trẻ như vậy được ít nhất 800 nghìn, bằng mức cũ [gd28, gd29, gd31]; tiền này nằm ngoài lương trường trả [gd11]. Trẻ mẫu giáo thuộc diện chính sách, như nhà nghèo, cận nghèo, xã đặc biệt khó khăn, được 360 nghìn tiền ăn trưa thay vì 160, tính từ tháng 1 [gd26, gd27]. Hai khoản cho trẻ đều không quá 9 tháng một năm học.
 
 **Nhóm tối đa 7 trẻ phải ngừng**, chậm nhất 15/2/2027 [gd35, ho-gia-dinh-mam-non/h41]. Hồi tháng 8, TP.HCM còn 285 nhóm [gd09], tức nhiều nhất 1.995 trẻ nếu không nhóm nào giữ quá số, khoảng 0,4% số trẻ đang học ở đó [gd_hcm_7_tre, gd_hcm_7_tre_pct]. Riêng Sở Giáo dục ở đó nói phải chuyển đổi xong trong 6 tháng kể từ 30/6 [gd38], tức sớm hơn: khoảng cuối tháng 12. Ai muốn làm tiếp phải lập cơ sở mầm non độc lập [gd10].
 

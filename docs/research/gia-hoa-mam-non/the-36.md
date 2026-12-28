@@ -99,7 +99,7 @@ Không tìm thấy số dư riêng của quỹ hưu, cũng không thấy dự b�
 
 ## Dùng vào việc gì
 
-**Gia đình:** xem mình đã đóng bao nhiêu năm, còn thiếu bao nhiêu tới 15 năm. Lương hưu từ quỹ bình quân 6,7 triệu đồng một tháng [h22]. Không có lương hưu thì từ 75 tuổi (hộ nghèo, cận nghèo từ 70 tuổi) được 540.000 đồng một tháng [h21].
+**Gia đình:** xem mình đã đóng bao nhiêu năm, còn thiếu bao nhiêu tới 15 năm. Lương hưu từ quỹ bình quân 6,7 triệu đồng một tháng [h22]. Từ 75 tuổi (hộ nghèo, cận nghèo từ 70 tuổi), không có lương hưu, hoặc lương hưu thấp hơn mức này, thì được 540.000 đồng một tháng [h21]. Phải làm đơn đề nghị, tiền không tự về [h88].
 
 **Kinh doanh nhỏ, trường mầm non:** thợ và giáo viên sẽ lớn tuổi dần. Về số trẻ, xem thẻ `mam-non-tu`.
 

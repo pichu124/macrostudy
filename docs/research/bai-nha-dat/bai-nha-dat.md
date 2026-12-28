@@ -66,7 +66,7 @@ Ai chỉ đang trả lãi, chưa trả gốc, sẽ thấy cú nhảy từ 5,25 l
 
 - Điều 10 Luật 48: "Chủ đầu tư không được thu tiền dưới mọi hình thức để bảo đảm việc ký kết hợp đồng" trước khi nhà đủ điều kiện bán [nd01]. Luật 2023 đã chỉ cho nhận cọc, tối đa 5%, khi nhà đủ điều kiện bán [no-xau-nha-o/n80]; luật mới chặn thêm mọi cách thu tiền khác, như tiền giữ chỗ.
 - Hợp đồng kinh doanh bất động sản đã ký thì theo luật cũ; phần sửa đổi từ 1/7/2027 phải theo luật mới [nd03]. Việc *bán lại* nhà ở xã hội là ngoại lệ, xem ngay dưới.
-- **Nhà ở xã hội đổi nhiều nhất.** Luật cũ cho bán "theo cơ chế thị trường" sau 5 năm [nd05]. Luật 56 chỉ cho bán lại "cho đối tượng thuộc trường hợp được mua nhà ở xã hội" [nd04]. Người đã ký mua với chủ đầu tư mà tới 1/7/2027 chưa bán lại cũng theo luật mới, dù mua từ trước [nd06]. Căn đã bán lại đúng luật trước ngày đó thì không bị ràng buộc này. Trong 5 năm đầu, cả luật cũ lẫn mới đều chỉ cho bán lại cho chủ đầu tư hoặc người thuộc diện.
+- **Nhà ở xã hội đổi nhiều nhất.** Luật cũ cho bán "theo cơ chế thị trường" sau 5 năm [nd05]. Luật 56 chỉ cho bán lại "cho đối tượng thuộc trường hợp được mua nhà ở xã hội" [nd04]. Người đã ký mua với chủ đầu tư mà tới 1/7/2027 chưa bán lại cũng theo luật mới, dù mua từ trước [nd06]. Căn đã bán lại đúng luật trước ngày đó thì không bị ràng buộc này. Trong 5 năm đầu, cả luật cũ lẫn mới đều chỉ cho bán lại cho chủ đầu tư hoặc người thuộc diện; bán cho người thuộc diện thì không được cao hơn giá mua ban đầu [nd15]. Năm năm tính từ ngày trả đủ tiền, không phải ngày ký. Sau đó phải có sổ mới được bán [nd16].
 
 **Người vay.** Không thấy điều nào trong ba luật hạ lãi khoản vay mua nhà thương mại đang có.
 

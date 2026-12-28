@@ -180,5 +180,33 @@
   "ngay_lay": "2026-12-25",
   "nuoc": "Việt Nam",
   "trang_thai": "da_mo_nguon"
+ },
+ {
+  "id": "nd15",
+  "khang_dinh": "Trong 5 năm từ ngày trả đủ tiền, nhà ở xã hội bán lại cho người thuộc diện không được cao hơn giá mua ban đầu",
+  "trich_nguyen_van": "bán lại cho đối tượng thuộc trường hợp được mua nhà ở xã hội với giá bán tối đa bằng giá bán nhà ở xã hội này trong hợp đồng mua bán với chủ đầu tư",
+  "dia_chi": "https://luatvietnam.vn/dat-dai/luat-nha-o-2026-so-56-2026-qh16-459284-d1.html",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Việt Nam",
+  "giai_doan": "từ 1/7/2027",
+  "cach_lam": "Luật 56/2026/QH16",
+  "nguon_goc": "Quốc hội",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "Luật cũ 27/2023 cũng ghi như vậy.",
+  "tep_van_ban": "van-ban/lvn_nhao56.txt"
+ },
+ {
+  "id": "nd16",
+  "khang_dinh": "Sau 5 năm, phải có Giấy chứng nhận mới được bán lại",
+  "trich_nguyen_van": "được bán lại nhà ở này cho đối tượng thuộc trường hợp được mua nhà ở xã hội theo quy định của Luật này nếu đã được cấp Giấy chứng nhận",
+  "dia_chi": "https://luatvietnam.vn/dat-dai/luat-nha-o-2026-so-56-2026-qh16-459284-d1.html",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Việt Nam",
+  "giai_doan": "từ 1/7/2027",
+  "cach_lam": "Luật 56/2026/QH16",
+  "nguon_goc": "Quốc hội",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "",
+  "tep_van_ban": "van-ban/lvn_nhao56.txt"
  }
 ]

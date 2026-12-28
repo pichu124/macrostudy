@@ -6,7 +6,7 @@
 2. Hàng chịu thuế cũng tăng, nhưng chậm hơn nhiều. Số liệu chưa tách được phần thuế kìm lại với phần đơn hàng chuyển từ Trung Quốc sang.
 3. Đà tăng này chưa thể coi là bền. Nó dựa vào danh sách miễn thuế, vào cơn sốt trí tuệ nhân tạo (AI), và vào việc hàng Trung Quốc còn chịu thêm thuế cũ. Cả ba đều có thể đổi trong năm 2027.
 
-*Viết ngày 25/12/2026. Trong ngoặc vuông là mã bằng chứng hoặc mã kết quả; mã có tên nhóm đứng trước là của thẻ.*
+*Viết ngày 25/12/2026, sửa ngày 28/12. Trong ngoặc vuông là mã bằng chứng hoặc mã kết quả; mã có tên nhóm đứng trước là của thẻ.*
 
 ## Từ tháng 4/2025: bốn loại thuế
 
@@ -48,7 +48,9 @@ Tăng từ 8/2025 tới 9/2026, so với cùng các tháng năm 2024:
 
 **Gỗ** đứng yên ở Mỹ, bán nơi khác tốt. Có thể do thuế, cũng có thể do khách Mỹ mua ít đi; chưa tách được.
 
-**Thủy sản** khó nhất là tôm: chín tháng 2026 sang Mỹ còn 498 triệu USD, giảm gần 15% so với cùng kỳ 2025 [tm07]. Tôm còn chịu thuế chống bán phá giá, tức thuế phạt bán quá rẻ; doanh nghiệp không có mức riêng chịu 25,76% [tm08].
+**Riêng gỗ dán bị nặng nhất.** Từ 17/11/2026 Mỹ thu hai thuế phạt với gỗ dán Việt Nam. Thuế chống bán phá giá [tm16]: các công ty tôi đọc được tên trong lệnh phải nộp trước 84,95% [tm17]. Thuế chống trợ cấp: mức chung 47,68%, có công ty 165,39% [tm18]. Tôi chưa đọc được mức chống bán phá giá cho công ty không có tên. Hai lệnh này không áp cho mọi đồ gỗ.
+
+**Thủy sản** khó nhất là tôm: chín tháng 2026 sang Mỹ còn 498 triệu USD, giảm gần 15% so với cùng kỳ 2025 [tm07]. Tôm còn chịu thuế chống bán phá giá, tức thuế phạt bán quá rẻ; doanh nghiệp không có mức riêng chịu 25,76% [tm08]. Thuế chống trợ cấp, tức thuế bù phần nhà nước đã giúp, đang là 2,84% cho công ty không có mức riêng [tm19]. Kết quả sơ bộ ngày 23/12/2026 cao hơn nhiều: Sao Ta 60,57%, Sóc Trăng 12,50%, công ty khác còn trong đợt rà soát 25,09% [tm20]. Đây chưa phải mức cuối.
 
 ## Điều gì đã ký, điều gì mới đề xuất
 
@@ -56,6 +58,7 @@ Tăng từ 8/2025 tới 9/2026, so với cùng các tháng năm 2024:
 |---|---|
 | Thuế 12,5% theo Mục 301 [xuat-khau-my/e10] | **Đang áp dụng** |
 | Ghế bọc nệm lên 30%, tủ bếp và tủ nhà tắm lên 50% [xuat-khau-my/e17] | **Đã ký**, chờ tới 1/1/2027 [xuat-khau-my/e16] |
+| Thuế phạt với gỗ dán Việt Nam [tm16, tm18] | **Đang áp dụng** từ 17/11/2026 |
 | Thuế tới 35% vì "dư thừa công suất" [xuat-khau-my/e11] | **Mới đề xuất**, chờ điều trần |
 | Hiệp định thương mại đối ứng | Có tuyên bố chung 14/12/2026; hiệp định **chưa ký** [xuat-khau-my/e15] |
 | Điều tra Mục 301 về sở hữu trí tuệ [xuat-khau-my/e48] | Đang làm, **chưa đề xuất** thuế |

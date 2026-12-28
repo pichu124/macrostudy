@@ -376,5 +376,33 @@
   "trang_thai": "da_mo_nguon",
   "khong_chung_minh": "Không nói riêng về trường học.",
   "tep_van_ban": "van-ban/nq43.txt"
+ },
+ {
+  "id": "gd40",
+  "khang_dinh": "Hỗ trợ trẻ trường tư chỉ dành cho con người lao động được doanh nghiệp ký hợp đồng lao động",
+  "trich_nguyen_van": "được doanh nghiệp ký hợp đồng lao động theo quy định",
+  "dia_chi": "https://luatvietnam.vn/giao-duc/nghi-dinh-443-2026-nd-cp-sua-doi-nghi-dinh-105-2020-nd-cp-giao-duc-mam-non-461291-d1.html",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Việt Nam",
+  "giai_doan": "từ 1/2/2027",
+  "cach_lam": "Nghị định 443/2026/NĐ-CP",
+  "nguon_goc": "Chính phủ",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "",
+  "tep_van_ban": "van-ban/nd443.txt"
+ },
+ {
+  "id": "gd41",
+  "khang_dinh": "Khoản học phí chỉ trừ vào thu nhập từ tiền lương, tiền công",
+  "trich_nguyen_van": "được giảm trừ vào thu nhập chịu thuế trước khi tính thuế đối với thu nhập từ tiền lương, tiền công các khoản chi cho y tế, giáo dục - đào tạo",
+  "dia_chi": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469959-1784171413_v1_1784174315_signed.pdf",
+  "ngay_lay": "2026-12-28",
+  "nuoc": "Việt Nam",
+  "giai_doan": "từ kỳ thuế 2026",
+  "cach_lam": "Điều 49 Nghị định 253/2026/NĐ-CP",
+  "nguon_goc": "Chính phủ",
+  "trang_thai": "da_mo_nguon",
+  "khong_chung_minh": "",
+  "tep_van_ban": "van-ban/cb402.txt"
  }
 ]
