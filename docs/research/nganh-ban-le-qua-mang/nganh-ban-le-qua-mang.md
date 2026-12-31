@@ -86,7 +86,7 @@ Mức đáng lo là gợi ý, không phải ngưỡng đã đo.
 
 - Phí sàn thật thấp hơn nhiều mức chuyên gia nêu.
 - Nhà cung cấp chịu phần thuế tăng thêm.
-- Quốc hội cho kéo dài mức thuế 8% vào phút chót. Tới hôm nay chưa thấy.
+- Quốc hội cho kéo dài mức thuế 8% vào phút chót. Tới tối 31/12 chưa thấy.
 - Doanh nghiệp giải thể chủ yếu là công ty đã ngưng từ lâu, nay mới làm thủ tục.
 - Bán lẻ tăng một phần nhờ hộ kinh doanh khai đủ hơn.
 

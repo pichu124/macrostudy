@@ -60,3 +60,10 @@ Ghi lúc 2026-12-25T04:21:06Z (giờ quốc tế). Mọi thay đổi dưới đ�
 31. **Hướng của tỷ giá** hạ từ thấp xuống rất thấp: x58 là lời của Bộ Công Thương, cũng là nơi ra bộ số giá, nên không phải nguồn độc lập. Áp đúng tiêu chuẩn đã dùng cho thuế.
 32. **Bằng chứng**: thêm x69–x71, c75–c78. Sửa lời ở x55, x62, c05, c06, c67. Đổi địa chỉ của c66, c67 sang trang web, vì đoạn trích lấy từ đó chứ không có trong tệp PDF. Không đoạn trích cũ nào đổi. Mã sửa: `ma/sua_bang_chung_2.py`.
 33. Thêm lời giải thích ở `5_giam_thang11_truc_tiep_w453` và `5_tang_truc_tiep_w453`: so với mức góp của cả nhóm giao thông.
+
+## G. Sau Nghị quyết 54/2026/NQ-CP
+
+Ghi ngày 31/12/2026, **sau khi đã thấy** giá mới.
+
+34. Thêm x72–x77 và các mục `3B_2027-01-01_*`, `3A_2027_04_*`, tính bằng `tinh/them_2026_12_31.py`. Không con số cũ nào đổi; các mục `3A_2027_*` ghi ngày 25/12 giữ nguyên để so với thực tế.
+35. `3A_2027_04_e10` lấy giá trước thuế chiều 31/12, phần không chịu thuế tiêu thụ đặc biệt vẫn là 1.658 đồng như Bộ nêu cho kỳ 1/11/2026.

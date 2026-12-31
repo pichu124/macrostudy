@@ -107,7 +107,7 @@ Khi khách bớt chi tiêu, chi phí ăn vào lời thay vì vào giá. Thẻ sa
 ## Mốc sắp tới
 
 - **1/1/2027, đã ký:** lương tối thiểu vùng I từ 5,31 lên 5,7 triệu đồng [p57].
-- **31/12/2026:** hết phần lớn ưu đãi thuế xăng dầu; phương án thay thế mới là đề xuất, xem thẻ vn-gia-xang.
+- **1/1/2027:** xăng dầu chịu lại thuế giá trị gia tăng 10%; các ưu đãi còn lại tới hết 31/3/2027, xem thẻ vn-gia-xang.
 - **1/1/2027:** hàng đang được giảm thuế giá trị gia tăng từ 8% về 10% [p62]. Chuyển hết sang khách thì giá tăng khoảng 1,9% [p18_gtgt]. Hộ nộp thuế theo tỷ lệ doanh thu tính khác.
 - **Đầu tháng 4/2027:** điều tra quý I, lần đầu thấy mức lương mới.
 

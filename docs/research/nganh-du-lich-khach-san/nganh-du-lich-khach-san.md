@@ -58,6 +58,7 @@ Tháng 11 yếu chủ yếu vì Trung Quốc và Hàn Quốc: bỏ hai nước n
 **Đang áp dụng hoặc đã thông qua**
 
 - **Nghị quyết 59 về du lịch,** từ 1/1/2027 tới hết 2036 [du-lich-det-may/k26]. Mô hình du lịch mới đủ điều kiện được miễn thuế thu nhập doanh nghiệp 2 năm, giảm nửa 4 năm sau [dk42]. Khách sạn nghỉ dưỡng từ 4 sao thuê đất Nhà nước có thể được xem xét giảm tới 30% tiền thuê trong 5 năm. Đây là thí điểm, chỉ cho phần cảnh quan không kinh doanh, nằm trong trung tâm hoặc khu du lịch quốc gia có mật độ xây dựng dưới 25% [dk43]. Có hướng miễn thị thực thêm, chưa nêu nước [du-lich-det-may/k25].
+- **Thuế xăng dầu, nhiên liệu bay:** từ 1/1/2027 chịu lại thuế giá trị gia tăng [gia-xang-cpi/x74]; thuế môi trường và nhập khẩu vẫn bằng 0 tới hết 31/3/2027 [gia-xang-cpi/x72, gia-xang-cpi/x73].
 - **Phòng cháy:** nơi lưu trú từ 2 tầng hoặc từ 50 m² sàn thuộc diện quản lý [dk21]. Tháng 8/2026, nhiều homestay trong khu rừng phòng hộ Sóc Sơn (Hà Nội) ngừng đón khách khi bị kiểm tra [dk22].
 - **Căn hộ cho thuê ngắn ngày:** ở TP.HCM, *căn hộ du lịch* trong chung cư phải đăng ký cơ sở lưu trú du lịch [dk20]; căn nào cũng phải dùng đúng loại và đúng thiết kế được duyệt [dk41]. Quy định không nói căn hộ để ở được làm nơi lưu trú, và luật hiện hành còn cấm dùng căn hộ vào mục đích không phải để ở [dk45]. Vì vậy đừng coi đăng ký là đủ; nên hỏi ban quản trị và phường trước. Từ 1/7/2027, Luật Nhà ở mới cho dùng căn hộ chung cư để cho thuê lưu trú [bai-nha-dat/nd09], nhưng còn phải theo quy chế từng tòa.
 - **1/3/2027:** chỉ được treo biển, quảng cáo hạng sao khi đã được công nhận và còn hạn [dk18]; chương trình tour phải bằng văn bản, đưa khách trước chuyến đi [dk19].
@@ -66,7 +67,6 @@ Tháng 11 yếu chủ yếu vì Trung Quốc và Hàn Quốc: bỏ hai nước n
 
 **Mới đề xuất, chưa ký**
 
-- **Thuế xăng dầu, nhiên liệu bay:** đợt miễn hiện nay hết 31/12/2026 [gia-xang-cpi/x25]. Không có văn bản mới thì thuế tự trở lại; bản dự thảo cũng định thu lại thuế giá trị gia tăng [dk29].
 - Lùi khai thác sân bay Long Thành sang tháng 10/2027 [dk28].
 
 ## Thế giới chạm tới ngành này thế nào

@@ -21,6 +21,8 @@ Sự kiện `vn-gtgt-8-nq204`. Mã đang dùng: `tang-truong-ban-le/t52, t53`, `
 
 ## Thuế xăng dầu
 
+**Đã làm tối 31/12/2026** theo Nghị quyết 54/2026/NQ-CP (sự kiện `vn-xang-dau-nq54`, mã `gia-xang-cpi/x72` tới `x77`). Sau 1/1 chỉ còn đổi giai đoạn sang `co_hieu_luc`. Danh sách dưới đây dùng lại cho mốc 31/3/2027.
+
 Sự kiện `vn-xang-dau-nq43`, `vn-xang-nq45`, `vn-xang-dau-du-thao-2027`. Mã đang dùng: `gia-xang-cpi/x25, x26, x61, x62`.
 
 - Trang giá xăng: `trang/khuon.html`, phần `v-xang-2027` (tiêu đề, ngày xem, ba cột so sánh) và `trang/xang-2026.json`.

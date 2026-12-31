@@ -1,0 +1,30 @@
+id: vn-xang-dau-nq54
+loai: chinh_sach
+ten: Thuế xăng dầu quý 1 năm 2027
+ban_hanh: Chính phủ
+so_hieu: 54/2026/NQ-CP
+thay_doi: >-
+  Từ 1/1/2027 xăng dầu chịu lại thuế giá trị gia tăng 10%. Thuế bảo vệ môi trường vẫn 0 đồng và thuế nhập khẩu vẫn 0%
+  tới hết 31/3/2027. Ngay từ 0 giờ ngày 1/1, giá trần xăng E10 tăng 1.891 đồng lên 20.795 đồng một lít, dầu diesel tăng
+  2.152 đồng lên 23.664 đồng. Chính phủ tự rút ngắn hoặc kéo dài được, không phải chờ Quốc hội
+ngay_cong_bo: "2026-12-31"
+ngay_hieu_luc: "2027-01-01"
+ngay_het_han: "2027-03-31"
+sau_khi_het_han: >-
+  Nếu không có văn bản mới, từ 1/4/2027 thuế bảo vệ môi trường trở lại (xăng 4.000, diesel 2.000 đồng một lít) và thuế nhập
+  khẩu ưu đãi trở lại (xăng 10%, các loại dầu 7%). Thuế tiêu thụ đặc biệt của xăng cũng hết mức 0% cùng ngày, theo sự kiện
+  vn-xang-nq45. Thuế giá trị gia tăng 10% không có ngày hết hạn
+kenh: giá xăng dầu bán lẻ, giá tiêu dùng, chi phí vận tải
+the: ["2", "3"]
+giai_doan: da_ban_hanh
+bang_chung:
+  - xang-dau-nq54-hieu-luc
+  - xang-dau-nq54-vat
+  - xang-dau-nq54-bvmt
+  - xang-dau-nq54-nhap-khau
+  - xang-dau-gia-1-1-2027
+  - xang-dau-gia-1-1-2027-diesel
+  - xang-dau-bieu-bvmt
+  - xang-dau-bieu-bvmt-dau
+  - xang-ttdb-0-den-31-3-2027
+thay_the_boi: null

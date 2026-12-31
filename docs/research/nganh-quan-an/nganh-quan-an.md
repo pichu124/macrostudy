@@ -47,6 +47,7 @@ Khoảng 43% nơi được hỏi thu thấp hơn cùng kỳ [ho-gia-dinh-mam-non
 
 **Đã ký, từ 1/1/2027**
 
+- **Xăng dầu chịu lại thuế 10%** [gia-xang-cpi/x74]: xăng E10 đắt thêm 1.891 đồng một lít [gia-xang-cpi/x75]. Các ưu đãi thuế còn lại tới hết 31/3/2027 [gia-xang-cpi/x72].
 - **Thuế giá trị gia tăng 8% trở lại 10%** [chi-phi-gia-thuc-pham/p62]. Nếu chuyển hết vào giá, khách trả thêm khoảng 1,9% [ho-gia-dinh-mam-non/13_gtgt_8_len_10]. Với hộ nộp theo doanh thu, phần tăng chỉ khoảng 0,6% doanh thu [qa_them_pct].
 - **Bia từ 65% lên 70%** [nuoc-viet-nam/vn44]. Thuế thu ở nhà máy, không thu ở quán. Chuyển hết vào giá thì giá xuất xưởng tăng khoảng 3% [qa_bia].
 - **Nước ngọt trên 5 g đường trong 100 ml chịu 8%**, năm 2028 lên 10% [nuoc-viet-nam/vn45]. Cộng cả thuế giá trị gia tăng, giá có thể tăng tới 10% [qa_nuoc_ngot]. Độ đường tính theo nhãn [qa21]; tôi chưa thấy văn bản nói rõ về trà sữa pha tại quán.
@@ -65,7 +66,6 @@ Với hộ này, nếu lãi có sổ sách dưới 100 triệu đồng thì tín
 
 **Mới đề xuất, chưa ký**
 
-- Thuế xăng dầu 2027: xăng có thể tăng khoảng 1.900 [gia-xang-cpi/x61] hoặc 3.000 đồng một lít [gia-xang-cpi/x62]. Không ký gì thì phần lớn ưu đãi hết ngày 31/12; riêng thuế tiêu thụ đặc biệt của xăng còn 0% tới 31/3/2027 [gia-xang-cpi/x26].
 - Luật An toàn thực phẩm sửa đổi: dự thảo miễn giấy chứng nhận cho thức ăn đường phố [qa22], còn bếp suất ăn lớn vẫn phải có [qa23]. Quốc hội hẹn thông qua ở kỳ họp thứ 3 [qa33].
 
 ## Thế giới chạm tới ngành này thế nào
@@ -89,7 +89,7 @@ Với hộ này, nếu lãi có sổ sách dưới 100 triệu đồng thì tín
 
 ## Điều gì làm bài này sai
 
-- Có văn bản phút cuối kéo dài mức thuế 8%. Tới 25/12 chưa thấy.
+- Có văn bản phút cuối kéo dài mức thuế 8%. Tới tối 31/12 chưa thấy.
 - Sức mua mạnh hơn iPOS.vn đo được, như số của Cục Thống kê gợi ý.
 
 ## Dùng vào việc gì

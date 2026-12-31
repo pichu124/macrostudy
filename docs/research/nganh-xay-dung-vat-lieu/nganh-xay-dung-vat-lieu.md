@@ -27,7 +27,7 @@ Cả ngành tăng 12,22% trong 9 tháng [dien-tu-thep/e30], riêng quý 3 tăng 
 | Nhựa đường | 26.689 đồng/kg, tháng 10 tăng 16,7% [xd01] | Theo giá dầu | Số của Bộ |
 | Thép xây dựng | Khoảng 14–15,5 triệu đồng/tấn [dien-tu-thep/e51] | Chưa rõ | Số tháng 12, chưa xác nhận |
 | Lao động phổ thông, TP.HCM | 380.000–450.000 đồng/ngày [xd12] | Nhà nước khảo sát lại đơn giá cho 2027 [xd36] | Báo ghi nhận |
-| Diesel | Trần 22.357 đồng/lít [gia-xang-cpi/x60] | Thêm khoảng 2.400 đồng [gia-xang-cpi/x61] | Mới đề xuất |
+| Diesel | Trần 23.664 đồng/lít từ 1/1/2027, vì thuế trở lại mà đắt thêm 2.152 đồng [gia-xang-cpi/x76] | Từ 1/4 có thể thêm khoảng 2.200 đồng nếu không có văn bản mới [gia-xang-cpi/3A_2027_04_diesel] | Đã ký; phần từ 1/4 là phép tính |
 | Điện | Giảm 2% từ 1/11 [chi-phi-gia-thuc-pham/p61] | Chưa thấy mức mới | Đang áp dụng |
 | Lãi vay | 8,4–10,9% một năm, gộp nợ cũ và mới [lai-suat-viet-nam/l38]; vay mới giảm 0,2–0,5 điểm [lai-suat-viet-nam/l24] | Chưa rõ | Số tháng 9, 10 |
 
@@ -72,7 +72,6 @@ Hai khoản đầu cộng lại 90 triệu [xd_tong]. Ký giá cố định mà 
 **Mới đề xuất**
 
 - TP.HCM xin giảm chỉ tiêu 2027 từ 57.657 còn 12.075 căn [xd28].
-- Thuế xăng dầu: ưu đãi hết hạn 31/12/2026 [gia-xang-cpi/x25], phương án mới chưa ký.
 
 **Thuế với thép nhập**
 

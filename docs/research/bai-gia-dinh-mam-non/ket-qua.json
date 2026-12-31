@@ -134,6 +134,28 @@
    "ghi_chu": "ví dụ; giá thế giới đứng yên"
   },
   {
+   "id": "gd_xang_30l_da_ky",
+   "gia_tri": 57,
+   "don_vi": "nghìn đồng/tháng",
+   "cach": "30 lít E10 × 1891 đồng (gia-xang-cpi/x75)",
+   "ky": "từ 1/1/2027",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "ví dụ"
+  },
+  {
+   "id": "gd_xang_30l_tu_1_4",
+   "gia_tri": 159,
+   "don_vi": "nghìn đồng/tháng",
+   "cach": "30 lít E10 × 5287.9 đồng (gia-xang-cpi, 3A_2027_04_e10)",
+   "ky": "từ 1/4/2027, thêm so với quý 1",
+   "n": 1,
+   "khong_chac": null,
+   "dung_ket_noi": false,
+   "ghi_chu": "ví dụ; giá thế giới đứng yên, chưa kể thuế nhập khẩu"
+  },
+  {
    "id": "gd_thue_24tr",
    "gia_tri": 1.2,
    "don_vi": "triệu đồng/năm",

@@ -106,6 +106,7 @@ Hai lần cuối có nhóm đối chứng: diesel không chịu thuế này và 
    - Bốn nguồn gốc đều từ Bộ Công Thương, cơ quan tự tính giá trần từ thuế. Không có nguồn độc lập.
 3. Điều kiện "ba lần biến động lớn riêng rẽ" thì đã có: 1/1/2023 (+5,2%), 1/7/2026 (+7,4%), 1/11/2026 (−6,9%). Còn thiếu một phép thử thật sự ghi trước.
 4. Điều được chứng minh là *giá trần* theo thuế, không phải giá thật ở từng cây xăng. **Chốt: vừa.** Xét lên "cao" sau mốc 1/1/2027.
+5. **Đã xét ngày 31/12/2026.** Phép thử ghi trước đậu: `3A_2027_*_phuong_an_1` đoán E10 +1.863, diesel +2.235; thật là +1.891 và +2.152 (x75, x76). Tỷ lệ truyền 1,00 (`3B_2027-01-01_e10`, `3B_2027-01-01_diesel`). Quỹ bình ổn trích 0, chi 0 ở cả hai mức giá (x77). Điều còn thiếu là nguồn ngoài Bộ Công Thương, nên **vẫn giữ vừa**.
 
 ### Mức độ: vừa
 1. Khởi điểm: vừa. Trần: cao.

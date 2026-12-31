@@ -4,7 +4,7 @@
 
 1. Lạm phát từ 3,48% cuối 2025 lên 5,60% tháng 5/2026, rồi về 3,14% tháng 11 [5_yoy_12_2025, 5_yoy_dinh, 5_yoy_11_2026]. Ước chừng xăng dầu, chưa kể gas, góp một nửa tới sáu phần mười đoạn lên [5_tang_truc_tiep_w453].
 2. Riêng tháng 11, xăng dầu giải thích hơn một nửa mức giảm [5_giam_thang11_truc_tiep_w453]. Nhưng tính từ đỉnh tháng 5 thì ăn uống góp nhiều hơn [5_giam_tu_dinh_nhom_an_uong].
-3. Giá chung chưa về chỗ cũ [c64]. Xăng đang rẻ nhờ miễn thuế [x71, 3A_e5_neu_thue_dau_2026], phần lớn hết hạn 31/12/2026 [x25].
+3. Giá chung chưa về chỗ cũ [c64]. Xăng đang rẻ nhờ miễn thuế [x71, 3A_e5_neu_thue_dau_2026], một phần đã hết: từ 1/1/2027 xăng chịu lại thuế giá trị gia tăng [x74].
 
 *Viết sáng 25/12/2026. Trong ngoặc vuông là mã bằng chứng (x, c), mã kết quả (1B, 5_…) hoặc tên thẻ. "Lạm phát" là CPI so với cùng tháng năm trước. Từ 3% lên 4% là thêm một điểm phần trăm, viết tắt "điểm".*
 
@@ -52,17 +52,11 @@ Tính từ đỉnh tháng 5, lạm phát giảm 2,46 điểm [5_giam_tu_dinh_tha
 
 ## Đầu 2027: nhìn vào thuế
 
-E10 (xăng pha 10% cồn) nay là 18.631 đồng/lít, gần như không thuế [x60, x25, x26]. Ưu đãi thuế môi trường, giá trị gia tăng và nhập khẩu hết hạn 31/12/2026 [x25]. Tới sáng 25/12 chưa thấy văn bản thay thế; có thể tối 31/12 mới biết [x66]. Nếu giá thế giới đứng yên, cả ba khả năng dưới đây đều làm xăng đắt lên:
+Từ 0 giờ ngày 1/1/2027 xăng dầu chịu lại thuế giá trị gia tăng 10% [x74]. Giá trần E10 (xăng pha 10% cồn) lên 20.795 đồng/lít, đắt thêm 1.891 đồng [x75]. Riêng việc này đẩy CPI tháng 1 thêm khoảng 0,4 điểm nếu giá thế giới đứng yên [5_2027_phuong_an_1]; Bộ Tài chính ước 0,25 [x61], báo không nói là cho một tháng hay cả năm.
 
-| Từ 1/1/2027 | Mỗi lít E10 đắt thêm | CPI thêm |
-|---|---|---|
-| Không có gì được ký | 5.820 đồng, nhiều nhất 7.400 | 1,3 điểm, nhiều nhất 1,7 |
-| Phương án 1, **đề xuất**: chỉ thu lại thuế giá trị gia tăng | 1.860 đồng; Bộ ước 1.900 | 0,4 điểm; Bộ ước 0,25 |
-| Phương án 2, **đề xuất**: như trên và 1.000 đồng thuế môi trường/lít xăng | 2.850 đồng; Bộ ước 3.000 | 0,7 điểm; Bộ ước 0,33 |
+Thuế môi trường, nhập khẩu và tiêu thụ đặc biệt vẫn bằng 0, nhưng chỉ tới hết 31/3 [x72, x73, x26]. Không có văn bản mới thì từ 1/4 mỗi lít E10 đắt thêm khoảng 5.290 đồng nữa, chưa kể thuế nhập khẩu [3A_2027_04_e10].
 
-Bộ Tài chính kiến nghị chọn phương án 1 [x61, x62]. "Nhiều nhất" là khi thu lại trọn thuế nhập khẩu. Số CPI ở đây là cho tháng 1; báo không nói Bộ tính một tháng hay cả năm. Cách tính [thẻ vn-gia-xang]: [3A_2027_e10_het_han, 3A_2027_e10_het_han_cong_nhap_khau_toi_da, 3A_2027_e10_phuong_an_1, 3A_2027_e10_phuong_an_2, 5_2027_het_han, 5_2027_het_han_cong_nhap_khau_toi_da, 5_2027_phuong_an_1, 5_2027_phuong_an_2].
-
-Bảng chưa tính nhiều hàng khác về lại mức thuế 10% từ 1/1 [c59]. Hai phương án chỉ tới 31/3 [x70]; từ 1/4 xăng chịu đủ mọi thuế nếu không có văn bản mới [x26].
+Cũng từ 1/1, nhiều hàng khác về lại mức thuế 10% [c59], nên giá tháng 1 không chỉ nói về xăng.
 
 Từ tháng 3 ngược lại: xăng dầu so với mức đã cao của 2026 [c21], nên lạm phát có thể giảm dù giá không rẻ đi.
 

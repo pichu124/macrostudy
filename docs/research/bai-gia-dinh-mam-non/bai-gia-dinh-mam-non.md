@@ -2,7 +2,7 @@
 
 **Tóm tắt ba dòng**
 
-1. Gần chắc: từ 1/1/2027 nhiều hàng đang chịu thuế 8% trở lại 10% [ho-gia-dinh-mam-non/h55], lương tối thiểu tăng 7,3% tới 9,2% tùy vùng [gd_luong_vung_1, gd_luong_vung_4]. Chưa chắc: xăng đắt thêm bao nhiêu.
+1. Gần chắc: từ 1/1/2027 nhiều hàng đang chịu thuế 8% trở lại 10% [ho-gia-dinh-mam-non/h55], lương tối thiểu tăng 7,3% tới 9,2% tùy vùng [gd_luong_vung_1, gd_luong_vung_4]. Xăng E10 đắt thêm 1.891 đồng một lít vì thuế [gia-xang-cpi/x75].
 2. Có khoản đỡ, như trừ học phí khi tính thuế, nhưng khoản nào cũng có điều kiện.
 3. Trẻ 3–5 tuổi cả nước có thể giảm khoảng 7–10% từ năm học 2025–2026 tới 2028–2029 [ho-gia-dinh-mam-non/14_doi_3_5_2028_nhtg, ho-gia-dinh-mam-non/14_doi_3_5_2028]. Chưa có số nào cho thấy trường tư vì thế ít trò đi.
 
@@ -20,7 +20,7 @@ Từ kỳ thuế 2026, học phí mầm non được trừ khỏi phần thu nh�
 
 **Thuế giá trị gia tăng.** Nếu người bán chuyển hết phần thuế sang khách, giá tăng khoảng 1,9% [ho-gia-dinh-mam-non/13_gtgt_8_len_10]. Nhà chi 5 triệu đồng một tháng cho các món này tốn thêm khoảng 93 nghìn [gd_gtgt_5tr]. Rau, thịt, cá chưa chế biến thuộc mức 5% [gd03], không nằm trong nhóm này [gd21]. Dạy học không chịu thuế [gd01], nên học phí không bị cộng; tiền ăn, đồng phục thì chưa kiểm.
 
-**Xăng dầu.** Phần lớn ưu đãi thuế hết hạn 31/12 [gia-xang-cpi/x25]; tới sáng 25/12 chưa thấy văn bản thay thế. Nếu giá thế giới đứng yên, nhà dùng 30 lít E10 một tháng tốn thêm 56 nghìn đồng theo phương án Bộ Tài chính kiến nghị, tới hết 31/3 [gia-xang-cpi/x70]; từ 1/4 còn đắt thêm nếu không có văn bản mới. Con số là 175 nghìn nếu không có gì được ký, 223 nghìn nếu còn thu lại trọn thuế nhập khẩu [gd_xang_30l_phuong_an_1, gd_xang_30l_het_han, gd_xang_30l_het_han_nk_toi_da].
+**Xăng dầu.** Từ 1/1 xăng dầu chịu lại thuế giá trị gia tăng 10% [gia-xang-cpi/x74]. Nhà dùng 30 lít E10 một tháng tốn thêm 57 nghìn đồng [gd_xang_30l_da_ky]. Các ưu đãi còn lại tới hết 31/3 [gia-xang-cpi/x72]; không có văn bản mới thì từ 1/4 tốn thêm khoảng 159 nghìn nữa mỗi tháng, chưa kể thuế nhập khẩu [gd_xang_30l_tu_1_4].
 
 **Nhà có cắt chi dịch vụ, học hành không?** Thu nhập khá lên (đã trừ giá tăng) thì người ta thường chi thêm cho các khoản này. Nhưng hướng chỉ ở bậc tin **thấp**, mức độ chưa đo được.
 
@@ -58,8 +58,8 @@ Chuỗi "giá tăng, nhà bớt chi, trường mất trò" thì khâu cuối ch�
 
 ## Đã ký và mới đề xuất
 
-- **Đã ký:** lương tối thiểu, Nghị định 443, mức đóng quỹ tai nạn, lệnh ngừng nhóm 7 trẻ. Thuế 10% là mức sẵn trong luật.
-- **Mới đề xuất:** hai phương án thuế xăng dầu [gia-xang-cpi/x61, gia-xang-cpi/x62]; bản sửa quy định học phí, đang thẩm định hồi tháng 11 [ho-gia-dinh-mam-non/h59].
+- **Đã ký:** lương tối thiểu, Nghị định 443, mức đóng quỹ tai nạn, lệnh ngừng nhóm 7 trẻ. Thuế 10% là mức sẵn trong luật. Nghị quyết 54 về thuế xăng dầu [gia-xang-cpi/x72].
+- **Mới đề xuất:** bản sửa quy định học phí, đang thẩm định hồi tháng 11 [ho-gia-dinh-mam-non/h59].
 
 ## Điều gì làm câu chuyện này sai
 
@@ -68,10 +68,10 @@ Có văn bản phút chót giữ mức 8%; người bán tự chịu phần thu�
 ## Mốc sắp tới
 
 - **Chậm nhất 30/12/2026:** đăng ký người phụ thuộc cho kỳ thuế 2026; nghị định ghi "trước ngày 31 tháng 12" [gd08].
-- **1/1/2027:** thuế 10%, lương tối thiểu.
+- **1/1/2027:** thuế 10%, cả với xăng dầu; lương tối thiểu.
 - **1/2/2027:** Nghị định 443 [ho-gia-dinh-mam-non/h45], mức đóng quỹ tai nạn mới.
 - **15/2/2027:** nhóm 7 trẻ ngừng; ở TP.HCM nên hỏi ngay.
-- **31/3/2027:** hết hạn thuế tiêu thụ đặc biệt 0% với xăng [gia-xang-cpi/x26]; các ưu đãi xăng dầu còn lại cũng tới ngày này, nếu phương án đề xuất được ký [gia-xang-cpi/x70].
+- **31/3/2027:** hết hạn thuế tiêu thụ đặc biệt 0% với xăng [gia-xang-cpi/x26]; thuế môi trường và nhập khẩu bằng 0 của xăng dầu cũng tới ngày này [gia-xang-cpi/x72, gia-xang-cpi/x73].
 
 ## Dùng vào việc gì
 

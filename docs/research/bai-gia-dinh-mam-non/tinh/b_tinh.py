@@ -10,6 +10,8 @@ r('gd_moi_tre',round(2.2*390/30,1),'nghìn đồng/trẻ/tháng','như trên, ch
 r('gd_tnld_10tr',round(10000*(0.005-0.003),1),'nghìn đồng/tháng','10 triệu đồng × (0,5% − 0,3%) (gd33, gd34)','1/2–31/12/2027','ví dụ')
 r('gd_gtgt_5tr',round(5000*(1.10/1.08-1),1),'nghìn đồng/tháng','5 triệu đồng đã gồm thuế 8%, đổi sang 10%, chuyển hết sang khách','từ 1/1/2027','ví dụ')
 for k,v in (('phuong_an_1',1863),('phuong_an_2',2853),('het_han',5823),('het_han_nk_toi_da',7422.49792)): r('gd_xang_30l_'+k,round(30*v/1000),'nghìn đồng/tháng',f'30 lít E10 × {v} đồng (gia-xang-cpi, 3A_2027_e10_*)','từ 1/1/2027','ví dụ; giá thế giới đứng yên')
+r('gd_xang_30l_da_ky',round(30*1891/1000),'nghìn đồng/tháng','30 lít E10 × 1891 đồng (gia-xang-cpi/x75)','từ 1/1/2027','ví dụ')
+r('gd_xang_30l_tu_1_4',round(30*5287.9/1000),'nghìn đồng/tháng','30 lít E10 × 5287.9 đồng (gia-xang-cpi, 3A_2027_04_e10)','từ 1/4/2027, thêm so với quý 1','ví dụ; giá thế giới đứng yên, chưa kể thuế nhập khẩu')
 r('gd_thue_24tr',round(24*0.05,1),'triệu đồng/năm','24 triệu đồng (gd04) × 5% (gd06)','kỳ tính thuế 2026','bậc thuế thấp nhất, trừ đủ 24 triệu')
 r('gd_giam_tru_1_con',round(15.5+6.2,1),'triệu đồng/tháng','15,5 + 6,2 triệu đồng (gd05)','từ kỳ tính thuế 2026','một người nộp thuế, một người phụ thuộc')
 r('gd_ho_tro_160_nam',160*9,'nghìn đồng/năm học','160 nghìn đồng × 9 tháng (h44)','từ 1/2/2027')

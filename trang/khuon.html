@@ -84,14 +84,14 @@ dialog{border:0;border-radius:10px;padding:0;width:min(620px,calc(100vw - 24px))
 
 <main id="v-lich"><section class="band"><h1>Lịch năm 2027</h1><p style="margin:14px 0 20px">Mỗi mốc có một câu nói nó chạm tới việc gì. Mốc đã qua tự ẩn đi.</p>{{LICH}}</section></main>
 
-<main id="v-xang-2027"><section class="band hero"><p class="mo"><a href="#nghien-cuu">Nghiên cứu</a> · tính ngày 25/12/2026, chưa cập nhật sau đó</p>
-<h1>Từ 1/1/2027, xăng có thể đắt thêm {{K1}} tới {{K2}} đồng một lít</h1>
-<p>Ưu đãi thuế xăng dầu chỉ kéo dài đến hết 31/12/2026. Đến 25/12 chưa thấy văn bản thay thế nào được ký. Ba cột bên phải là ba khả năng, tính với giá thế giới đứng yên từ 24/12.</p>
-<div class="hinh"><svg id="gia" role="img" tabindex="0" aria-label="Giá trần xăng 95 trong năm 2026 và ba khả năng từ 1/1/2027. Bảng số nằm ngay bên dưới."></svg><div class="chi" id="chi1" hidden></div></div></section>
+<main id="v-xang-2027"><section class="band hero"><p class="mo"><a href="#nghien-cuu">Nghiên cứu</a> · cập nhật tối 31/12/2026</p>
+<h1>Từ 1/1/2027, xăng đắt thêm {{K1}} đồng một lít</h1>
+<p>Chính phủ ký Nghị quyết 54 ngày 31/12/2026: xăng dầu chịu lại thuế giá trị gia tăng 10%. Thuế môi trường, nhập khẩu và tiêu thụ đặc biệt vẫn bằng 0 tới hết 31/3/2027. Từ 1/4, nếu không có văn bản mới, cả ba thuế này trở lại; cột cuối tính với giá thế giới đứng yên.</p>
+<div class="hinh"><svg id="gia" role="img" tabindex="0" aria-label="Giá trần xăng 95 trong năm 2026 mức mới từ 1/1/2027, và mức từ 1/4 nếu ưu đãi không được kéo dài. Bảng số nằm ngay bên dưới."></svg><div class="chi" id="chi1" hidden></div></div></section>
 <section class="band"><h2>Bạn tốn thêm bao nhiêu mỗi tháng</h2>
 <div class="tinh"><label for="lit">Số lít mỗi tháng<input id="lit" type="number" inputmode="decimal" min="0" max="100000" value="40"></label><label for="loai">Loại<select id="loai"><option value="e10">Xăng E10</option><option value="diesel">Dầu diesel</option></select></label></div>
-<table class="stack"><thead><tr><th>Từ 1/1/2027</th><th>Thêm mỗi lít</th><th>Bạn tốn thêm mỗi tháng</th><th>CPI thêm</th></tr></thead><tbody id="bang"></tbody></table>
-<p class="mo" style="margin-top:12px">Số do app tính, xem cách tính ở <a href="#the-gia-xang">thẻ giá xăng</a> và <a href="#the-cpi">thẻ CPI</a>. Bộ Tài chính ước khác một chút: phương án 1 xăng tăng 1.900 đồng và CPI 0,25%; phương án 2 là 3.000 đồng và 0,33%. Chưa rõ vì sao số CPI lệch.</p>
+<table class="stack"><thead><tr><th>So với chiều 31/12/2026</th><th>Thêm mỗi lít</th><th>Bạn tốn thêm mỗi tháng</th></tr></thead><tbody id="bang"></tbody></table>
+<p class="mo" style="margin-top:12px">Mức từ 1/1 là giá trần Bộ Công Thương công bố: xăng E10 20.795 đồng, dầu diesel 23.664 đồng một lít. Mức từ 1/4 do app tính, xem ở <a href="#the-gia-xang">thẻ giá xăng</a>. Riêng thuế từ 1/1 làm giá tiêu dùng tháng 1 tăng thêm khoảng 0,4 điểm phần trăm, xem <a href="#the-cpi">thẻ CPI</a>; Bộ Tài chính ước 0,25.</p>
 <details><summary>Bảng số của biểu đồ giá xăng</summary><p class="mo">Giá trần xăng 95 Nhà nước công bố: RON95-III đến 3/6/2026, từ 4/6 là E10RON95-III. Phần lớn đọc từ kết quả tìm kiếm; mở 12 thông báo gốc để so thì 33 trên 34 mức khớp từng đồng.</p><table style="max-width:420px"><thead><tr><th>Từ ngày</th><th>Đồng một lít</th></tr></thead><tbody id="bgia"></tbody></table></details></section>
 </main>
 
@@ -173,11 +173,11 @@ const veBanDo=()=>{const t=chonThe.value,cot=(ds,i,phia,ten)=>`<div>${ds.length?
  soDo.querySelectorAll('button').forEach(b=>b.onclick=()=>{chonThe.value=b.dataset.the;veBanDo();soDo.querySelector('.giua a').focus({preventScroll:true})});veNet()};
 chonThe.onchange=veBanDo;veBanDo();
 // tính tiền
-const [P1,P2,HH,MX]=D.pa;
-const TEN=[['Phương án 1, đề xuất','Bộ Tài chính nghiêng về phương án này'],['Phương án 2, đề xuất','Thêm 1.000 đồng thuế môi trường mỗi lít xăng'],['Không có gì được ký','Nhiều nhất khi tính trọn thuế nhập khẩu']];
-const tinh=()=>{const l=Math.max(0,+$('lit').value||0),k=$('loai').value,t=$('bang');t.textContent='';[P1,P2,HH].forEach((p,i)=>{const r=el('tr'),c=el('td');c.append(el('b','',TEN[i][0]),el('div','mo',TEN[i][1]));r.append(c);
- const o=(x,y)=>{const d=el('td');d.append(el('span','lon',x));if(i===2)d.append(el('div','mo','tới '+y));return d};
- r.append(o(so(tron(p[k],10))+' đồng',so(tron(MX[k],100))),o(so(tron(p[k]*l,1000))+' đồng',so(tron(MX[k]*l,1000))),o(so(p.cpi,i===2?1:2)+' điểm',so(MX.cpi,1)));t.append(r)})};
+const [P1,HH,MX]=D.pa;
+const TEN=[['Từ 1/1/2027, đã ký','Thuế giá trị gia tăng 10% trở lại'],['Từ 1/4/2027, nếu không kéo dài ưu đãi','Nhiều nhất khi tính trọn thuế nhập khẩu']];
+const tinh=()=>{const l=Math.max(0,+$('lit').value||0),k=$('loai').value,t=$('bang');t.textContent='';[P1,HH].forEach((p,i)=>{const r=el('tr'),c=el('td');c.append(el('b','',TEN[i][0]),el('div','mo',TEN[i][1]));r.append(c);
+ const o=(x,y)=>{const d=el('td');d.append(el('span','lon',x));if(i)d.append(el('div','mo','tới '+y));return d};
+ r.append(o(so(i?tron(p[k],10):p[k])+' đồng',so(tron(MX[k],100))),o(so(tron(p[k]*l,1000))+' đồng',so(tron(MX[k]*l,1000))));t.append(r)})};
 $('lit').oninput=$('loai').onchange=tinh;tinh();
 const hang=(t,...c)=>{const r=el('tr');c.forEach(x=>r.append(el('td','',x)));$(t).append(r)};
 D.gia.forEach(g=>hang('bgia',ngay(g[0]),so(g[1])));D.cpi.forEach(c=>hang('bcpi',ngay(c[0]),so(c[1],2),c[0]in D.xd?so(D.xd[c[0]],2):'không nêu'));
@@ -188,12 +188,12 @@ const chi=(c,w,x,y,a,b)=>{c.hidden=0;c.textContent='';c.append(el('b','',a),...b
 let g1;
 const veGia=()=>{const s=$('gia'),W=s.clientWidth;if(W<200)return;const nho=W<620,H=nho?380:460,top=54,day=H,mx=35000,q=W*(nho?.52:.68),x=t=>(T(t)-T('2026-01-01'))/(T('2026-12-31')-T('2026-01-01'))*q,y=v=>day-(v/mx)*(H-top);
  s.setAttribute('viewBox',`0 0 ${W} ${H}`);let d=`M0 ${day}`;D.gia.forEach((g,i)=>{const n=D.gia[i+1];d+=`L${x(g[0])} ${y(g[1])}L${n?x(n[0]):q} ${y(g[1])}`});d+=`L${q} ${day}Z`;
- const dinh=D.gia.reduce((a,b)=>b[1]>a[1]?b:a),v=(W-q)/3,cr=Math.min(v-(nho?6:14),150),a=[['path',{d,fill:'var(--hot)'}]];
+ const dinh=D.gia.reduce((a,b)=>b[1]>a[1]?b:a),v=(W-q)/2,cr=Math.min(v-(nho?6:14),150),a=[['path',{d,fill:'var(--hot)'}]];
  for(const m of nho?[4,8]:[2,4,6,8,10,12]){const t=`2026-${String(m).padStart(2,'0')}-01`;a.push(['text',{x:x(t),y:day-14,class:'d','text-anchor':'middle'},(nho?'th ':'tháng ')+m])}
  const dx=Math.max(x(dinh[0]),nho?70:80);a.push(['text',{x:dx,y:y(dinh[1])-26,'text-anchor':'middle',class:'b'},so(dinh[1])+' đồng'],['text',{x:dx,y:y(dinh[1])-9,'text-anchor':'middle',class:'m'},'cao nhất, '+ngay(dinh[0]).slice(0,-5)]);
- a.push(['text',{x:q-10,y:y(D.nay)+24,'text-anchor':'end',class:'d b'},so(D.nay)],['text',{x:q-10,y:y(D.nay)+42,'text-anchor':'end',class:'d'},'từ 24/12']);
- [P1,P2,HH].forEach((p,i)=>{const x0=q+v*i+(v-cr)/2,m=x0+cr/2,y1=y(D.nay),y2=y(D.nay+p.e10);a.push(['rect',{x:x0,y:y1,width:cr,height:day-y1,fill:'var(--line)'}],['path',{d:`M${x0} ${y1-2}V${y2+4}q0-4 4-4H${x0+cr-4}q4 0 4 4V${y1-2}Z`,fill:'var(--ink)'}],['text',{x:m,y:y2-10,'text-anchor':'middle',class:'b'},'+'+so(tron(p.e10,10))]);
-  (nho?[['Phương','án 1'],['Phương','án 2'],['Không','ký gì']]:[['Phương án 1','đề xuất'],['Phương án 2','đề xuất'],['Không ký gì','']])[i].forEach((t,j)=>a.push(['text',{x:m,y:y1+26+j*19,'text-anchor':'middle',class:j&&!nho?'m':''},t]))});
+ a.push(['text',{x:q-10,y:y(D.nay)+24,'text-anchor':'end',class:'d b'},so(D.nay)],['text',{x:q-10,y:y(D.nay)+42,'text-anchor':'end',class:'d'},'từ 31/12']);
+ [P1,HH].forEach((p,i)=>{const x0=q+v*i+(v-cr)/2,m=x0+cr/2,y1=y(D.nay),y2=y(D.nay+p.e10);a.push(['rect',{x:x0,y:y1,width:cr,height:day-y1,fill:'var(--line)'}],['path',{d:`M${x0} ${y1-2}V${y2+4}q0-4 4-4H${x0+cr-4}q4 0 4 4V${y1-2}Z`,fill:'var(--ink)'}],['text',{x:m,y:y2-10,'text-anchor':'middle',class:'b'},'+'+so(i?tron(p.e10,10):p.e10)]);
+  [['Từ 1/1','đã ký'],['Từ 1/4',nho?'hết ưu đãi':'nếu hết ưu đãi']][i].forEach((t,j)=>a.push(['text',{x:m,y:y1+26+j*19,'text-anchor':'middle',class:j&&!nho?'m':''},t]))});
  a.push(['line',{id:'vach1',y1:top,y2:day,stroke:'var(--ink)','stroke-width':1,visibility:'hidden'}]);X(s,a);
  g1={W,q,x,y,di(i){const g=D.gia[i],n=D.gia[i+1],X0=x(g[0]),l=$('vach1');l.setAttribute('x1',X0);l.setAttribute('x2',X0);l.setAttribute('visibility','visible');chi($('chi1'),W,X0,y(g[1])-62,so(g[1])+' đồng',[`từ ${ngay(g[0])}`]);this.i=i}}};
 const keo=(s,f,het)=>{s.addEventListener('pointermove',e=>f(e.clientX-s.getBoundingClientRect().left));s.addEventListener('pointerleave',het);s.addEventListener('blur',het)};

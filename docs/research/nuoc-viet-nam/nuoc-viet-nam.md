@@ -16,7 +16,7 @@ chinh_sach:
   - {ten: Ngân sách 2027, noi_dung: "Bội chi 739.597 tỷ đồng, 4,5% GDP. Nghị quyết số 48/2026/QH16", giai_doan: da_ban_hanh, ngay: "2026-11", ma: [vn05]}
   - {ten: Ép giảm lãi suất, noi_dung: "Ngân hàng Nhà nước yêu cầu giảm lãi tiền gửi từ 6 tháng ít nhất 0,5 điểm và giảm 1,5–2 điểm lãi vay cho sản xuất, lĩnh vực ưu tiên. Là yêu cầu, không phải kết quả", giai_doan: co_hieu_luc, ngay: "2026-10", ma: [lai-suat-viet-nam/l23, lai-suat-viet-nam/l51]}
   - {ten: Thuế giá trị gia tăng trở lại 10%, noi_dung: "Mức giảm còn 8% chỉ kéo dài tới 31/12/2026", giai_doan: da_ban_hanh, ngay: "2027-01-01", ma: [tang-truong-ban-le/t52, tang-truong-ban-le/t53]}
-  - {ten: Thuế xăng dầu đầu 2027, noi_dung: "Bộ Tài chính đưa hai phương án thay cho ưu đãi hết hạn 31/12/2026. Chưa ký", giai_doan: de_xuat, ngay: "2026-12", ma: [gia-xang-cpi/x25, gia-xang-cpi/x61, gia-xang-cpi/x62]}
+  - {ten: Thuế xăng dầu đầu 2027, noi_dung: "Từ 1/1 chịu lại thuế giá trị gia tăng 10%; thuế môi trường và nhập khẩu vẫn bằng 0 tới hết 31/3", giai_doan: da_ban_hanh, ngay: "2027-01-01", ma: [gia-xang-cpi/x72, gia-xang-cpi/x73, gia-xang-cpi/x74]}
   - {ten: Giảm biên chế, noi_dung: "Định hướng giảm khoảng 5–10% cả hệ thống trong 2027–2031", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12", ma: [vn18]}
   - {ten: Hiệp định thương mại với Mỹ, noi_dung: "Hai nước ra tuyên bố chung kết thúc đàm phán. Hiệp định chưa ký", giai_doan: thong_nhat_nguyen_tac, ngay: "2026-12-14", ma: [xuat-khau-my/e15]}
   - {ten: "Thuế rượu bia, thuốc lá, nước ngọt", noi_dung: "Luật áp dụng từ 2026. Nấc mới từ 1/1/2027: bia lên 70%, thuốc lá thêm 2.000 đồng một bao, nước ngọt nhiều đường lần đầu chịu 8%", giai_doan: co_hieu_luc, ngay: "2027-01-01", ma: [vn44, vn45, vn46]}
@@ -29,14 +29,14 @@ rui_ro_chinh_tri:
   - {ten: Kỷ luật cán bộ và dự án treo, noi_dung: "Vẫn làm mạnh. Phần lớn dự án chậm được báo là đã xử lý", giai_doan: am_i, ma: [vn20, vn21]}
   - {ten: Nhân sự cấp cao, noi_dung: "Nhiệm kỳ 2026–2031 đã bầu xong từ tháng 4, chưa thấy thay đổi mới", giai_doan: am_i, ma: [vn16, vn17]}
 moc_sap_toi:
-  - {ngay: "2027-01-01", viec: "Thuế 10% trở lại với hàng đang chịu 8%; lương tối thiểu tăng; ưu đãi thuế xăng dầu hết hạn; thuế bia, thuốc lá tăng", ma: [tang-truong-ban-le/t53, bai-gia-dinh-mam-non/gd12, gia-xang-cpi/x25, vn44, vn46]}
+  - {ngay: "2027-01-01", viec: "Thuế 10% trở lại với hàng đang chịu 8%; lương tối thiểu tăng; xăng dầu chịu lại thuế 10%; thuế bia, thuốc lá tăng", ma: [tang-truong-ban-le/t53, bai-gia-dinh-mam-non/gd12, gia-xang-cpi/x74, vn44, vn46]}
   - {ngay: "2027-01-05", viec: "Hết hạn góp ý về thuế Mỹ tới 35%; điều trần từ 25/1", ma: [xuat-khau-my/e47, xuat-khau-my/e14]}
   - {ngay: "2027-02-15", viec: "Hạn cuối của nhóm trẻ độc lập tối đa 7 cháu", ma: [bai-gia-dinh-mam-non/gd35, ho-gia-dinh-mam-non/h41]}
   - {ngay: "2027-02-28", viec: "Mỹ kết luận điều tra sở hữu trí tuệ; ngày này là tự tính", ma: [xuat-khau-my/e48, xuat-khau-my/e49]}
   - {ngay: "2027-03", viec: "Dự kiến trình Trung ương đề án cải cách tiền lương", ma: [vn58]}
   - {ngay: "2027-03-01", viec: "Luật Lao động, Luật Bảo hiểm xã hội và Luật Chứng khoán sửa đổi áp dụng", ma: [vn31, vn32, vn53]}
   - {ngay: "2027-03", viec: "Quỹ theo chỉ số FTSE thêm phần 20% cổ phiếu Việt Nam", ma: [von-ngoai-co-phieu-my/n13]}
-  - {ngay: "2027-03-31", viec: "Hết miễn thuế tiêu thụ đặc biệt với xăng", ma: [gia-xang-cpi/x26]}
+  - {ngay: "2027-03-31", viec: "Hết miễn thuế tiêu thụ đặc biệt với xăng, thuế môi trường và nhập khẩu với xăng dầu", ma: [gia-xang-cpi/x26, gia-xang-cpi/x72, gia-xang-cpi/x73]}
   - {ngay: "2027-06-01", viec: "Luật Điện lực sửa đổi áp dụng", ma: [no-cong-my-gia-dien/y73]}
   - {ngay: "2027-07-01", viec: "Ba luật nhà đất mới áp dụng", ma: [vn34, vn35, vn36]}
 kenh_viet_nam:
@@ -50,7 +50,7 @@ kenh_viet_nam:
 kenh_my:
   - {kenh: Nguồn hàng nhập, chieu: "+", mo_ta: "Mỹ đánh thuế Trung Quốc thì mua thêm nhiều loại hàng ở Việt Nam. Thuế cao hơn thì người Mỹ trả đắt hơn", chac: thap, the: [vn-xuat-khau-my, us-tieu-dung], ma: [xuat-khau-my/e01, xuat-khau-my/e24]}
 cau_hoi_mo:
-  - Chính phủ chọn phương án thuế xăng dầu nào từ 1/1/2027?
+  - Sau 31/3/2027 các ưu đãi thuế xăng dầu còn lại có được kéo dài không?
   - Mức thuế Mỹ cuối cùng là 12,5%, 20% hay 35%?
   - Vốn cho mục tiêu 10% lấy ở đâu nếu ngân hàng không hạ được lãi?
   - Bộ máy sắp xếp lại làm giấy tờ nhanh hơn hay chậm hơn?
@@ -61,7 +61,7 @@ xem_lai_truoc: 2027-03-20
 
 **Câu ngắn nhất:** Kinh tế tăng rất nhanh, nhưng phần nhanh nhất nằm ở nhà máy vốn nước ngoài, còn lãi vay đang cao. Đầu năm 2027 nhiều khoản thuế cùng đổi, gia đình và cửa hàng nhỏ thấy ngay.
 
-**Ba việc gần nhất:** bán hàng thì tính lại giá, hóa đơn và lương trước 1/1; chờ nghị quyết thuế xăng dầu, có thể ký sát 31/12; đang gửi con ở nhóm trẻ độc lập tối đa 7 cháu thì tìm chỗ khác trước 15/2 [ho-gia-dinh-mam-non/h41].
+**Ba việc gần nhất:** bán hàng thì tính lại giá, hóa đơn và lương trước 1/1; tính tiền xăng dầu theo giá mới từ 1/1; đang gửi con ở nhóm trẻ độc lập tối đa 7 cháu thì tìm chỗ khác trước 15/2 [ho-gia-dinh-mam-non/h41].
 
 ## Đang ở đâu
 
@@ -113,13 +113,13 @@ xem_lai_truoc: 2027-03-20
 | | Hà Nội, TP.HCM bắt đầu kiểm định khí thải xe máy [vn64] | Người đi xe máy |
 | | Phần hỗ trợ còn lại cho doanh nghiệp nhỏ và vừa [vn28] | Chủ doanh nghiệp |
 
-**Chưa ký: thuế xăng dầu.** Ưu đãi hiện nay hết ngày 31/12 [gia-xang-cpi/x25]; không ký gì thì các khoản thuế đó trở lại đủ. Bộ Tài chính nêu hai phương án và nghiêng về phương án đầu: xăng tăng khoảng 1.900 đồng [gia-xang-cpi/x61] hoặc 3.000 đồng một lít [gia-xang-cpi/x62]. Dầu diesel tăng khoảng 2.400 đồng ở cả hai. Hai lần trước, Chính phủ đều ký đúng ngày cuối [gia-xang-cpi/x66].
+**Thuế xăng dầu: vừa ký ngày 31/12.** Nghị quyết 54 cho thu lại thuế giá trị gia tăng 10% từ 1/1 [gia-xang-cpi/x74]. Giá trần xăng E10 tăng 1.891 đồng, lên 20.795 đồng một lít [gia-xang-cpi/x75]; diesel tăng 2.152 đồng, lên 23.664 đồng [gia-xang-cpi/x76]. Thuế môi trường và nhập khẩu vẫn bằng 0 tới hết 31/3 [gia-xang-cpi/x72, gia-xang-cpi/x73]. Không có văn bản mới thì từ 1/4 mỗi lít E10 đắt thêm khoảng 5.290 đồng nữa, chưa kể thuế nhập khẩu [gia-xang-cpi/3A_2027_04_e10].
 
 **Chưa ký: tiền đóng bảo hiểm y tế và cách định giá xăng dầu.** Bộ Y tế đề xuất mức đóng 5,1%, nay là 4,5% [vn48]. Theo dự thảo, công chức, viên chức [vn68] và chủ hộ kinh doanh [vn71, vn72] đóng mức mới từ 7/2027; người làm theo hợp đồng lao động [vn70] từ 7/2028 [vn69]. Nghị định để doanh nghiệp tự tính giá xăng được yêu cầu ban hành trong tháng 12 [vn49], nhưng Nhà nước vẫn giữ công cụ điều tiết [vn50].
 
 **Lương.** Ngân sách 2027 để 80.400 tỷ đồng cho cải cách tiền lương [vn57]; đề án dự kiến trình Trung ương tháng 3 [vn58]. Chưa có mức hay ngày tăng.
 
-**Các mốc khác.** Đang áp dụng: nơi có doanh thu không quá 10 tỷ đồng được giảm 30% thuế thu nhập của 2026 và 2027 [bai-gia-dinh-mam-non/gd39]. Từ 1/12/2026, luật cấm niêm yết hay ghi giá bằng ngoại tệ, trừ trường hợp được phép [vn65]. Tới 30/6/2028, một số nhóm nợ thuế tạm không bị cấm xuất cảnh, như hộ kinh doanh không còn ở địa chỉ đăng ký mà nợ gốc dưới 50 triệu đồng [vn60]. Miễn thuế tiêu thụ đặc biệt cho xăng hết 31/3 [gia-xang-cpi/x26]. Luật Điện lực sửa đổi từ 1/6 [no-cong-my-gia-dien/y73].
+**Các mốc khác.** Đang áp dụng: nơi có doanh thu không quá 10 tỷ đồng được giảm 30% thuế thu nhập của 2026 và 2027 [bai-gia-dinh-mam-non/gd39]. Từ 1/12/2026, luật cấm niêm yết hay ghi giá bằng ngoại tệ, trừ trường hợp được phép [vn65]. Tới 30/6/2028, một số nhóm nợ thuế tạm không bị cấm xuất cảnh, như hộ kinh doanh không còn ở địa chỉ đăng ký mà nợ gốc dưới 50 triệu đồng [vn60]. Luật Điện lực sửa đổi từ 1/6 [no-cong-my-gia-dien/y73].
 
 ## Rủi ro chính trị
 

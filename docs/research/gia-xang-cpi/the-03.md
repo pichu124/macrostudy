@@ -83,11 +83,7 @@ Thẻ sai nếu tính trên toàn bộ số liệu, sau khi trừ mùa vụ và 
 
 ## Mốc sắp tới
 
-Phần lớn ưu đãi thuế xăng dầu hết hạn 31/12/2026 [x25]. Nếu giá thế giới đứng yên từ 24/12, CPI tháng 1/2027 chịu thêm:
-
-- **không có gì được ký:** khoảng 1,3 điểm (1,1–1,4), hoặc 1,7 (1,4–1,8) nếu thu lại trọn thuế nhập khẩu [5_2027_het_han, 5_2027_het_han_cong_nhap_khau_toi_da];
-- **phương án 1, đề xuất, Bộ Tài chính kiến nghị chọn, thu lại thuế giá trị gia tăng:** khoảng 0,4 điểm [5_2027_phuong_an_1]; Bộ ước 0,25 [x61];
-- **phương án 2, đề xuất, như trên và 1.000 đồng thuế môi trường:** khoảng 0,7 điểm [5_2027_phuong_an_2]; Bộ ước 0,33 [x62].
+Từ 1/1/2027 xăng dầu chịu lại thuế giá trị gia tăng 10% [x74]; các ưu đãi khác giữ tới hết 31/3 [x72, x73]. Riêng việc này đẩy CPI tháng 1 thêm khoảng 0,4 điểm, nếu giá thế giới đứng yên [5_2027_phuong_an_1]. Bộ Tài chính ước 0,25 cho đúng phương án này [x61].
 
 Báo không nói số của Bộ là cho một tháng hay bình quân cả năm. Số ở đây dùng tỷ trọng xăng dầu 4,53%, theo Bộ Tài chính tại họp báo Chính phủ ngày 4/11/2026 [c03]. Cũng từ 1/1, nhiều hàng khác trở lại thuế giá trị gia tăng 10% [c59], nên CPI tháng 1 không chỉ nói về xăng. Mốc sau là 31/3/2027, xem thẻ vn-gia-xang.
 

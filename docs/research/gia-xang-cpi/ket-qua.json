@@ -1,7 +1,7 @@
 {
  "phuong_phap_sha256": "c449daf377a031d80f22a41e7a7c9757c6eb8b3412715032a223852165eb537c",
  "phuong_phap_viet_luc": "2026-12-25T01:02:29Z",
- "ghi_them_sha256": "340cfa4b99b8b4c4c19fe8be83cabd35ef3f84b41173e84da1b2e617e60a2cd8",
+ "ghi_them_sha256": "48156ebff80aaffb7a628d3ce3f90eb3332d112a05591b0b672b1dac0f3362da",
  "chi_tren_may_tam": true,
  "ma": {
   "chung.py": "a672b191c7ecb6235a355bf04dc4a2897d897d5354514c19c2d316c547cccc43",
@@ -37,7 +37,7 @@
   "du-lieu/usd_vnd_thang.csv": "d2d485bd4cded1c52cc8fb76e6e6339afbd863033280f3b744afb6ac79fa77c5",
   "du-lieu/xang_dau_nso_loi_van.csv": "3b77bc25bac77b723a81e2747e51391bc2d9e23e230b08e8484b64dea5ec30bf"
  },
- "so_muc": 820,
+ "so_muc": 831,
  "tom_tat": [
   {
    "id": "Q1_e5",
@@ -16047,6 +16047,150 @@
    "cach": "0,26 điểm chia 1,19%, tính cả phần làm tròn của 0,26",
    "ky": "2026-11",
    "ghi_chu": "Thêm 25/12/2026, khi nối thẻ 19 vào thẻ 3"
+  },
+  {
+   "id": "3B_2027-01-01_e5",
+   "the": 2,
+   "quan_he": "thue",
+   "gia_tri": 0.99978,
+   "don_vi": "lần (giá đổi thật / theo luật)",
+   "cach": "(19958 − 18144) / (10% × 18144), kỳ chỉ đổi thuế, 0 giờ",
+   "ky": "1/1/2027",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "ghi_chu": "Quỹ bình ổn trích 0, chi 0 ở cả hai mức giá."
+  },
+  {
+   "id": "3B_2027-01-01_e10",
+   "the": 2,
+   "quan_he": "thue",
+   "gia_tri": 1.00032,
+   "don_vi": "lần (giá đổi thật / theo luật)",
+   "cach": "(20795 − 18904) / (10% × 18904), kỳ chỉ đổi thuế, 0 giờ",
+   "ky": "1/1/2027",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "ghi_chu": "Quỹ bình ổn trích 0, chi 0 ở cả hai mức giá."
+  },
+  {
+   "id": "3B_2027-01-01_diesel",
+   "the": 2,
+   "quan_he": "thue",
+   "gia_tri": 1.00037,
+   "don_vi": "lần (giá đổi thật / theo luật)",
+   "cach": "(23664 − 21512) / (10% × 21512), kỳ chỉ đổi thuế, 0 giờ",
+   "ky": "1/1/2027",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "ghi_chu": "Quỹ bình ổn trích 0, chi 0 ở cả hai mức giá."
+  },
+  {
+   "id": "3B_2027-01-01_e10_so_du_doan",
+   "the": 2,
+   "quan_he": "thue",
+   "gia_tri": 28.0,
+   "don_vi": "đồng/lít",
+   "cach": "mức tăng thật trừ 3A_2027_*_phuong_an_1",
+   "ky": "1/1/2027",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "ghi_chu": "Lệch vì giá trước thuế đổi từ 24/12 tới 31/12."
+  },
+  {
+   "id": "3B_2027-01-01_diesel_so_du_doan",
+   "the": 2,
+   "quan_he": "thue",
+   "gia_tri": -83.0,
+   "don_vi": "đồng/lít",
+   "cach": "mức tăng thật trừ 3A_2027_*_phuong_an_1",
+   "ky": "1/1/2027",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "ghi_chu": "Lệch vì giá trước thuế đổi từ 24/12 tới 31/12."
+  },
+  {
+   "id": "3A_2027_04_e10",
+   "the": 2,
+   "quan_he": "thue",
+   "gia_tri": 5287.9,
+   "don_vi": "đồng/lít",
+   "cach": "thuế môi trường về mức 2018 + tiêu thụ đặc biệt 7%, gồm VAT 10%",
+   "ky": "1/4/2027 so với 1/1/2027, giá trước thuế như 31/12/2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "ghi_chu": "Chưa kể thuế nhập khẩu."
+  },
+  {
+   "id": "3A_2027_04_e10_nhap_khau_toi_da",
+   "the": 2,
+   "quan_he": "thue",
+   "gia_tri": 6925.4,
+   "don_vi": "đồng/lít",
+   "cach": "như trên, cộng trọn thuế nhập khẩu trên giá thành phẩm ở thông báo 31/12",
+   "ky": "1/4/2027 so với 1/1/2027, giá trước thuế như 31/12/2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "ghi_chu": "Chưa kể cước và phụ phí."
+  },
+  {
+   "id": "3A_2027_04_diesel",
+   "the": 2,
+   "quan_he": "thue",
+   "gia_tri": 2200.0,
+   "don_vi": "đồng/lít",
+   "cach": "thuế môi trường về mức 2018, gồm VAT 10%",
+   "ky": "1/4/2027 so với 1/1/2027, giá trước thuế như 31/12/2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "ghi_chu": "Chưa kể thuế nhập khẩu."
+  },
+  {
+   "id": "3A_2027_04_diesel_nhap_khau_toi_da",
+   "the": 2,
+   "quan_he": "thue",
+   "gia_tri": 3672.7,
+   "don_vi": "đồng/lít",
+   "cach": "như trên, cộng trọn thuế nhập khẩu trên giá thành phẩm ở thông báo 31/12",
+   "ky": "1/4/2027 so với 1/1/2027, giá trước thuế như 31/12/2026",
+   "n": 1,
+   "khong_chac": {
+    "thap": null,
+    "cao": null,
+    "kieu": ""
+   },
+   "ghi_chu": "Chưa kể cước và phụ phí."
   }
  ]
 }

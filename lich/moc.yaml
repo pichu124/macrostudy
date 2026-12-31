@@ -53,9 +53,9 @@ moc:
 su_kien:
   vn-hai-quan-tmdt-nd417: {ai: [gia-dinh, kinh-doanh], cham: "Đồ mua từ nước ngoài qua sàn, đơn từ 1 triệu đồng trở xuống, vẫn không phải chịu thuế nhập khẩu như hiện nay, nay thêm mức tối đa 48 triệu đồng một năm; thuế giá trị gia tăng tính riêng. Đang có đề xuất hạ ngưỡng còn 100.000 đồng."}
   vn-gtgt-8-nq204: {ai: [gia-dinh, kinh-doanh], cham: "Hàng đang chịu thuế 8% sẽ chịu 10%. Nơi bán hàng cần đổi mức thuế trên hóa đơn và bảng giá."}
-  vn-xang-dau-nq43: {ai: [gia-dinh, kinh-doanh], cham: "Xăng dầu đắt lên nếu không có văn bản mới. Quãng tăng xem ở trang giá xăng 2027."}
+  vn-xang-dau-nq43: {ai: [gia-dinh, kinh-doanh], cham: "Xăng dầu chịu lại thuế giá trị gia tăng 10% từ nửa đêm. Xem trang giá xăng 2027."}
   vn-xang-nq45: {ai: [gia-dinh, kinh-doanh], cham: "Xăng có thể đắt thêm một lần nữa khi thuế tiêu thụ đặc biệt trở lại."}
-  vn-xang-dau-du-thao-2027: {ai: [gia-dinh, kinh-doanh], cham: "Quyết định xăng dầu đắt thêm bao nhiêu trong quý 1."}
+  vn-xang-dau-nq54: {ai: [gia-dinh, kinh-doanh], cham: "Từ 1/1 xăng E10 đắt thêm 1.891 đồng một lít, dầu diesel 2.152 đồng. Từ 1/4 còn đắt thêm nữa nếu không có văn bản mới."}
   vn-luong-toi-thieu-nd399: {ai: [gia-dinh, kinh-doanh], cham: "Người lĩnh lương sát mức tối thiểu được tăng; nơi thuê người tốn thêm lương và bảo hiểm."}
   vn-luat-thue-33: {ai: [kinh-doanh], cham: "Cách tính thuế đơn giản hơn cho nơi có doanh thu không quá 10 tỷ đồng; suất ăn trường học được miễn thuế thu nhập."}
   vn-tieu-chi-dn-nho-vua-2026: {ai: [kinh-doanh], cham: "Nhiều doanh nghiệp hơn được tính là nhỏ và vừa để hưởng ưu đãi thuế."}

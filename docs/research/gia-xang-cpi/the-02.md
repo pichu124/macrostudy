@@ -43,7 +43,7 @@ quan_he:
     gay_khi:
       - đổi thuế cùng lúc với quỹ bình ổn hoặc giá thế giới, như ngày 26/3/2026
       - doanh nghiệp được tự đặt giá
-    bang_chung: [x51, x52, x53, x54, x55, x64, x34, x25, x26, x27, x31, x32, x33, x56, x57, x61, x62, x70]
+    bang_chung: [x51, x52, x53, x54, x55, x64, x34, x25, x26, x27, x31, x32, x33, x56, x57, x61, x62, x70, x72, x73, x74, x75, x76, x77]
 giai_thich_khac:
   - Quỹ bình ổn kìm giá lúc tăng và giữ giá lại lúc giảm
   - Chi phí đưa hàng về cảng, ba tháng rà soát một lần
@@ -55,7 +55,7 @@ cau_hoi_mo:
   - Dùng giá xăng dầu đã lọc trong thông báo của Bộ Công Thương thay cho Brent thì sai số giảm bao nhiêu?
   - Thuế nhập khẩu truyền vào giá bao nhiêu?
 noi_toi: [vn-cpi, vn-chi-phi-dn-nho, vn-thep]
-xem_lai_truoc: 2027-01-15
+xem_lai_truoc: 2027-04-05
 ---
 
 # Giá xăng dầu bán lẻ Việt Nam
@@ -94,10 +94,10 @@ Dòng trên là cách tính chính [1B_e5_pct_2025, 1B_e5_dong_2025, 1B_diesel_p
 
 **Tỷ giá: hướng tin rất thấp, mức độ để trống.** Mới có lời của chính nơi tính giá: tháng 12/2022, Bộ Công Thương nói tỷ giá giảm nên giá trong nước giảm [x58]. Phép đo quá thô: E5 ra 0 [2B_e5_chinh]; diesel ra 2,08, nhưng phải từ 2,54 nó mới thấy chắc [2B_diesel_chinh]. Chỉ nhân theo công thức thì tỷ giá tăng 1%, E5 tăng cỡ 0,8% [2A_e5_pct_2025].
 
-**Thuế: hướng tin vừa, mức độ tin vừa.** Bốn lần chỉ đổi thuế (1/1/2023, 1/7/2025, 1/7 và 1/11/2026), giá đổi bằng 92–100% mức chúng tôi tự tính [3B_2023-01-01_e5, 3B_2025-07-01_e5, 3B_2026-07-01_e5, 3B_2026-11-01_e5]. Hai lần năm 2026 dưới 100%, có lẽ vì chúng tôi tính mức thuế hơi cao: lần 1/11, theo số Bộ thì khớp từng đồng [x55].
+**Thuế: hướng tin vừa, mức độ tin vừa.** Năm lần chỉ đổi thuế (1/1/2023, 1/7/2025, 1/7 và 1/11/2026, 1/1/2027), giá đổi bằng 92–100% mức chúng tôi tự tính [3B_2023-01-01_e5, 3B_2025-07-01_e5, 3B_2026-07-01_e5, 3B_2026-11-01_e5, 3B_2027-01-01_e5]. Hai lần năm 2026 dưới 100%, có lẽ vì chúng tôi tính mức thuế hơi cao: lần 1/11, theo số Bộ thì khớp từng đồng [x55].
 
 - Mới có hai cách đo; cách thứ hai gộp mọi kỳ tới 2025, cho 79–102%, riêng diesel rất không chắc [3D_hoiquy_diesel_chinh, 3D_hoiquy_e5_chinh]. Thêm năm 2026 thì ra 34–139%, vì ngày 26/3 nhiều thứ đổi cùng lúc [3D_hoiquy_diesel_ca2026, 3D_hoiquy_ron95_ca2026].
-- Chưa chấm "cao" vì ba trong bốn lần đã được tính nhẩm trước khi viết cách đo, và mọi số đều từ cơ quan tính giá trần.
+- Chưa chấm "cao" vì mọi số đều từ cơ quan tính giá trần, và mới lần 1/1/2027 là được đoán trước thật sự.
 
 **Nghiên cứu nói khác** (mới đọc tóm tắt, chưa xác nhận): quỹ bình ổn không giúp giá bớt biến động [x19]; chuyện "tăng nhanh, giảm chậm" chưa ngã ngũ, có nguồn nói đúng [x40], có nguồn nói ngược lại [x39].
 
@@ -107,24 +107,23 @@ Quan hệ yếu đi khi quỹ hoạt động mạnh, hoặc khi giá xăng dầu
 
 Thẻ sai nếu Brent đổi từ 20% mà giá trước thuế đi ngược ở hơn một phần ba số đợt, hoặc hai lần chỉ đổi thuế mà giá đổi chưa tới nửa mức thuế.
 
-## Mốc gần nhất: 1/1/2027
+## Mốc vừa qua: 1/1/2027
 
-Ưu đãi thuế môi trường, giá trị gia tăng và nhập khẩu hết hạn ngày 31/12/2026 [x25]. Tới sáng 25/12 chưa thấy văn bản thay thế; có thể tối 31/12 mới biết, như hai lần gần nhất [x66]. Nếu giá thế giới đứng yên từ 24/12 (E10 đang là 18.631 đồng [x60]), mỗi lít đắt thêm khoảng:
+Chính phủ ký Nghị quyết 54 ngày 31/12/2026, theo phương án 1 mà Bộ Tài chính đề xuất [x61]. Thuế giá trị gia tăng 10% trở lại [x74]; thuế môi trường và nhập khẩu vẫn bằng 0 tới hết 31/3/2027 [x72, x73].
 
-| Trường hợp | Xăng E10 | Dầu diesel |
+| Giá trần, đồng một lít | Xăng E10 | Dầu diesel |
 |---|---|---|
-| Không có gì được ký | 5.820 đồng, nhiều nhất 7.400 | 4.440 đồng, nhiều nhất 6.000 |
-| Phương án 1, **đề xuất**: chỉ thu lại thuế giá trị gia tăng | 1.860 đồng; Bộ ước 1.900 | 2.240 đồng; Bộ ước 2.400 |
-| Phương án 2, **đề xuất**: như phương án 1 và 1.000 đồng thuế môi trường/lít xăng | 2.850 đồng; Bộ ước 3.000 | như phương án 1 |
+| Chiều 31/12 [x77] | 18.904 | 21.512 |
+| Từ 0 giờ ngày 1/1 [x75, x76] | 20.795, tăng 1.891 | 23.664, tăng 2.152 |
 
-Bộ Tài chính kiến nghị chọn phương án 1 [x61, x62]. "Nhiều nhất" là khi thu lại trọn thuế nhập khẩu, chưa kể cước và phụ phí. Cách tính: xăng [3A_2027_e10_het_han, 3A_2027_e10_het_han_cong_nhap_khau_toi_da, 3A_2027_e10_phuong_an_1, 3A_2027_e10_phuong_an_2], diesel [3A_2027_diesel_het_han, 3A_2027_diesel_het_han_cong_nhap_khau_toi_da, 3A_2027_diesel_phuong_an_1]. Bộ ước diesel cao hơn, có lẽ vì lấy giá giữa tháng 12.
+**Thẻ này đoán đúng tới đâu.** Ngày 25/12, thẻ ghi trước mức tăng 1.863 đồng cho E10 và 2.235 đồng cho diesel. Giá thật lệch 28 và 83 đồng [3B_2027-01-01_e10_so_du_doan, 3B_2027-01-01_diesel_so_du_doan], vì trong tuần đó giá thế giới có đổi. Chia mức tăng thật cho 10% giá trước thuế thì ra đúng 1,00 ở cả hai loại [3B_2027-01-01_e10, 3B_2027-01-01_diesel]: thuế vào trọn giá trần. Mức tin chưa nâng, vì số vẫn từ chính cơ quan tính giá.
 
-Từ 1/4/2027, trừ khi có văn bản mới, mọi thuế trở lại [x26, x70]: theo phương án 1, mỗi lít E10 thêm khoảng 5.270 đồng nữa, chưa kể thuế nhập khẩu [3A_e10_moi_truong_goc, 3A_e10_ttdb].
+**Mốc sau: 1/4/2027.** Nếu không có văn bản mới, thuế môi trường, nhập khẩu và tiêu thụ đặc biệt cùng trở lại [x26]. Với giá thế giới như cuối tháng 12, mỗi lít E10 đắt thêm khoảng 5.290 đồng nữa, nhiều nhất 6.930; diesel 2.200, nhiều nhất 3.670 [3A_2027_04_e10, 3A_2027_04_e10_nhap_khau_toi_da, 3A_2027_04_diesel, 3A_2027_04_diesel_nhap_khau_toi_da]. "Nhiều nhất" là khi thu lại trọn thuế nhập khẩu, chưa kể cước và phụ phí. Trong năm 2026 các nghị quyết loại này thường ký đúng ngày cuối [x66], nên có thể tối 31/3 mới biết.
 
 ## Dùng vào việc gì
 
-- **Gia đình:** mỗi tháng dùng 40 lít E10 thì tới hết tháng 3 tốn thêm khoảng 75.000 đồng/tháng (phương án 1), 114.000 (phương án 2) hoặc 233.000, nhiều nhất 297.000 (không có gì được ký).
-- **Kinh doanh nhỏ:** tính sẵn giá thành cho từng mức trong bảng trước khi ký báo giá dài ngày. Trước 2026, diesel theo Brent lúc lên mạnh hơn lúc xuống; xăng thì chưa rõ [1B_diesel_len_tru_xuong, 1B_e5_len_tru_xuong].
+- **Gia đình:** mỗi tháng dùng 40 lít E10 thì từ 1/1 tốn thêm khoảng 76.000 đồng. Từ 1/4, nếu không có văn bản mới, thêm khoảng 212.000 đồng nữa mỗi tháng.
+- **Kinh doanh nhỏ:** tính sẵn giá thành cho cả trường hợp thuế trở lại từ 1/4 trước khi ký báo giá dài ngày. Trước 2026, diesel theo Brent lúc lên mạnh hơn lúc xuống; xăng thì chưa rõ [1B_diesel_len_tru_xuong, 1B_e5_len_tru_xuong].
 - **Nhà đầu tư:** đọc tin dầu thô, nhớ còn ba lớp ở giữa: giá xăng dầu đã lọc, thuế, quỹ. Thẻ này không nói gì về giá cổ phiếu.
 
 ## Còn chưa biết

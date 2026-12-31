@@ -3,7 +3,7 @@
 **Tóm tắt ba dòng**
 
 1. Hàng và khách 2026 đều tăng trên 10%. Nhưng đầu năm, diesel tăng hơn gấp đôi trong chưa tới sáu tuần.
-2. Từ 1/1/2027 diesel *có thể* thêm khoảng 2.400 đồng một lít, chưa ký. Nơi được trừ thuế đầu vào về nguyên tắc lấy lại được hết; hộ nộp thuế theo doanh thu thường thì không.
+2. Từ 1/1/2027 diesel đắt thêm 2.152 đồng một lít vì thuế trở lại [gia-xang-cpi/x76]. Nơi được trừ thuế đầu vào về nguyên tắc lấy lại được hết; hộ nộp thuế theo doanh thu thường thì không.
 3. Xe máy công nghệ chạy xăng, xe tải vào trung tâm Hà Nội và ô tô cũ sắp gặp quy định chặt hơn. Từ 1/1/2027, xe tải trên 3,5 tấn bị cấm hẳn ở một phần Hoàn Kiếm, Cửa Nam.
 
 *Viết ngày 25/12/2026, sửa ngày 27/12/2026. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm thẻ khác.*
@@ -23,7 +23,7 @@ Khách là nhà máy, người bán hàng và người đi lại. Tiền vào t�
 
 | Khoản | Đang thế nào | Sắp tới | Tin tới đâu |
 |---|---|---|---|
-| Diesel | Trần 22.357 đồng/lít [gia-xang-cpi/x60] | Thêm khoảng 2.400 đồng [gia-xang-cpi/x61] | Mới đề xuất |
+| Diesel | Trần 23.664 đồng/lít từ 1/1/2027, vì thuế trở lại mà đắt thêm 2.152 đồng [gia-xang-cpi/x76] | Từ 1/4 có thể thêm khoảng 2.200 đồng nếu không có văn bản mới [gia-xang-cpi/3A_2027_04_diesel] | Đã ký; phần từ 1/4 là phép tính |
 | Phí cao tốc | Tùy tuyến | Hà Nội – Hải Phòng tăng từ 1/4 [vt18], theo kế hoạch cũ thì xe tải nặng giữ mức cũ [vt20]; Pháp Vân – Cầu Giẽ không tăng cả năm 2027 [vt38] | Đã thông báo |
 | Phí đường bộ theo đầu xe | Xe từ 27 tấn: 1,04 triệu/tháng [vt17] | Chưa thấy mức mới | Đang áp dụng |
 | Lương tối thiểu vùng I | 5,31 triệu | 5,7 triệu từ 1/1 [bai-gia-dinh-mam-non/gd12] | Đã ký |
@@ -33,12 +33,12 @@ Khách là nhà máy, người bán hàng và người đi lại. Tiền vào t�
 
 | Mỗi tháng | Số tiền |
 |---|---|
-| Tiền dầu theo giá trần hiện nay | 69,8 triệu đồng [vt_dau_nay] |
-| Thêm nếu đề xuất thuế được ký, toàn bộ là thuế giá trị gia tăng | 7,5 triệu [vt_tang_thue] |
+| Tiền dầu theo giá trần chiều 31/12/2026 | 67,1 triệu đồng [vt_dau_nay] |
+| Thêm từ 1/1/2027, toàn bộ là thuế giá trị gia tăng | 6,7 triệu [vt_tang_thue] |
 | Để so: mức tăng từ cuối tháng 2 tới 6/4/2026 | khoảng 80 triệu [vt_soc] |
 
 - **Cách nộp thuế quan trọng.** Thuế trên dầu dùng cho dịch vụ chịu thuế được khấu trừ, tức trừ vào thuế phải nộp [vt14], dù vẫn phải ứng tiền trước. Hộ nộp theo tỷ lệ doanh thu [vt15] thường không có khoản trừ này.
-- **Cú sốc giá dầu nặng gấp hơn 10 lần khoản thuế** [vt_gap]. Giá hai mốc đầu năm là lời hai doanh nghiệp [vt07, vt08]; giá ngày 6/4 họ nêu cao hơn giá trần chúng tôi ghi khoảng 1.000 đồng.
+- **Cú sốc giá dầu nặng gấp khoảng 12 lần khoản thuế** [vt_gap]. Giá hai mốc đầu năm là lời hai doanh nghiệp [vt07, vt08]; giá ngày 6/4 họ nêu cao hơn giá trần chúng tôi ghi khoảng 1.000 đồng.
 
 Nhiên liệu chiếm 30–40% giá thành vận tải ô tô [vt06]. Đó là số hồi tháng 3, lúc diesel đang đắt. Nếu tỷ trọng vẫn vậy mà không được trừ thuế, tổng chi phí tăng khoảng 3–4% [vt_pt_thap, vt_pt_cao].
 
@@ -53,7 +53,7 @@ Nhiên liệu chiếm 30–40% giá thành vận tải ô tô [vt06]. Đó là s
 - **1/1/2027:** ô tô đời 2017–2021 ở Hà Nội, TP.HCM phải đạt khí thải mức 4 [nuoc-viet-nam/vn63]. Xe còn hạn đăng kiểm được chạy tới kỳ sau [vt24], **trừ khi vào vùng phát thải thấp của Hà Nội**: ở đó ô tô xăng, dầu chưa đạt mức 4 bị cấm, bất kể đời xe, trừ vài ngoại lệ [vt36].
 - **1/2/2027:** điều kiện mới để cao tốc Nhà nước quản lý được thu phí [vt21].
 - **15/2/2027:** giấy phép chở hàng nguy hiểm mà Bộ Công Thương đang cấp chuyển về cấp tỉnh [vt42], hẹn trả trong 4 ngày làm việc [vt43]. Đây là Nghị định 452.
-- **31/12/2026:** ưu đãi thuế xăng dầu hết hạn [gia-xang-cpi/x25]. Hai lần gần nhất, nghị quyết mới đều ký đúng ngày cuối [gia-xang-cpi/x66].
+- **31/3/2027:** hết hạn thuế môi trường và nhập khẩu bằng 0 của xăng dầu [gia-xang-cpi/x72, gia-xang-cpi/x73]. Các nghị quyết loại này hay được ký đúng ngày cuối [gia-xang-cpi/x66].
 - **1/6/2027:** Cam Lâm – Vĩnh Hảo tăng phí [vt19].
 - **1/7/2027:** Hà Nội, TP.HCM bắt đầu kiểm định khí thải xe máy [nuoc-viet-nam/vn64].
 
@@ -70,8 +70,7 @@ Từ 2028, vùng này mở ra toàn bộ Vành đai 1 [vt41]. Tháng 11, Sở X�
 
 **Mới đề xuất**
 
-- **Thuế xăng dầu:** theo đề xuất, các ưu đãi còn lại chỉ tới 31/3/2027 [gia-xang-cpi/x61], sau đó diesel có thể tăng tiếp. Không ký gì thì diesel có thể tăng khoảng 4.400 đồng ngay từ 1/1, theo phép tính của chúng tôi [gia-xang-cpi/3A_2027_diesel_het_han].
-- **Doanh nghiệp tự tính giá xăng dầu:** nghị định được yêu cầu ban hành trong tháng 12 [nuoc-viet-nam/vn49], chưa thấy ký.
+- **Doanh nghiệp tự tính giá xăng dầu:** nghị định được yêu cầu ban hành trong tháng 12 [nuoc-viet-nam/vn49], tới tối 31/12 chưa thấy ký.
 - **Xe điện:** 9 thành phố phấn đấu đổi hết xe máy công nghệ, taxi tới 2030 [vt26]. Bộ ước tài xế xe máy bỏ ra 20–35 triệu đồng, chưa trừ tiền bán xe cũ [vt27], tiết kiệm 8–11 triệu mỗi năm [vt28].
 
 ## Thế giới chạm tới ngành này thế nào
@@ -88,7 +87,7 @@ Các ngưỡng là tự đặt, chưa kiểm bằng số quá khứ.
 | Xem gì, ở đâu | Đáng lo khi | Dễ thở khi |
 |---|---|---|
 | Giá diesel, thông báo thứ Năm của Bộ Công Thương | Tăng trên 10% một tháng mà cước chưa đổi | Đứng yên, cước giữ được |
-| Thuế xăng dầu, trang Chính phủ | Hết năm chưa ký | Ký phương án nhẹ |
+| Thuế xăng dầu, trang Chính phủ | Tới 31/3 chưa có văn bản mới | Kéo dài mức 0 |
 | Tấn hàng, báo cáo tháng của Cục Thống kê | Tăng dưới 5% hai tháng liền | Vẫn tăng trên 10% |
 | Thuế Mỹ, điều trần từ 25/1 [cuoc-bien-fdi/b48] | Mức cuối gần 35% | Hiệp định được ký |
 | Kho trống, biển cho thuê quanh vùng | Nhiều nơi tặng tháng thuê | Phải chờ mới có chỗ |
@@ -120,6 +119,6 @@ Các ngưỡng là tự đặt, chưa kiểm bằng số quá khứ.
 
 ## Còn chưa biết
 
-- Nghị quyết thuế xăng dầu có kịp ký không, và ghi gì.
+- Thuế môi trường và nhập khẩu của xăng dầu có được giữ bằng 0 sau 31/3 không.
 - Giá cước thật và tiền lời bình quân một chuyến: chưa tìm được số chính thức.
 - Thị phần giao hàng 2026 và tỷ lệ kho trống từng tỉnh.

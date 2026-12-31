@@ -8,10 +8,8 @@ thay_doi: Đến hết 31/12/2026, xăng dầu không phải nộp thuế giá t
 ngay_cong_bo: '2026-09-30'
 ngay_hieu_luc: '2026-10-01'
 ngay_het_han: '2026-12-31'
-sau_khi_het_han: 'Nếu không ký văn bản mới, từ 1/1/2027: thuế giá trị gia tăng 10%; thuế bảo vệ môi trường
-  xăng 4.000, diesel 2.000, dầu hỏa 1.000, mazut 2.000 đồng/lít; thuế nhập khẩu ưu đãi về biểu của Nghị
-  định 26/2023, tức xăng 10%, các loại dầu 7%. Riêng thuế tiêu thụ đặc biệt của xăng vẫn 0% đến hết 31/3/2027,
-  theo Nghị quyết 45/2026/NQ-CP (sự kiện vn-xang-nq45). Đề xuất đang bàn nằm ở sự kiện vn-xang-dau-du-thao-2027'
+sau_khi_het_han: Từ 1/1/2027 theo Nghị quyết 54 (sự kiện vn-xang-dau-nq54), tức chịu lại thuế giá trị gia tăng 10%,
+  còn thuế bảo vệ môi trường và thuế nhập khẩu vẫn bằng 0 tới hết 31/3/2027
 kenh: giá xăng dầu bán lẻ, giá tiêu dùng, chi phí vận tải
 the:
 - '2'
@@ -33,4 +31,4 @@ bang_chung:
 - vat-10-theo-luat-48
 - vn-xang-nq43-so-hieu
 - vn-xang-nq43-thoi-han
-thay_the_boi: null
+thay_the_boi: vn-xang-dau-nq54

@@ -79,8 +79,8 @@ Mốc 80% một mình chưa đủ: cuối tháng 9 đã đạt mà giá vẫn ca
 
 ## Điều gì đã ký, điều gì mới đề xuất
 
-- **Đã ký:** miễn thuế môi trường, giá trị gia tăng, nhập khẩu với xăng dầu tới hết 31/12/2026 [gia-xang-cpi/x25]; thuế tiêu thụ đặc biệt với xăng 0% tới hết 31/3/2027 [gia-xang-cpi/x26].
-- **Đề xuất, tới 25/12 chưa thấy ký:** từ 1/1 thu lại thuế giá trị gia tăng 10%. Bộ Tài chính ước xăng thêm khoảng 1.900 đồng mỗi lít [gia-xang-cpi/x61], dù dầu đứng yên. Khoản này khác khoản tăng khi Brent lên 100 USD; hai khoản có thể cộng dồn.
+- **Đã ký:** thuế môi trường, nhập khẩu với xăng dầu [gia-xang-cpi/x72, gia-xang-cpi/x73] và thuế tiêu thụ đặc biệt với xăng [gia-xang-cpi/x26] vẫn bằng 0 tới hết 31/3/2027.
+- **Cũng đã ký:** từ 1/1 thu lại thuế giá trị gia tăng 10% [gia-xang-cpi/x74]. Riêng khoản này làm xăng E10 đắt thêm 1.891 đồng mỗi lít [gia-xang-cpi/x75], dù dầu đứng yên. Nó khác khoản tăng khi Brent lên 100 USD; hai khoản có thể cộng dồn.
 
 ## Điều gì làm câu chuyện này sai
 
@@ -90,7 +90,7 @@ Mốc 80% một mình chưa đủ: cuối tháng 9 đã đạt mà giá vẫn ca
 
 ## Mốc sắp tới
 
-Ưu đãi thuế xăng dầu hết hạn ngày 31/12/2026 và 31/3/2027. Fed họp 26–27/1 và 16–17/3/2027 [fed-va-usd/f26].
+Các ưu đãi thuế xăng dầu còn lại hết hạn ngày 31/3/2027. Fed họp 26–27/1 và 16–17/3/2027 [fed-va-usd/f26].
 
 ## Dùng vào việc gì
 

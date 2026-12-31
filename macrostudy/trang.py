@@ -484,7 +484,7 @@ class _Trang:
         return ra, ds_bai, ds_nganh, ds_nuoc
 
     def _nghien_cuu(self, ds_bai: list, ds_nganh: list, ds_nuoc: list) -> str:
-        ds_bai = [*ds_bai, ("xang-2027", "Giá xăng từ 1/1/2027: ba khả năng, và ô tính tiền")]
+        ds_bai = [*ds_bai, ("xang-2027", "Giá xăng từ 1/1/2027, và ô tính tiền")]
         ra, nhay = "", []
         for ma, ten, ds in (("bai", "Bài dài", ds_bai), ("nganh", "Từng ngành ở Việt Nam", ds_nganh),
                             ("nuoc", "Từng nước", ds_nuoc)):  # fmt: skip
@@ -559,8 +559,7 @@ class _Trang:
     def _trang_xang(self) -> dict[str, str]:
         d = json.loads((self.goc / "trang" / "xang-2026.json").read_text("utf-8"))
         return {
-            "K1": viet_so(round(d["pa"][0]["e10"], -1)),
-            "K2": viet_so(round(d["pa"][2]["e10"], -1)),
+            "K1": viet_so(d["pa"][0]["e10"]),
             "DATA": json.dumps(d, ensure_ascii=False).replace("</", "<\\/"),
         }
 
