@@ -6,7 +6,7 @@ Ngày 24/12/2026. Trạng thái: **đã duyệt ngày 24/12/2026**.
 
 ## 1. Mục đích
 
-Chủ app là một người Việt Nam vừa đầu tư cá nhân vừa kinh doanh, trong đó có giáo dục mầm non. Họ cần hiểu kinh tế và chính trị thế giới đủ sâu để lập kế hoạch đầu tư, kinh doanh theo thời gian.
+Người dùng là người Việt Nam cần hiểu kinh tế và chính trị thế giới đủ sâu để tự lập kế hoạch theo thời gian.
 
 - **[Bạn chọn]** Phần lõi là kho kiến thức macro/micro sâu, tích lũy dần. Bản cập nhật tuần là *kết quả* của việc đưa số liệu và chính sách mới qua kho đó.
 - **[Bạn chọn]** Việt Nam và Mỹ là chính, kèm các nước khác.
@@ -401,7 +401,7 @@ App ghi "chưa đủ dữ liệu" về khả năng dự báo cho đến khi có 
 
 ## 15. Tài liệu có sẵn cho người dựng
 
-54 thẻ nháp kèm kết quả đối chiếu, bản đồ hơn 100 nguồn dữ liệu và chính sách, và mã tính ở mục 3. Chúng nằm ở trang riêng tư "Bản lưu nghiên cứu nháp" của chủ app; phần nào kiểm xong thì đưa vào `docs/research/`. Đây là điểm xuất phát, không phải kiến thức đã kiểm.
+54 thẻ nháp kèm kết quả đối chiếu, bản đồ hơn 100 nguồn dữ liệu và chính sách, và mã tính ở mục 3. Chúng nằm ngoài repo; phần nào kiểm xong thì đưa vào `docs/research/`. Đây là điểm xuất phát, không phải kiến thức đã kiểm.
 
 ## 16. Để người dựng tự quyết
 

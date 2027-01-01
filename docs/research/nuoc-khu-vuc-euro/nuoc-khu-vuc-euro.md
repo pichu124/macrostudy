@@ -28,7 +28,6 @@ rui_ro_chinh_tri:
   - {ten: "Chiến tranh Ukraine", noi_dung: "Có các đợt ngừng bắn ngắn, chưa có thỏa thuận chấm dứt", giai_doan: ha_nhiet, ma: [eu27, eu28]}
   - {ten: "Căng thẳng thuế Mỹ–EU", noi_dung: "Mỹ đề xuất nâng mức thuế dù hai bên đã có thỏa thuận khung", giai_doan: am_i, ma: [eu24, eu26]}
 moc_sap_toi:
-  - {ngay: "2026-12-30", viec: "EUDR bắt đầu với doanh nghiệp lớn và vừa", ma: [eu52]}
   - {ngay: "cuối 12/2026", viec: "Hạn chót EU ngừng nhập khí hóa lỏng của Nga", ma: [eu44]}
   - {ngay: "2026-12-31", viec: "Đợt ngừng bắn năm mới Nga–Ukraine, tới 2/1/2027", ma: [eu27]}
   - {ngay: "2027-01-25", viec: "Mỹ bắt đầu điều trần về đề xuất thuế, trong đó có EU", ma: [eu25]}
@@ -96,7 +95,7 @@ Thước đo nỗi lo: lãi suất trái phiếu 10 năm của Pháp trừ của
 - **EVFTA**, hiệp định thương mại Việt Nam–EU. Năm 2025, tỷ lệ dùng giấy xuất xứ để hưởng ưu đãi mới khoảng 34,6% [eu31].
 - **CBAM**, khoản phí các-bon ở biên giới EU. Từ đầu 2026 nhắm vào sắt thép, nhôm, xi măng, phân bón [eu32], không phải dệt may, giày hay đồ gỗ. Hàng năm 2026 bị tính khoảng 2,5% lượng phát thải [eu51], trả tiền sau [eu33]; có tin chứng chỉ bán từ tháng 2/2027, chưa xác nhận [eu42].
 - **Thép.** EU cắt 47% lượng thép được miễn thuế [eu50]. Từ 1/7/2026 chỉ còn miễn 18,3 triệu tấn mỗi năm, phần vượt chịu 50% [eu54, eu55].
-- **EUDR**, quy định chống phá rừng. Gỗ, cà phê, cao su phải chứng minh nguồn gốc: từ 30/12/2026 với doanh nghiệp lớn và vừa [eu52], giữa 2027 với phần lớn doanh nghiệp nhỏ [eu34]. Người mua lớn ở EU có thể hỏi giấy tờ ngay, dù người bán nhỏ. Việt Nam thuộc nhóm rủi ro thấp, tỷ lệ kiểm tra 1% [eu35].
+- **EUDR**, quy định chống phá rừng. Gỗ, cà phê, cao su phải chứng minh nguồn gốc: theo lịch áp dụng từ 30/12/2026 với doanh nghiệp lớn và vừa [eu52] (xem ngày 1/1/2027, app chưa thấy tin hoãn nhưng cũng chưa mở được văn bản EU để chắc), giữa 2027 với phần lớn doanh nghiệp nhỏ [eu34]. Người mua lớn ở EU có thể hỏi giấy tờ ngay, dù người bán nhỏ. Việt Nam thuộc nhóm rủi ro thấp, tỷ lệ kiểm tra 1% [eu35].
 - **Euro yếu.** Hàng báo giá bằng USD đắt hơn với khách châu Âu; mới là suy luận.
 
 ## Chạm tới Mỹ
@@ -110,7 +109,8 @@ Euro giảm cũng là USD mạnh lên. Khu vực euro xuất siêu sang Mỹ 93 
 
 ## Mốc sắp tới
 
-- 30/12: EUDR bắt đầu [eu52]. Cuối tháng 12: hạn EU ngừng khí hóa lỏng của Nga [eu44].
+Hai mốc cuối năm 2026 đã qua: quy định chống phá rừng [eu52] và hạn EU ngừng khí hóa lỏng của Nga [eu44]. App chưa kiểm lại được hai việc này có diễn ra đúng lịch không.
+
 - 25/1/2027: Mỹ điều trần về đề xuất thuế, xét cả hàng Việt Nam [eu25].
 - Tháng 4/2027: bầu tổng thống Pháp [eu22].
 

@@ -6,7 +6,7 @@
 2. Từ 1/1/2027 diesel đắt thêm 2.152 đồng một lít vì thuế trở lại [gia-xang-cpi/x76]. Nơi được trừ thuế đầu vào về nguyên tắc lấy lại được hết; hộ nộp thuế theo doanh thu thường thì không.
 3. Xe máy công nghệ chạy xăng, xe tải vào trung tâm Hà Nội và ô tô cũ sắp gặp quy định chặt hơn. Từ 1/1/2027, xe tải trên 3,5 tấn bị cấm hẳn ở một phần Hoàn Kiếm, Cửa Nam.
 
-*Viết ngày 25/12/2026, sửa ngày 27/12/2026. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm thẻ khác.*
+*Viết ngày 25/12/2026, sửa ngày 1/1/2027. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm thẻ khác.*
 
 ## Ngành này sống nhờ gì
 
@@ -96,7 +96,7 @@ Các ngưỡng là tự đặt, chưa kiểm bằng số quá khứ.
 
 - Diesel tăng mà cước tăng ngay, đủ bù.
 - Hàng giảm nhanh sau khi Mỹ chốt thuế: thiếu việc mới là chuyện chính.
-- Nghị quyết được ký khác hẳn đề xuất.
+- Chính phủ kéo dài hoặc rút ngắn các ưu đãi thuế còn lại trước 31/3.
 
 ## Dùng vào việc gì
 

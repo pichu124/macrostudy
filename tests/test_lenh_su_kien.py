@@ -1231,7 +1231,9 @@ def test_chuoi_lay_qua_ket_noi_thi_nhap_xong_moi_du_bao_ky_da_het(kho):
     [
         ("2027-06", "2026-12-28", "trước ngày đầu của kỳ"),
         ("2027-06", "2027-05-31", "trước ngày đầu của kỳ"),
-        ("2027-06", "2027-06-01", ""),
+        ("2027-06", "2027-06-01", "quá sớm"),
+        ("2027-06", "2027-06-22", "quá sớm"),
+        ("2027-06", "2027-06-23", ""),
         # Hạn công bố của kỳ 2026-12 là 2027-01-15, tính cả 15 ngày trễ; được thêm 31 ngày.
         ("2026-12", "2027-02-15", ""),
         ("2026-12", "2027-02-16", "quá muộn"),
@@ -1247,6 +1249,35 @@ def test_ngay_cong_bo_phai_hop_voi_ky(kho_co_cpi, ky, ngay_cong_bo, noi_ve):
         assert kho_co_cpi.du_bao(DU_BAO | sua).ma_thoat == 0
 
 
+@pytest.mark.parametrize("nguong, nhan", [(3, True), (300, False), (-300, False)])
+def test_nguong_ngoai_khoang_cua_chuoi_thi_tu_choi(kho_co_cpi, nguong, nhan):
+    if nhan:
+        assert kho_co_cpi.du_bao(DU_BAO | {"nguong": nguong}).ma_thoat == 0
+    else:
+        assert "nằm ngoài khoảng" in tu_choi(kho_co_cpi, {"nguong": nguong})
+
+
+def test_ky_qua_xa_thi_tu_choi(kho_co_cpi):
+    assert "hơn hai năm" in tu_choi(kho_co_cpi, {"ky": "2030-06", "ngay_cong_bo": "2030-07-06"})
+
+
+@pytest.mark.parametrize(
+    "sua, noi",
+    [
+        ({"xac_suat": 0.3, "xac_suat_nen": 0.25}, "app đoán gần hơn"),
+        ({"xac_suat": 0.3, "xac_suat_nen": 0.5}, "app đoán xa hơn"),
+        ({"xac_suat": 0.3, "xac_suat_nen": 0.3}, "app đoán ngang"),
+    ],
+)
+def test_cham_noi_xay_ra_hay_khong_va_gan_hay_xa_hon_muc_nen(kho_co_cpi, sua, noi):
+    kho = kho_co_cpi
+    kho.du_bao(DU_BAO | sua)
+    kho.ghi_so("vn_cpi_yoy", ("2026-12", 3.5, "2027-01-05", "nso", "nhan"))
+    kho.ngay("2027-01-06")
+    [dong] = kho.lenh("cham").dong("cpi-2026-12,")
+    assert ": XẢY RA." in dong and "App đoán 30%" in dong and noi in dong
+
+
 @pytest.mark.parametrize("ky, thu", [("2027-01-30", "thứ Bảy"), ("2027-01-31", "Chủ nhật")])
 def test_chuoi_theo_ngay_khong_co_so_cuoi_tuan(kho, ky, thu):
     kho.lenh("tai")
@@ -1260,9 +1291,9 @@ def ghi_cac_ky(kho, ma, nguon, *cac_ky):
     kho.ghi_so(ma, *((ky, 4.0, max(ky, CHU_NHAT), nguon, "nhan") for ky in cac_ky))
 
 
-def du_bao_ngay(kho, chuoi, ky):
+def du_bao_ngay(kho, chuoi, ky, **them):
     muc = {"id": f"db-{ky}", "chuoi": chuoi, "ky": ky, "ngay_cong_bo": "2027-02-07"}
-    return kho.du_bao(DU_BAO | muc)
+    return kho.du_bao(DU_BAO | muc | them)
 
 
 @pytest.mark.parametrize(
@@ -1320,7 +1351,7 @@ def test_so_cho_xac_nhan_cua_chu_nhat_thi_khong_doi_thanh_chu_nhat(kho):
     ghi_cac_ky(kho, "brent", "finhay", "2026-12-24")
     kho.ghi_so("usd_vnd", ("2026-12-24", 26000, "2026-12-24", "finhay", "nhan"))
     kho.ghi_so("usd_vnd", (CHU_NHAT, 39000, CHU_NHAT, "ssi", "cho_xac_nhan"))
-    assert du_bao_ngay(kho, "usd_vnd", "2027-01-29").ma_thoat == 0
+    assert du_bao_ngay(kho, "usd_vnd", "2027-01-29", nguong=26000).ma_thoat == 0
 
 
 @pytest.mark.parametrize("hom_nay", ["2027-01-03", "2027-01-04"])
@@ -1377,7 +1408,7 @@ def test_cham_noi_khi_da_co_so_ma_chua_toi_ngay_cong_bo(kho_co_cpi):
     assert "đã có số được nhận" in dong and "chưa tới ngày công bố" in dong
     assert kq.ma_thoat == 0 and dong_da_cham(kho) == []
     kho.ngay("2027-01-06")
-    assert kho.lenh("cham").dong("ĐÚNG") and len(dong_da_cham(kho)) == 1
+    assert kho.lenh("cham").dong(": XẢY RA.") and len(dong_da_cham(kho)) == 1
     kho.ngay("2027-01-05")
     assert not kho.lenh("cham").dong("cpi-2026-12")
 
@@ -1437,7 +1468,7 @@ def test_du_bao_cu_khong_co_so_thi_gop_vao_mot_dong(kho_du_bao_ngay_nghi):
     kq = kho.lenh("cham")
     assert "chưa có số được nhận" in kq.dong("tet-us-10y")[0] and kq.dong("1 dự báo cũ")
     kho.ghi_so("us_10y", ("2027-01-01", 4.0, "2027-02-04", "fed", "nhan"))
-    assert "ĐÚNG" in kho.lenh("cham").dong("tet-us-10y")[0]
+    assert ": XẢY RA." in kho.lenh("cham").dong("tet-us-10y")[0]
 
 
 def test_so_toi_muon_thi_van_cham_duoc(kho_du_bao_ngay_nghi):
@@ -1448,7 +1479,7 @@ def test_so_toi_muon_thi_van_cham_duoc(kho_du_bao_ngay_nghi):
     kho.ghi_so("us_10y", ("2027-01-01", 9.0, "2027-01-10", "treasury", "cho_xac_nhan"))
     assert "chưa có số được nhận" in kho.lenh("cham").dong("tet-us-10y")[0]
     kho.ghi_so("us_10y", ("2027-01-01", 4.0, "2027-01-10", "fed", "nhan"))
-    assert "ĐÚNG" in kho.lenh("cham").dong("tet-us-10y")[0]
+    assert ": XẢY RA." in kho.lenh("cham").dong("tet-us-10y")[0]
     assert [d["id"] for d in dong_da_cham(kho)] == ["tet-us-10y"]
 
 

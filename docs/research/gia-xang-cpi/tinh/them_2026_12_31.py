@@ -26,13 +26,15 @@ for k in ("e10", "diesel"):
          "Lệch vì giá trước thuế đổi từ 24/12 tới 31/12.")  # fmt: skip
 ttdb = (TRUOC["e10"] - 1658) * 0.07 * 1.1
 nk = {"e10": 1599.49792 * 102.345 / 99.972, "diesel": 1529.71895 * 118.348 / 122.928}
+# Thuế tiêu thụ đặc biệt 7% trở lại cùng ngày và đánh cả trên phần thuế nhập khẩu.
+nk["e10"] *= 1.07
 thang4 = {"e10": 3960 + ttdb, "diesel": 2200.0}
 for k in thang4:
     them(f"3A_2027_04_{k}", round(thang4[k], 1), "đồng/lít",
          "thuế môi trường về mức 2018" + (" + tiêu thụ đặc biệt 7%" if k == "e10" else "") + ", gồm VAT 10%",
          "1/4/2027 so với 1/1/2027, giá trước thuế như 31/12/2026", "Chưa kể thuế nhập khẩu.")  # fmt: skip
     them(f"3A_2027_04_{k}_nhap_khau_toi_da", round(thang4[k] + nk[k], 1), "đồng/lít",
-         "như trên, cộng trọn thuế nhập khẩu trên giá thành phẩm ở thông báo 31/12",
+         "như trên, cộng trọn thuế nhập khẩu trên giá thành phẩm ở thông báo 31/12" + (", có thuế tiêu thụ đặc biệt 7% trên phần đó" if k == "e10" else ""),
          "1/4/2027 so với 1/1/2027, giá trước thuế như 31/12/2026", "Chưa kể cước và phụ phí.")  # fmt: skip
 d["so"] = [x for x in d["so"] if x["id"] not in {m["id"] for m in moi}] + moi
 d["so_muc"] = len(d["so"])

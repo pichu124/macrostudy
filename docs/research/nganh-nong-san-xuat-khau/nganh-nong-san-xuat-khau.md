@@ -6,7 +6,7 @@
 2. Trung Quốc mua gần hết sầu riêng xuất khẩu. Siết giấy kiểm nghiệm ở biên giới có thể làm kẹt hàng.
 3. Đầu 2027 có ba việc cần canh: mặn ở miền Tây, thuế Mỹ với tôm cá, và Philippines có đánh thêm thuế gạo hay không.
 
-*Viết ngày 25/12/2026. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm khác trong kho. "Mức tin" là mối liên hệ chắc tới đâu.*
+*Viết ngày 25/12/2026, sửa ngày 1/1/2027. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm khác trong kho. "Mức tin" là mối liên hệ chắc tới đâu.*
 
 ## Ngành này sống nhờ gì
 
@@ -91,4 +91,4 @@ Phân nhập chủ yếu từ Trung Quốc 45,5% và Nga 17% [nuoc-nga/ru29]. Gi
 
 - Giá phân bón bán lẻ trong nước cuối năm 2026.
 - Bao nhiêu vườn sầu riêng thật sự đạt mức cadimi.
-- EU có đổi quy định chống phá rừng vào phút chót không. Bài này dựa vào Bộ Công Thương hồi tháng 7.
+- Quy định chống phá rừng của EU có bị hoãn phút chót không. Theo lịch nó áp dụng từ 30/12/2026; xem ngày 1/1/2027, app chưa thấy tin hoãn nhưng chưa mở được văn bản EU. Bài này dựa vào Bộ Công Thương hồi tháng 7.

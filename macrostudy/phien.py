@@ -25,6 +25,7 @@ class LanChay:
     moc: dict[str, str] = field(default_factory=dict)  # sự kiện -> ngày hiệu lực, ngày hết hạn
     # Trang quét đã tải và đọc được ngày, kể cả trang chưa lùi đủ nên vẫn nằm ở `thieu`.
     trang_da_mo: list[str] = field(default_factory=list)
+    xac_suat: dict[str, int] = field(default_factory=dict)  # kịch bản -> phần trăm lúc chạy
 
     def __post_init__(self) -> None:
         _kiem_kieu(self)
@@ -58,11 +59,15 @@ class DangChay:
     trang_da_mo: list[str] = field(default_factory=list)
 
 
+def thieu_gi(lc: LanChay) -> set[str]:
+    """Nguồn bắt buộc không nằm ở lay_duoc lẫn thieu thì cũng là chưa lấy được."""
+    return lc.thieu.keys() | (set(lc.bat_buoc) - set(lc.lay_duoc))
+
+
 def ket_luan(lc: LanChay) -> str:
     if not lc.bat_buoc:
         return "CHƯA ĐỦ DỮ LIỆU"
-    # Nguồn bắt buộc không nằm ở lay_duoc lẫn thieu thì cũng là chưa lấy được.
-    thieu = lc.thieu.keys() | (set(lc.bat_buoc) - set(lc.lay_duoc))
+    thieu = thieu_gi(lc)
     if lc.thay_doi:
         return "CÓ THAY ĐỔI" + (f" (thiếu {len(thieu)} nguồn)" if thieu else "")
     if thieu or not lc.hoan_tat:
@@ -82,7 +87,8 @@ def ghi_lan_chay(lc: LanChay, thu_muc: Path) -> Path:
 
 
 def doc_lan_chay(tep: Path) -> LanChay:
-    lc = _doc_json(tep, LanChay, them=("ket_luan",))
+    # Nhật ký cũ chưa có xac_suat.
+    lc = _doc_json(tep, LanChay, them=("ket_luan",), mac_dinh={"xac_suat": {}})
     if f"{lc.ngay}.json" != tep.name:
         raise LoiKhuonMau(f"{tep.name}: ngay {lc.ngay} phải trùng tên tệp")
     return lc
@@ -246,6 +252,11 @@ _DUNG_KIEU = {
     list[str]: lambda g: _la_danh_sach(g, str),
     list[dict]: lambda g: _la_danh_sach(g, dict),
     dict[str, str]: lambda g: isinstance(g, dict) and _la_danh_sach([*g, *g.values()], str),
+    dict[str, int]: lambda g: (
+        isinstance(g, dict)
+        and _la_danh_sach([*g], str)
+        and all(type(so) is int for so in g.values())
+    ),
 }
 
 

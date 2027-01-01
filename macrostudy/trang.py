@@ -1,15 +1,27 @@
 """Dựng trang đọc (một tệp HTML) từ những gì có trong repo. Không ghi gì ngoài tệp đích."""
 
-import csv
 import html
 import json
 import re
-from datetime import date
+from collections.abc import Callable
+from dataclasses import asdict, replace
+from datetime import date, timedelta
+from itertools import groupby
 from pathlib import Path
 
 import yaml
 
-from macrostudy.chuoi import LoiKhuonMau, ngay_dau_bat_ky
+from macrostudy.chuoi import (
+    LoiKhuonMau,
+    doc,
+    doc_mo_ta,
+    doc_yaml,
+    la_chu,
+    ngay_dau,
+    ngay_dau_bat_ky,
+    so_hien_hanh,
+)
+from macrostudy.dubao import DU_DE_KET_LUAN, DuBao, dem_doc_lap, doc_cham, doc_du_bao
 from macrostudy.kichban import (
     TEN_NOI,
     cac_ban,
@@ -32,6 +44,8 @@ from macrostudy.nhantrang import (
     TEN_DAU_HIEU,
     TEN_QUAN_HE,
 )
+from macrostudy.phien import cac_lan_hoan_tat_truoc, doc_lan_chay, thieu_gi
+from macrostudy.sukien import con_da_doi_chieu, doc_bang_chung, doc_su_kien, moc_da_toi, xet_su_kien
 
 THE = {ma: (cho, ten) for _, ds in NHOM_THE for ma, cho, ten, _ in ds}
 CAU_NGAN = {ma: cau for _, ds in NHOM_THE for ma, _, _, cau in ds}
@@ -52,6 +66,11 @@ def dung(goc: Path, hom_nay: date, dich: Path) -> str:
 
 def esc(x: object) -> str:
     return html.escape(str(x), quote=True)
+
+
+def _nhung(x: object) -> str:
+    """JSON đặt được trong thẻ script: không còn dấu < nào để trình duyệt đọc thành thẻ."""
+    return json.dumps(x, ensure_ascii=False).replace("<", "\\u003c")
 
 
 def viet_so(x: float, le: int | None = None) -> str:
@@ -82,9 +101,10 @@ def _sach(chu: object) -> str:
     chu = re.sub(r"\b[xc]\d\d\b", "một nguồn khác", chu)
     chu = re.sub(r", như 5_\w+|\(chuỗi F(?:_yoy)?\) |(?<=Finhay) (?:vn|us)-[a-z-]+", "", chu)
     chu = chu.replace("VAT", "thuế giá trị gia tăng").replace("mức MFN", "mức ưu đãi")
-    return re.sub(
-        r"\b20\d\d-\d\d(?:-\d\d)?\b", lambda m: viet_ngay(m[0]).removeprefix("tháng "), chu
-    )
+    # Chỉ đổi kỳ viết kiểu 2026-12 hay 2026-12-25, không đổi đuôi của 31/12/2025-18/12/2026.
+    ky = r"20\d\d-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?(?![\d-])"
+    chu = re.sub(rf"(?<![\d/-])({ky})/({ky})", r"\1 tới \2", chu)
+    return re.sub(rf"(?<![\d/-]){ky}", lambda m: viet_ngay(m[0]).removeprefix("tháng "), chu)
 
 
 def _bac(x: str) -> str:
@@ -119,34 +139,63 @@ class _Trang:
         self.bang_chung, self.ket_qua = {}, {}
         for tm in sorted(p for p in self.kho.iterdir() if p.is_dir()):
             if (tm / "bang-chung.json").is_file():
-                for r in json.loads((tm / "bang-chung.json").read_text("utf-8")):
+                for r in _doc_json(tm / "bang-chung.json"):
                     self.bang_chung[f"{tm.name}/{r['id']}"] = r
             if (tm / "ket-qua.json").is_file():
-                for r in json.loads((tm / "ket-qua.json").read_text("utf-8"))["so"]:
+                for r in _doc_json(tm / "ket-qua.json")["so"]:
                     self.ket_qua[f"{tm.name}/{r['id']}"] = r
-        self.su_kien = {sk["id"]: sk for sk in self._doc_yaml("sukien")}
-        self.bang_chung_sk = {bc["id"]: bc for bc in self._doc_yaml("bangchung")}
-        self.chuoi = {m["ma"]: m for m in self._doc_yaml("cauhinh/chuoi")}
+        self.bang_chung_sk = self._doc_thu_muc("bangchung", doc_bang_chung)
+        self.su_kien = self._xet_su_kien()
+        self.mo_ta = doc_mo_ta(goc / "cauhinh" / "chuoi")
+        self.chuoi = {ma: asdict(m) for ma, m in self.mo_ta.items()}
         self.so_lieu = {ma: self._doc_so(ma) for ma in self.chuoi}
         self.the = {}
         for tep in sorted(self.kho.glob("*/the-*.md")):
-            _, dau, than = tep.read_text("utf-8").split("---\n", 2)
-            y = yaml.safe_load(dau)
+            y, than = _tach_dau(tep)
             self.the[y["id"]] = (tep.parent.name, y, than)
         if self.the.keys() != THE.keys():
             lech = ", ".join(sorted(self.the.keys() ^ THE.keys()))
             raise LoiKhuonMau(f"thẻ trong docs/research khác bảng tên ở nhantrang.py: {lech}")
 
-    def _doc_yaml(self, thu_muc: str) -> list[dict]:
-        cac_tep = sorted((self.goc / thu_muc).glob("*.yaml"))
-        return [yaml.safe_load(tep.read_text("utf-8")) for tep in cac_tep]
+    def _doc_thu_muc[T](self, thu_muc: str, doc_tep: Callable[[Path], T]) -> dict[str, T]:
+        ra = {}
+        for tep in sorted((self.goc / thu_muc).glob("*.yaml")):
+            try:
+                ra[tep.stem] = doc_tep(tep)
+            except LoiKhuonMau as loi:
+                raise LoiKhuonMau(f"{thu_muc}/{loi}") from None
+        return ra
+
+    def _xet_su_kien(self) -> dict[str, dict]:
+        """Mã -> sự kiện, với giai đoạn mà bằng chứng cho phép vào ngày dựng trang."""
+        bc = {
+            ma: b if con_da_doi_chieu(b) else replace(b, trang_thai="chi_thay_tom_tat")
+            for ma, b in self.bang_chung_sk.items()
+        }
+        cac_lan = cac_lan_hoan_tat_truoc(self.goc / "lanchay", self.hom_nay)
+        ra = {}
+        for ma, sk in self._doc_thu_muc("sukien", doc_su_kien).items():
+            if la := [x for x in sk.bang_chung if x not in bc]:
+                raise LoiKhuonMau(f"sukien/{ma}.yaml: không có bằng chứng {', '.join(la)}")
+            xet = xet_su_kien(sk, bc, cac_lan, self.hom_nay)
+            giai_doan = xet.giai_doan or xet.giai_doan_xet_moc or sk.giai_doan
+            chua = ""
+            if giai_doan == "da_ban_hanh" and (moc := moc_da_toi(sk, self.hom_nay)):
+                giai_doan = "het_han" if "hết hạn" in moc else "co_hieu_luc"
+                chua = "Đã tới ngày ghi trong văn bản; app chưa kiểm lại xem có bị lùi ngày không."
+            elif xet.thieu or giai_doan not in (sk.giai_doan, "het_han"):
+                chua = "App chưa xác nhận xong giai đoạn này bằng văn bản gốc."
+            ra[ma] = asdict(sk) | {"giai_doan": giai_doan, "chua": chua}
+        return ra
 
     def _doc_so(self, ma: str) -> list[dict]:
-        tep = self.goc / "dulieu" / f"{ma}.csv"
-        if not tep.is_file():
-            return []
-        with tep.open(encoding="utf-8", newline="") as f:
-            return [r for r in csv.DictReader(f) if r["trang_thai"] == "nhan"]
+        """Mỗi kỳ một số: số đang được dùng, như khi chương trình in số mới nhất."""
+        cac_diem = [d for d in doc(ma, self.goc / "dulieu") if d.trang_thai == "nhan"]
+        cac_diem.sort(key=lambda d: d.ky)
+        return [
+            asdict(so_hien_hanh(self.mo_ta[ma], list(nhom)))
+            for _, nhom in groupby(cac_diem, key=lambda d: d.ky)
+        ]
 
     # --- Nguồn ---
 
@@ -232,8 +281,8 @@ class _Trang:
             "NGAY": viet_ngay(self.hom_nay),
         }
         cac_cho = [cho for cho, _ in THE.values()] + [cho for cho, _ in ds_bai[1:] + ds_nganh + ds_nuoc]
-        phan["MOI_V"] = json.dumps(cac_cho)[1:-1]
-        phan["NGUON"] = json.dumps(self.nguon, ensure_ascii=False).replace("</", "<\\/")
+        phan["MOI_V"] = _nhung(cac_cho)[1:-1]
+        phan["NGUON"] = _nhung(self.nguon)
         khuon = (self.goc / "trang" / "khuon.html").read_text("utf-8")
         cho = set(re.findall(r"\{\{(\w+)\}\}", khuon))
         if cho != phan.keys():
@@ -276,16 +325,18 @@ class _Trang:
         cac_lan = cac_ban(self.goc / "lanchay", ".json", self.hom_nay)
         if not cac_lan:
             return "Chưa có lần chạy hằng tuần nào được ghi"
-        lc = json.loads(cac_lan[-1].read_text("utf-8"))
-        ngay = f"Lần chạy {viet_ngay(lc['ngay'])}"
-        if not lc["hoan_tat"]:
+        lc = doc_lan_chay(cac_lan[-1])
+        ngay, thieu = f"Lần chạy {viet_ngay(lc.ngay)}", len(thieu_gi(lc))
+        if not lc.hoan_tat:
             return f"{ngay}: chưa chạy xong"
-        if lc["thieu"]:
-            return f"{ngay}: chưa đủ dữ liệu, thiếu {len(lc['thieu'])} nguồn"
-        if len(cac_lan) == 1:
+        if lc.thay_doi:  # xét trước phần thiếu, như phien.ket_luan
+            them = f", thiếu {thieu} nguồn" if thieu else ""
+            return f"{ngay}: có {len(lc.thay_doi)} thay đổi{them}"
+        if thieu or not lc.bat_buoc:
+            return f"{ngay}: chưa đủ dữ liệu, thiếu {thieu} nguồn"
+        if not lc.so_voi:
             return f"{ngay}: lần đầu, chưa có gì để so"
-        doi = lc["thay_doi"]
-        return f"{ngay}: có {len(doi)} thay đổi" if doi else f"{ngay}: không có thay đổi được ghi"
+        return f"{ngay}: không có thay đổi được ghi"
 
     def _moc(self, moc_khac: str, chu: "_Chu") -> str:
         moc = []
@@ -295,9 +346,13 @@ class _Trang:
                 raise LoiKhuonMau(
                     f'bantin, mục Mốc khác: "{dong[:40]}" phải có dạng **3/1/2027:** việc'
                 )
-            ngay = date(int(m[3]), int(m[2]), int(m[1]))
+            ngay = ngay_dau(f"{m[3]}-{int(m[2]):02}-{int(m[1]):02}", "ngay")
+            if ngay is None:
+                raise LoiKhuonMau(f'bantin, mục Mốc khác: "{dong[:40]}" có ngày không có thật')
             moc.append((ngay, f"<p>{chu.dong(m[4][0].upper() + m[4][1:])}</p>"))
         for sk in self.su_kien.values():
+            if sk["giai_doan"] == "bi_thay_the":
+                continue
             nhap = " <small>mới là đề xuất</small>" if sk["giai_doan"] == "de_xuat" else ""
             for truong, viec in (("ngay_hieu_luc", "Bắt đầu"), ("ngay_het_han", "Hết hạn")):
                 if not (ngay := ngay_dau_bat_ky(sk[truong])):
@@ -334,7 +389,7 @@ class _Trang:
 
     def _lich(self) -> str:
         """Lịch cả năm: các mốc trong lich/moc.yaml cộng ngày bắt đầu, ngày hết hạn của sự kiện."""
-        lich = yaml.safe_load((self.goc / "lich" / "moc.yaml").read_text("utf-8"))
+        lich = doc_yaml(self.goc / "lich" / "moc.yaml")
         moc = []
         for m in lich["moc"]:
             if m.get("su_kien") and m["su_kien"] not in self.su_kien:
@@ -342,10 +397,14 @@ class _Trang:
             chua = CHAC_CUA_NGAY[m.get("chac", "da_mo")]
             if re.match("https://", m.get("nguon") or ""):
                 chua += f' <a href="{esc(m["nguon"])}" target="_blank" rel="noopener">Nguồn</a>'
-            moc.append((date.fromisoformat(m["ngay"]), esc(m["viec"]), m["cham"], m["ai"], chua))
+            if not (ngay := ngay_dau(m["ngay"], "ngay")):
+                raise LoiKhuonMau(f"lich/moc.yaml: ngày {m['ngay']!r} không có thật")
+            moc.append((ngay, esc(m["viec"]), m["cham"], m["ai"], chua))
         if la := lich["su_kien"].keys() - self.su_kien.keys():
             raise LoiKhuonMau(f"lich/moc.yaml: không có sự kiện {', '.join(sorted(la))}")
         for ma, sk in self.su_kien.items():
+            if sk["giai_doan"] == "bi_thay_the":
+                continue
             them = lich["su_kien"].get(ma, {"cham": "", "ai": []})
             de_xuat = "Mới là đề xuất, chưa ký." if sk["giai_doan"] == "de_xuat" else ""
             for truong, viec in (("ngay_hieu_luc", "Bắt đầu"), ("ngay_het_han", "Hết hạn")):
@@ -466,8 +525,7 @@ class _Trang:
             than, y, o = tep.read_text("utf-8"), {}, ""
             la_nuoc = tep.name.startswith("nuoc-")
             if la_nuoc:
-                _, dau, than = than.split("---\n", 2)
-                y = yaml.safe_load(dau)
+                y, than = _tach_dau(tep)
                 o = _bang(["Chỉ số", "Mới nhất", "Kỳ"], [_chi_so(x) for x in y["chi_so"]],
                           kieu="max-width:900px;margin:20px 0 0")  # fmt: skip
             than = re.sub(r"(?:Mã trong|Trong) ngoặc vuông(?:\([^)]*\)|[^.\n(])*\.", _THAY_MA, than)
@@ -557,10 +615,10 @@ class _Trang:
     # --- Giá xăng, giá cả ---
 
     def _trang_xang(self) -> dict[str, str]:
-        d = json.loads((self.goc / "trang" / "xang-2026.json").read_text("utf-8"))
+        d = _doc_json(self.goc / "trang" / "xang-2026.json")
         return {
             "K1": viet_so(d["pa"][0]["e10"]),
-            "DATA": json.dumps(d, ensure_ascii=False).replace("</", "<\\/"),
+            "DATA": _nhung(d),
         }
 
     def _bai_gia_ca(self) -> str:
@@ -581,24 +639,24 @@ class _Trang:
 
     def _su_kien(self) -> str:
         ra, nhay, con = "", [], dict(self.su_kien)
-        nhom = [*NHOM_SU_KIEN.items(), *((sk["giai_doan"], "Khác") for sk in con.values())]
-        for giai_doan, ten in nhom:
+        nhom = {sk["giai_doan"]: "Khác" for sk in con.values() if sk["giai_doan"] not in NHOM_SU_KIEN}
+        for giai_doan, ten in (NHOM_SU_KIEN | nhom).items():
             ds = [sk for sk in con.values() if sk["giai_doan"] == giai_doan]
             for sk in ds:
                 del con[sk["id"]]
-            if ds:
+            # Hai nhóm này luôn có chỗ: trang tự chuyển sự kiện sang khi tới ngày của người đọc.
+            if ds or giai_doan in ("co_hieu_luc", "het_han"):
                 ds.sort(key=lambda sk: sk["ngay_hieu_luc"] or "9")
                 than = "".join(map(self._mot_su_kien, ds))
                 nhay.append((f"sk-{giai_doan}", f"{ten} ({len(ds)})"))
-                ra += (f'<section class="nhom" id="sk-{esc(giai_doan)}"><h2>{ten} <small>{len(ds)}</small>'
+                an = "" if ds else " hidden"
+                ra += (f'<section class="nhom" id="sk-{esc(giai_doan)}"{an}><h2>{ten} <small>{len(ds)}</small>'
                        f"</h2><div>{than}</div></section>")  # fmt: skip
         return _muc_luc(nhay) + ra
 
     def _mot_su_kien(self, sk: dict) -> str:
         for ma in sk["bang_chung"]:
-            r = self.bang_chung_sk.get(ma)
-            if r is None:
-                raise LoiKhuonMau(f"sự kiện {sk['id']}: không có bằng chứng {ma}")
+            r = asdict(self.bang_chung_sk[ma])
             self.nguon[ma] = {
                 "t": r["khang_dinh"], "q": r["doan_trich"], "u": r["url"], "n": r["nguon_goc"],
                 "d": viet_ngay(r["ngay_lay"]), "ok": r["trang_thai"] == "da_mo_nguon",
@@ -611,13 +669,20 @@ class _Trang:
             dau.append(f"hết hạn {viet_ngay(sk['ngay_het_han'])}")
         dau = " · ".join(filter(None, dau))
         sau = self.ten_su_kien(sk["sau_khi_het_han"])
-        chu = _Chu(self)
+        doi = []  # ngày trang phải tự chuyển sự kiện sang nhóm khác
+        if sk["giai_doan"] == "da_ban_hanh" and (ngay := ngay_dau_bat_ky(sk["ngay_hieu_luc"])):
+            doi.append(f"{ngay}:co_hieu_luc")
+        if sk["giai_doan"] in ("da_ban_hanh", "co_hieu_luc") and (
+            ngay := ngay_dau_bat_ky(sk["ngay_het_han"])
+        ):
+            doi.append(f"{ngay + timedelta(days=1)}:het_han")
         ngan, them = _cau_dau(self.ten_su_kien(sk["thay_doi"]))
         return (
-            f"<article><h3>{esc(sk['ten'])}</h3>"
+            f"<article{f' data-doi="{" ".join(doi)}"' if doi else ''}><h3>{esc(sk['ten'])}</h3>"
             + (f'<p class="mo">{esc(dau)}</p>' if dau else "")
-            + f"<p>{chu.dong(ngan)}</p><details><summary>Đọc hết</summary>"
-            + (f"<p>{chu.dong(them)}</p>" if them else "")
+            + (f'<p class="chua">{esc(sk["chua"])}</p>' if sk["chua"] else "")
+            + f"<p>{esc(ngan)}</p><details><summary>Đọc hết</summary>"
+            + (f"<p>{esc(them)}</p>" if them else "")
             + (f"<p><strong>Sau đó:</strong> {esc(sau)}</p>" if sau else "")
             + f"<p><strong>Tác động tới:</strong> {esc(self.ten_su_kien(sk['kenh']))}</p></details>"
             f'<button class="nut" type="button" data-n="{esc(" ".join(sk["bang_chung"]))}">'
@@ -642,13 +707,12 @@ class _Trang:
         return ra
 
     def _du_bao(self) -> dict[str, str]:
-        tep = self.goc / "dubao" / "dubao.jsonl"
-        ds = [json.loads(x) for x in tep.read_text("utf-8").splitlines()] if tep.is_file() else []
-        tep = self.goc / "dubao" / "cham.jsonl"
-        cham = [json.loads(x) for x in tep.read_text("utf-8").splitlines()] if tep.is_file() else []
+        cac_db = doc_du_bao(self.goc / "dubao" / "dubao.jsonl")
+        ds = [asdict(db) | {"ngay_cong_bo": ngay.isoformat()} for db, ngay in cac_db]
+        cham = doc_cham(self.goc / "dubao" / "cham.jsonl")
         ket = {k["id"]: k for k in cham}
         tep = self.goc / "dubao" / "giai-thich.yaml"
-        vi_sao = (yaml.safe_load(tep.read_text("utf-8")) or {}) if tep.is_file() else {}
+        vi_sao = doc_yaml(tep) if tep.is_file() and _co_dong_yaml(tep) else {}
         if la := sorted(set(vi_sao) - set(ket)):
             raise LoiKhuonMau(f"dubao/giai-thich.yaml có dự báo chưa chấm: {la}")
         ra = ""
@@ -670,8 +734,34 @@ class _Trang:
                 f"</span></p>{_vi_sao(k, vi_sao.get(d['id']))}<details><summary>Mức nền tính ra sao</summary>"
                 f"<p>{esc(_sach(d['cach_tinh_nen']))}</p></details></article>"
             )
-        da = _tong_ket_cham(cham) if cham else "Chưa dự báo nào tới hạn chấm."
+        da_cham = [db for db, _ in cac_db if db.id in ket]
+        da = _tong_ket_cham(cham, da_cham) if cham else "Chưa dự báo nào tới hạn chấm."
         return {"DU_BAO": ra, "SO_DB": str(len(ds)), "DA_CHAM": da}
+
+
+def _doc_json(tep: Path) -> list | dict:
+    try:
+        return json.loads(tep.read_text("utf-8"))
+    except ValueError as loi:
+        raise LoiKhuonMau(f"{tep.parent.name}/{tep.name}: không phải JSON hợp lệ") from loi
+
+
+def _co_dong_yaml(tep: Path) -> bool:
+    """Tệp chỉ có dòng chú thích thì coi như chưa có gì."""
+    return any(d.strip() and not d.lstrip().startswith("#") for d in tep.read_text("utf-8").splitlines())
+
+
+def _tach_dau(tep: Path) -> tuple[dict, str]:
+    """Tách phần YAML giữa hai dòng --- ở đầu tệp và phần thân."""
+    cho = f"{tep.parent.name}/{tep.name}"
+    try:
+        _, dau, than = tep.read_text("utf-8").split("---\n", 2)
+        y = yaml.safe_load(dau)
+    except (ValueError, yaml.YAMLError) as loi:
+        raise LoiKhuonMau(f"{cho}: phần giữa hai dòng --- ở đầu tệp không đọc được") from loi
+    if not isinstance(y, dict):
+        raise LoiKhuonMau(f"{cho}: phần giữa hai dòng --- ở đầu tệp không đọc được")
+    return y, than
 
 
 def _ngay_moc(ngay: date) -> str:
@@ -714,14 +804,21 @@ def _vi_sao(ket: dict | None, giai_thich: str | None) -> str:
     return f"<p>{esc(_gon(giai_thich) or 'Chưa viết vì sao đoán gần hay xa.')}</p>"
 
 
-def _tong_ket_cham(cham: list[dict]) -> str:
+def _tong_ket_cham(cham: list[dict], da_cham: list[DuBao]) -> str:
     """Nói bằng lời thường: so với mức nền, app đoán gần hơn mấy lần."""
     hon = sum(k["brier"] < k["brier_nen"] for k in cham)
     kem = sum(k["brier"] > k["brier_nen"] for k in cham)
     chu = f"Đã chấm {len(cham)} dự báo: app đoán gần hơn mức nền {hon} lần, xa hơn {kem} lần"
     if bang := len(cham) - hon - kem:
         chu += f", ngang nhau {bang} lần"
-    return chu + ("." if len(cham) >= 20 else ". Còn ít lần nên chưa kết luận được app đoán giỏi hay dở.")
+    doc_lap = dem_doc_lap(da_cham)
+    if doc_lap >= DU_DE_KET_LUAN:
+        return f"{chu}."
+    return (
+        f"{chu}. Các lời đoán về cùng một lần công bố chỉ tính là một, nên mới có {doc_lap} lần thử"
+        f" riêng. Phải đủ {DU_DE_KET_LUAN} lần mới kết luận được app đoán giỏi hay dở, nên giờ chưa"
+        " kết luận được."
+    )
 
 
 def _quan_he(q: dict) -> str:
@@ -736,7 +833,7 @@ def _quan_he(q: dict) -> str:
         tre = {"ngày": "ngay trong ngày", "quý": "ngay trong quý"}.get(dau, "ngay lập tức")
     else:
         tre = f"{t['tu']} tới {t['den']} {t['don_vi']}"
-    muc = _bac(q["tin_cay_muc_do"]) if q["tin_cay_muc_do"] else "để trống"
+    muc = _bac(q["tin_cay_muc_do"]) if q["tin_cay_muc_do"] else "chưa đo được nên không chấm"
 
     def ds(cac_muc: list[str]) -> str:
         return f"<ul>{''.join(f'<li>{esc(x)}</li>' for x in cac_muc)}</ul>"

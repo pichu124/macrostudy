@@ -3,7 +3,7 @@
 import re
 from datetime import date, datetime, timedelta
 from html.parser import HTMLParser
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
 
 from macrostudy.phien import LanChay
 
@@ -146,4 +146,7 @@ class _RaChu(HTMLParser):
             dia_chi = urljoin(self.url, href)
         except ValueError:
             return ""
-        return dia_chi if dia_chi.startswith(("https://", "http://")) else ""
+        if not dia_chi.startswith(("https://", "http://")):
+            return ""
+        # Địa chỉ này có thể được dán vào lệnh, nên không để lại chữ nào mà dòng lệnh hiểu riêng.
+        return re.sub(r"[\s'\"`$\\<>|]", lambda m: quote(m[0]), dia_chi)

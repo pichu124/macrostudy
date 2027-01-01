@@ -347,3 +347,33 @@ def test_thu_muc_khong_phai_repo_thi_dung(kho_gia, tmp_path):
         with pytest.raises(LoiCongKhai, match="git báo lỗi"):
             bat_buoc_rieng_tu(lambda goc=goc: lay_tu_github(goc))
     assert not so_goi.exists()
+
+
+@pytest.mark.parametrize(
+    "day, qua", [("https://github.com/O/R.git", True), ("https://github.com/o/khac", False)]
+)
+def test_noi_day_len_phai_la_cung_repo(kho_gia, day, qua):
+    so_goi = kho_gia("https://github.com/o/r", '{"private": true}')
+    subprocess.run(["git", "remote", "set-url", "--push", "origin", day], check=True)
+    if qua:
+        assert lay_tu_github() == {"private": True}
+    else:
+        assert "repo khác" in ly_do_khi_hoi_github() and not so_goi.exists()
+
+
+@pytest.mark.parametrize(
+    "dia_chi, qua",
+    [
+        ("http://x@127.0.0.1:8080/git/o/r", True),
+        ("http://local_proxy/o/r", True),
+        ("ssh://git@ssh.github.com:443/o/r.git", True),
+        ("https://gitlab.com/o/r", False),
+        ("git@github.com.vidu.org:o/r.git", False),
+    ],
+)
+def test_chi_nhan_github_hoac_cong_noi_bo(kho_gia, dia_chi, qua):
+    kho_gia(dia_chi, '{"private": true}')
+    if qua:
+        assert lay_tu_github() == {"private": True}
+    else:
+        assert "không trỏ tới GitHub" in ly_do_khi_hoi_github()

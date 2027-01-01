@@ -6,7 +6,7 @@
 2. Vật liệu tăng giá, thợ thiếu. Ai đã ký giá cố định thì dễ phải tự gánh [xd15].
 3. Từ 1/1/2027 thuế giá trị gia tăng 8% về lại 10%. Thép, cát, đá vốn đã chịu 10%; xi măng, gạch và công xây mới là phần tăng.
 
-*Viết ngày 26/12/2026. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm thẻ khác.*
+*Viết ngày 26/12/2026, sửa ngày 31/12/2026. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm thẻ khác.*
 
 ## Ngành này sống nhờ gì
 

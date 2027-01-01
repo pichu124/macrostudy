@@ -46,7 +46,7 @@ xem_lai_truoc: 2027-03-31
 
 # Học phí và khả năng sống được của trường mầm non tư
 
-Thẻ `mam-non-tu` nói về số trẻ tìm tới trường tư. Thẻ này hỏi trường có đủ tiền trả chi phí không. Mã trong ngoặc vuông: bằng chứng (h…), phép tính (37_…).
+Thẻ Nhu cầu mầm non tư nói về số trẻ tìm tới trường tư. Thẻ này hỏi trường có đủ tiền trả chi phí không. Mã trong ngoặc vuông: bằng chứng (h…), phép tính (37_…).
 
 ## Vì sao
 

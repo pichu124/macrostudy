@@ -5,7 +5,7 @@ Mỗi lần viết lại là một tệp mới mang tên ngày: buctranh/<ngày>
 
 import json
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import MISSING, Field, dataclass, field, fields
 from datetime import date, timedelta
 from pathlib import Path
@@ -246,7 +246,29 @@ def loi_buc_tranh(chu: str, nguon: Nguon) -> list[str]:
     return loi
 
 
-def loi_kich_ban(bo: BoKichBan, truoc: BoKichBan | None, goc: Path) -> list[str]:
+def cac_bo_de_so(
+    thu_muc: Path, hom_nay: date, ngay_truoc: str = "", xac_suat: dict[str, int] | None = None
+) -> list[BoKichBan]:
+    """Từ bộ dùng ở lần chạy trước tới bộ mới nhất, cũ đứng trước; chưa có gì mới thì hai bộ cuối.
+
+    `xac_suat` là phần trăm đã ghi ở lần chạy trước, để không lầm khi một bộ mang ngày cũ được
+    thêm vào sau lần chạy đó.
+    """
+    cac_bo = [doc_kich_ban(tep) for tep in cac_ban(thu_muc, ".yaml", hom_nay)]
+    moc = [i for i, bo in enumerate(cac_bo) if ngay_truoc and bo.ngay <= ngay_truoc]
+    dung = [i for i in moc if xac_suat and lay_xac_suat(cac_bo[i]) == xac_suat]
+    dau = max(dung or moc, default=len(cac_bo))
+    return cac_bo[min(dau, max(0, len(cac_bo) - 2)) :]
+
+
+def lay_xac_suat(bo: BoKichBan) -> dict[str, int]:
+    return {kb.id: kb.xac_suat for kb in bo.kich_ban}
+
+
+def loi_kich_ban(
+    bo: BoKichBan, truoc: BoKichBan | None, goc: Path, giua: Sequence[BoKichBan] = ()
+) -> list[str]:
+    """`truoc` là bộ dùng để so; `giua` là các bộ viết sau nó mà trước `bo`."""
     han, ngay = ngay_dau(bo.han, "ngay"), ngay_dau(bo.ngay, "ngay")
     if han is None or han <= ngay:
         return ["han phải là ngày sau ngay"]
@@ -266,7 +288,7 @@ def loi_kich_ban(bo: BoKichBan, truoc: BoKichBan | None, goc: Path) -> list[str]
     nguon = Nguon(goc)
     for kb in bo.kich_ban:
         loi += _loi_mot_kich_ban(kb, ngay, han, cac_the, nguon)
-    return loi + loi_doi_xac_suat(bo, truoc)
+    return loi + loi_doi_xac_suat(bo, truoc, giua)
 
 
 def _loi_mot_kich_ban(
@@ -336,21 +358,33 @@ def doi_xac_suat(
     """Kịch bản -> (xác suất trước, xác suất nay); None là không có ở bản đó."""
     if truoc is None:
         return {}
-    cu, moi = ({kb.id: kb.xac_suat for kb in bo.kich_ban} for bo in (truoc, nay))
+    return so_xac_suat(lay_xac_suat(truoc), lay_xac_suat(nay))
+
+
+def so_xac_suat(
+    cu: dict[str, int], moi: dict[str, int]
+) -> dict[str, tuple[int | None, int | None]]:
     return {ma: (cu.get(ma), moi.get(ma)) for ma in {**cu, **moi} if cu.get(ma) != moi.get(ma)}
 
 
-def loi_doi_xac_suat(bo: BoKichBan, truoc: BoKichBan | None) -> list[str]:
+def loi_doi_xac_suat(
+    bo: BoKichBan, truoc: BoKichBan | None, giua: Sequence[BoKichBan] = ()
+) -> list[str]:
+    """Mức đổi tính dồn từ `truoc`, để chia một lần đổi lớn thành nhiều bộ cũng không qua được."""
     doi = doi_xac_suat(truoc, bo)
     loi = []
-    if doi and not la_chu(bo.ly_do_doi):
+    if doi_xac_suat(giua[-1] if giua else truoc, bo) and not la_chu(bo.ly_do_doi):
         loi.append("xác suất hoặc danh sách kịch bản đã đổi: phải ghi ly_do_doi")
     dau_hieu_cu = {
-        f"{kb.id}/{dh.id}" for kb in (truoc.kich_ban if truoc else []) for dh in kb.dau_hieu
+        f"{kb.id}/{dh.id}"
+        for cu in (truoc, *giua)
+        if cu
+        for kb in cu.kich_ban
+        for dh in kb.dau_hieu
     }
     if la := [ma for ma in bo.da_xay_ra if ma not in dau_hieu_cu]:
         loi.append(f"da_xay_ra phải là dấu hiệu của bản trước: {', '.join(map(str, la))}")
-    if bo.da_xay_ra:
+    if any(moi.da_xay_ra for moi in (bo, *giua)):
         return loi
     for ma, (tu, den) in doi.items():
         if None not in (tu, den) and abs(den - tu) > DOI_TOI_DA:

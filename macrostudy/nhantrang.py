@@ -362,7 +362,7 @@ MUI_TEN = {
 
 BAC = {"rat_thap": (1, "rất thấp"), "thap": (2, "thấp"), "vua": (3, "vừa"), "cao": (4, "cao")}
 
-HIEN_NAY = {"dung": "đang đúng", "dang_xet": "đang xét", "gay": "đã gãy"}
+HIEN_NAY = {"dung": "đang đúng", "dang_xet": "chưa rõ lúc này còn đúng không", "gay": "đã gãy"}
 
 # Đầu mã kết quả của nhóm gia-xang-cpi -> cách đo, nói bằng lời
 CACH_DO = {

@@ -21,7 +21,7 @@ Sự kiện `vn-gtgt-8-nq204`. Mã đang dùng: `tang-truong-ban-le/t52, t53`, `
 
 ## Thuế xăng dầu
 
-**Đã làm tối 31/12/2026** theo Nghị quyết 54/2026/NQ-CP (sự kiện `vn-xang-dau-nq54`, mã `gia-xang-cpi/x72` tới `x77`). Sau 1/1 chỉ còn đổi giai đoạn sang `co_hieu_luc`. Danh sách dưới đây dùng lại cho mốc 31/3/2027.
+**Đã làm tối 31/12/2026** theo Nghị quyết 54/2026/NQ-CP (sự kiện `vn-xang-dau-nq54`, mã `gia-xang-cpi/x72` tới `x77`). Ngày 1/1 đã đổi giai đoạn sang `co_hieu_luc`. Danh sách dưới đây dùng lại cho mốc 31/3/2027.
 
 Sự kiện `vn-xang-dau-nq43`, `vn-xang-nq45`, `vn-xang-dau-du-thao-2027`. Mã đang dùng: `gia-xang-cpi/x25, x26, x61, x62`.
 
@@ -41,7 +41,7 @@ Sự kiện `us-232-do-go`. Mã đang dùng: `xuat-khau-my/e16, e17`, `tieu-dung
 ## Các mốc khác cùng ngày hoặc ngay sau
 
 - Quy định chuyển tiếp cho hộ kinh doanh theo Luật 33/2026: `nuoc-viet-nam/vn22, vn42`, `nganh-quan-an/qa30`, `nganh-ban-le-qua-mang/bl29`. Tới 28/12 mới thấy dự thảo.
-- Hạn châu Âu về phá rừng ngày 30/12/2026: `nganh-nong-san-xuat-khau`.
+- Hạn châu Âu về phá rừng ngày 30/12/2026: `nganh-nong-san-xuat-khau`, `nuoc-khu-vuc-euro`. Ngày 1/1 chưa mở được văn bản EU, hai bài đang ghi là chưa chắc.
 - Philippines có đánh thêm thuế gạo không: `nganh-nong-san-xuat-khau`.
 - Lương tối thiểu, thuế bia, thuế nước ngọt từ 1/1: đã ký, chỉ đổi cách nói từ "sắp" sang "đang".
 

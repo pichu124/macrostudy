@@ -987,6 +987,10 @@ def kiem_khuon(sk: SuKien) -> None:
     if not re.fullmatch(r"[a-z0-9-]+", sk.id or ""):
         loi.append("id chỉ được gồm chữ thường không dấu, số và dấu gạch ngang")
     loi += _loi_trong(sk, ("ten", "thay_doi", "kenh"))
+    # Chương trình in lại các trường này; chữ xuống dòng có thể giả làm một dòng của chương trình.
+    for truong in ("ten", "ban_hanh", "so_hieu", "kenh", "can_cu_thoi_ap_dung", "thay_the_boi"):
+        if len((getattr(sk, truong) or "").strip().splitlines()) > 1:
+            loi.append(f"{truong} phải nằm trên một dòng")
     if la_chu(sk.so_hieu) and not _so_hieu(sk):
         loi.append(
             "so_hieu phải có cả chữ lẫn số, có số ở trước dấu / đầu tiên và không còn dấu ba chấm,"

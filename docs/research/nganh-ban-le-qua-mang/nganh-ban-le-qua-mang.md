@@ -6,7 +6,7 @@
 2. Phí sàn phần lớn tính trên doanh thu, không tính trên lời [bl10], nên đơn lời mỏng dễ thành bán không công.
 3. Từ 1/1/2027, thuế giá trị gia tăng từ 8% về 10%. Với hộ kinh doanh, chỗ đau có thể là giá nhập hàng, không phải thuế của mình.
 
-*Viết ngày 25/12/2026, sửa ngày 28/12. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm thẻ khác. Mã BL_A, BL_B là ví dụ dùng số giả định.*
+*Viết ngày 25/12/2026, sửa ngày 31/12/2026. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm thẻ khác. Mã BL_A, BL_B là ví dụ dùng số giả định.*
 
 ## Ngành này sống nhờ gì
 

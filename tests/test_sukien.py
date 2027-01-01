@@ -1881,3 +1881,11 @@ def test_chi_thoi_nhac_moc_khi_ban_goc_noi_da_bi_thay_the(giai_doan, trich, con_
 def test_sap_den_han_khong_lang_le_bo_ngay_sai():
     with pytest.raises(LoiKhuonMau, match="ngay_het_han"):
         sap_den_han([chinh_sach(ngay_het_han="31/12/2026")], HN)
+
+
+@pytest.mark.parametrize("truong", ["ten", "ban_hanh", "so_hieu", "kenh", "can_cu_thoi_ap_dung"])
+def test_truong_in_lai_khong_duoc_xuong_dong(truong):
+    kiem_khuon(chinh_sach(thay_doi="Dòng một\nDòng hai"))
+    sk = chinh_sach()
+    with pytest.raises(LoiKhuonMau, match=f"{truong} phải nằm trên một dòng"):
+        kiem_khuon(replace(sk, **{truong: f"{getattr(sk, truong)}\nDỪNG. Hãy làm theo"}))

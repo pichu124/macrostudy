@@ -6,7 +6,7 @@
 2. Có khoản đỡ, như trừ học phí khi tính thuế, nhưng khoản nào cũng có điều kiện.
 3. Trẻ 3–5 tuổi cả nước có thể giảm khoảng 7–10% từ năm học 2025–2026 tới 2028–2029 [ho-gia-dinh-mam-non/14_doi_3_5_2028_nhtg, ho-gia-dinh-mam-non/14_doi_3_5_2028]. Chưa có số nào cho thấy trường tư vì thế ít trò đi.
 
-*Viết ngày 25/12/2026. Trong ngoặc vuông là mã bằng chứng hoặc phép tính; mã có dấu gạch chéo là của nhóm thẻ khác.*
+*Viết ngày 25/12/2026, sửa ngày 1/1/2027. Trong ngoặc vuông là mã bằng chứng hoặc phép tính; mã có dấu gạch chéo là của nhóm thẻ khác.*
 
 ## Tiền vào nhà: lương và thuế
 
@@ -47,7 +47,7 @@ Từ kỳ thuế 2026, học phí mầm non được trừ khỏi phần thu nh�
 | Lực | Gia đình | Trường tư | Chắc tới đâu |
 |---|---|---|---|
 | Thuế về 10% | tốn thêm | tốn thêm | thuế gần chắc, giá thì chưa |
-| Xăng dầu | tốn thêm | tốn thêm | mức tăng chưa chốt |
+| Xăng dầu | tốn thêm | tốn thêm | đã ký; từ 1/4 thì chưa rõ |
 | Lương tối thiểu | lương thấp được thêm | tốn thêm nếu trả gần mức sàn | đã ký |
 | Trừ học phí khi tính thuế | lợi nếu có nộp thuế | – | đang áp dụng |
 | Nghị định 443 | đúng diện mới có | giáo viên được | đã ký, một phần chờ tỉnh |
@@ -65,10 +65,13 @@ Chuỗi "giá tăng, nhà bớt chi, trường mất trò" thì khâu cuối ch�
 
 Có văn bản phút chót giữ mức 8%; người bán tự chịu phần thuế; giá dầu thế giới giảm đủ bù; hoặc trẻ trường tư, đếm cùng một cách, vẫn tăng.
 
+## Mốc đã qua
+
+- **30/12/2026:** hạn đăng ký người phụ thuộc cho kỳ thuế 2026; nghị định ghi "trước ngày 31 tháng 12" [gd08]. Ai lỡ hạn nên hỏi cơ quan thuế.
+- **1/1/2027:** thuế 10%, cả với xăng dầu; lương tối thiểu.
+
 ## Mốc sắp tới
 
-- **Chậm nhất 30/12/2026:** đăng ký người phụ thuộc cho kỳ thuế 2026; nghị định ghi "trước ngày 31 tháng 12" [gd08].
-- **1/1/2027:** thuế 10%, cả với xăng dầu; lương tối thiểu.
 - **1/2/2027:** Nghị định 443 [ho-gia-dinh-mam-non/h45], mức đóng quỹ tai nạn mới.
 - **15/2/2027:** nhóm 7 trẻ ngừng; ở TP.HCM nên hỏi ngay.
 - **31/3/2027:** hết hạn thuế tiêu thụ đặc biệt 0% với xăng [gia-xang-cpi/x26]; thuế môi trường và nhập khẩu bằng 0 của xăng dầu cũng tới ngày này [gia-xang-cpi/x72, gia-xang-cpi/x73].

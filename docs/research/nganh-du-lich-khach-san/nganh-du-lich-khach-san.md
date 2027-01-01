@@ -6,7 +6,7 @@
 2. Gần một nửa khách quốc tế đến từ ba nước: Trung Quốc gần như đứng yên, Hàn Quốc giảm, Nga tăng hơn gấp đôi.
 3. Từ 1/1/2027, thuế giá trị gia tăng 8% trở lại 10%, lương tối thiểu tăng. Homestay thu trên 1 tỷ đồng một năm, nộp thuế theo doanh thu, có thể nộp thêm khoảng 1% doanh thu.
 
-*Viết ngày 26/12/2026. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm khác.*
+*Viết ngày 26/12/2026, sửa ngày 1/1/2027. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm khác.*
 
 ## Ngành này sống nhờ gì
 

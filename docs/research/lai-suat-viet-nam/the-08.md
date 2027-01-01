@@ -70,7 +70,7 @@ Những năm gần đây nghiêng về đầu thấp, hoặc thấp hơn nữa:
 
 Hai cách kiểm khác không chắc. So thẳng mức hai lãi suất thì trượt phép kiểm của chính nó [8B_duong_dai_adf_p]. So 2025 với 2026 thì ra 0,81 với kỳ hạn 6–12 tháng, nhưng 1,19 với 12–24 tháng [8E_ty_le, R8E_ky_han_12_24].
 
-**Số liệu có chỗ vênh.** Chuỗi lãi gửi dài của IMF có vẻ là kỳ hạn ngắn, loại bị đặt trần, nên một phần nó đo chính cái trần [l55, l63]. Số 2026 cũng lệch nhau: báo ghi lãi vay bình quân tăng tới 1,8 điểm so với cuối 2025 [l36], Thống đốc nói 0,99; khoản gửi mới tăng 1,15 [l10], Thống đốc nói 1,42.
+**Số liệu có chỗ vênh.** Chuỗi lãi gửi dài của IMF có vẻ là kỳ hạn ngắn, loại bị đặt trần, nên một phần nó đo chính cái trần [l55, l63]. Số 2026 cũng lệch nhau: báo ghi lãi vay bình quân tăng tới 1,8 điểm so với cuối 2025 [l36], Thống đốc nói 0,99 [l37]; khoản gửi mới tăng 1,15 [l10], Thống đốc nói 1,42 [l37].
 
 **Lên nhanh xuống chậm? Chưa thấy ở Việt Nam** [8A_len_tru_xuong]. Ở Ấn Độ và Cộng hòa Dominica thì có [l32, l33].
 

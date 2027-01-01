@@ -2,6 +2,7 @@ import os
 import shlex
 import shutil
 import subprocess
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -596,3 +597,35 @@ def test_kiem_khong_doi_gi_trong_repo(kho):
     kho.kiem(ma)
     kho.loi()
     assert chup() == truoc
+
+
+# --- Bài viết theo ngày ---
+
+NHAT_KY = "lanchay/2020-01-05.json"
+GIO_TRUA = "2020-01-0{}T12:00:00+07:00"
+
+
+@pytest.mark.parametrize("ten", [NHAT_KY, "buctranh/2020-01-05.md", "bantin/2020-01-05.md"])
+def test_bai_cua_ngay_cu_khong_duoc_sua_con_hom_nay_thi_duoc(kho, monkeypatch, ten):
+    monkeypatch.setenv("GIT_COMMITTER_DATE", GIO_TRUA.format(5))
+    kho.viet_va_commit(ten, "a\n")
+    kho.viet(ten, "b\n")
+    kiem_chi_them(kho.goc, [], date(2020, 1, 5))
+    with pytest.raises(LoiSuaLichSu, match="bài của ngày cũ"):
+        kiem_chi_them(kho.goc, [], date(2020, 1, 6))
+    (kho.goc / ten).unlink()
+    with pytest.raises(LoiSuaLichSu, match="không còn"):
+        kiem_chi_them(kho.goc, [], date(2020, 1, 6))
+
+
+@pytest.mark.parametrize("ngay, qua", [(5, True), (6, False)])
+def test_commit_sua_bai_cu_thi_bao_ma_commit(kho, monkeypatch, ngay, qua):
+    monkeypatch.setenv("GIT_COMMITTER_DATE", GIO_TRUA.format(5))
+    kho.viet_va_commit(NHAT_KY, "a\n")
+    monkeypatch.setenv("GIT_COMMITTER_DATE", GIO_TRUA.format(ngay))
+    ma = kho.viet_va_commit(NHAT_KY, "b\n")
+    if qua:
+        kho.kiem()
+    else:
+        assert ma in kho.loi()
+        kho.kiem(ma)

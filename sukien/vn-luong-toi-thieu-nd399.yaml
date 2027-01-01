@@ -12,7 +12,7 @@ ngay_het_han: ""
 sau_khi_het_han: ""
 kenh: thu nhập của người lao động, chi phí tiền lương và mức đóng bảo hiểm của nơi thuê người
 the: ["13", "14"]
-giai_doan: da_ban_hanh
+giai_doan: co_hieu_luc
 bang_chung:
   - luong-toi-thieu-nd399-so-hieu
   - luong-toi-thieu-nd399-muc

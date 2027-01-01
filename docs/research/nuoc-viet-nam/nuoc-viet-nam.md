@@ -1,7 +1,7 @@
 ---
 nuoc: VN
 ten: Việt Nam
-cap_nhat: 2026-12-25
+cap_nhat: 2027-01-01
 chi_so:
   - {ten: Tăng trưởng kinh tế, gia_tri: 9.95, don_vi: "% so với cùng kỳ", ky: "quý 3/2026; chín tháng là 9,01", ma: [tang-truong-ban-le/t01, tang-truong-ban-le/t02]}
   - {ten: Lạm phát giá tiêu dùng, gia_tri: 3.14, don_vi: "% so với cùng kỳ", ky: "tháng 11/2026; bình quân 11 tháng là 4,44", ma: [vn01, vn02]}
@@ -40,7 +40,7 @@ moc_sap_toi:
   - {ngay: "2027-06-01", viec: "Luật Điện lực sửa đổi áp dụng", ma: [no-cong-my-gia-dien/y73]}
   - {ngay: "2027-07-01", viec: "Ba luật nhà đất mới áp dụng", ma: [vn34, vn35, vn36]}
 kenh_viet_nam:
-  - {kenh: Thuế làm giá tăng, chieu: "-", mo_ta: "Thuế 10% trở lại và thuế xăng dầu thu lại cùng đầu năm, túi tiền bị trừ thẳng", chac: vua, the: [vn-cpi, vn-gia-xang], ma: [tang-truong-ban-le/t53, gia-xang-cpi/x61]}
+  - {kenh: Thuế làm giá tăng, chieu: "-", mo_ta: "Thuế 10% trở lại và thuế xăng dầu thu lại cùng đầu năm, túi tiền bị trừ thẳng", chac: vua, the: [vn-cpi, vn-gia-xang], ma: [tang-truong-ban-le/t53, gia-xang-cpi/x74]}
   - {kenh: Giá dầu thế giới, chieu: "-", mo_ta: "Dầu đắt thì xăng đắt theo", chac: vua, the: [gia-brent, vn-gia-xang, vn-cpi], ma: [gia-xang-cpi/c08, gia-xang-cpi/x60]}
   - {kenh: Lãi suất trong nước, chieu: "-", mo_ta: "Ngân hàng trả lãi gửi cao thì lãi vay cũng cao; nặng nhất là người vay mua nhà và cửa hàng nhỏ", chac: vua, the: [vn-ls-cho-vay], ma: [lai-suat-viet-nam/l37, lai-suat-viet-nam/l38]}
   - {kenh: Thuế Mỹ với hàng xuất khẩu, chieu: "-", mo_ta: "Thêm thuế thì nhà máy dễ mất đơn; số liệu chưa cho thấy rõ", chac: rat_thap, the: [vn-xuat-khau-my], ma: [xuat-khau-my/e10, xuat-khau-my/e11]}
@@ -148,4 +148,4 @@ xem_lai_truoc: 2027-03-20
 
 ## Còn chưa biết
 
-Phương án thuế xăng dầu; thuế Mỹ cuối cùng; GDP quý 4. Nghị định hướng dẫn ba luật nhà đất.
+Các ưu đãi thuế xăng dầu còn lại có được kéo dài sau 31/3/2027 không; thuế Mỹ cuối cùng; GDP quý 4. Nghị định hướng dẫn ba luật nhà đất.

@@ -97,7 +97,7 @@ Năm 2023 cho thấy vì sao. Người Mỹ mua quần áo, giày dép nhiều h
 
 **Đang thu:** từ 24/7/2026, hàng Việt Nam chịu thêm 12,5% [k35]. Cộng thuế thường, theo doanh nghiệp và chuyên gia, dệt may vào Mỹ chịu khoảng 27–29%; quần áo may sẵn có thuế thường 16,5% thành 29% [k37, k38]. Một chuyên gia ước hàng Trung Quốc có thể chịu 37–40% [k39]; các con số trong bài không khớp nhau, chỉ nên hiểu là cao hơn Việt Nam. Bangladesh chỉ chịu thêm 10% [k36]. Mỹ còn dự định cho Bangladesh, Campuchia, Indonesia, Malaysia một lượng dệt may không chịu thuế thêm này, tùy lượng bông, vải mua của Mỹ [k59]; chưa rõ đã mở chưa. Tôi chưa tìm được tổng mức cho giày, vì trang biểu thuế Mỹ bị chặn.
 
-**Mới đề xuất:** tối đa 35%, đã trừ thuế Mục 301 đang có, nên không cộng chồng lên 12,5%; hoặc theo mức 20% nếu có hiệp định [k40, k41]. Hiệp định chưa ký [k44].
+**Mới đề xuất:** tổng cộng tối đa 35%, đã tính cả 12,5% đang thu; hoặc theo mức 20% nếu có hiệp định [k40, k41]. Hiệp định chưa ký [k44].
 
 Thuế đã làm mất đơn chưa? Chưa thấy. So với hai năm trước, dệt may sang Mỹ tăng nhanh hơn sang nơi khác 9,5%, giày hơn 4,0% [F_thue_may, F_thue_giay]. Nhưng lấy một ngày giả cũng ra chênh lệch tới −18% và −20% [F_gia_may, F_gia_giay]. Phép so quá nhiễu để kết luận theo hướng nào.
 

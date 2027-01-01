@@ -51,7 +51,7 @@ giai_thich_khac:
 dieu_chung_minh_sai: "Brent đổi từ 20% mà giá trước thuế đi ngược chiều ở hơn một phần ba số đợt; hoặc hai kỳ chỉ đổi thuế mà giá đổi chưa tới một nửa mức thuế."
 cau_hoi_mo:
   - Tỷ giá góp bao nhiêu?
-  - Đầu 2026 dầu diesel tăng gấp hơn hai lần mức Brent gợi ý, có phải vì giá đã lọc tách khỏi dầu thô?
+  - Đầu 2026 dầu diesel tăng gần gấp đôi mức Brent gợi ý, có phải vì giá đã lọc tách khỏi dầu thô?
   - Dùng giá xăng dầu đã lọc trong thông báo của Bộ Công Thương thay cho Brent thì sai số giảm bao nhiêu?
   - Thuế nhập khẩu truyền vào giá bao nhiêu?
 noi_toi: [vn-cpi, vn-chi-phi-dn-nho, vn-thep]
@@ -118,7 +118,7 @@ Chính phủ ký Nghị quyết 54 ngày 31/12/2026, theo phương án 1 mà B�
 
 **Thẻ này đoán đúng tới đâu.** Ngày 25/12, thẻ ghi trước mức tăng 1.863 đồng cho E10 và 2.235 đồng cho diesel. Giá thật lệch 28 và 83 đồng [3B_2027-01-01_e10_so_du_doan, 3B_2027-01-01_diesel_so_du_doan], vì trong tuần đó giá thế giới có đổi. Chia mức tăng thật cho 10% giá trước thuế thì ra đúng 1,00 ở cả hai loại [3B_2027-01-01_e10, 3B_2027-01-01_diesel]: thuế vào trọn giá trần. Mức tin chưa nâng, vì số vẫn từ chính cơ quan tính giá.
 
-**Mốc sau: 1/4/2027.** Nếu không có văn bản mới, thuế môi trường, nhập khẩu và tiêu thụ đặc biệt cùng trở lại [x26]. Với giá thế giới như cuối tháng 12, mỗi lít E10 đắt thêm khoảng 5.290 đồng nữa, nhiều nhất 6.930; diesel 2.200, nhiều nhất 3.670 [3A_2027_04_e10, 3A_2027_04_e10_nhap_khau_toi_da, 3A_2027_04_diesel, 3A_2027_04_diesel_nhap_khau_toi_da]. "Nhiều nhất" là khi thu lại trọn thuế nhập khẩu, chưa kể cước và phụ phí. Trong năm 2026 các nghị quyết loại này thường ký đúng ngày cuối [x66], nên có thể tối 31/3 mới biết.
+**Mốc sau: 1/4/2027.** Nếu không có văn bản mới, thuế môi trường, nhập khẩu và tiêu thụ đặc biệt cùng trở lại [x26]. Với giá thế giới như cuối tháng 12, mỗi lít E10 đắt thêm khoảng 5.290 đồng nữa, nhiều nhất 7.040; diesel 2.200, nhiều nhất 3.670 [3A_2027_04_e10, 3A_2027_04_e10_nhap_khau_toi_da, 3A_2027_04_diesel, 3A_2027_04_diesel_nhap_khau_toi_da]. "Nhiều nhất" là khi thu lại trọn thuế nhập khẩu, chưa kể cước và phụ phí. Trong năm 2026 các nghị quyết loại này thường ký đúng ngày cuối [x66], nên có thể tối 31/3 mới biết.
 
 ## Dùng vào việc gì
 

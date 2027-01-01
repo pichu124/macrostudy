@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import sys
 import traceback
 from collections import defaultdict
@@ -19,7 +20,7 @@ from pathlib import Path
 import yaml
 
 from macrostudy.cauhinh import CauHinh, doc_cau_hinh
-from macrostudy.chithem import LoiSuaLichSu, kiem_chi_them, la_ban_sao_nong
+from macrostudy.chithem import LoiSuaLichSu, co_sua_chua_commit, kiem_chi_them, la_ban_sao_nong
 from macrostudy.chuoi import (
     LoiKhuonMau,
     MoTa,
@@ -33,6 +34,7 @@ from macrostudy.dubao import (
     DuBao,
     cham,
     da_biet_truoc,
+    doc_cham,
     doc_du_bao,
     ghi,
     kiem,
@@ -43,11 +45,14 @@ from macrostudy.kichban import (
     BoKichBan,
     Nguon,
     cac_ban,
+    cac_bo_de_so,
     dau_hieu_toi_han,
     doc_kich_ban,
-    doi_xac_suat,
+    lay_xac_suat,
     loi_buc_tranh,
     loi_kich_ban,
+    loi_so,
+    so_xac_suat,
 )
 from macrostudy.kiemtra import ky_mong_doi
 from macrostudy.phien import (
@@ -107,6 +112,9 @@ _CAC_BUOC = ("tai", "su-kien")
 _KHONG_NGAY = "chưa ghi ngày nào"
 # Sau ngày công bố chừng này mà kho vẫn không có số thì gần như chắc là ngày nghỉ.
 _THOI_BAO_RIENG = timedelta(days=31)
+# Cục Thống kê có khi công bố số của tháng, quý vài ngày trước khi kỳ đó hết.
+_SOM_NHAT = timedelta(days=7)
+_XA_NHAT = timedelta(days=730)
 
 
 def main() -> int:
@@ -144,7 +152,7 @@ def chay(argv: list[str], mt: MoiTruong) -> int:
             lambda: mt.lay_repo(mt.goc), lambda: _cau_hinh(mt).da_dong_y_cong_khai
         )
         ch = _cau_hinh(mt)
-        kiem_chi_them(mt.goc, ch.da_dong_y_sua)
+        kiem_chi_them(mt.goc, ch.da_dong_y_sua, mt.hom_nay)
         return lenh.ham(mt, ch, *argv[1:])
     except LoiCongKhai as loi:
         mt.in_ra(str(loi))
@@ -174,7 +182,43 @@ def _mo_ta_loi(loi: Exception) -> str:
 # --- an-toan, doi-chieu ---
 
 
+def _kiem_doc_duoc(mt: MoiTruong) -> None:
+    """Dòng hỏng thì báo ngay từ đầu buổi, khi còn lùi lại được, thay vì ở lệnh cuối cùng."""
+    can_doc = [
+        ("dubao/dubao.jsonl", doc_du_bao),
+        ("dubao/cham.jsonl", doc_cham),
+        *(
+            (f"dulieu/{tep.name}", lambda t: doc(t.stem, t.parent))
+            for tep in sorted((mt.goc / "dulieu").glob("*.csv"))
+        ),
+        *(
+            (f"kichban/{tep.name}", doc_kich_ban)
+            for tep in cac_ban(mt.goc / "kichban", ".yaml", date.max)
+        ),
+    ]
+    hong = []
+    for ten, doc_tep in can_doc:
+        try:
+            doc_tep(mt.goc / ten)
+        except LoiKhuonMau as loi:
+            hong.append((ten, loi))
+    if not hong:
+        return
+    dong = ["Có tệp không đọc được.", *(f"- {ten}: {loi}" for ten, loi in hong)]
+    lui = [ten for ten, _ in hong if co_sua_chua_commit(mt.goc, ten)]
+    if lui:
+        dong += [
+            "Phần hỏng chưa commit: đưa tệp về bản đã commit bằng lệnh dưới đây, rồi làm lại bước"
+            " đã ghi vào nó.",
+            f"  git checkout HEAD -- {shlex.join(lui)}",
+        ]
+    if len(lui) < len(hong):
+        dong.append("Tệp mới tạo mà chưa commit thì sửa lại cho đúng; đã commit thì báo chủ app.")
+    raise LoiKhuonMau("\n".join(dong))
+
+
 def _an_toan(mt: MoiTruong, ch: CauHinh) -> int:
+    _kiem_doc_duoc(mt)
     repo = "công khai, chủ app đã đồng ý" if mt.cong_khai else "riêng tư"
     if la_ban_sao_nong(mt.goc):
         mt.in_ra(
@@ -282,8 +326,8 @@ def _su_kien(mt: MoiTruong, ch: CauHinh) -> int:
     for ngay, sk, viec in sap_den_han(de_xet_moc, mt.hom_nay, ch.so_ngay_sap_den_han):
         ten = TEN_GIAI_DOAN.get(sk.giai_doan, sk.giai_doan)
         du_kien = "" if sk.giai_doan in TU_BAN_HANH else "dự kiến "
-        sau_do = f" Sau đó: {sk.sau_khi_het_han}." if viec == "hết hạn" else ""
-        mt.in_ra(f"Mốc sắp tới, {ngay}: {sk.id} ({sk.ten}, {ten}) {du_kien}{viec}.{sau_do}")
+        sau_do = f" Sau đó: {' '.join(sk.sau_khi_het_han.split())}." if viec == "hết hạn" else ""
+        mt.in_ra(f"Mốc sắp tới, {ngay}: {sk.id} ({' '.join(sk.ten.split())}, {ten}) {du_kien}{viec}.{sau_do}")
     dc.buoc.append("su-kien")
     ghi_dang_chay(dc, mt.dang_chay)
     de_thieu = (
@@ -376,11 +420,11 @@ def _kich_ban(mt: MoiTruong, ch: CauHinh) -> int:
         loi += loi_buc_tranh(cac_buc[-1].read_text("utf-8"), Nguon(mt.goc))
     else:
         loi.append("chưa có bức tranh nào ở buctranh/<ngày>.md")
-    cac_bo = [doc_kich_ban(tep) for tep in cac_ban(mt.goc / "kichban", ".yaml", mt.hom_nay)]
+    cac_bo = _cac_bo_de_so(mt, lan_hoan_tat_truoc(mt.goc / "lanchay", mt.hom_nay))
     if not cac_bo:
         loi.append("chưa có kịch bản nào ở kichban/<ngày>.yaml")
     else:
-        loi += loi_kich_ban(cac_bo[-1], cac_bo[-2] if len(cac_bo) > 1 else None, mt.goc)
+        loi += _loi_bo_moi_nhat(mt, cac_bo)
     for muc in loi:
         mt.in_ra(f"LỖI, {muc}.")
     if loi:
@@ -397,38 +441,57 @@ def _kich_ban(mt: MoiTruong, ch: CauHinh) -> int:
     return 0
 
 
-def _bo_truoc_va_nay(mt: MoiTruong, truoc: LanChay | None) -> tuple[BoKichBan | None, ...]:
-    """Bộ đang có ở lần chạy trước, và bộ đang có hôm nay."""
+def _cac_bo_de_so(mt: MoiTruong, truoc: LanChay | None) -> list[BoKichBan]:
+    """Dùng chung cho kich-ban và ket-luan, để hai lệnh không bao giờ nói ngược nhau."""
+    return cac_bo_de_so(
+        mt.goc / "kichban",
+        mt.hom_nay,
+        truoc.ngay if truoc else "",
+        truoc.xac_suat if truoc else None,
+    )
 
-    def moi_nhat(toi: date) -> BoKichBan | None:
-        cac_tep = cac_ban(mt.goc / "kichban", ".yaml", toi)
-        return doc_kich_ban(cac_tep[-1]) if cac_tep else None
 
-    return (moi_nhat(date.fromisoformat(truoc.ngay)) if truoc else None), moi_nhat(mt.hom_nay)
+def _loi_bo_moi_nhat(mt: MoiTruong, cac_bo: list[BoKichBan]) -> list[str]:
+    *cu, nay = cac_bo
+    return loi_kich_ban(nay, cu[0] if cu else None, mt.goc, cu[1:])
 
 
-def _doi_kich_ban(mt: MoiTruong, truoc: LanChay | None) -> tuple[list[dict], dict[str, str], str]:
-    """Trả (thay_doi, mã -> tên, lý do thiếu). Kịch bản hỏng thì không nói được là không đổi."""
+def _doi_kich_ban(
+    mt: MoiTruong, truoc: LanChay | None
+) -> tuple[list[dict], dict[str, str], str, dict[str, int]]:
+    """Trả (thay_doi, mã -> tên, lý do thiếu, xác suất nay).
+
+    Kịch bản hỏng thì không nói được là không đổi, và nhật ký giữ xác suất của lần trước.
+    """
+    giu = truoc.xac_suat if truoc else {}
     try:
-        cu, nay = _bo_truoc_va_nay(mt, truoc)
-        if nay is None:
-            return [], {}, ""
-        loi = loi_kich_ban(nay, cu if cu != nay else None, mt.goc)
+        cac_bo = _cac_bo_de_so(mt, truoc)
+        if not cac_bo:
+            return [], {}, "", {}
+        loi = _loi_bo_moi_nhat(mt, cac_bo)
     except LoiKhuonMau as sai:
-        loi, cu, nay = [str(sai)], None, None
+        loi = [str(sai)]
     if loi:
-        return [], {}, f"kịch bản chưa dùng được, hãy chạy kich-ban: {loi[0]}"
-    ten = {kb.id: kb.ten for bo in (cu, nay) if bo for kb in bo.kich_ban}
+        return [], {}, f"kịch bản chưa dùng được, hãy chạy kich-ban: {loi[0]}", giu
+    nay = lay_xac_suat(cac_bo[-1])
+    ten = {kb.id: kb.ten for bo in cac_bo for kb in bo.kich_ban}
+    if truoc is None:
+        return [], ten, "", nay
+    cu = giu or next((lay_xac_suat(bo) for bo in reversed(cac_bo) if bo.ngay <= truoc.ngay), {})
     doi = [
         {"loai": "xac_suat_kich_ban", "id": ma, "tu": tu, "den": den}
-        for ma, (tu, den) in doi_xac_suat(cu, nay).items()
+        for ma, (tu, den) in (so_xac_suat(cu, nay) if cu else {}).items()
     ]
-    return doi, ten, ""
+    return doi, ten, "", nay
 
 
 def _trang(mt: MoiTruong) -> int:
     dich = mt.goc / "tam" / "trang.html"
     mt.in_ra(f"Đã dựng tam/trang.html: {dung_trang(mt.goc, mt.hom_nay, dich)}.")
+    tin = cac_ban(mt.goc / "bantin", ".md", mt.hom_nay)[-1]
+    chu = re.sub(r"\[([^\]\n]+)\]\(#[^)\n]*\)", r"\1", tin.read_text("utf-8"))
+    for loi in loi_so(chu, Nguon(mt.goc), f"bantin/{tin.name}"):
+        mt.in_ra(f"Cảnh báo, {loi}. Hãy thêm mã nguồn hoặc bỏ số đó rồi dựng lại.")
     return 0
 
 
@@ -499,8 +562,20 @@ def _kiem_du_bao_voi_kho(
         )
     if mo_ta.tan_suat == "ngay" and (ly_do := loi_ngay_du_bao(mo_ta, dau_ky, da_nhan)):
         raise LoiKhuonMau(f"{cho}: {ly_do}")
+    if not mo_ta.thap <= db.nguong <= mo_ta.cao:
+        raise LoiKhuonMau(
+            f"{cho}: nguong {viet_so(db.nguong)} nằm ngoài khoảng {viet_so(mo_ta.thap)} tới"
+            f" {viet_so(mo_ta.cao)} mà chuỗi {db.chuoi} nhận; hãy xem lại đơn vị"
+        )
     if ngay_cong_bo < dau_ky:
         raise LoiKhuonMau(f"{cho}: ngày công bố {ngay_cong_bo} đứng trước ngày đầu của kỳ {db.ky}")
+    if mo_ta.tan_suat != "ngay" and ngay_cong_bo < _ngay_cuoi(mo_ta, db.ky) - _SOM_NHAT:
+        raise LoiKhuonMau(
+            f"{cho}: ngày công bố {ngay_cong_bo} quá sớm, kỳ {db.ky} tới"
+            f" {_ngay_cuoi(mo_ta, db.ky)} mới hết"
+        )
+    if dau_ky - mt.hom_nay > _XA_NHAT:
+        raise LoiKhuonMau(f"{cho}: kỳ {db.ky} còn hơn hai năm nữa, hãy chọn kỳ gần hơn")
     if db.ky <= ky_mong_doi(mo_ta, ngay_cong_bo - timedelta(days=31)):
         raise LoiKhuonMau(
             f"{cho}: ngày công bố {ngay_cong_bo} quá muộn, số của kỳ {db.ky} phải ra từ hơn"
@@ -513,6 +588,13 @@ def _kiem_du_bao_voi_kho(
         )
     if ly_do := ly_do_qua_cu(mt, mo_ta):
         raise LoiKhuonMau(f"{cho}: chưa được dự báo {db.chuoi}: {ly_do}")
+
+
+def _ngay_cuoi(mo_ta: MoTa, ky: str) -> date:
+    """Ngày cuối của một kỳ tháng, quý hoặc năm."""
+    dau = ngay_dau(ky, mo_ta.tan_suat)
+    thang = dau.month - 1 + {"thang": 1, "quy": 3, "nam": 12}[mo_ta.tan_suat]
+    return date(dau.year + thang // 12, thang % 12 + 1, 1) - timedelta(days=1)
 
 
 def _da_het_ky(mo_ta: MoTa, ky: str, dau_ky: date, hom_nay: date) -> bool:
@@ -559,10 +641,10 @@ def _cham(mt: MoiTruong, ch: CauHinh) -> int:
             continue
         ket_qua += diem
         mt.in_ra(
-            f"{ten}: {'ĐÚNG' if diem[0]['dung'] else 'SAI'}. Dự báo {db.dieu_kien}"
-            f" {viet_so(db.nguong)}, số thật {viet_so(diem[0]['so_dung_de_cham'])}. Điểm lệch"
-            f" {viet_so(diem[0]['brier'])}, mức nền {viet_so(diem[0]['brier_nen'])},"
-            " thấp hơn là tốt hơn."
+            f"{ten}: {'XẢY RA' if diem[0]['dung'] else 'KHÔNG XẢY RA'}. Dự báo {db.dieu_kien}"
+            f" {viet_so(db.nguong)}, số thật {viet_so(diem[0]['so_dung_de_cham'])}. App đoán"
+            f" {viet_so(round(db.xac_suat * 100, 1))}%, mức nền"
+            f" {viet_so(round(db.xac_suat_nen * 100, 1))}%: {_gan_hay_xa(diem[0])}."
         )
     if ket_qua:
         dong = "".join(json.dumps(diem, ensure_ascii=False) + "\n" for diem in ket_qua)
@@ -578,6 +660,12 @@ def _cham(mt: MoiTruong, ch: CauHinh) -> int:
         )
     mt.in_ra(f"Xong cham: chấm thêm {len(ket_qua)} dự báo. Việc tiếp theo: chạy ket-luan.")
     return 1 if co_loi else 0
+
+
+def _gan_hay_xa(diem: dict) -> str:
+    if diem["brier"] == diem["brier_nen"]:
+        return "app đoán ngang mức nền"
+    return f"app đoán {'gần' if diem['brier'] < diem['brier_nen'] else 'xa'} hơn mức nền"
 
 
 def _ly_do_chua_co_so(db: DuBao, du_lieu: Path) -> str:
@@ -599,19 +687,7 @@ def _ngay_khong_co_so(db: DuBao, du_lieu: Path) -> bool:
 
 
 def _ma_da_cham(tep: Path) -> set[str]:
-    """Dòng hỏng thì báo lỗi: bỏ qua nó là chấm một dự báo hai lần."""
-    if not tep.exists():
-        return set()
-    da_cham = set()
-    for so_dong, dong in enumerate(tep.read_bytes().splitlines(), 1):
-        try:
-            ma = json.loads(dong.decode("utf-8"))["id"]
-        except (ValueError, KeyError, TypeError) as loi:
-            raise LoiKhuonMau(f"{tep.name} dòng {so_dong}: dòng hỏng, không đọc được id") from loi
-        if not la_chu(ma):
-            raise LoiKhuonMau(f"{tep.name} dòng {so_dong}: id phải là chữ")
-        da_cham.add(ma)
-    return da_cham
+    return {diem["id"] for diem in doc_cham(tep)}
 
 
 # --- ket-luan, kiem-lan-chay ---
@@ -646,7 +722,7 @@ def _ket_luan(mt: MoiTruong, ch: CauHinh) -> int:
     if "su-kien" in dc.buoc:
         thay_doi, vang_mat = so_giai_doan(truoc_giai_doan, dc.giai_doan, da_dong_y_bo)
         thieu = vang_mat | thieu
-    doi_kb, ten_kb, thieu_kb = _doi_kich_ban(mt, truoc)
+    doi_kb, ten_kb, thieu_kb, xac_suat = _doi_kich_ban(mt, truoc)
     thay_doi = [*thay_doi, *doi_kb]
     if thieu_kb:
         thieu["kich_ban"] = thieu_kb
@@ -665,6 +741,7 @@ def _ket_luan(mt: MoiTruong, ch: CauHinh) -> int:
         nhan=giu_nhan(truoc, dc, da_dong_y_bo),
         moc=giu_moc(truoc, dc, da_dong_y_bo),
         trang_da_mo=dc.trang_da_mo,
+        xac_suat=xac_suat,
     )
     try:
         ghi_lan_chay(lc, mt.goc / "lanchay")

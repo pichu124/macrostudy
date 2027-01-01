@@ -5,10 +5,14 @@ import os
 import shlex
 import subprocess
 from collections.abc import Collection, Iterable
+from datetime import UTC, date, datetime, timedelta, timezone
 from itertools import batched
 from pathlib import Path
 
 _DUOI = {"dulieu/": ".csv", "dubao/": ".jsonl", "kichban/": ".yaml"}
+# Bài viết theo ngày: trong chính ngày đó còn viết lại được, qua ngày thì giữ nguyên.
+_THEO_NGAY = {"lanchay/": ".json", "buctranh/": ".md", "bantin/": ".md"}
+_GIO_VIET_NAM = timezone(timedelta(hours=7))
 _BI_SUA = "Dữ liệu và dự báo chỉ được thêm, không được sửa. Dừng, không ghi gì."
 _CHUA_KIEM_DUOC = "Chưa kiểm được dữ liệu và dự báo có bị sửa không. Dừng, không ghi gì. Lý do:"
 _GIAY_CHO = 60
@@ -28,16 +32,22 @@ class LoiSuaLichSu(Exception):
     pass
 
 
-def kiem_chi_them(goc: Path, duoc_sua: list[str]) -> None:
+def kiem_chi_them(goc: Path, duoc_sua: list[str], hom_nay: date | None = None) -> None:
     """Báo lỗi khi bản đang có hay một commit đổi phần đã có, và cả khi không kiểm được.
 
-    `duoc_sua` là mã đầy đủ của các commit chủ app đã đồng ý.
+    `duoc_sua` là mã đầy đủ của các commit chủ app đã đồng ý. Không có `hom_nay` thì lấy ngày ở
+    Việt Nam lúc này.
     """
+    hom_nay = hom_nay or datetime.now(UTC).astimezone(_GIO_VIET_NAM).date()
     _kiem_goc(goc)
     if not _co_commit(goc):
         return
-    chua_commit = _sua_ban_dang_co(goc)
-    da_commit = [*_sua_o_commit_thuong(goc, duoc_sua), *_bot_dong_o_commit_gop(goc, duoc_sua)]
+    chua_commit = [*_sua_ban_dang_co(goc), *_sua_bai_cu_dang_co(goc, hom_nay)]
+    da_commit = [
+        *_sua_o_commit_thuong(goc, duoc_sua),
+        *_bot_dong_o_commit_gop(goc, duoc_sua),
+        *_sua_bai_cu_o_commit(goc, duoc_sua),
+    ]
     if not chua_commit and not da_commit:
         return
     dong = [_BI_SUA, *(f"- {loi}" for _, loi in chua_commit + da_commit)]
@@ -128,6 +138,66 @@ def _sua_ban_dang_co(goc: Path) -> list[tuple[str, str]]:
         if not _chi_noi_them(da_commit, dang_co):
             vi_pham.append((ten_tep, f"{ten_tep}: phần đã commit bị sửa hoặc bớt"))
     return vi_pham
+
+
+def _ngay_cua_bai(ten: bytes) -> date | None:
+    """Ngày trong tên một bài viết theo ngày; None khi không phải bài như vậy."""
+    thu_muc, _, tep = ten.decode("utf-8", "replace").partition("/")
+    duoi = _THEO_NGAY.get(f"{thu_muc}/", "")
+    if not duoi or not tep.endswith(duoi):
+        return None
+    try:
+        return date.fromisoformat(tep.removesuffix(duoi))
+    except ValueError:
+        return None
+
+
+def _sua_bai_cu_dang_co(goc: Path, hom_nay: date) -> list[tuple[str, str]]:
+    """Bài của những ngày trước `hom_nay` mà khác bản đã commit. Trả (tên tệp, lời báo)."""
+    vi_pham = []
+    for muc in _git(goc, "ls-tree", "-z", "HEAD", *_THEO_NGAY).split(b"\0")[:-1]:
+        thong_tin, ten = muc.split(b"\t", 1)
+        ngay = _ngay_cua_bai(ten)
+        if ngay is None or ngay >= hom_nay:
+            continue
+        ten_tep = _doc_ten(ten)
+        try:
+            dang_co = (goc / os.fsdecode(ten)).read_bytes()
+        except OSError:
+            loi = f"{ten_tep}: đã commit mà nay không còn hoặc không mở được"
+            vi_pham.append((ten_tep, loi))
+            continue
+        if dang_co != _git(goc, "cat-file", "blob", thong_tin.split()[2].decode()):
+            vi_pham.append((ten_tep, f"{ten_tep}: bài của ngày cũ đã commit mà bị sửa"))
+    return vi_pham
+
+
+def _sua_bai_cu_o_commit(goc: Path, duoc_sua: list[str]) -> list[tuple[str, str]]:
+    """Commit sửa hay xóa một bài sau ngày của bài đó. Trả (mã commit, lời báo)."""
+    vi_pham = []
+    ma, ngay_commit = "", date.min
+    ra = _git(
+        goc, "log", "--full-history", "--no-renames", "--no-merges", "--diff-filter=MD", "-z",
+        "--format=%H %ct", "--no-show-signature", "--raw", "--no-abbrev", "HEAD", "--", *_THEO_NGAY,
+    )  # fmt: skip
+    cac_muc = iter(ra.split(b"\0")[:-1])
+    for muc in cac_muc:
+        if b":" not in muc:
+            ma, luc = muc.decode().split()
+            ngay_commit = datetime.fromtimestamp(int(luc), _GIO_VIET_NAM).date()
+            continue
+        ten = next(cac_muc)
+        ngay = _ngay_cua_bai(ten)
+        if ngay is not None and ngay < ngay_commit and ma not in duoc_sua:
+            vi_pham.append((ma, f"{_doc_ten(ten)}: commit {ma} sửa hoặc xóa bài của ngày cũ"))
+    return vi_pham
+
+
+def co_sua_chua_commit(goc: Path, ten: str) -> bool:
+    """Tệp đã có trong commit cuối, và bản đang có khác bản đó."""
+    if _chay_git(goc, "cat-file", "-e", f"HEAD:{ten}").returncode != 0:
+        return False
+    return _chay_git(goc, "diff", "--quiet", "HEAD", "--", ten).returncode != 0
 
 
 def _sua_o_commit_thuong(goc: Path, duoc_sua: list[str]) -> list[tuple[str, str]]:

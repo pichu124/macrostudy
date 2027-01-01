@@ -22,6 +22,7 @@ from macrostudy.chuoi import (
 _SO_SANH = {">": operator.gt, "<": operator.lt}
 _TEN_THU = dict(enumerate("thứ Hai,thứ Ba,thứ Tư,thứ Năm,thứ Sáu,thứ Bảy,Chủ nhật".split(","), 1))
 _DU_KY_DE_BIET_THU = 5
+DU_DE_KET_LUAN = 50  # số dự báo độc lập cần có trước khi nói app đoán giỏi hay dở
 
 
 @dataclass(frozen=True)
@@ -99,6 +100,23 @@ def _doc_dong(dong: bytes) -> tuple[DuBao, date]:
     if loi:
         raise LoiKhuonMau("; ".join(loi))
     return db, ngay_cong_bo
+
+
+def doc_cham(tep: Path) -> list[dict]:
+    """Mọi kết quả đã chấm. Dòng hỏng thì báo lỗi: bỏ qua nó là chấm một dự báo hai lần."""
+    if not tep.exists():
+        return []
+    ket_qua = []
+    for so_dong, dong in enumerate(tep.read_bytes().splitlines(), 1):
+        try:
+            diem = json.loads(dong.decode("utf-8"))
+            ma = diem["id"]
+        except (ValueError, KeyError, TypeError) as loi:
+            raise LoiKhuonMau(f"{tep.name} dòng {so_dong}: dòng hỏng, không đọc được id") from loi
+        if not la_chu(ma):
+            raise LoiKhuonMau(f"{tep.name} dòng {so_dong}: id phải là chữ")
+        ket_qua.append(diem)
+    return ket_qua
 
 
 def moi_truong_mot_lan(cap: list[tuple[str, object]]) -> dict:

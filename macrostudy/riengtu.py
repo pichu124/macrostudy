@@ -1,5 +1,6 @@
 """Chặn ghi dữ liệu vào repo công khai mà chủ app chưa đồng ý."""
 
+import ipaddress
 import json
 import re
 import subprocess
@@ -66,6 +67,19 @@ def _doc_ten_da_dong_y(doc_dong_y: Callable[[], list[str]]) -> set[str]:
         raise LoiCongKhai(f"{_CONG_KHAI} Không đọc được lời đồng ý: {ly_do}") from loi
 
 
+def _kiem_may(dia_chi: str) -> None:
+    """Máy chủ phải là GitHub, hay cổng nội bộ mà phiên trên mây dùng để tới GitHub."""
+    may = dia_chi.strip()
+    may = urlsplit(may).hostname or "" if "://" in may else may.partition(":")[0].split("@")[-1]
+    may = may.lower()
+    try:
+        noi_bo = ipaddress.ip_address(may).is_private
+    except ValueError:
+        noi_bo = "." not in may
+    if not (noi_bo or may == "github.com" or may.endswith(".github.com")):
+        raise _LoiLenh("origin không trỏ tới GitHub, nên câu trả lời của GitHub không nói về nó.")
+
+
 def doc_chu_va_ten(dia_chi: str) -> tuple[str, str]:
     """Lấy (owner, repo) từ địa chỉ của một remote git."""
     loi = ValueError("Không đọc được owner và repo từ địa chỉ của origin.")
@@ -118,7 +132,14 @@ def _chay(*lenh: str) -> str:
 def lay_tu_github(goc: Path | None = None) -> dict:
     """Hỏi GitHub về origin của repo ở `goc`; None là repo của thư mục hiện hành."""
     noi = () if goc is None else ("-C", str(goc))
-    chu, ten = doc_chu_va_ten(_chay("git", *noi, "remote", "get-url", "origin"))
+    lay = _chay("git", *noi, "remote", "get-url", "origin")
+    chu, ten = doc_chu_va_ten(lay)
+    _kiem_may(lay)
+    # Nơi đẩy lên có thể đặt khác nơi lấy về, mà dữ liệu thì ra ở nơi đẩy.
+    for day in _chay("git", *noi, "remote", "get-url", "--push", "--all", "origin").splitlines():
+        _kiem_may(day)
+        if tuple(x.lower() for x in doc_chu_va_ten(day)) != (chu.lower(), ten.lower()):
+            raise _LoiLenh("origin đẩy lên một repo khác với repo lấy về.")
     for giay in _CHO_HOI_LAI:
         try:
             return _hoi_github(chu, ten)

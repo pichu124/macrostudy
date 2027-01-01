@@ -6,7 +6,7 @@
 2. Hàng chịu thuế cũng tăng, nhưng chậm hơn nhiều. Số liệu chưa tách được phần thuế kìm lại với phần đơn hàng chuyển từ Trung Quốc sang.
 3. Đà tăng này chưa thể coi là bền. Nó dựa vào danh sách miễn thuế, vào cơn sốt trí tuệ nhân tạo (AI), và vào việc hàng Trung Quốc còn chịu thêm thuế cũ. Cả ba đều có thể đổi trong năm 2027.
 
-*Viết ngày 25/12/2026, sửa ngày 28/12. Trong ngoặc vuông là mã bằng chứng hoặc mã kết quả; mã có tên nhóm đứng trước là của thẻ.*
+*Viết ngày 25/12/2026, sửa ngày 1/1/2027. Trong ngoặc vuông là mã bằng chứng hoặc mã kết quả; mã có tên nhóm đứng trước là của thẻ.*
 
 ## Từ tháng 4/2025: bốn loại thuế
 
@@ -63,7 +63,7 @@ Tăng từ 8/2025 tới 9/2026, so với cùng các tháng năm 2024:
 | Hiệp định thương mại đối ứng | Có tuyên bố chung 14/12/2026; hiệp định **chưa ký** [xuat-khau-my/e15] |
 | Điều tra Mục 301 về sở hữu trí tuệ [xuat-khau-my/e48] | Đang làm, **chưa đề xuất** thuế |
 
-Mức 35% đã trừ thuế 301 đang có. Hàng đang chịu 12,5% vì vậy thêm nhiều nhất 22,5 điểm phần trăm [tmq_them_35].
+Mức đề xuất là tổng cộng tối đa 35%, đã tính cả 12,5% đang thu. Hàng đang chịu 12,5% vì vậy thêm nhiều nhất 22,5 điểm phần trăm [tmq_them_35].
 
 ## Có bền không?
 

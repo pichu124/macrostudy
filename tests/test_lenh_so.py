@@ -605,7 +605,7 @@ def test_chay_bu_thu_hai_thi_du_bao_cho_thu_sau_van_cham_duoc(kho):
     assert "có thể chưa chốt" in dong and dong.endswith("hãy nhập kỳ 2027-01-01.")
     assert kho.nhap([brent_nhieu_ngay("2027-01-01", 77.5, cac_so)]).ma_thoat == 0
     assert bo_ba(kho.doc("brent"))[1:] == [("2027-01-01", 77.5, "finhay", "nhan")]
-    assert "ĐÚNG" in kho.lenh("cham").dong("gia-dau")[0]
+    assert ": XẢY RA." in kho.lenh("cham").dong("gia-dau")[0]
 
 
 def test_truoc_hom_nay_chi_co_ky_qua_cu_thi_van_nhan_so_hom_nay(kho):

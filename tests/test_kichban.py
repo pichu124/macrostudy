@@ -260,6 +260,12 @@ def test_cac_ban_bo_qua_ban_cua_ngay_sau(tmp_path):
 # --- Lệnh ---
 
 
+def viet_tep(kho, ten, chu):
+    tep = kho.goc / ten
+    tep.parent.mkdir(exist_ok=True)
+    tep.write_text(chu, "utf-8")
+
+
 def test_lenh_kich_ban(kho, goc):
     kq = kho.lenh("kich-ban")
     assert kq.ma_thoat == 1 and len(kq.dong("LỖI, ")) == 2
@@ -305,3 +311,52 @@ def test_kich_ban_da_commit_thi_khong_duoc_sua(kho, goc):
     sua = copy.deepcopy(bo_kich_ban("2026-12-20", xac_suat=(35, 30, 15, 10, 10)))
     kho.ghi_yaml("kichban/2026-12-20.yaml", sua)
     assert "chỉ được thêm, không được sửa" in kho.lenh("an-toan").chu
+
+
+@pytest.mark.parametrize("da_xay_ra, loi", [([], "quá 10 điểm"), (["kb0/a"], "")])
+def test_hai_bo_giua_hai_lan_chay_thi_hai_lenh_noi_nhu_nhau(kho, goc, da_xay_ra, loi):
+    ghi(kho, "2026-12-20")
+    kho.da_chay("2026-12-20")
+    ghi(kho, "2026-12-23", xac_suat=(30, 35, 15, 10, 10), ly_do_doi="Dầu giảm")
+    assert kho.ngay("2026-12-23") is None and kho.lenh("kich-ban").ma_thoat == 0
+    ghi(kho, "2026-12-26", xac_suat=(20, 45, 15, 10, 10), ly_do_doi="Dầu giảm nữa",
+        da_xay_ra=da_xay_ra)  # fmt: skip
+    kho.ngay("2026-12-27")
+    kq = kho.lenh("kich-ban")
+    lan = kho.da_chay("2026-12-27")
+    assert (kq.ma_thoat == 1) == bool(loi) and loi in kq.chu
+    if loi:
+        assert loi in lan.lan_chay.thieu["kich_ban"]
+    else:
+        assert lan.ket_luan == "CÓ THAY ĐỔI" and lan.lan_chay.thay_doi[0]["den"] == 20
+
+
+def test_dau_hieu_cua_bo_giua_hai_lan_chay_van_tinh(kho, goc):
+    ghi(kho, "2026-12-20")
+    kho.da_chay("2026-12-20")
+    ghi(kho, "2026-12-23", xac_suat=(20, 45, 15, 10, 10), ly_do_doi="Dầu giảm", da_xay_ra=["kb0/a"])
+    ghi(kho, "2026-12-26", xac_suat=(20, 45, 15, 10, 10))
+    lan = kho.da_chay("2026-12-27")
+    assert lan.ket_luan == "CÓ THAY ĐỔI" and lan.lan_chay.xac_suat["kb0"] == 20
+
+
+def test_bo_mang_ngay_cu_them_sau_lan_chay_van_la_thay_doi(kho, goc):
+    ghi(kho, "2026-12-18")
+    lan = kho.da_chay("2026-12-20")
+    assert lan.lan_chay.xac_suat == {"kb0": 40, "kb1": 25, "kb2": 15, "kb3": 10, "kb4": 10}
+    ghi(kho, "2026-12-20", xac_suat=(30, 35, 15, 10, 10), ly_do_doi="Dầu giảm")
+    kq = kho.da_chay("2026-12-27")
+    assert kq.ket_luan == "CÓ THAY ĐỔI" and kq.lan_chay.thay_doi[0]["tu"] == 40
+    assert kho.da_chay("2027-01-03").ket_luan == "KHÔNG ĐỔI"
+
+
+def test_an_toan_bao_som_dong_hong_chua_commit(kho, goc):
+    viet_tep(kho, "dubao/dubao.jsonl", "")
+    ghi(kho, "2026-12-20")
+    kho.commit()
+    assert kho.lenh("an-toan").ma_thoat == 0
+    viet_tep(kho, "dubao/dubao.jsonl", "{hỏng\n")
+    viet_tep(kho, "dulieu/brent.csv", "ky,sai\n")
+    kq = kho.lenh("an-toan")
+    assert kq.ma_thoat == 1 and "dubao.jsonl dòng 1" in kq.chu and "brent.csv" in kq.chu
+    assert "git checkout HEAD -- dubao/dubao.jsonl" in kq.chu

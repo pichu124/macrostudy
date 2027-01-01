@@ -6,7 +6,7 @@
 2. Riêng tháng 11, xăng dầu giải thích hơn một nửa mức giảm [5_giam_thang11_truc_tiep_w453]. Nhưng tính từ đỉnh tháng 5 thì ăn uống góp nhiều hơn [5_giam_tu_dinh_nhom_an_uong].
 3. Giá chung chưa về chỗ cũ [c64]. Xăng đang rẻ nhờ miễn thuế [x71, 3A_e5_neu_thue_dau_2026], một phần đã hết: từ 1/1/2027 xăng chịu lại thuế giá trị gia tăng [x74].
 
-*Viết sáng 25/12/2026. Trong ngoặc vuông là mã bằng chứng (x, c), mã kết quả (1B, 5_…) hoặc tên thẻ. "Lạm phát" là CPI so với cùng tháng năm trước. Từ 3% lên 4% là thêm một điểm phần trăm, viết tắt "điểm".*
+*Viết sáng 25/12/2026, sửa ngày 31/12/2026. Trong ngoặc vuông là mã bằng chứng (x, c), mã kết quả (1B, 5_…) hoặc tên thẻ. "Lạm phát" là CPI so với cùng tháng năm trước. Từ 3% lên 4% là thêm một điểm phần trăm, viết tắt "điểm".*
 
 ## Đầu năm: xăng đang rẻ
 

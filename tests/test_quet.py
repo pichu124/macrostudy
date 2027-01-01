@@ -137,3 +137,8 @@ def test_lui_toi_lan_da_mo_khong_phu_thuoc_cau_chu_trong_nhat_ky():
 
     cac_lan = [lan("2026-12-06", []), lan("2026-12-13", ["quet:vb"]), lan("2026-12-20", [])]
     assert can_lui_toi("quet:vb", cac_lan, date(2026, 12, 27)) == date(2026, 12, 6)
+
+
+def test_dia_chi_khong_con_chu_ma_dong_lenh_hieu_rieng():
+    html = """<html><body><a href="/a b'c`d$(e)?x=1&amp;y=2">x</a></body></html>"""
+    assert "[https://vidu.gov.vn/a%20b%27c%60d%24(e)?x=1&y=2]" in de_doc(html, "https://vidu.gov.vn/")

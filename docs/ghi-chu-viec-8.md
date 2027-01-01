@@ -24,8 +24,8 @@
 - CLAUDE.md: dự báo cho chuỗi qua kết nối chọn thứ Sáu, us_ls_fed chọn thứ Tư; văn bản lùi ngày hay sửa đổi thì ghi thành sự kiện riêng.
 - CLAUDE.md: tránh đặt dự báo vào ngày nghỉ (1/1, Tết, 30/4, 1/5, 2/9, 25/12 với giá thế giới); số đầu tiên của mỗi chuỗi phải xem bằng mắt.
 - CLAUDE.md: khi ghi tạm ngưng hoặc bị thay thế, điền `can_cu_thoi_ap_dung` là mã của văn bản chấm dứt luật (không phải toàn văn của chính luật đó, không phải đề xuất).
-- Nghiên cứu nháp (54 thẻ, bản đồ nguồn, đối chiếu văn bản, mã tính dầu và CPI) đang giữ ở trang riêng tư của chủ app trên claude.ai, tên "Bản lưu nghiên cứu nháp". Phần nào kiểm xong thì đưa vào `docs/research/`.
+- Nghiên cứu nháp (54 thẻ, bản đồ nguồn, đối chiếu văn bản, mã tính dầu và CPI) đang giữ ngoài repo. Phần nào kiểm xong thì đưa vào `docs/research/`.
 - Fed bỏ địa chỉ tải CSV `datadownload/Output.aspx` ngày 31/3/2027, bỏ cả trang datadownload ngày 1/7/2027 (theo trang hỏi đáp của Fed, đọc 25/12/2026). Đã chuyển sang tệp XML nén ở `releases/h15/data` và `releases/h10/data`, tệp mà Fed chỉ dùng thay. Tệp H.15 bung ra khoảng 71 MB, đọc hết chừng một giây.
-- Phần chuẩn bị cho lần chạy đầu (sự kiện, bằng chứng, dự báo, bảng đối chiếu số) nằm trong tệp `lan-chay-dau.json` ở cùng trang riêng tư đó. Đã dùng cho lần chạy ngày 25/12/2026.
+- Phần chuẩn bị cho lần chạy đầu (sự kiện, bằng chứng, dự báo, bảng đối chiếu số) nằm ngoài repo. Đã dùng cho lần chạy ngày 25/12/2026.
 - Chưa thử được với hệ thống thật: đẩy kết quả từ phiên hẹn giờ, và nguồn BLS khi còn lượt (ngày chạy thử đã hết lượt miễn phí, bốn chuỗi Mỹ lấy từ Finhay).
 - Ngưỡng của 20 chuỗi là giá trị ban đầu theo mục 16 của bản thiết kế. Từ khi có lần chạy thật đầu tiên, đổi ngưỡng nào cũng phải có chủ app đồng ý.

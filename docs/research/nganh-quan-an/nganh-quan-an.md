@@ -6,7 +6,7 @@
 2. Từ 1/1/2027, thuế giá trị gia tăng, thuế bia, thuế nước ngọt và lương tối thiểu tăng cùng ngày. Thực phẩm đang rẻ, gas còn đắt.
 3. Hộ nộp thuế theo doanh thu cũng bị ảnh hưởng: phần thuế đang giảm 20% sẽ hết. Quán thu 2 tỷ đồng một năm có thể nộp thêm khoảng 12 triệu đồng [qa_them].
 
-*Viết ngày 25/12/2026, sửa ngày 28/12. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm khác. "Hộ" là hộ kinh doanh, chưa lập công ty.*
+*Viết ngày 25/12/2026, sửa ngày 31/12/2026. Trong ngoặc vuông là mã bằng chứng hoặc kết quả tính; có dấu gạch chéo là của nhóm khác. "Hộ" là hộ kinh doanh, chưa lập công ty.*
 
 ## Ngành này sống nhờ gì
 

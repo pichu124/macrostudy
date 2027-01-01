@@ -6,7 +6,7 @@
 2. Vàng không phải lá chắn chắc chắn: nó lên 16,5% *trước* chiến sự [vang-the-gioi/n26_len_that], rồi giảm 24% từ tháng 2 tới tháng 11 [vang-the-gioi/n26_xuong_that].
 3. Đừng chỉ đếm dầu qua Hormuz. Cuối tháng 9 nó đã về khoảng 80% mức cũ [td04], mà giá bình quân tháng 10 vẫn là 124 USD một thùng [gia-dau-the-gioi/thang_2026-10].
 
-*Viết ngày 25/12/2026. Trong ngoặc vuông là mã nguồn: có gạch chéo là của thẻ khác, td là của riêng bài. Từ 3% lên 4% là thêm một "điểm". Giá dầu là Brent giao ngay (nhận dầu gần như liền); chỗ ghi "theo Finhay" là giá giao sau như trên app, đừng so thẳng hai loại.*
+*Viết ngày 25/12/2026, sửa ngày 31/12/2026. Trong ngoặc vuông là mã nguồn: có gạch chéo là của thẻ khác, td là của riêng bài. Từ 3% lên 4% là thêm một "điểm". Giá dầu là Brent giao ngay (nhận dầu gần như liền); chỗ ghi "theo Finhay" là giá giao sau như trên app, đừng so thẳng hai loại.*
 
 ## Mười tháng, giá đổi chiều liên tục
 
